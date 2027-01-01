@@ -59,6 +59,14 @@ type Contour = Vec<IntPoint<i32>>;
 
 /// What is left after all strokes in their order: islands, each with its holes joined to its edge
 pub(super) fn painted(strokes: &[Stroke], work: &mut Work) -> Result<Vec<Vec<Pt>>, PaintError> {
+    painted_within(strokes, work, MEETINGS_MAX)
+}
+
+fn painted_within(
+    strokes: &[Stroke],
+    work: &mut Work,
+    meetings_max: usize,
+) -> Result<Vec<Vec<Pt>>, PaintError> {
     let mut now: Vec<Vec<Contour>> = Vec::new();
     for group in strokes.chunk_by(|a, b| a.is_taken == b.is_taken) {
         let is_taken = group.iter().any(|s| s.is_taken);
@@ -72,7 +80,7 @@ pub(super) fn painted(strokes: &[Stroke], work: &mut Work) -> Result<Vec<Vec<Pt>
             continue;
         }
         let before = || now.iter().flatten();
-        bounded(before().chain(&own), work)?;
+        bounded(before().chain(&own), work, meetings_max)?;
         let edges = before().chain(&own).map(Vec::len).sum();
         let mut overlay = Overlay::<i32>::new(edges);
         before().for_each(|c| overlay.add_contour(c, ShapeType::Subject));
@@ -156,6 +164,7 @@ fn contour(corners: &[Pt]) -> Result<Contour, PaintError> {
 fn bounded<'c>(
     contours: impl Iterator<Item = &'c Contour>,
     work: &mut Work,
+    meetings_max: usize,
 ) -> Result<(), PaintError> {
     struct Span {
         top: i32,
@@ -181,7 +190,7 @@ fn bounded<'c>(
         open.retain(|e| e.bottom >= edge.top);
         let meets = |e: &&&Span| e.left <= edge.right && edge.left <= e.right;
         meetings += open.iter().filter(meets).count();
-        if meetings > MEETINGS_MAX {
+        if meetings > meetings_max {
             return Err(PaintError::TooMany);
         }
         open.push(edge);
@@ -309,15 +318,14 @@ mod tests {
                 }
             };
             Stroke {
-                pieces: (0..2_400).map(line).collect(),
+                pieces: (0..50).map(line).collect(),
                 is_taken: is_level,
             }
         };
-        let combs = painted(&[comb(false), comb(true)], &mut Work::new());
-        let error = combs.unwrap_err();
-        assert!(matches!(
-            error,
-            PaintError::TooMany | PaintError::Join(JoinError::TooMany)
-        ));
+        // Each of 50 teeth has two long edges, so 100 cross 100
+        let combs = [comb(false), comb(true)];
+        let within = |meetings_max| painted_within(&combs, &mut Work::new(), meetings_max);
+        assert_eq!(within(10_000), Err(PaintError::TooMany));
+        assert!(within(20_000).is_ok());
     }
 }

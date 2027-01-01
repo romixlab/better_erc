@@ -3,7 +3,7 @@
 //! KiCad leave it.
 
 use erc_import::{Registry, archive};
-use erc_model::layout::{BoardData, Layout, Stated};
+use erc_model::layout::{BoardData, LayerKind, Layout, Stated};
 use erc_model::{Confidence, DirFiles, ImportOptions, Imported, MemFiles, Source, dump};
 use std::collections::BTreeSet;
 use std::path::Path;
@@ -37,8 +37,8 @@ fn layout(imported: &Imported) -> &Layout {
 fn parts(layout: &Layout) -> BTreeSet<String> {
     let mut out = BTreeSet::new();
     for f in &layout.footprints {
-        // The format has no `:` in a name
-        let library = f.lib_id.replace(':', "_");
+        // A job has the name of the package without its library
+        let library = f.lib_id.rsplit(':').next().unwrap_or_default();
         let (of, turn) = (&f.reference, f.rotation);
         out.insert(format!(
             "{of}: {library}, {}, {:?} at {:?} turned {turn}",
@@ -51,7 +51,9 @@ fn parts(layout: &Layout) -> BTreeSet<String> {
                 "{name}: {} {shape} {size:?} turned {turn}",
                 pad.kind
             ));
-            out.insert(format!("{name}: net {:?}", pad.net_name));
+            let net = pad.net_name.as_deref();
+            let net = net.filter(|n| !n.starts_with("unconnected-("));
+            out.insert(format!("{name}: net {net:?}"));
             let layers = layout.layers.iter().map(|l| &l.layer);
             for layer in layers.filter(|l| pad.on(l.role)) {
                 out.insert(format!("{name}: on {}", layer.role.dumped()));
@@ -65,7 +67,8 @@ fn parts(layout: &Layout) -> BTreeSet<String> {
     out
 }
 
-/// The list of what is not the same. It is empty: the library's `:` is the only thing that the job has another way.
+/// The list of what is not the same. It is empty: the job leaves out the library of a footprint, and the net that
+/// KiCad makes up for a pin on none.
 #[test]
 fn parts_pads_and_vias_are_those_of_the_board() {
     let (board, job) = (kicad(), job());
@@ -91,9 +94,36 @@ fn what_the_job_states() {
         BoardData::Outline,
         BoardData::Stackup,
         BoardData::Drills,
+        BoardData::Texts,
     ]);
     assert_eq!(layout(&job).states.to_string(), wanted.to_string());
     assert_eq!(layout(&job).outline().count(), 4);
+}
+
+/// The texts of the silkscreen, with the part each belongs to, as KiCad has them: where they are differs, as KiCad
+/// states the anchor and a job only the lines
+#[test]
+fn the_silkscreen_has_its_texts() {
+    let texts = |imported: &Imported| -> Vec<String> {
+        let layout = layout(imported);
+        let own = layout.footprints.iter().flat_map(|f| {
+            let own = f.texts.iter();
+            own.map(|t| (f.reference.as_str(), t))
+        });
+        let all = own.chain(layout.texts.iter().map(|t| ("", t)));
+        let on_silk = all.filter(|(_, t)| !t.hidden && t.layer.kind() == LayerKind::Silk);
+        let mut out: Vec<String> = on_silk
+            .map(|(of, t)| {
+                let text = t.text.replace("${REFERENCE}", of).to_uppercase();
+                format!("{of}: {text}")
+            })
+            .collect();
+        out.sort();
+        out
+    };
+    let (board, job) = (texts(&kicad()), texts(&job()));
+    assert!(board.len() >= 15, "{board:?}");
+    assert_eq!(job, board);
 }
 
 #[test]
