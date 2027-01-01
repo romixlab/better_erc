@@ -31,7 +31,8 @@ abs_max = { volts = 6.0 }
 operating_max = { volts = 5.5 }
 vih = { volts = 1.5 }
 vil = { volts = 0.4 }
-doc = "DS41186 p. 4"
+active = { level = "low", means = "go" }
+doc = "DS41186 p. 4, active level p. 2"
 
 [[part.pin]]
 names = ["OUT", "FAULT"]
@@ -109,7 +110,8 @@ abs_max = { volts = 6.0 }
 operating_max = { volts = 5.5 }
 vih = { volts = 1.5 }
 vil = { volts = 0.4 }
-doc = "DS41186 p. 4"
+active = { level = "high", means = "go" }
+doc = "DS41186 p. 4, active level p. 2"
 
 [[part.pin]]
 names = ["OUT", "FAULT"]

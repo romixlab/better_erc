@@ -13,6 +13,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Added
 
+- Part data states the active level of a control or status signal whose name does not show it (`active`).
 - Part data gives the ROM bootloader pins of 37 more STM32 parts, for `BOOT-6`, `IO-9` and `SER-21`.
 - `IO-9` warns where a pin that pulses high at power-up controls a part that a resistor holds off.
 - Part data states the reset mode of the ports of STM32F0, F1, F3, F4, G0, G4, H7, L4 and WB.

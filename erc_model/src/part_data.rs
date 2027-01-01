@@ -351,6 +351,9 @@ pub struct PinData {
     /// A pulse that the pin drives while the part powers up
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub power_up_glitch: Option<Glitch>,
+    /// The active level of a control or status signal, where the name of the pin does not show it
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub active: Option<ActiveLevel>,
     /// Document, table and page of everything above that names none
     pub doc: String,
 }
@@ -1245,6 +1248,27 @@ pub struct PadNames {
     /// The pin name by pad number, an active low one with its overbar (`~{OE}`)
     pub names: BTreeMap<String, String>,
     pub doc: String,
+}
+
+/// The active level of a control or status signal
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ActiveLevel {
+    pub level: StrapLevel,
+    pub means: ActiveMeaning,
+    /// Whether the part drives the signal; an input otherwise
+    #[serde(default)]
+    pub drives: bool,
+}
+
+/// What a signal says at its active level
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ActiveMeaning {
+    /// Something runs or is good: enable, power good
+    Go,
+    /// Something stops or fails: shutdown, reset, fault
+    Stop,
 }
 
 /// A pulse that a pin drives while its part powers up
