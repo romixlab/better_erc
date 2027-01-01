@@ -34,7 +34,7 @@ With this, the checks that compare ratings or levels against a rail voltage can 
 | `[report]` | the units messages are written in |
 | `[parts]` | where the parts snapshot lives; pin roles of a part, see [Part internals](https://berc.vhrd.tech/part-internals/); the [RGMII delay](https://berc.vhrd.tech/project-file/#say-who-delays-the-rgmii-clocks) of an Ethernet PHY; the [functions of its pins](https://berc.vhrd.tech/project-file/#say-what-a-pin-does), and [what holds their lines](https://berc.vhrd.tech/project-file/#say-what-holds-a-line-from-inside-a-part) |
 | `[functions]` | what the [pins of an IC](https://berc.vhrd.tech/project-file/#say-what-a-pin-does) do, by part number |
-| `[internals]` | connector pinouts and modules of your own, and boards linked to this one, see [Part internals](https://berc.vhrd.tech/part-internals/) |
+| `[internals]` | connector pinouts and modules of your own, see [Part internals](https://berc.vhrd.tech/part-internals/), and boards linked to this one, see [Linked boards](https://berc.vhrd.tech/linked-boards/) |
 | `[[waiver]]` | findings accepted on this design, see [Waivers](https://berc.vhrd.tech/waivers/) |
 
 Datasheet facts of your own parts go in separate files, see [Part files of the project](https://berc.vhrd.tech/project-file/#part-files-of-the-project).
@@ -468,7 +468,7 @@ The panel of the Blocks page writes these entries. Select a block or parts, then
 
 ### Blocks of a linked board
 
-A [linked board](https://berc.vhrd.tech/part-internals/) brings the blocks of its own project file along. In the diagram, the board's name comes before theirs: `Power` of the board `sensor` is `sensor/Power`.
+A [linked board](https://berc.vhrd.tech/linked-boards/) brings the blocks of its own project file along. In the diagram, the board's name comes before theirs: `Power` of the board `sensor` is `sensor/Power`.
 
 The project file of the product can name what is on a linked board the same way:
 

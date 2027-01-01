@@ -29,4 +29,6 @@ exact_units = { version = "0.3.1", git = "https://github.com/romixlab/exact_unit
 ] }
 
 [dev-dependencies]
+# The demo boards of the book, at each of its steps
+erc_cases = { path = "../test_schematics/cases" }
 erc_fake_mx3 = { path = "../erc_fake_mx3" }

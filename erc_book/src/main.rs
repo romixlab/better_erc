@@ -122,6 +122,9 @@ fn pages(
         let text = fill(&path, &read(&path)?, "checks", &page::index(c, &sources))?;
         files.insert(path, text);
     }
+    let path = docs.join("commands.md");
+    let text = fill(&path, &read(&path)?, "commands", &skills::commands())?;
+    files.insert(path, text);
     let config = root.join("zensical.toml");
     files.insert(config.clone(), nav(&config)?);
     Ok(files)

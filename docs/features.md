@@ -1,29 +1,67 @@
 # What better_erc does
 
-better_erc is early. The KiCad diff tool is ready for daily use. The checks run from the shell and in CI with `berc check`, as a Rust library and inside the KiCad fork; the desktop app is a first prototype. This page lists what works today; [FEATURES.md](https://github.com/romixlab/better_erc/blob/main/FEATURES.md) tracks every item with its status.
+This page lists the tools of better_erc by what you want to do, with the page that explains each. [FEATURES.md](https://github.com/romixlab/better_erc/blob/main/FEATURES.md) tracks every feature with its status, also the planned ones.
 
-- **`berc textconv`**: `.kicad_sch`, `.kicad_pcb` and `.kicad_pro` files as sorted, line-oriented text for `git diff`, `git log -p` and anything else that uses git's textconv. See [Readable git diffs](git-diffs.md).
-- **Import** into one board model ([the board model](model.md)): KiCad 8, 9 and 10 projects, schematics, boards and netlists read by better_erc itself (`erc_kicad`), OrCAD Capture netlists (pstxnet, pstxprt, pstchip), Altium EDIF plus WireList, Altium Smart PDFs (the netlist in their bookmarks: vendor boards that come as nothing but a PDF), and pick-and-place CSV files from KiCad, Altium and Allegro (`erc_import`), all picked by one importer registry.
-- **Checks** (`erc_checks`), run on a KiCad project read by better_erc itself (`erc_kicad`), with one finding type, a report of which checks ran and which could not run for lack of data, and the report as JSON or text ([the check engine](engine.md)):
-  - I2C buses found from net names, including segments behind ties and voltage translators; missing, redundant, unequal or out-of-range pull-ups, pull-ups through series resistors to nowhere, series resistors that are too large (`I2C-1`, `I2C-2`, `I2C-3`, `I2C-7`, `I2C-9`, `I2C-10`)
-  - parts without a value, placeholder values like `?` or `TBD` (fitted or not), resistor values that don't read or are written in a non-standard way (`BOM-5`, `BOM-6`, `BOM-9`, `BOM-10`)
-  - MOSFET symbols whose pins aren't named G, S and D (`LIB-3`)
-  - sheet documentation: functional blocks (a `Block` field) without a note, placeholders left in notes and fields, `See N12` references to a missing note, block names that contradict their parts (`DRAW-48` to `DRAW-51`)
-- **`berc check`**: the checks on a KiCad project (or a KiCad netlist, Altium, OrCAD, Smart PDF or PnP file) from the shell or a CI job, as text, JSON, SARIF (GitHub code scanning) or Markdown (a PR comment), with an exit code by severity and a baseline so only new findings fail. `berc explain ID` and `berc checks list` show the catalogue. See [Checks in CI](ci.md).
-- **`berc diff DESIGN REVISION`**: what changed since a git revision, or between two revisions or designs: findings that are new and gone, nets, parts and BOM lines, linked boards included, as text, JSON or a Markdown report. See [Compare two revisions](compare-revisions.md).
-- **`berc diff --pnp A B`**: two pick-and-place files, two boards, or a board and the PnP file exported from it compared footprint by footprint (position, rotation, side, value, package), with tolerances.
-- **`berc diff --nets A B`**: the nets of any two designs (a schematic, a netlist, an Altium export, a Smart PDF) compared as the pins each net connects, whatever their names: renamed, removed and added nets.
-- **`berc place-fields PROJECT`**: symbol fields that overlap something (`DRAW-9`, `DRAW-34`) moved into a column beside their body; a dry run by default, `--write` edits the schematic. See [Placing fields](place-fields.md).
-- **`berc probe-access PROJECT`**: where a hand probe reaches each net, per board side: test point, connector and part pads (also one series part away) and the vias, as a table or JSON. See [Probe access](probe-access.md).
-- **`berc net NAME` and `berc part REF`**: one net with its names per sheet, its pins with their types, the passives on it and the nets behind them, its divider and the rails of its ICs; one part with each pin's net and that net's other ends. See [Where a net goes](net-lookup.md).
-- **`berc blocks PROJECT`**: the whole design as blocks with the harnesses between them, linked boards included, as text or JSON. The app shows the same diagram on its Blocks page and saves it as an SVG picture. See [Block diagram](blocks.md).
-- **`berc calc PROJECT`**: the figures of the circuits in a design, from voltage dividers, filters, and op-amps to converters and rails, each with its tolerance and the sources of its values, as text, JSON or Markdown. The app shows them on its Calculations page. See [Calculations](calculations.md).
-- **`berc circuit show FILE`** and **`berc circuit convert FILE TO`**: a KiCad schematic, a SPICE netlist, or a circuit file as the same typed objects, printed as text or stored in a file that keeps every edit. See [The circuit format](circuit-format.md).
-- **`berc circuit part NAME`**: the circuit inside a chip, as its part file holds it; `--list` names the parts that have one. See [The inside of a chip](part-circuits.md).
-- **`berc parts list PROJECT...`**: every part of one or more designs with its symbol, class, MPNs and footprint, and as JSON each pin with its type, net, use and no-connect flag. See [Listing every part](net-lookup.md#listing-every-part).
-- **`berc checks compare --against BERC PROJECT...`**: the findings of another berc version against this one's over many designs, gone and added per design and per check. See [Comparing two versions](development.md#comparing-two-versions-on-real-designs).
-- **`berc fp`**: footprint review. `berc fp hash` prints a footprint's review hash, the same for a library file and every board copy of it; `berc fp check` checks every (library footprint hash, MPN) pair against the footprint reviews of the parts snapshot, `berc fp check --lib` every symbol of a symbol library against a part source's reviews, `berc fp todo` lists what a board needs reviewed, one line per footprint with its families and MPNs under it, and `berc fp accept` records a review in the part source; `berc fp model` reads each footprint's 3D models and measures them against it. See [Footprint review](footprint-review.md).
-- **The app** (`better_erc`, egui, crate `better_erc_app`): opens one or more designs that the registry reads, from the command line or from *File → Open*, also an Altium or OrCAD design from several files. It reads a design again when its files change and opens the projects of the last session at the next start. A `berc.toml` opens the design it belongs to. The views are pages of the left panel, the open designs tabs in the top bar. [The better_erc app](app.md) describes the pages.
-- **The footprint review** (`berc-footprints`, egui, crate `better_erc_review`): draws a footprint over its datasheet drawing and records the review in the part source (see [Reviewing footprints](footprint-review-app.md)).
-- **Signal levels** (crate `erc_levels`): a database of the levels logic families, buses and differential standards define (74xx and CD4000, JEDEC LVCMOS/SSTL/HSTL, I2C, RS-485, CAN, LVDS, ECL, USB, Ethernet and more), every number with the document, table and page it was read from. See [Signal levels](signal-levels.md).
-- **The library** (crate `better_erc`): all of the above for Rust code in one dependency.
+## Find mistakes in a design
+
+| You want to | Use | More |
+|---|---|---|
+| Check a schematic, and a board when there is one | `berc check` | [Your first check](start.md) |
+| Know what a check is about | `berc explain`, `berc checks list` | [The check catalogue](checks.md) |
+| Look at the findings beside the sheets, parts, and rails | `better_erc`, the desktop app | [The app](app/index.md) |
+| Check at every commit, and fail only on new findings | `berc check` with a baseline | [Checks in CI](ci.md) |
+| Accept a finding with a reason | `berc waive`, or the app | [Waivers](waivers.md) |
+| Check two boards that plug into each other as one design | A link in the project file | [Linked boards](linked-boards.md) |
+| Check a product with a board unplugged or a source missing | `berc states`, `berc check --state` | [States of the product](project-file.md#states-of-the-product) |
+
+The checks cover power inputs, rails, decoupling, ratings, interfaces such as I2C, USB, and CAN, connectors, the bill of materials (BOM), symbols and footprints, the layout, and how a sheet is drawn. `berc checks list` prints all of them.
+
+## Understand a design
+
+| You want to | Use | More |
+|---|---|---|
+| See a whole design as blocks with the connections between them | `berc blocks`, or the app | [Block diagram](blocks.md) |
+| See what a net connects, or where the pins of a part go | `berc net`, `berc part` | [Where a net goes](net-lookup.md) |
+| Know what a divider, a filter, or a converter does in figures | `berc calc`, or the app | [Calculations](calculations.md) |
+| Know where a hand probe reaches each net | `berc probe-access` | [Probe access](probe-access.md) |
+| List every part with its order codes and pins | `berc parts list` | [Listing every part](net-lookup.md#listing-every-part) |
+
+## See what changed
+
+| You want to | Use | More |
+|---|---|---|
+| Know which findings, nets, parts, and BOM lines changed since a revision | `berc diff` | [Compare two revisions](compare-revisions.md) |
+| Compare the nets of two designs, whatever their names | `berc diff --nets` | [Compare two revisions](compare-revisions.md) |
+| Compare a board with its pick-and-place file | `berc diff --pnp` | [Compare two revisions](compare-revisions.md) |
+| Read `git diff` of KiCad files as text | `berc textconv` | [Readable git diffs](git-diffs.md) |
+
+## Keep parts and footprints right
+
+| You want to | Use | More |
+|---|---|---|
+| Get ratings and lifecycle of the parts you order | `berc parts refresh` | [Part facts](parts.md) |
+| Know which footprints nobody has compared with the datasheet | `berc fp check`, `berc fp todo` | [Footprint review](footprint-review.md) |
+| Compare a footprint with its datasheet drawing | `berc-footprints` | [Reviewing footprints](footprint-review-app.md) |
+| Measure a footprint against its 3D model | `berc fp model` | [Footprint review](footprint-review.md) |
+
+## Draw sheets that are easy to read
+
+| You want to | Use | More |
+|---|---|---|
+| Learn how to draw a sheet that reads at a glance | The drawing guide | [Drawing guide](drawing-guide.md) |
+| Move fields of symbols that overlap something | `berc place-fields` | [Placing fields](place-fields.md) |
+| Plan the blocks of a sheet | `berc arrange` | [Arranging a sheet](arrange.md) |
+
+## Which files it reads
+
+- KiCad projects, schematics, boards, and netlists of KiCad 8, 9, and 10. better_erc reads them itself, without KiCad.
+- OrCAD Capture netlists, and EDIF netlists with a WireList from Altium
+- Altium Smart PDFs: the netlist in their bookmarks, for boards of which there is only a PDF
+- Pick-and-place files from KiCad, Altium, and Allegro
+- SPICE netlists, for `berc circuit` ([the circuit format](circuit-format.md))
+
+[The importers](importers.md) says what each format holds.
+
+## Use it from Rust code
+
+The crate `better_erc` has all of the above in one dependency. The crate `erc_levels` has the signal levels of logic families, buses, and differential standards, each number with its document and page. [Developing better_erc](development.md) describes the crates.

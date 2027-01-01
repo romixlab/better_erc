@@ -613,6 +613,7 @@ dependencies = [
  "circuit_tape",
  "clap",
  "clap_complete",
+ "erc_cases",
  "erc_fake_mx3",
  "exact_units",
  "indicatif",

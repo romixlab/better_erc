@@ -286,7 +286,7 @@ berc textconv [OPTIONS] <FILE>
     *.circuit   diff=kicad
     ```
 
-The stored files do not change: only what git shows you does. [Getting started](https://berc.vhrd.tech/start/) covers installing `berc`.
+The stored files do not change: only what git shows you does. [Installation](https://berc.vhrd.tech/install/) covers installing `berc`.
 
 <!-- berc:from-end -->
 
