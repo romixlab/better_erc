@@ -1,5 +1,6 @@
 //! What the site shows against what the checker says.
 
+use erc_site::atlas::Atlas;
 use erc_site::demo::Demo;
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
@@ -37,4 +38,19 @@ fn an_unknown_option_is_refused() {
     assert!(demo.setting(&at("pu", "470")).is_ok());
     assert!(demo.setting(&at("pu", "471")).is_err());
     assert!(demo.setting(&at("pull", "470")).is_err());
+}
+
+/// The panel of the atlas may cut the finding, never the fix
+#[test]
+fn the_atlas_has_every_fix_whole() {
+    let repo = website().join("..");
+    let atlas = Atlas::read(&repo.join("docs"), &BTreeMap::new()).unwrap();
+    let fixes = atlas.plates.iter().flat_map(|p| {
+        let of_finding = p.finding.as_ref().map(|(_, fix)| fix);
+        [Some(&p.fix), of_finding].map(|fix| (&p.entry.id, fix))
+    });
+    for (id, fix) in fixes {
+        let fix = fix.map_or("", String::as_str);
+        assert!(!fix.ends_with('…'), "the fix of {id} is cut: {fix}");
+    }
 }

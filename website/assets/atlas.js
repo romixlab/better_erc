@@ -18,7 +18,7 @@ const P=$('#panel'),pin=$('#pin');let shown,kept=false,wait;
 function show(id){
   if(id===shown)return;shown=id;const c=by[id];
   all('.c.on').forEach(x=>x.classList.remove('on'));$(`.c[data-id="${id}"]`).classList.add('on');
-  P.classList.toggle('has',!!c.finding);
+  P.classList.toggle('has',!!c.finding);const n=c.fix.length;P.classList.toggle('mid',n>90);P.classList.toggle('long',n>150);P.classList.toggle('huge',n>270);
   $('#p-id').textContent=id;$('#p-kind').textContent=`${c.severity}, ${STATUS[c.status]}`;$('#p-title').textContent=c.title;$('#p-what').textContent=c.what;
   $('#p-say').textContent=c.finding?`“${c.finding}”`:'';$('#p-fix').innerHTML=c.fix?`<b>Fix:</b> ${esc(c.fix)}`:'';
   $('#p-page').href=page(id);$('#p-page').setAttribute('aria-label',`The page of ${id} in the book`);

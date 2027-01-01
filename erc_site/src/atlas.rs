@@ -12,7 +12,6 @@ use std::path::Path;
 /// and never there.
 const WHAT_MAX: usize = 190;
 const FINDING_MAX: usize = 210;
-const FIX_MAX: usize = 130;
 
 /// How far a check is, as `docs/checks.md` marks it
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
@@ -68,8 +67,8 @@ impl Atlas {
                 entry: entry.clone(),
                 status,
                 what: cut(&paragraph(&page, "What it catches"), WHAT_MAX),
-                finding: finding.map(|(f, fix)| (cut(&f, FINDING_MAX), cut(&fix, FIX_MAX))),
-                fix: cut(&paragraph(&page, "Fix"), FIX_MAX),
+                finding: finding.map(|(f, fix)| (cut(&f, FINDING_MAX), fix)),
+                fix: paragraph(&page, "Fix"),
             });
         }
         if let Some(id) = hints.keys().find(|id| catalogue.entry(id).is_none()) {
