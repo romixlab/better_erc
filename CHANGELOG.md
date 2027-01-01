@@ -11,8 +11,6 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
-## [0.38.1] - 2027-01-01
-
 ### Added
 
 - A check names the board data it needs; where the file lacks it, the check is not run and says why (NET-17).
@@ -59,9 +57,6 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - LAY-31: a converter's loop capacitor far away or on the other side, and an oversized switch node (LAY-31).
 - LAY-32: a feedback track under the inductor or beside the switch node, a far divider, an output sensed too early (LAY-32).
 - IPC-2581 and ODB++ files are recognised and refused with the feature that will read them (IMP-23, IMP-24).
-- `examples/` has two linked demo boards with mistakes on purpose, for practice and for the book.
-- The book has pictures of the app, drawn from the demo boards by `just book-pictures` and compared by a test.
-- The book's page of commands is written from the definitions in `berc`.
 - A `.kicad_pcb` without its schematic gives parts, pins and nets, so the checks that need them run (IMP-25).
 - `berc check DESIGN --board FILE` joins a schematic or netlist with a board file of any tool (IMP-26).
 - KiCad's own placement format (`.pos`) and the columns `Mid X`, `Mid Y` and `TB` are read (IMP-5).
@@ -78,6 +73,26 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - LAY-16 also reports too few or too small vias at a change of layers, and narrow places in a pour (LAY-16).
 - Board layers have a role and a side; checks no longer read KiCad layer names, and no finding changes (NET-17).
 - The board model keeps how vias are tented, plugged, filled and capped, and every sheet of a dielectric (IMP-14).
+
+### Fixed
+
+- LAY-2, LAY-8 and LAY-11 count distances from the bodies of parts where a board file has no pads.
+- LAY-8 only notes that a placement file lists no fiducials: such a file may leave them out (LAY-8).
+- LAY-1 does not run on a board file without its schematic (LAY-1).
+- LAY-4, LAY-6, LAY-15 and LIB-16 no longer ask for data that they can do without.
+- LAY-7, LAY-19, LAY-21 and LAY-24 do not run on files that draw texts as lines (NET-17).
+- `berc probe-access` on a board alone counts test points and connectors by designator (IMP-25).
+
+## [0.38.1] - 2027-01-01
+
+### Added
+
+- `examples/` has two linked demo boards with mistakes on purpose, for practice and for the book.
+- The book has pictures of the app, drawn from the demo boards by `just book-pictures` and compared by a test.
+- The book's page of commands is written from the definitions in `berc`.
+
+### Changed
+
 - The book leads from the installation to answered findings first; guides and reference are apart, internals last.
 - The outputs of `berc` in the book are run on the demo boards, and a test compares them.
 - A part on a rail of the wrong voltage is shown under the divider that sets it (RATE-11, RAIL-2).
@@ -87,12 +102,6 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - An I2C bus whose lines are named `I2C_SCL` and `I2C_SDA` is called `I2C` instead of `I2C_I2C`.
 - The reason why a check did not run has no Markdown links any more.
 - The Buses page rounds a computed rail voltage: 3.307 V instead of 3.3066666666666666 V.
-- LAY-2, LAY-8 and LAY-11 count distances from the bodies of parts where a board file has no pads.
-- LAY-8 only notes that a placement file lists no fiducials: such a file may leave them out (LAY-8).
-- LAY-1 does not run on a board file without its schematic (LAY-1).
-- LAY-4, LAY-6, LAY-15 and LIB-16 no longer ask for data that they can do without.
-- LAY-7, LAY-19, LAY-21 and LAY-24 do not run on files that draw texts as lines (NET-17).
-- `berc probe-access` on a board alone counts test points and connectors by designator (IMP-25).
 
 ## [0.38.0] - 2027-01-01
 
