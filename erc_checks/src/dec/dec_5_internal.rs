@@ -28,6 +28,7 @@ pub(super) fn judge(cx: &Ctx, meta: &'static CheckMeta) -> Vec<Finding> {
             .of_part(cx.view(), part, |u| u == PinUse::InternalSupply)
         {
             match b.pin(pin).net {
+                Some(net) if supplied_from_outside(cx, part, net) => {}
                 Some(net) if !is_open(cx, part, net) => by_net.entry(net).or_default().push(pin),
                 _ if !asked.contains(&pin) => open.push(pin),
                 _ => {}
@@ -39,7 +40,6 @@ pub(super) fn judge(cx: &Ctx, meta: &'static CheckMeta) -> Vec<Finding> {
         out.extend(
             by_net
                 .iter()
-                .filter(|(net, _)| !supplied_from_outside(cx, part, **net))
                 .filter_map(|(net, pins)| used_outside(cx, meta, part, *net, pins)),
         );
     }

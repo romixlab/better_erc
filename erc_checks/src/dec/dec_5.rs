@@ -21,7 +21,6 @@ static META: CheckMeta = CheckMeta {
         Need::Rails,
         Need::PinRoles,
         Need::Conduction,
-        Need::PartDb,
     ],
     overlaps: &["GND-5"],
     params: &[Param {
@@ -101,18 +100,10 @@ mod tests {
 
     #[test]
     fn internal_supplies() {
-        // Candidates: U1's pin is open, U2's goes to the connector J2, U3's supplies U4. Right: U5 with its capacitor
+        // Candidates: U1's pin is open, U2's goes to the connector J3, U3's supplies U4. Right: U5 with its capacitor
         // alone and a test point, U6 whose regulator is bypassed from +1V8
-        let report = crate::testing::report_with(
-            &super::Dec5,
-            "dec-5_internal_supply",
-            &crate::testing::with_project("dec-5_internal_supply"),
-        );
-        let found: Vec<&str> = report
-            .findings
-            .iter()
-            .map(|f| f.fingerprint.as_str())
-            .collect();
+        const SCH: &str = "dec-5_internal_supply";
+        let found = crate::testing::fingerprints(&super::Dec5, SCH);
         assert_eq!(
             found,
             [
@@ -122,6 +113,8 @@ mod tests {
             ],
             "{found:?}"
         );
-        assert!(report.findings.iter().all(|f| f.confidence == crate::Confidence::Candidate));
+        let report =
+            crate::testing::report_with(&super::Dec5, SCH, &crate::testing::with_project(SCH));
+        assert!(report.findings.is_empty(), "all are candidates");
     }
 }
