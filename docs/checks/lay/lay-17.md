@@ -20,11 +20,19 @@
 
 **Example.** An MCU with four VDD pins and four 100 nF capacitors placed together 20 mm away near the regulator: at 100 MHz the tracks' inductance dominates and the pins see almost no decoupling; MT-101 asks for the small capacitor "as physically close to the power pins" as possible, with short connections to the ground plane.
 
-**How to check.** On each rail with a capacitor for every supply pin (a rail with fewer is a finding of `DEC-7`), take the distance from each supply pin's pad to the nearest pad of a capacitor on that rail, edge to edge in a straight line, on either side of the board. Any capacitor to ground counts, except polarized ones above `DEC-7.max_decoupling`. A pin farther than `distance` from all of them is reported, one finding for each part and rail. Supply pins of connectors are left out. The length of the track and the way to the ground via need a look by eye. The 6 mm of `distance` is a chosen value.
+**How to check.** On each rail with a capacitor for every supply pin (a rail with fewer is a finding of `DEC-7`), take the distance from each supply pin's pad to the nearest pad of a capacitor on that rail, edge to edge in a straight line, on either side of the board. Any capacitor to ground counts, except polarized ones above `DEC-7.max_decoupling`. A pin farther than `distance` from all of them is reported, one finding for each part and rail. Supply pins of connectors are left out.
+
+Where the board file has the tracks, three more things are compared:
+
+- The track from the pin to a capacitor may not be longer than `distance` either. Pours and vias count as no track, and for a capacitor on the other side of the board the thickness of the board is added. A pin that no copper joins to a capacitor is left to the straight distance.
+- The supply should reach the capacitor before the pin. A pin is reported as a suggestion where each capacitor within `distance` gets its supply only over the pad of the pin.
+- The track from the ground pad of a capacitor to a ground pour, over a via or not, should be shorter than `ground_via`. Longer ones are listed as one candidate for the board. A board without a ground pour has none.
+
+The 6 mm of `distance` is a quarter of an inch, the longest track that the Microchip data sheet allows. The 2 mm of `ground_via` is a chosen value: the guides only ask for a via as close as possible.
 
 **Fix.** Place the small capacitor next to its pin on the same side, power path through the capacitor pad to the pin, a short via to ground at the capacitor.
 
-**References.** MT-101 (local decoupling placement, Figure 6); Ott chapter 11.
+**References.** MT-101 (local decoupling placement, Figure 6); Ott chapter 11; Microchip DS60001320, *PIC32MZ EF Family* data sheet, 2.2: same side of the board, at most 6 mm of track, and the supply to the capacitor first, then to the pin; Espressif, *ESP32 Hardware Design Guidelines*, PCB layout: ground vias close to the ground pad of the capacitor.
 
 <!-- berc:generated (written by `just book`) -->
 

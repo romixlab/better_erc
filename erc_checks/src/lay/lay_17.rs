@@ -1,13 +1,16 @@
 //! `LAY-17` Decoupling capacitor far from its pin
 
 use super::NM_PER_MM;
+use super::lay_43::shown;
 use crate::dec::dec_7::{Decoupled, decoupled};
 use crate::meta::*;
 use crate::text::and_list;
 use crate::{Ctx, Finding};
 use erc_analysis::board::copper::pads_gap;
-use erc_model::layout::{BoardData, Footprint, Layout, Pad};
+use erc_analysis::board::graph::{BoardCopper, Node};
+use erc_model::layout::{BoardData, Footprint, Layout, Pad, PadId};
 use erc_model::{NetId, PartId, PinId, Provenance, natural_cmp};
+use std::collections::BTreeSet;
 
 pub struct Lay17;
 
@@ -26,13 +29,23 @@ static META: CheckMeta = CheckMeta {
         Need::Board(BoardData::Pads),
     ],
     overlaps: &[],
-    params: &[Param {
-        name: "distance",
-        default: 6.0,
-        unit: "mm",
-        doc: "the farthest the nearest capacitor may be from a supply pin, from pad edge to pad edge",
-        choices: &[],
-    }],
+    params: &[
+        Param {
+            name: "distance",
+            default: 6.0,
+            unit: "mm",
+            doc: "the farthest the nearest capacitor may be from a supply pin, from pad edge to pad edge, and the \
+                  longest track between them",
+            choices: &[],
+        },
+        Param {
+            name: "ground_via",
+            default: 2.0,
+            unit: "mm",
+            doc: "the longest track between the ground pad of a capacitor and the ground pour or the via to it",
+            choices: &[],
+        },
+    ],
 };
 
 /// A supply pin and the capacitor nearest to it
@@ -41,6 +54,8 @@ struct Far {
     cap: PartId,
     /// nm
     gap: f64,
+    /// The gap is the track between them, not the straight line
+    by_track: bool,
 }
 
 /// The pads of a part's footprint that carry the pin's number
@@ -87,8 +102,237 @@ fn cap_pads<'l>(
     out
 }
 
+/// The pads of a pin of a part, by id
+fn pad_ids(cx: &Ctx, layout: &Layout, part: PartId, pin: PinId) -> Vec<PadId> {
+    let number = &cx.board().pin(pin).number;
+    let pads = placed(layout, part).map_or(&[][..], |f| &f.pads[..]);
+    let is_own = |id: &PadId| layout.pad(*id).number == *number;
+    pads.iter().copied().filter(is_own).collect()
+}
+
+/// The tracks of the board, where its file states them and the nets of its pads
+fn copper<'a>(cx: &'a Ctx, layout: &Layout) -> Option<&'a BoardCopper<'a>> {
+    let stated = [BoardData::Copper, BoardData::Nets];
+    stated
+        .iter()
+        .all(|data| layout.states.has(*data))
+        .then(|| cx.copper())
+        .flatten()
+}
+
+/// The capacitor with the least track to a pin, pours and vias as no track, and for one on the other side of the
+/// board the way through it. `None` where no copper joins them.
+fn by_track(
+    board: &BoardCopper,
+    layout: &Layout,
+    pin: PinId,
+    own: &[PadId],
+    caps: &[(PartId, &Pad)],
+) -> Option<Far> {
+    let side = |pad: &Pad| layout.footprint(pad.footprint).side;
+    let through = || {
+        let layers = layout.copper();
+        board.height(layers.first()?.role, layers.last()?.role)
+    };
+    own.iter()
+        .filter_map(|from| {
+            let net = board.net(layout.pad(*from).net?)?;
+            let of = |node: Node| match node {
+                Node::Pad(pad) => {
+                    let pad = layout.pad(pad);
+                    let mut caps = caps.iter();
+                    caps.find(|(_, c)| std::ptr::eq(*c, pad))
+                }
+                _ => None,
+            };
+            let reach = board.track_to(*from, |node| of(node).is_some())?;
+            let (cap, pad) = *of(net.nodes[reach.node])?;
+            let is_across = side(pad) != side(layout.pad(*from)) && !reach.poured;
+            let height = if is_across { through() } else { None };
+            Some(Far {
+                pin,
+                cap,
+                gap: reach.track + height.unwrap_or(0.0),
+                by_track: true,
+            })
+        })
+        .min_by(|a, b| a.gap.total_cmp(&b.gap))
+}
+
+/// Whether copper leads to a supply: a pour, or a pad of a part that is neither a capacitor nor `load`
+fn is_fed(
+    cx: &Ctx,
+    board: &BoardCopper,
+    net: NetId,
+    nodes: &BTreeSet<usize>,
+    load: PartId,
+) -> bool {
+    let layout = board.layout();
+    board.net(net).is_some_and(|copper| {
+        nodes.iter().any(|node| match copper.nodes[*node] {
+            Node::Pour(_) => true,
+            Node::Pad(pad) => {
+                let part = layout.footprint(layout.pad(pad).footprint).part;
+                part.is_none_or(|p| p != load && !cx.classes().get(p).is_capacitor())
+            }
+            _ => false,
+        })
+    })
+}
+
+/// The supply pins of a part whose near capacitors all hang behind them, each with the nearest of these: without the
+/// pad of the pin no supply reaches the capacitor. A pin with one capacitor before it is right.
+fn behind_pins(
+    cx: &Ctx,
+    board: &BoardCopper,
+    net: NetId,
+    load: &Decoupled,
+    max: f64,
+) -> Vec<(PinId, PartId)> {
+    let layout = board.layout();
+    let mut out = Vec::new();
+    for pin in &load.pins {
+        let own = pad_ids(cx, layout, load.part, *pin);
+        // Several pads of one pin have several ways in
+        let [pad] = own[..] else {
+            continue;
+        };
+        let mut near: Vec<(PartId, PadId, f64)> = Vec::new();
+        for cap in &load.caps {
+            for cap_pin in &cx.board().part(*cap).pins {
+                if cx.board().pin(*cap_pin).net != Some(net) {
+                    continue;
+                }
+                let pads = pad_ids(cx, layout, *cap, *cap_pin).into_iter();
+                near.extend(pads.map(|c| (*cap, c, pads_gap(layout.pad(pad), layout.pad(c)))));
+            }
+        }
+        near.retain(|(_, _, gap)| *gap <= max);
+        let nearest = near.iter().min_by(|a, b| a.2.total_cmp(&b.2));
+        let Some((cap, cap_pad, _)) = nearest else {
+            continue;
+        };
+        let hangs = |cap_pad: PadId| {
+            let nodes = board.reached_without(cap_pad, pad);
+            nodes.is_some_and(|nodes| !is_fed(cx, board, net, &nodes, load.part))
+        };
+        // The supply does come in at the pin, and the capacitor is joined to it by this copper
+        let copper = board.net(net);
+        let whole = copper.and_then(|c| Some(c.reached(&[c.of_pad(pad)?])));
+        let is_joined = copper.zip(whole).is_some_and(|(copper, whole)| {
+            copper
+                .of_pad(*cap_pad)
+                .is_some_and(|node| whole.contains(&node))
+                && is_fed(cx, board, net, &whole, load.part)
+        });
+        if is_joined && near.iter().all(|(_, c, _)| hangs(*c)) {
+            out.push((*pin, *cap));
+        }
+    }
+    out
+}
+
+fn behind_finding(
+    cx: &Ctx,
+    layout: &Layout,
+    net: NetId,
+    part: PartId,
+    behind: &[(PinId, PartId)],
+) -> Finding {
+    let b = cx.board();
+    let said: Vec<String> = behind
+        .iter()
+        .map(|(pin, cap)| format!("{} behind {}", b.part(*cap).designator, b.pin_name(*pin)))
+        .collect();
+    cx.finding(&META)
+        .severity(Severity::Suggestion)
+        .pins(behind.iter().map(|(pin, _)| *pin))
+        .net(net)
+        .related_parts(behind.iter().map(|(_, cap)| *cap).chain([part]))
+        .message(format!(
+            "the track of {} reaches {} before {} decoupling capacitor: {}",
+            b.net(net).name,
+            b.part(part).designator,
+            if behind.len() == 1 { "its" } else { "each" },
+            and_list(&said),
+        ))
+        .fact(
+            "order",
+            "along the tracks",
+            Provenance::Board {
+                file: layout.file.clone(),
+            },
+        )
+        .fix("run the supply to the pad of the capacitor first and from there to the pin")
+        .build()
+}
+
+/// The track between the ground pads of a capacitor and the nearest ground pour, nm; `None` where no copper leads
+/// to one
+fn ground_track(cx: &Ctx, board: &BoardCopper, cap: PartId) -> Option<f64> {
+    let b = cx.board();
+    b.part(cap)
+        .pins
+        .iter()
+        .filter(|pin| b.pin(**pin).net.is_some_and(|n| cx.power().is_ground(n)))
+        .flat_map(|pin| pad_ids(cx, board.layout(), cap, *pin))
+        .filter_map(|pad| board.track_to(pad, |node| matches!(node, Node::Pour(_))))
+        .map(|reach| reach.track)
+        .min_by(f64::total_cmp)
+}
+
+/// The capacitors with a long track to the ground pour, as one candidate for the board
+fn ground_finding(cx: &Ctx, board: &BoardCopper, caps: &BTreeSet<PartId>) -> Option<Finding> {
+    let b = cx.board();
+    let max = cx.param(&META, "ground_via") * NM_PER_MM;
+    let mut long: Vec<(PartId, f64)> = caps
+        .iter()
+        .filter_map(|cap| Some((*cap, ground_track(cx, board, *cap)?)))
+        .filter(|(_, track)| *track > max)
+        .collect();
+    if long.is_empty() {
+        return None;
+    }
+    long.sort_by(|a, c| natural_cmp(&b.part(a.0).designator, &b.part(c.0).designator));
+    let said: Vec<String> = long
+        .iter()
+        .map(|(cap, track)| format!("{} {}", b.part(*cap).designator, shown(cx, *track)))
+        .collect();
+    Some(
+        cx.finding(&META)
+            .candidate()
+            .parts(long.iter().map(|(cap, _)| *cap))
+            .message(format!(
+                "decoupling capacitors with a long track from the ground pad to the ground pour or the via to it: {}",
+                and_list(&said)
+            ))
+            .fact(
+                "ground_via",
+                format!("at most {}", shown(cx, max)),
+                cx.param_source(&META, "ground_via"),
+            )
+            .fact(
+                "track",
+                "from the edge of the pad",
+                Provenance::Board {
+                    file: board.layout().file.clone(),
+                },
+            )
+            .fix("put a via to ground beside the ground pad of each of them")
+            .build(),
+    )
+}
+
 /// The supply pins of a part farther than `max` nm from every capacitor that can serve them, the farthest first
-fn far_pins(cx: &Ctx, layout: &Layout, net: NetId, load: &Decoupled, max: f64) -> Vec<Far> {
+/// By the straight line first, then by the track, where the board file has the tracks.
+fn far_pins(
+    cx: &Ctx,
+    layout: &Layout,
+    board: Option<&BoardCopper>,
+    net: NetId,
+    load: &Decoupled,
+    max: f64,
+) -> Vec<Far> {
     let Some(f) = placed(layout, load.part) else {
         return Vec::new();
     };
@@ -104,9 +348,16 @@ fn far_pins(cx: &Ctx, layout: &Layout, net: NetId, load: &Decoupled, max: f64) -
                     pin: *pin,
                     cap,
                     gap,
+                    by_track: false,
                 })
         })
-        .filter(|far| far.gap > max)
+        .filter_map(|near| {
+            if near.gap > max {
+                return Some(near);
+            }
+            let own: Vec<PadId> = pad_ids(cx, layout, load.part, near.pin);
+            by_track(board?, layout, near.pin, &own, &caps).filter(|far| far.gap > max)
+        })
         .collect();
     let b = cx.board();
     out.sort_by(|a, c| {
@@ -123,12 +374,21 @@ fn finding(cx: &Ctx, layout: &Layout, net: NetId, part: PartId, far: &[Far], max
     let said: Vec<String> = far
         .iter()
         .map(|f| {
-            format!(
-                "{} is {} from {}",
-                b.pin_name(f.pin),
-                u.len(f.gap.round() as i64),
-                b.part(f.cap).designator
-            )
+            if f.by_track {
+                format!(
+                    "{} is {} of track from {}",
+                    b.pin_name(f.pin),
+                    shown(cx, f.gap),
+                    b.part(f.cap).designator
+                )
+            } else {
+                format!(
+                    "{} is {} from {}",
+                    b.pin_name(f.pin),
+                    u.len(f.gap.round() as i64),
+                    b.part(f.cap).designator
+                )
+            }
         })
         .collect();
     let nearest = if far.len() == 1 {
@@ -154,7 +414,11 @@ fn finding(cx: &Ctx, layout: &Layout, net: NetId, part: PartId, far: &[Far], max
         )
         .fact(
             "positions",
-            "pad edge to pad edge",
+            if far.iter().any(|f| f.by_track) {
+                "pad edge to pad edge, along the track where it says so"
+            } else {
+                "pad edge to pad edge"
+            },
             Provenance::Board {
                 file: layout.file.clone(),
             },
@@ -172,24 +436,39 @@ impl Check for Lay17 {
     }
 
     /// On the rails with enough capacitors for every part ([`decoupled`]; the others are DEC-7's), each supply pin
-    /// whose nearest capacitor is farther than `distance`. Connectors are left out: the load is on the other board.
+    /// whose nearest capacitor is farther than `distance`, in a straight line or along the track. Connectors are left
+    /// out: the load is on the other board. Where the file has the tracks, also the pins that the supply reaches before
+    /// their capacitor, and as one candidate the near capacitors with a long track to ground.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let Some(layout) = cx.board().layout.as_ref() else {
             return Vec::new();
         };
         let max = cx.param(&META, "distance") * NM_PER_MM;
+        let board = copper(cx, layout);
+        let mut caps: BTreeSet<PartId> = BTreeSet::new();
         let mut out = Vec::new();
         for net in cx.power().rails.keys() {
             for load in decoupled(cx, *net) {
                 if cx.classes().get(load.part).is_connector() {
                     continue;
                 }
-                let far = far_pins(cx, layout, *net, &load, max);
+                let far = far_pins(cx, layout, board, *net, &load, max);
                 if !far.is_empty() {
                     out.push(finding(cx, layout, *net, load.part, &far, max));
                 }
+                let Some(board) = board else {
+                    continue;
+                };
+                let mut behind = behind_pins(cx, board, *net, &load, max);
+                // A capacitor with a long way to the pin is said already
+                behind.retain(|(pin, _)| !far.iter().any(|f| f.pin == *pin));
+                if !behind.is_empty() {
+                    out.push(behind_finding(cx, layout, *net, load.part, &behind));
+                }
+                caps.extend(load.caps.iter().copied());
             }
         }
+        out.extend(board.and_then(|board| ground_finding(cx, board, &caps)));
         out
     }
 }
@@ -208,6 +487,23 @@ mod tests {
     fn capacitor_away_from_its_pin() {
         let found = fingerprints(&super::Lay17, SCHEMATIC);
         assert_eq!(found, ["LAY-17:net /+3V3|part U1"], "{found:?}");
+    }
+
+    // U1: C1 is 3 mm away and more than 30 mm along the track. U3: the supply comes to its pin first and C3 hangs behind it. C4:
+    // 6 mm of track to the via to ground. Right: U2 with C2 between the via and the pin, and U5 with C5 under it on the
+    // bottom.
+    #[test]
+    fn the_way_of_the_tracks() {
+        let found = fingerprints(&super::Lay17, "lay-17_tracks");
+        assert_eq!(
+            found,
+            [
+                "LAY-17:net /+3V3|part U1",
+                "LAY-17:net /+3V3|pin U3.1",
+                "LAY-17:part C4"
+            ],
+            "{found:?}"
+        );
     }
 
     #[test]

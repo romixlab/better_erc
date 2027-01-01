@@ -26,6 +26,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ### Changed
 
+- LAY-17 measures the track to the capacitor and to ground, and finds pins that the supply reaches before their capacitor (LAY-17).
 - Board layers have a role and a side; checks no longer read KiCad layer names, and no finding changes (NET-17).
 - The board model keeps how vias are tented, plugged, filled and capped, and every sheet of a dielectric (IMP-14).
 
