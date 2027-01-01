@@ -871,3 +871,25 @@ Of the 652 checks in the catalogue, better_erc runs 651. By status: 433 done, 21
 - <a id="lay-23" class="berc-in-progress"></a>💡 `LAY-23` Silk over pads, text too small, bottom text not mirrored · impl: hard (TOOL-3) · [📖](checks/lay/lay-23.md) <!-- 21 Oct 2026 -->
 - <a id="lay-24" class="berc-in-progress"></a>💡 `LAY-24` Fab notes without stackup, impedance or IPC-356 netlist · impl: judgement (CFG-2) · [📖](checks/lay/lay-24.md) <!-- 21 Oct 2026 -->
 - <a id="lay-25" class="berc-in-progress"></a>💡 `LAY-25` Hot part next to a sensitive one · impl: hard (TOOL-3, RPT-2, NET-7) · [📖](checks/lay/lay-25.md) <!-- 21 Oct 2026 -->
+- <a id="lay-26" class="berc-in-progress"></a>⚠️ `LAY-26` Fast signal crosses a gap in its reference plane · impl: hard (TOOL-3, NET-37) · [📖](checks/lay/lay-26.md) <!-- 1 Jan 2027 -->
+- <a id="lay-27" class="berc-planned"></a>⚠️ `LAY-27` Fast signal changes its reference plane without a return via · impl: hard (TOOL-3, NET-37) · [📖](checks/lay/lay-27.md)
+- <a id="lay-28" class="berc-planned"></a>⚠️ `LAY-28` Differential pair skewed, uncoupled or uneven · impl: hard (TOOL-3, NET-37) · [📖](checks/lay/lay-28.md)
+- <a id="lay-29" class="berc-planned"></a>🛑 `LAY-29` Bus lines of unequal length · impl: hard (TOOL-3, NET-37) · [📖](checks/lay/lay-29.md)
+- <a id="lay-30" class="berc-planned"></a>⚠️ `LAY-30` Protection part far from its connector or after the branch · impl: hard (TOOL-3, NET-37) · [📖](checks/lay/lay-30.md)
+- <a id="lay-31" class="berc-planned"></a>⚠️ `LAY-31` Hot loop of a converter too large · impl: hard (TOOL-3) · [📖](checks/lay/lay-31.md)
+- <a id="lay-32" class="berc-planned"></a>⚠️ `LAY-32` Feedback or sense track far from its pin or beside the switch node · impl: hard (TOOL-3) · [📖](checks/lay/lay-32.md)
+- <a id="lay-33" class="berc-planned"></a>⚠️ `LAY-33` Exposed pad without enough thermal vias · impl: mid (TOOL-3) · [📖](checks/lay/lay-33.md)
+- <a id="lay-34" class="berc-planned"></a>⚠️ `LAY-34` Open via in a solder pad · impl: mid (TOOL-3) · [📖](checks/lay/lay-34.md)
+- <a id="lay-35" class="berc-planned"></a>💡 `LAY-35` Small part with uneven copper on its two pads · impl: hard (TOOL-3) · [📖](checks/lay/lay-35.md)
+- <a id="lay-36" class="berc-planned"></a>🛑 `LAY-36` Pad without a mask opening or paste · impl: mid (TOOL-3) · [📖](checks/lay/lay-36.md)
+- <a id="lay-37" class="berc-planned"></a>🛑 `LAY-37` Board feature below the fab's limits · impl: mid (TOOL-3, CFG-2) · [📖](checks/lay/lay-37.md)
+- <a id="lay-38" class="berc-planned"></a>🛑 `LAY-38` Part bodies overlap or hang over a cutout · impl: hard (TOOL-3) · [📖](checks/lay/lay-38.md)
+- <a id="lay-39" class="berc-planned"></a>🛑 `LAY-39` Connector faces into the board · impl: hard (TOOL-3) · [📖](checks/lay/lay-39.md)
+- <a id="lay-40" class="berc-planned"></a>🛑 `LAY-40` Part, via or copper step in a flex bend · impl: hard (TOOL-3, CFG-2) · [📖](checks/lay/lay-40.md)
+- <a id="lay-41" class="berc-planned"></a>💡 `LAY-41` Fast track along the edge of its plane · impl: hard (TOOL-3, NET-37) · [📖](checks/lay/lay-41.md)
+- <a id="lay-42" class="berc-planned"></a>💡 `LAY-42` Clock beside a line that leaves the board · impl: hard (TOOL-3, NET-37) · [📖](checks/lay/lay-42.md)
+- <a id="lay-43" class="berc-planned"></a>⚠️ `LAY-43` Series or filter part at the wrong end of its line · impl: hard (TOOL-3, NET-37) · [📖](checks/lay/lay-43.md)
+- <a id="lay-44" class="berc-planned"></a>💡 `LAY-44` Long fast line without termination · impl: hard (TOOL-3, NET-37) · [📖](checks/lay/lay-44.md)
+- <a id="lay-45" class="berc-planned"></a>💡 `LAY-45` Stub on a fast net · impl: hard (TOOL-3, NET-37) · [📖](checks/lay/lay-45.md)
+- <a id="lay-46" class="berc-planned"></a>🛑 `LAY-46` Hole does not fit the lead · impl: hard (TOOL-3, IMP-20) · [📖](checks/lay/lay-46.md)
+- <a id="lay-47" class="berc-planned"></a>💡 `LAY-47` Part opposite a BGA · impl: mid (TOOL-3) · [📖](checks/lay/lay-47.md)
