@@ -174,7 +174,7 @@ fn judge(cx: &Ctx, fpga: PartId, entry: &PartEntry, inputs: &ClockInputs) -> Vec
         stop_at_power: true,
     };
     // The FPGA's pins that each source part clocks, with what they take, and the outputs that do
-    let mut clocked: BTreeMap<PartId, (BTreeMap<PinId, Takes>, BTreeSet<PinId>)> = BTreeMap::new();
+    let mut clocked: BTreeMap<PartId, BTreeMap<PinId, (Takes, BTreeSet<PinId>)>> = BTreeMap::new();
     for pin in &b.part(fpga).pins {
         let Some(takes) = takes(&b.pin(*pin).name, inputs) else {
             continue;
@@ -190,29 +190,41 @@ fn judge(cx: &Ctx, fpga: PartId, entry: &PartEntry, inputs: &ClockInputs) -> Vec
             .filter(|n| !cx.power().is_power_net(*n))
             .chain([net]);
         for source in nets.flat_map(|n| sources(cx, n, fpga)) {
-            let (pins, outputs) = clocked.entry(b.pin(source).part).or_default();
-            pins.insert(*pin, takes);
+            let pins = clocked.entry(b.pin(source).part).or_default();
+            let (_, outputs) = pins.entry(*pin).or_insert_with(|| (takes, BTreeSet::new()));
             outputs.insert(source);
         }
     }
     clocked
         .into_values()
-        .filter_map(|(pins, outputs)| {
-            let outputs: Vec<PinId> = outputs.into_iter().collect();
+        .filter_map(|pins| {
             let of = |kind: Takes| -> Vec<PinId> {
                 pins.iter()
-                    .filter(|(_, t)| **t == kind)
+                    .filter(|(_, (t, _))| *t == kind)
                     .map(|(p, _)| *p)
                     .collect()
             };
-            let plain = of(Takes::Plain);
+            let outputs_at = |at: &[PinId]| -> BTreeSet<PinId> {
+                at.iter()
+                    .filter_map(|p| pins.get(p))
+                    .flat_map(|(_, outputs)| outputs.iter().copied())
+                    .collect()
+            };
+            // An output that also reaches a clock input clocks the FPGA there, and the plain pin only samples it
+            let served = outputs_at(&of(Takes::Clock));
+            let mut plain = of(Takes::Plain);
+            plain.retain(|p| outputs_at(&[*p]).is_disjoint(&served));
             if !plain.is_empty() {
+                let outputs: Vec<PinId> = outputs_at(&plain).into_iter().collect();
                 return Some(misplaced(cx, entry, inputs, &plain, &outputs));
             }
             // With the true line of a pair clocked too, the clock is differential
             let complement = of(Takes::Complement);
             let single = !complement.is_empty() && of(Takes::Clock).is_empty();
-            single.then(|| on_complement(cx, entry, inputs, &complement, &outputs))
+            single.then(|| {
+                let outputs: Vec<PinId> = outputs_at(&complement).into_iter().collect();
+                on_complement(cx, entry, inputs, &complement, &outputs)
+            })
         })
         .collect()
 }
@@ -322,6 +334,41 @@ mod tests {
         ] {
             assert_eq!(takes(name, &amd()), expected, "{name}");
         }
+    }
+
+    #[test]
+    fn a_clock_that_also_reaches_a_clock_input() {
+        // X1 on a clock input and on a plain pin: only the output of X2 is at a wrong pin, and is the one named
+        let clock = |net| [("OUT", "output", net), ("GND", "power_in", "GND")];
+        let found = |second: &str| {
+            let design = crate::testing::netlist(&[
+                ("X1", "Oscillator:ASE-xxxMHz", "50MHz", &clock("/CLK_A")),
+                ("X2", "Oscillator:ASE-xxxMHz", "25MHz", &clock("/CLK_B")),
+                (
+                    "U1",
+                    "FPGA_Xilinx_Artix7:XC7A35T-CSG324",
+                    "XC7A35T-CSG324",
+                    &[
+                        ("IO_L12P_T1_MRCC_35", "bidirectional", "/CLK_A"),
+                        ("IO_L1P_T0_35", "bidirectional", "/CLK_A"),
+                        ("IO_L13P_T2_MRCC_35", "bidirectional", "/SPARE"),
+                        ("IO_L2P_T0_35", "bidirectional", second),
+                        ("GND", "power_in", "GND"),
+                    ],
+                ),
+            ]);
+            let options = crate::RunOptions::default();
+            let report = crate::run_with(&[&super::Clk21], &design, &options).unwrap();
+            assert!(report.not_run.is_empty(), "{:?}", report.not_run);
+            let findings = report.findings.into_iter();
+            findings.map(|f| f.message).collect::<Vec<_>>()
+        };
+        assert!(found("/OTHER").is_empty(), "{:?}", found("/OTHER"));
+        let wrong = found("/CLK_B");
+        assert_eq!(wrong.len(), 1, "{wrong:?}");
+        assert!(wrong[0].contains("U1.4"), "{wrong:?}");
+        assert!(!wrong[0].contains("U1.2"), "{wrong:?}");
+        assert!(!wrong[0].contains("X1"), "{wrong:?}");
     }
 
     #[test]
