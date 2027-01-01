@@ -1,0 +1,14 @@
+[docs]
+EPC2001C = "EPC EPC2001C enhancement-mode power transistor, revised July 17, 2025"
+
+[[part]]
+name = "EPC2001C"
+match = ["EPC2001C*"]
+
+[part.figures]
+gate_charge = { max = 9e-9, doc = "EPC2001C dynamic characteristics p. 2, at 5 V" }
+vds_max = { max = 100.0, doc = "EPC2001C maximum ratings p. 1" }
+vgs_max = { max = 6.0, doc = "EPC2001C maximum ratings p. 1" }
+vgs_reverse_max = { max = 4.0, doc = "EPC2001C maximum ratings p. 1, -4 V" }
+vgs_th = { min = 0.8, max = 2.5, doc = "EPC2001C static characteristics p. 1" }
+rds_on_vgs = { min = 5.0, doc = "EPC2001C static characteristics p. 1" }

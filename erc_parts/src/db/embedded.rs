@@ -193,6 +193,10 @@ pub const FILES: &[(&str, &str)] = &[
     ),
     ("efinix/t8.toml", include_str!("../../parts/efinix/t8.toml")),
     (
+        "epc/epc2001c.toml",
+        include_str!("../../parts/epc/epc2001c.toml"),
+    ),
+    (
         "espressif/esp32-c3.toml",
         include_str!("../../parts/espressif/esp32-c3.toml"),
     ),

@@ -8,6 +8,7 @@ match = ["LM5109B*"]
 [part.figures]
 vin = { min = 8.0, max = 14.0, doc = "SNVS477C table 6.3 p. 4" }
 vin_abs_max = { max = 18.0, doc = "SNVS477C table 6.1 p. 4" }
+gate_uvlo = { min = 5.3, doc = "SNVS477C table 6.5 p. 5, lowest HB rising threshold of 5.7 V less the typical hysteresis of 0.4 V" }
 
 [part.gate_driver]
 outputs = ["LO", "HO"]
