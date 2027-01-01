@@ -665,6 +665,7 @@ mod tests {
             size: 1_000_000,
             hidden: false,
             mirrored: false,
+            stroke: None,
         });
         f.footprint.reference = "R2".into();
         f.footprint.models.push(ModelEntry {

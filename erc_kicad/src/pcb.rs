@@ -235,6 +235,10 @@ fn text(s: &Sexp, text: &str, frame: Frame) -> BoardText {
             .child("effects")
             .and_then(|e| e.child("justify"))
             .is_some_and(|j| j.args().iter().any(|a| a.text() == Some("mirror"))),
+        stroke: font
+            .and_then(|f| f.child("thickness"))
+            .and_then(|t| nm(t, 0))
+            .filter(|t| *t > 0),
     }
 }
 
