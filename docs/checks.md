@@ -927,6 +927,6 @@ Of the 711 checks in the catalogue, better_erc runs 689. By status: 458 done, 23
 - <a id="lay-42" class="berc-planned"></a>💡 `LAY-42` Clock beside a line that leaves the board · impl: hard (TOOL-3, NET-37) · [📖](checks/lay/lay-42.md)
 - <a id="lay-43" class="berc-done"></a>⚠️ `LAY-43` Series or filter part at the wrong end of its line · impl: hard (TOOL-3, NET-37) · [📖](checks/lay/lay-43.md) <!-- 1 Jan 2027 -->
 - <a id="lay-44" class="berc-done"></a>💡 `LAY-44` Long fast line without termination · impl: hard (TOOL-3, NET-37) · [📖](checks/lay/lay-44.md) <!-- 1 Jan 2027 -->
-- <a id="lay-45" class="berc-planned"></a>💡 `LAY-45` Stub on a fast net · impl: hard (TOOL-3, NET-37) · [📖](checks/lay/lay-45.md)
+- <a id="lay-45" class="berc-done"></a>💡 `LAY-45` Stub on a fast net · impl: hard (TOOL-3, NET-37) · [📖](checks/lay/lay-45.md) <!-- 1 Jan 2027 -->
 - <a id="lay-46" class="berc-planned"></a>🛑 `LAY-46` Hole does not fit the lead · impl: hard (TOOL-3, IMP-20) · [📖](checks/lay/lay-46.md)
 - <a id="lay-47" class="berc-planned"></a>💡 `LAY-47` Part opposite a BGA · impl: mid (TOOL-3) · [📖](checks/lay/lay-47.md)
