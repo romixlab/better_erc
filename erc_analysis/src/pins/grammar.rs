@@ -6,7 +6,7 @@ use super::PinUse;
 use super::context::{Context, Family, is_power_output_name};
 use super::family::family_use;
 use super::pin_text::{Function, PinText, alternates, stem};
-use super::words::{input_use, word_use};
+use super::words::{input_use, known, word_use};
 use crate::analog::sense_pin;
 use crate::names::{Signal, interface_signals};
 use crate::power::{GroundKind, NameRole, RailKind, read_name};
@@ -229,6 +229,12 @@ fn function_use(f: &Function, context: &Context) -> Said {
     }
     if matches!(f.whole.as_str(), "IO" | "GPIO") && bus_part {
         return PinUse::Gpio.into();
+    }
+    // `XTAL_P` and `XTAL_N` are the two ends of a crystal, no data pair
+    if f.pair
+        && let Some(what @ (PinUse::CrystalIn | PinUse::CrystalOut)) = known(&f.whole, false)
+    {
+        return what.into();
     }
     if f.pair && !f.is_untyped() && !f.is_power() && bus_part {
         return PinUse::Data.into();

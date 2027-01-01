@@ -15,7 +15,7 @@ const MOVES: &str =
 
 /// Turns the movement on or off without the Settings window
 pub(super) fn set_flow(h: &App, is_on: bool) {
-    let key = Id::new("sheets.flow");
+    let key = Id::unique("sheets.flow");
     h.ctx.data_mut(|d| d.insert_persisted(key, is_on));
 }
 

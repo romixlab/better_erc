@@ -18,7 +18,7 @@
 
 **Example.** A 1.0 mm-pitch wire-to-board connector whose series datasheet rates 1 A per contact, carrying a 2 A motor supply on one pin and its return on one more: both pins run at twice their rating.
 
-**How to check.** The stated current of a net, divided by the number of the connector's contacts on it, is compared with the contact rating as written. Shell and mounting pins do not count as contacts.
+**How to check.** The stated current of a net, divided by the number of the connector's contacts on it, is compared with the contact rating as written. Shell and mounting pins do not count as contacts. Above `max_share` (70 %, a chosen value) of the rating, but not above the rating, the finding is a suggestion. A supply or ground on a connector with spare contacts is left to `CONN-6`.
 
 The check uses a current only if all of it goes through the connector. Either the connector is the only source of the rail, or one other part is on the net besides capacitors, test points, clamps and large resistors. A rail that also feeds parts on the board, or that goes to a second connector, is not judged. The currents of all supplies that the connector brings in also come back through its ground contacts, when it has one ground net: they are added up. A negative supply's current goes the other way in the ground, so positive and negative supplies are summed apart and the larger sum counts. Of supplies that meet behind diodes, transistors or switches, one feeds the load at a time: only the one with the largest current counts.
 
@@ -29,6 +29,14 @@ A connector without a rating and a net without a current are not judged. The rat
 **References.** TE, Specifying Current (single-contact ratings, t-rise, loading density, end of design life); Johnson & Graham §9.9.
 
 <!-- berc:generated (written by `just book`) -->
+
+## Settings
+
+Set them in the project file under `[checks."CONN-11"]`, or for one run with `--set CONN-11.NAME=VALUE`.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `CONN-11.max_share` | 0.7 | the part of its rating that a contact may carry with no margin missing |
 
 ## Test schematics
 
@@ -62,6 +70,19 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             GND current = 1.2 A (derived the current of +12V_E and +12V_F comes back through the connector's ground)
                             fix: more contacts in parallel, a connector with higher-rated contacts, or a power connector of its own
                             input in1:626a638f1c35efec
+```
+
+### `conn-11_contact_margin`
+
+```text
+  suggestion CONN-11 #qdk   J1 is rated 1 A per contact: +12V_A puts 800 mA on its one contact and GND puts 800 mA on its one contact, which leaves little margin for a warm box and worn contacts (estimate)
+                            net +12V_A, net GND, part J1
+                            J1 contact rating = 1 A (project conn-11_contact_margin.berc.toml connectors.J1.contact_current)
+                            +12V_A current = 800 mA (project conn-11_contact_margin.berc.toml nets."+12V_A".current)
+                            GND current = 800 mA (derived the current of +12V_A comes back through the connector's ground)
+                            share without a finding = 0.7 (assumed CONN-11.max_share)
+                            fix: more contacts in parallel, a connector with higher-rated contacts, or a power connector of its own
+                            input in1:94f79abfa0c07b79
 ```
 
 CONN-11 also fires on the test schematics of other checks: `conn-6_rated_types`, `conn-6_spare_contacts`.

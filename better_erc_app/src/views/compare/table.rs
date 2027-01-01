@@ -10,7 +10,7 @@ use crate::session::{Focus, Request};
 use crate::views::findings::sign;
 use better_erc::Severity;
 use better_erc::workspace::ItemRef;
-use egui::{Align, Button, Label, Layout, RichText, Sense, Ui, WidgetInfo, WidgetType};
+use egui::{Align, Button, Label, Layout, RichText, Role, Sense, Ui, WidgetInfo};
 use egui_extras::{Column, TableBuilder, TableRow};
 use std::sync::Arc;
 use ve_theme::icons::ph;
@@ -177,6 +177,7 @@ fn draw_lines(
     let mut fold = None;
     egui::ScrollArea::horizontal().show(ui, |ui| {
         let mut table = TableBuilder::new(ui)
+            .edge_margin(crate::draw::TABLE_EDGE)
             .striped(true)
             .auto_shrink(false)
             .sense(Sense::click())
@@ -355,7 +356,7 @@ fn head(row: &mut TableRow<'_, '_>, (group, count): (&Group, &str), is_folded: b
             });
         });
         let said = format!("{action} {}: {count}", group.title());
-        button.widget_info(|| WidgetInfo::labeled(WidgetType::Button, true, &said));
+        button.widget_info(|| WidgetInfo::labeled(Role::Button, true, &said));
         is_clicked = button.clicked();
     });
     for _ in 1..COLUMNS.len() {
@@ -402,7 +403,7 @@ fn change_row(row: &mut TableRow<'_, '_>, focus: &Focus, change: &Row, out: &mut
 fn severity_sign(ui: &mut Ui, severity: Severity) {
     let sign = ui.scope(|ui| sign::sign(ui, severity));
     let response = sign.response.on_hover_text(sign::help(severity));
-    response.widget_info(|| WidgetInfo::labeled(WidgetType::Label, true, severity.name()));
+    response.widget_info(|| WidgetInfo::labeled(Role::Label, true, severity.name()));
 }
 
 fn name(ui: &mut Ui, focus: &Focus, change: &Row, out: &mut Vec<Request>) {

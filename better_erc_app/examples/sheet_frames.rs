@@ -43,6 +43,7 @@ fn main() {
             delta: vec2(0.0, if i < FRAMES / 2 { 8.0 } else { -8.0 }),
             phase: egui::TouchPhase::Move,
             modifiers: egui::Modifiers::NONE,
+            source: egui::MouseWheelSource::Unknown,
         });
     });
     h.drag_at(middle);

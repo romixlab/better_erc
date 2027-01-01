@@ -115,7 +115,7 @@ impl Hand {
 }
 
 fn with<T>(ctx: &Context, does: impl FnOnce(&mut Hand) -> T) -> T {
-    let place = Id::new("3D mouse");
+    let place = Id::unique("3D mouse");
     ctx.data_mut(|d| does(d.get_temp_mut_or_default::<Hand>(place)))
 }
 
@@ -222,7 +222,7 @@ mod tests {
 
     fn shown(name: &str, area: f32, is_under_pointer: bool) -> Shown {
         Shown {
-            id: Id::new(name),
+            id: Id::unique(name),
             area,
             is_under_pointer,
             offers: Vec::new(),
@@ -288,7 +288,7 @@ mod tests {
         };
         let mut hand = Hand::default();
         assert!(!hand.offer(undo(None)), "no canvas is there");
-        hand.picked = Some((Id::new("small"), Wish::Offer("Undo".to_owned())));
+        hand.picked = Some((Id::unique("small"), Wish::Offer("Undo".to_owned())));
         hand.see(shown("small", 10.0, false));
         assert!(!hand.offer(undo(Some("nothing to undo"))));
         assert!(hand.offer(undo(None)));

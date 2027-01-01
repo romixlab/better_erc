@@ -4,6 +4,7 @@ use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::analog::is_setting_pin;
 use erc_analysis::graph::{net_pins, part_nets};
+use erc_analysis::pins::PinUse;
 use erc_model::{EcadPinType, NetId, NetKind, PartClass, PinId};
 
 pub struct Wire13;
@@ -25,10 +26,21 @@ static META: CheckMeta = CheckMeta {
     }],
 };
 
-/// A pin that drives a net
-fn output(t: Option<&EcadPinType>) -> bool {
+/// A pin that drives a net. A tri-state pin of a part with a direction pin may be the listening side, so it is none.
+fn output(cx: &Ctx, pin: PinId) -> bool {
+    let pin = cx.board().pin(pin);
+    let etype = pin.etype.get();
+    if etype == Some(&EcadPinType::TriState)
+        && cx
+            .pins()
+            .of_part(cx.view(), pin.part, |used| used == PinUse::Direction)
+            .next()
+            .is_some()
+    {
+        return false;
+    }
     matches!(
-        t,
+        etype,
         Some(
             EcadPinType::Output
                 | EcadPinType::TriState
@@ -77,11 +89,7 @@ impl Check for Wire13 {
             let pins: Vec<PinId> = net_pins(b, net)
                 .filter(|q| cx.fitted(b.pin(*q).part))
                 .collect();
-            let drivers: Vec<PinId> = pins
-                .iter()
-                .copied()
-                .filter(|q| output(b.pin(*q).etype.get()))
-                .collect();
+            let drivers: Vec<PinId> = pins.iter().copied().filter(|q| output(cx, *q)).collect();
             if drivers.is_empty() || pins.len() < 2 {
                 continue;
             }
@@ -131,7 +139,7 @@ impl Check for Wire13 {
                             class,
                             PartClass::TestPoint | PartClass::Fiducial | PartClass::MountingHole
                         );
-                        if !inert && !output(pin.etype.get()) {
+                        if !inert && !output(cx, q) {
                             load = true;
                         }
                     }
@@ -184,6 +192,13 @@ mod tests {
             crate::testing::fingerprints(&super::Wire13, "wire-13_passive_loads"),
             ["WIRE-13:net /LED|pin U2.4", "WIRE-13:net /REF_TP|pin U3.1"]
         );
+    }
+
+    #[test]
+    fn a_translator_with_a_direction_pin_listens() {
+        // U2 drives /LOCAL into the tri-state pin 1A5 of a '245, whose DIR pin decides which side listens
+        let found = crate::testing::fingerprints(&super::Wire13, "io-20_bus_hold");
+        assert!(found.is_empty(), "{found:?}");
     }
 
     #[test]

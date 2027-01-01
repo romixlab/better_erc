@@ -1,0 +1,574 @@
+board drv-16_bootstrap_diodes
+label / local GH1 at 129.54,49.53 net /GH1
+label / local GH1 at 182.88,38.1 net /GH1
+label / local GH2 at 129.54,105.41 net /GH2
+label / local GH2 at 182.88,93.98 net /GH2
+label / local GH3 at 129.54,161.29 net /GH3
+label / local GH3 at 182.88,149.86 net /GH3
+label / local GL1 at 157.48,49.53 net /GL1
+label / local GL1 at 210.82,38.1 net /GL1
+label / local GL2 at 157.48,105.41 net /GL2
+label / local GL2 at 210.82,93.98 net /GL2
+label / local GL3 at 157.48,161.29 net /GL3
+label / local GL3 at 210.82,149.86 net /GL3
+label / local HB1 at 40.64,54.61 net /HB1
+label / local HB1 at 73.66,31.75 net /HB1
+label / local HB1 at 101.6,31.75 net /HB1
+label / local HB2 at 40.64,110.49 net /HB2
+label / local HB2 at 73.66,87.63 net /HB2
+label / local HB2 at 101.6,87.63 net /HB2
+label / local HB3 at 40.64,166.37 net /HB3
+label / local HB3 at 73.66,143.51 net /HB3
+label / local HB3 at 101.6,143.51 net /HB3
+label / local HI1 at 40.64,39.37 net /HI1
+label / local HI1 at 269.24,149.86 net /HI1
+label / local HI2 at 40.64,95.25 net /HI2
+label / local HI2 at 269.24,154.94 net /HI2
+label / local HI3 at 40.64,151.13 net /HI3
+label / local HI3 at 269.24,160.02 net /HI3
+label / local HO1 at 40.64,52.07 net /HO1
+label / local HO1 at 129.54,31.75 net /HO1
+label / local HO2 at 40.64,107.95 net /HO2
+label / local HO2 at 129.54,87.63 net /HO2
+label / local HO3 at 40.64,163.83 net /HO3
+label / local HO3 at 129.54,143.51 net /HO3
+label / local LI1 at 40.64,41.91 net /LI1
+label / local LI1 at 269.24,152.4 net /LI1
+label / local LI2 at 40.64,97.79 net /LI2
+label / local LI2 at 269.24,157.48 net /LI2
+label / local LI3 at 40.64,153.67 net /LI3
+label / local LI3 at 269.24,162.56 net /LI3
+label / local LO1 at 40.64,46.99 net /LO1
+label / local LO1 at 157.48,31.75 net /LO1
+label / local LO2 at 40.64,102.87 net /LO2
+label / local LO2 at 157.48,87.63 net /LO2
+label / local LO3 at 40.64,158.75 net /LO3
+label / local LO3 at 157.48,143.51 net /LO3
+label / local PH1 at 40.64,49.53 net /PH1
+label / local PH1 at 101.6,49.53 net /PH1
+label / local PH1 at 182.88,40.64 net /PH1
+label / local PH1 at 210.82,43.18 net /PH1
+label / local PH1 at 297.18,149.86 net /PH1
+label / local PH2 at 40.64,105.41 net /PH2
+label / local PH2 at 101.6,105.41 net /PH2
+label / local PH2 at 182.88,96.52 net /PH2
+label / local PH2 at 210.82,99.06 net /PH2
+label / local PH2 at 297.18,152.4 net /PH2
+label / local PH3 at 40.64,161.29 net /PH3
+label / local PH3 at 101.6,161.29 net /PH3
+label / local PH3 at 182.88,152.4 net /PH3
+label / local PH3 at 210.82,154.94 net /PH3
+label / local PH3 at 297.18,154.94 net /PH3
+label / power +12V at 40.64,36.83 net +12V
+label / power +12V at 40.64,92.71 net +12V
+label / power +12V at 40.64,148.59 net +12V
+label / power +12V at 73.66,49.53 net +12V
+label / power +12V at 73.66,105.41 net +12V
+label / power +12V at 73.66,161.29 net +12V
+label / power +12V at 241.3,152.4 net +12V
+label / power +48V at 182.88,43.18 net +48V
+label / power +48V at 182.88,99.06 net +48V
+label / power +48V at 182.88,154.94 net +48V
+label / power +48V at 241.3,149.86 net +48V
+label / power GND at 40.64,44.45 net GND
+label / power GND at 40.64,100.33 net GND
+label / power GND at 40.64,156.21 net GND
+label / power GND at 210.82,40.64 net GND
+label / power GND at 210.82,96.52 net GND
+label / power GND at 210.82,152.4 net GND
+label / power GND at 241.3,154.94 net GND
+net +12V class = Default @ sch drv-16_bootstrap_diodes.kicad_sch note "effective net class"
+net +12V kind power
+net +48V class = Default @ sch drv-16_bootstrap_diodes.kicad_sch note "effective net class"
+net +48V kind power
+net /GH1 class = Default @ sch drv-16_bootstrap_diodes.kicad_sch note "effective net class"
+net /GH1 kind named
+net /GH2 class = Default @ sch drv-16_bootstrap_diodes.kicad_sch note "effective net class"
+net /GH2 kind named
+net /GH3 class = Default @ sch drv-16_bootstrap_diodes.kicad_sch note "effective net class"
+net /GH3 kind named
+net /GL1 class = Default @ sch drv-16_bootstrap_diodes.kicad_sch note "effective net class"
+net /GL1 kind named
+net /GL2 class = Default @ sch drv-16_bootstrap_diodes.kicad_sch note "effective net class"
+net /GL2 kind named
+net /GL3 class = Default @ sch drv-16_bootstrap_diodes.kicad_sch note "effective net class"
+net /GL3 kind named
+net /HB1 class = Default @ sch drv-16_bootstrap_diodes.kicad_sch note "effective net class"
+net /HB1 kind named
+net /HB2 class = Default @ sch drv-16_bootstrap_diodes.kicad_sch note "effective net class"
+net /HB2 kind named
+net /HB3 class = Default @ sch drv-16_bootstrap_diodes.kicad_sch note "effective net class"
+net /HB3 kind named
+net /HI1 class = Default @ sch drv-16_bootstrap_diodes.kicad_sch note "effective net class"
+net /HI1 kind named
+net /HI2 class = Default @ sch drv-16_bootstrap_diodes.kicad_sch note "effective net class"
+net /HI2 kind named
+net /HI3 class = Default @ sch drv-16_bootstrap_diodes.kicad_sch note "effective net class"
+net /HI3 kind named
+net /HO1 class = Default @ sch drv-16_bootstrap_diodes.kicad_sch note "effective net class"
+net /HO1 kind named
+net /HO2 class = Default @ sch drv-16_bootstrap_diodes.kicad_sch note "effective net class"
+net /HO2 kind named
+net /HO3 class = Default @ sch drv-16_bootstrap_diodes.kicad_sch note "effective net class"
+net /HO3 kind named
+net /LI1 class = Default @ sch drv-16_bootstrap_diodes.kicad_sch note "effective net class"
+net /LI1 kind named
+net /LI2 class = Default @ sch drv-16_bootstrap_diodes.kicad_sch note "effective net class"
+net /LI2 kind named
+net /LI3 class = Default @ sch drv-16_bootstrap_diodes.kicad_sch note "effective net class"
+net /LI3 kind named
+net /LO1 class = Default @ sch drv-16_bootstrap_diodes.kicad_sch note "effective net class"
+net /LO1 kind named
+net /LO2 class = Default @ sch drv-16_bootstrap_diodes.kicad_sch note "effective net class"
+net /LO2 kind named
+net /LO3 class = Default @ sch drv-16_bootstrap_diodes.kicad_sch note "effective net class"
+net /LO3 kind named
+net /PH1 class = Default @ sch drv-16_bootstrap_diodes.kicad_sch note "effective net class"
+net /PH1 kind named
+net /PH2 class = Default @ sch drv-16_bootstrap_diodes.kicad_sch note "effective net class"
+net /PH2 kind named
+net /PH3 class = Default @ sch drv-16_bootstrap_diodes.kicad_sch note "effective net class"
+net /PH3 kind named
+net GND class = Default @ sch drv-16_bootstrap_diodes.kicad_sch note "effective net class"
+net GND kind power
+part C1 field Value = 100n @ sch drv-16_bootstrap_diodes.kicad_sch
+part C1 flag dnp = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part C1 flag exclude_from_sim = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part C1 flag in_bom = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part C1 flag on_board = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid da160026-0000-4000-8000-000000000000 line 195 at 101.6,40.64 rot 0
+part C1 value = text 100n @ sch drv-16_bootstrap_diodes.kicad_sch note "from the Value field"
+part C2 field Value = 100n @ sch drv-16_bootstrap_diodes.kicad_sch
+part C2 flag dnp = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part C2 flag exclude_from_sim = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part C2 flag in_bom = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part C2 flag on_board = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid da160075-0000-4000-8000-000000000000 line 346 at 101.6,96.52 rot 0
+part C2 value = text 100n @ sch drv-16_bootstrap_diodes.kicad_sch note "from the Value field"
+part C3 field Value = 100n @ sch drv-16_bootstrap_diodes.kicad_sch
+part C3 flag dnp = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part C3 flag exclude_from_sim = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part C3 flag in_bom = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part C3 flag on_board = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part C3 lib Device:C sheet / symbol Device:C
+part C3 unit 1 sheet / uuid da1600c4-0000-4000-8000-000000000000 line 497 at 101.6,152.4 rot 0
+part C3 value = text 100n @ sch drv-16_bootstrap_diodes.kicad_sch note "from the Value field"
+part D1 field Value = BAT54HT1G @ sch drv-16_bootstrap_diodes.kicad_sch
+part D1 flag dnp = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part D1 flag exclude_from_sim = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part D1 flag in_bom = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part D1 flag on_board = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part D1 lib Device:D sheet / symbol Device:D
+part D1 unit 1 sheet / uuid da16001e-0000-4000-8000-000000000000 line 175 at 73.66,40.64 rot 0
+part D1 value = text BAT54HT1G @ sch drv-16_bootstrap_diodes.kicad_sch note "from the Value field"
+part D2 field Value = S1M-E3/61T @ sch drv-16_bootstrap_diodes.kicad_sch
+part D2 flag dnp = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part D2 flag exclude_from_sim = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part D2 flag in_bom = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part D2 flag on_board = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part D2 lib Device:D sheet / symbol Device:D
+part D2 unit 1 sheet / uuid da16006d-0000-4000-8000-000000000000 line 326 at 73.66,96.52 rot 0
+part D2 value = text S1M-E3/61T @ sch drv-16_bootstrap_diodes.kicad_sch note "from the Value field"
+part D3 field Value = ES1D-E3/61T @ sch drv-16_bootstrap_diodes.kicad_sch
+part D3 flag dnp = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part D3 flag exclude_from_sim = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part D3 flag in_bom = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part D3 flag on_board = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part D3 lib Device:D sheet / symbol Device:D
+part D3 unit 1 sheet / uuid da1600bc-0000-4000-8000-000000000000 line 477 at 73.66,152.4 rot 0
+part D3 value = text ES1D-E3/61T @ sch drv-16_bootstrap_diodes.kicad_sch note "from the Value field"
+part J1 field Value = Supply @ sch drv-16_bootstrap_diodes.kicad_sch
+part J1 flag dnp = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part J1 flag exclude_from_sim = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part J1 flag in_bom = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part J1 flag on_board = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part J1 lib Connector_Generic:Conn_01x03 sheet / symbol Connector_Generic:Conn_01x03
+part J1 unit 1 sheet / uuid da1600ef-0000-4000-8000-000000000000 line 582 at 254,157.48 rot 0
+part J1 value = text Supply @ sch drv-16_bootstrap_diodes.kicad_sch note "from the Value field"
+part J2 field Value = Control @ sch drv-16_bootstrap_diodes.kicad_sch
+part J2 flag dnp = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part J2 flag exclude_from_sim = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part J2 flag in_bom = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part J2 flag on_board = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part J2 lib Connector_Generic:Conn_01x06 sheet / symbol Connector_Generic:Conn_01x06
+part J2 unit 1 sheet / uuid da1600fc-0000-4000-8000-000000000000 line 619 at 281.94,157.48 rot 0
+part J2 value = text Control @ sch drv-16_bootstrap_diodes.kicad_sch note "from the Value field"
+part J3 field Value = Outputs @ sch drv-16_bootstrap_diodes.kicad_sch
+part J3 flag dnp = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part J3 flag exclude_from_sim = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part J3 flag in_bom = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part J3 flag on_board = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part J3 lib Connector_Generic:Conn_01x03 sheet / symbol Connector_Generic:Conn_01x03
+part J3 unit 1 sheet / uuid da16010f-0000-4000-8000-000000000000 line 644 at 309.88,157.48 rot 0
+part J3 value = text Outputs @ sch drv-16_bootstrap_diodes.kicad_sch note "from the Value field"
+part Q1 field Value = NMOS @ sch drv-16_bootstrap_diodes.kicad_sch
+part Q1 flag dnp = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part Q1 flag exclude_from_sim = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part Q1 flag in_bom = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part Q1 flag on_board = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part Q1 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q1 unit 1 sheet / uuid da16003b-0000-4000-8000-000000000000 line 234 at 195.58,40.64 rot 0
+part Q1 value = text NMOS @ sch drv-16_bootstrap_diodes.kicad_sch note "from the Value field"
+part Q2 field Value = NMOS @ sch drv-16_bootstrap_diodes.kicad_sch
+part Q2 flag dnp = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part Q2 flag exclude_from_sim = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part Q2 flag in_bom = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part Q2 flag on_board = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part Q2 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q2 unit 1 sheet / uuid da160046-0000-4000-8000-000000000000 line 257 at 223.52,40.64 rot 0
+part Q2 value = text NMOS @ sch drv-16_bootstrap_diodes.kicad_sch note "from the Value field"
+part Q3 field Value = NMOS @ sch drv-16_bootstrap_diodes.kicad_sch
+part Q3 flag dnp = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part Q3 flag exclude_from_sim = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part Q3 flag in_bom = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part Q3 flag on_board = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part Q3 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q3 unit 1 sheet / uuid da16008a-0000-4000-8000-000000000000 line 385 at 195.58,96.52 rot 0
+part Q3 value = text NMOS @ sch drv-16_bootstrap_diodes.kicad_sch note "from the Value field"
+part Q4 field Value = NMOS @ sch drv-16_bootstrap_diodes.kicad_sch
+part Q4 flag dnp = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part Q4 flag exclude_from_sim = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part Q4 flag in_bom = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part Q4 flag on_board = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part Q4 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q4 unit 1 sheet / uuid da160095-0000-4000-8000-000000000000 line 408 at 223.52,96.52 rot 0
+part Q4 value = text NMOS @ sch drv-16_bootstrap_diodes.kicad_sch note "from the Value field"
+part Q5 field Value = NMOS @ sch drv-16_bootstrap_diodes.kicad_sch
+part Q5 flag dnp = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part Q5 flag exclude_from_sim = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part Q5 flag in_bom = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part Q5 flag on_board = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part Q5 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q5 unit 1 sheet / uuid da1600d9-0000-4000-8000-000000000000 line 536 at 195.58,152.4 rot 0
+part Q5 value = text NMOS @ sch drv-16_bootstrap_diodes.kicad_sch note "from the Value field"
+part Q6 field Value = NMOS @ sch drv-16_bootstrap_diodes.kicad_sch
+part Q6 flag dnp = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part Q6 flag exclude_from_sim = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part Q6 flag in_bom = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part Q6 flag on_board = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part Q6 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q6 unit 1 sheet / uuid da1600e4-0000-4000-8000-000000000000 line 559 at 223.52,152.4 rot 0
+part Q6 value = text NMOS @ sch drv-16_bootstrap_diodes.kicad_sch note "from the Value field"
+part R1 field Value = 10 @ sch drv-16_bootstrap_diodes.kicad_sch
+part R1 flag dnp = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part R1 flag exclude_from_sim = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part R1 flag in_bom = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part R1 flag on_board = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid da16002d-0000-4000-8000-000000000000 line 208 at 129.54,40.64 rot 0
+part R1 value = text 10 @ sch drv-16_bootstrap_diodes.kicad_sch note "from the Value field"
+part R2 field Value = 10 @ sch drv-16_bootstrap_diodes.kicad_sch
+part R2 flag dnp = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part R2 flag exclude_from_sim = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part R2 flag in_bom = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part R2 flag on_board = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid da160034-0000-4000-8000-000000000000 line 221 at 157.48,40.64 rot 0
+part R2 value = text 10 @ sch drv-16_bootstrap_diodes.kicad_sch note "from the Value field"
+part R3 field Value = 10 @ sch drv-16_bootstrap_diodes.kicad_sch
+part R3 flag dnp = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part R3 flag exclude_from_sim = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part R3 flag in_bom = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part R3 flag on_board = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid da16007c-0000-4000-8000-000000000000 line 359 at 129.54,96.52 rot 0
+part R3 value = text 10 @ sch drv-16_bootstrap_diodes.kicad_sch note "from the Value field"
+part R4 field Value = 10 @ sch drv-16_bootstrap_diodes.kicad_sch
+part R4 flag dnp = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part R4 flag exclude_from_sim = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part R4 flag in_bom = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part R4 flag on_board = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid da160083-0000-4000-8000-000000000000 line 372 at 157.48,96.52 rot 0
+part R4 value = text 10 @ sch drv-16_bootstrap_diodes.kicad_sch note "from the Value field"
+part R5 field Value = 10 @ sch drv-16_bootstrap_diodes.kicad_sch
+part R5 flag dnp = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part R5 flag exclude_from_sim = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part R5 flag in_bom = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part R5 flag on_board = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part R5 lib Device:R sheet / symbol Device:R
+part R5 unit 1 sheet / uuid da1600cb-0000-4000-8000-000000000000 line 510 at 129.54,152.4 rot 0
+part R5 value = text 10 @ sch drv-16_bootstrap_diodes.kicad_sch note "from the Value field"
+part R6 field Value = 10 @ sch drv-16_bootstrap_diodes.kicad_sch
+part R6 flag dnp = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part R6 flag exclude_from_sim = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part R6 flag in_bom = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part R6 flag on_board = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part R6 lib Device:R sheet / symbol Device:R
+part R6 unit 1 sheet / uuid da1600d2-0000-4000-8000-000000000000 line 523 at 157.48,152.4 rot 0
+part R6 value = text 10 @ sch drv-16_bootstrap_diodes.kicad_sch note "from the Value field"
+part U1 field Value = LM5109B @ sch drv-16_bootstrap_diodes.kicad_sch
+part U1 flag dnp = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part U1 flag exclude_from_sim = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part U1 flag in_bom = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part U1 flag on_board = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part U1 lib Driver_FET:LM5109B sheet / symbol Driver_FET:LM5109B
+part U1 unit 1 sheet / uuid da160003-0000-4000-8000-000000000000 line 130 at 66.04,45.72 rot 0
+part U1 value = text LM5109B @ sch drv-16_bootstrap_diodes.kicad_sch note "from the Value field"
+part U2 field Value = LM5109B @ sch drv-16_bootstrap_diodes.kicad_sch
+part U2 flag dnp = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part U2 flag exclude_from_sim = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part U2 flag in_bom = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part U2 flag on_board = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part U2 lib Driver_FET:LM5109B sheet / symbol Driver_FET:LM5109B
+part U2 unit 1 sheet / uuid da160052-0000-4000-8000-000000000000 line 281 at 66.04,101.6 rot 0
+part U2 value = text LM5109B @ sch drv-16_bootstrap_diodes.kicad_sch note "from the Value field"
+part U3 field Value = LM5109B @ sch drv-16_bootstrap_diodes.kicad_sch
+part U3 flag dnp = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part U3 flag exclude_from_sim = no @ sch drv-16_bootstrap_diodes.kicad_sch
+part U3 flag in_bom = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part U3 flag on_board = yes @ sch drv-16_bootstrap_diodes.kicad_sch
+part U3 lib Driver_FET:LM5109B sheet / symbol Driver_FET:LM5109B
+part U3 unit 1 sheet / uuid da1600a1-0000-4000-8000-000000000000 line 432 at 66.04,157.48 rot 0
+part U3 value = text LM5109B @ sch drv-16_bootstrap_diodes.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net /HB1
+pin C1 1 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin C1 2 name "" unit 1 net /PH1
+pin C1 2 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin C2 1 name "" unit 1 net /HB2
+pin C2 1 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin C2 2 name "" unit 1 net /PH2
+pin C2 2 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin C3 1 name "" unit 1 net /HB3
+pin C3 1 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin C3 2 name "" unit 1 net /PH3
+pin C3 2 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin D1 1 name K unit 1 net /HB1
+pin D1 1 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin D1 2 name A unit 1 net +12V
+pin D1 2 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin D2 1 name K unit 1 net /HB2
+pin D2 1 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin D2 2 name A unit 1 net +12V
+pin D2 2 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin D3 1 name K unit 1 net /HB3
+pin D3 1 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin D3 2 name A unit 1 net +12V
+pin D3 2 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +48V
+pin J1 1 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin J1 2 name Pin_2 unit 1 net +12V
+pin J1 2 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin J1 3 name Pin_3 unit 1 net GND
+pin J1 3 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin J2 1 name Pin_1 unit 1 net /HI1
+pin J2 1 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin J2 2 name Pin_2 unit 1 net /LI1
+pin J2 2 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin J2 3 name Pin_3 unit 1 net /HI2
+pin J2 3 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin J2 4 name Pin_4 unit 1 net /LI2
+pin J2 4 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin J2 5 name Pin_5 unit 1 net /HI3
+pin J2 5 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin J2 6 name Pin_6 unit 1 net /LI3
+pin J2 6 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin J3 1 name Pin_1 unit 1 net /PH1
+pin J3 1 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin J3 2 name Pin_2 unit 1 net /PH2
+pin J3 2 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin J3 3 name Pin_3 unit 1 net /PH3
+pin J3 3 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin Q1 1 name G unit 1 net /GH1
+pin Q1 1 type = input @ sch drv-16_bootstrap_diodes.kicad_sch
+pin Q1 2 name S unit 1 net /PH1
+pin Q1 2 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin Q1 3 name D unit 1 net +48V
+pin Q1 3 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin Q2 1 name G unit 1 net /GL1
+pin Q2 1 type = input @ sch drv-16_bootstrap_diodes.kicad_sch
+pin Q2 2 name S unit 1 net GND
+pin Q2 2 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin Q2 3 name D unit 1 net /PH1
+pin Q2 3 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin Q3 1 name G unit 1 net /GH2
+pin Q3 1 type = input @ sch drv-16_bootstrap_diodes.kicad_sch
+pin Q3 2 name S unit 1 net /PH2
+pin Q3 2 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin Q3 3 name D unit 1 net +48V
+pin Q3 3 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin Q4 1 name G unit 1 net /GL2
+pin Q4 1 type = input @ sch drv-16_bootstrap_diodes.kicad_sch
+pin Q4 2 name S unit 1 net GND
+pin Q4 2 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin Q4 3 name D unit 1 net /PH2
+pin Q4 3 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin Q5 1 name G unit 1 net /GH3
+pin Q5 1 type = input @ sch drv-16_bootstrap_diodes.kicad_sch
+pin Q5 2 name S unit 1 net /PH3
+pin Q5 2 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin Q5 3 name D unit 1 net +48V
+pin Q5 3 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin Q6 1 name G unit 1 net /GL3
+pin Q6 1 type = input @ sch drv-16_bootstrap_diodes.kicad_sch
+pin Q6 2 name S unit 1 net GND
+pin Q6 2 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin Q6 3 name D unit 1 net /PH3
+pin Q6 3 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin R1 1 name "" unit 1 net /HO1
+pin R1 1 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin R1 2 name "" unit 1 net /GH1
+pin R1 2 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin R2 1 name "" unit 1 net /LO1
+pin R2 1 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin R2 2 name "" unit 1 net /GL1
+pin R2 2 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin R3 1 name "" unit 1 net /HO2
+pin R3 1 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin R3 2 name "" unit 1 net /GH2
+pin R3 2 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin R4 1 name "" unit 1 net /LO2
+pin R4 1 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin R4 2 name "" unit 1 net /GL2
+pin R4 2 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin R5 1 name "" unit 1 net /HO3
+pin R5 1 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin R5 2 name "" unit 1 net /GH3
+pin R5 2 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin R6 1 name "" unit 1 net /LO3
+pin R6 1 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin R6 2 name "" unit 1 net /GL3
+pin R6 2 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin U1 1 name VDD unit 1 net +12V
+pin U1 1 type = power_in @ sch drv-16_bootstrap_diodes.kicad_sch
+pin U1 2 name HI unit 1 net /HI1
+pin U1 2 type = input @ sch drv-16_bootstrap_diodes.kicad_sch
+pin U1 3 name LI unit 1 net /LI1
+pin U1 3 type = input @ sch drv-16_bootstrap_diodes.kicad_sch
+pin U1 4 name VSS unit 1 net GND
+pin U1 4 type = power_in @ sch drv-16_bootstrap_diodes.kicad_sch
+pin U1 5 name LO unit 1 net /LO1
+pin U1 5 type = output @ sch drv-16_bootstrap_diodes.kicad_sch
+pin U1 6 name HS unit 1 net /PH1
+pin U1 6 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin U1 7 name HO unit 1 net /HO1
+pin U1 7 type = output @ sch drv-16_bootstrap_diodes.kicad_sch
+pin U1 8 name HB unit 1 net /HB1
+pin U1 8 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin U2 1 name VDD unit 1 net +12V
+pin U2 1 type = power_in @ sch drv-16_bootstrap_diodes.kicad_sch
+pin U2 2 name HI unit 1 net /HI2
+pin U2 2 type = input @ sch drv-16_bootstrap_diodes.kicad_sch
+pin U2 3 name LI unit 1 net /LI2
+pin U2 3 type = input @ sch drv-16_bootstrap_diodes.kicad_sch
+pin U2 4 name VSS unit 1 net GND
+pin U2 4 type = power_in @ sch drv-16_bootstrap_diodes.kicad_sch
+pin U2 5 name LO unit 1 net /LO2
+pin U2 5 type = output @ sch drv-16_bootstrap_diodes.kicad_sch
+pin U2 6 name HS unit 1 net /PH2
+pin U2 6 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin U2 7 name HO unit 1 net /HO2
+pin U2 7 type = output @ sch drv-16_bootstrap_diodes.kicad_sch
+pin U2 8 name HB unit 1 net /HB2
+pin U2 8 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin U3 1 name VDD unit 1 net +12V
+pin U3 1 type = power_in @ sch drv-16_bootstrap_diodes.kicad_sch
+pin U3 2 name HI unit 1 net /HI3
+pin U3 2 type = input @ sch drv-16_bootstrap_diodes.kicad_sch
+pin U3 3 name LI unit 1 net /LI3
+pin U3 3 type = input @ sch drv-16_bootstrap_diodes.kicad_sch
+pin U3 4 name VSS unit 1 net GND
+pin U3 4 type = power_in @ sch drv-16_bootstrap_diodes.kicad_sch
+pin U3 5 name LO unit 1 net /LO3
+pin U3 5 type = output @ sch drv-16_bootstrap_diodes.kicad_sch
+pin U3 6 name HS unit 1 net /PH3
+pin U3 6 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+pin U3 7 name HO unit 1 net /HO3
+pin U3 7 type = output @ sch drv-16_bootstrap_diodes.kicad_sch
+pin U3 8 name HB unit 1 net /HB3
+pin U3 8 type = passive @ sch drv-16_bootstrap_diodes.kicad_sch
+sheet / name "" file drv-16_bootstrap_diodes.kicad_sch uuid /
+source file drv-16_bootstrap_diodes.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x03 description "Generic connector"
+symbol Connector_Generic:Conn_01x03 field Description "Generic connector"
+symbol Connector_Generic:Conn_01x03 field Reference J
+symbol Connector_Generic:Conn_01x03 field Value Conn_01x03
+symbol Connector_Generic:Conn_01x03 hash 674cec87f5e4478a
+symbol Connector_Generic:Conn_01x03 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x03 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x03 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x03 units 1
+symbol Connector_Generic:Conn_01x06 description "Generic connector, single row, 01x06"
+symbol Connector_Generic:Conn_01x06 field Description "Generic connector, single row, 01x06"
+symbol Connector_Generic:Conn_01x06 field Reference J
+symbol Connector_Generic:Conn_01x06 field Value Conn_01x06
+symbol Connector_Generic:Conn_01x06 hash 9cd57c4c2703a5c9
+symbol Connector_Generic:Conn_01x06 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 5 unit 1 body 1 name Pin_5 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 6 unit 1 body 1 name Pin_6 type passive style line
+symbol Connector_Generic:Conn_01x06 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:D description Diode
+symbol Device:D field Description Diode
+symbol Device:D field Reference D
+symbol Device:D field Value D
+symbol Device:D hash bf1f831fcfef1133
+symbol Device:D pin 1 unit 1 body 1 name K type passive style line
+symbol Device:D pin 2 unit 1 body 1 name A type passive style line
+symbol Device:D units 1
+symbol Device:Q_NMOS_GSD description "N-MOSFET transistor, gate/source/drain"
+symbol Device:Q_NMOS_GSD field Description "N-MOSFET transistor, gate/source/drain"
+symbol Device:Q_NMOS_GSD field Reference Q
+symbol Device:Q_NMOS_GSD field Value Q_NMOS_GSD
+symbol Device:Q_NMOS_GSD hash 06dd853b5ca1d89f
+symbol Device:Q_NMOS_GSD pin 1 unit 1 body 1 name G type input style line
+symbol Device:Q_NMOS_GSD pin 2 unit 1 body 1 name S type passive style line
+symbol Device:Q_NMOS_GSD pin 3 unit 1 body 1 name D type passive style line
+symbol Device:Q_NMOS_GSD units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Driver_FET:LM5109B description "Half-bridge gate driver"
+symbol Driver_FET:LM5109B field Description "Half-bridge gate driver"
+symbol Driver_FET:LM5109B field Reference U
+symbol Driver_FET:LM5109B field Value LM5109B
+symbol Driver_FET:LM5109B hash 59c18bd69f171bc7
+symbol Driver_FET:LM5109B pin 1 unit 1 body 1 name VDD type power_in style line
+symbol Driver_FET:LM5109B pin 2 unit 1 body 1 name HI type input style line
+symbol Driver_FET:LM5109B pin 3 unit 1 body 1 name LI type input style line
+symbol Driver_FET:LM5109B pin 4 unit 1 body 1 name VSS type power_in style line
+symbol Driver_FET:LM5109B pin 5 unit 1 body 1 name LO type output style line
+symbol Driver_FET:LM5109B pin 6 unit 1 body 1 name HS type passive style line
+symbol Driver_FET:LM5109B pin 7 unit 1 body 1 name HO type output style line
+symbol Driver_FET:LM5109B pin 8 unit 1 body 1 name HB type passive style line
+symbol Driver_FET:LM5109B units 1
+symbol power:+12V description "Power symbol +12V"
+symbol power:+12V field Description "Power symbol +12V"
+symbol power:+12V field Reference "#PWR"
+symbol power:+12V field Value +12V
+symbol power:+12V hash d7b0720d7961ef78
+symbol power:+12V pin 1 unit 1 body 1 name +12V type power_in style line
+symbol power:+12V units 1 power global
+symbol power:+48V description "Power symbol +48V"
+symbol power:+48V field Description "Power symbol +48V"
+symbol power:+48V field Reference "#PWR"
+symbol power:+48V field Value +48V
+symbol power:+48V hash bd8dfa3dca457663
+symbol power:+48V pin 1 unit 1 body 1 name +48V type power_in style line
+symbol power:+48V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

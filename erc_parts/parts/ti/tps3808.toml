@@ -1,0 +1,55 @@
+[docs]
+SBVS050N = "Texas Instruments TPS3808, SBVS050N, August 2026"
+
+[[part]]
+name = "TPS3808"
+match = ["TPS3808*"]
+
+[part.supervisor]
+outputs = ["RESET"]
+sense = "SENSE"
+doc = "SBVS050N table 5-1 p. 4"
+
+[[part.variant]]
+match = ["TPS3808G01*"]
+figures.reset_threshold = { min = 0.3969, typ = 0.405, max = 0.4131, doc = "SBVS050N table 4-1 p. 3, table 6.5 p. 6, ±2 %, -40 to 125 °C" }
+
+[[part.variant]]
+match = ["TPS3808G09*"]
+figures.reset_threshold = { min = 0.8274, typ = 0.84, max = 0.8526, doc = "SBVS050N table 4-1 p. 3, table 6.5 p. 6, ±1.5 %, -40 to 125 °C" }
+
+[[part.variant]]
+match = ["TPS3808G12D*"]
+figures.reset_threshold = { min = 1.103, typ = 1.12, max = 1.137, doc = "SBVS050N table 4-1 p. 3, table 6.5 p. 6, ±1.5 %, -40 to 125 °C" }
+
+[[part.variant]]
+match = ["TPS3808G125*"]
+figures.reset_threshold = { min = 1.143, typ = 1.16, max = 1.177, doc = "SBVS050N table 4-1 p. 3, table 6.5 p. 6, ±1.5 %, -40 to 125 °C" }
+
+[[part.variant]]
+match = ["TPS3808G15*"]
+figures.reset_threshold = { min = 1.379, typ = 1.4, max = 1.421, doc = "SBVS050N table 4-1 p. 3, table 6.5 p. 6, ±1.5 %, -40 to 125 °C" }
+
+[[part.variant]]
+match = ["TPS3808G18*"]
+figures.reset_threshold = { min = 1.645, typ = 1.67, max = 1.695, doc = "SBVS050N table 4-1 p. 3, table 6.5 p. 6, ±1.5 %, -40 to 125 °C" }
+
+[[part.variant]]
+match = ["TPS3808G19*"]
+figures.reset_threshold = { min = 1.743, typ = 1.77, max = 1.797, doc = "SBVS050N table 4-1 p. 3, table 6.5 p. 6, ±1.5 %, -40 to 125 °C" }
+
+[[part.variant]]
+match = ["TPS3808G25*"]
+figures.reset_threshold = { min = 2.295, typ = 2.33, max = 2.365, doc = "SBVS050N table 4-1 p. 3, table 6.5 p. 6, ±1.5 %, -40 to 125 °C" }
+
+[[part.variant]]
+match = ["TPS3808G30*"]
+figures.reset_threshold = { min = 2.748, typ = 2.79, max = 2.832, doc = "SBVS050N table 4-1 p. 3, table 6.5 p. 6, ±1.5 %, -40 to 125 °C" }
+
+[[part.variant]]
+match = ["TPS3808G33*"]
+figures.reset_threshold = { min = 3.024, typ = 3.07, max = 3.116, doc = "SBVS050N table 4-1 p. 3, table 6.5 p. 6, ±1.5 %, -40 to 125 °C" }
+
+[[part.variant]]
+match = ["TPS3808G50*"]
+figures.reset_threshold = { min = 4.557, typ = 4.65, max = 4.743, doc = "SBVS050N table 4-1 p. 3, table 6.5 p. 6, ±2 %, -40 to 125 °C" }

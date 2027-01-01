@@ -1,0 +1,810 @@
+board lvl-16_default_output
+label / local BUS_A at 88.9,246.38 net /BUS_A
+label / local BUS_A at 142.24,237.49 net /BUS_A
+label / local BUS_A at 187.96,237.49 net /BUS_A
+label / local BUS_B at 88.9,248.92 net /BUS_B
+label / local BUS_B at 142.24,245.11 net /BUS_B
+label / local BUS_B at 187.96,245.11 net /BUS_B
+label / local COIL1 at 88.9,129.54 net /COIL1
+label / local COIL1 at 134.62,132.08 net /COIL1
+label / local COIL1 at 187.96,130.81 net /COIL1
+label / local COIL2 at 88.9,205.74 net /COIL2
+label / local COIL2 at 134.62,208.28 net /COIL2
+label / local COIL2 at 187.96,207.01 net /COIL2
+label / local DE at 40.64,241.3 net /DE
+label / local DE at 180.34,53.34 net /DE
+label / local DE_ISO at 60.96,241.3 net /DE_ISO
+label / local DE_ISO at 88.9,238.76 net /DE_ISO
+label / local DRV1 at 76.2,93.98 net /DRV1
+label / local DRV1 at 142.24,85.09 net /DRV1
+label / local DRV2 at 76.2,170.18 net /DRV2
+label / local DRV2 at 142.24,161.29 net /DRV2
+label / local FAULT_G at 243.84,243.84 net /FAULT_G
+label / local FAULT_G at 317.5,238.76 net /FAULT_G
+label / local FAULT_ISO at 223.52,243.84 net /FAULT_ISO
+label / local FAULT_ISO at 279.4,237.49 net /FAULT_ISO
+label / local FAULT_N at 50.8,275.59 net /FAULT_N
+label / local FAULT_N at 317.5,243.84 net /FAULT_N
+label / local FAULT_N at 370.84,245.11 net /FAULT_N
+label / local GATE1 at 142.24,92.71 net /GATE1
+label / local GATE1 at 180.34,86.36 net /GATE1
+label / local GATE2 at 142.24,168.91 net /GATE2
+label / local GATE2 at 180.34,162.56 net /GATE2
+label / local LOAD1 at 180.34,91.44 net /LOAD1
+label / local LOAD1 at 233.68,92.71 net /LOAD1
+label / local LOAD2 at 180.34,167.64 net /LOAD2
+label / local LOAD2 at 233.68,168.91 net /LOAD2
+label / local PWM at 40.64,88.9 net /PWM
+label / local PWM at 40.64,165.1 net /PWM
+label / local PWM at 180.34,48.26 net /PWM
+label / local PWM_ISO1 at 60.96,88.9 net /PWM_ISO1
+label / local PWM_ISO1 at 76.2,88.9 net /PWM_ISO1
+label / local PWM_ISO2 at 60.96,165.1 net /PWM_ISO2
+label / local PWM_ISO2 at 76.2,165.1 net /PWM_ISO2
+label / local RELAY at 40.64,91.44 net /RELAY
+label / local RELAY at 40.64,167.64 net /RELAY
+label / local RELAY at 180.34,50.8 net /RELAY
+label / local RELAY_ISO1 at 50.8,123.19 net /RELAY_ISO1
+label / local RELAY_ISO1 at 60.96,91.44 net /RELAY_ISO1
+label / local RELAY_ISO2 at 50.8,199.39 net /RELAY_ISO2
+label / local RELAY_ISO2 at 60.96,167.64 net /RELAY_ISO2
+label / local RGATE1 at 50.8,130.81 net /RGATE1
+label / local RGATE1 at 88.9,124.46 net /RGATE1
+label / local RGATE2 at 50.8,207.01 net /RGATE2
+label / local RGATE2 at 88.9,200.66 net /RGATE2
+label / local RXD at 180.34,58.42 net /RXD
+label / local RXD at 243.84,241.3 net /RXD
+label / local RXD_ISO at 88.9,233.68 net /RXD_ISO
+label / local RXD_ISO at 223.52,241.3 net /RXD_ISO
+label / local TXD at 40.64,243.84 net /TXD
+label / local TXD at 180.34,55.88 net /TXD
+label / local TXD_ISO at 60.96,243.84 net /TXD_ISO
+label / local TXD_ISO at 88.9,241.3 net /TXD_ISO
+label / power +3V3 at 40.64,83.82 net +3V3
+label / power +3V3 at 40.64,160.02 net +3V3
+label / power +3V3 at 40.64,236.22 net +3V3
+label / power +3V3 at 50.8,46.99 net +3V3
+label / power +3V3 at 180.34,43.18 net +3V3
+label / power +3V3 at 243.84,236.22 net +3V3
+label / power +3V3 at 370.84,237.49 net +3V3
+label / power +5V_ISO at 60.96,83.82 net +5V_ISO
+label / power +5V_ISO at 60.96,160.02 net +5V_ISO
+label / power +5V_ISO at 60.96,236.22 net +5V_ISO
+label / power +5V_ISO at 88.9,251.46 net +5V_ISO
+label / power +5V_ISO at 96.52,46.99 net +5V_ISO
+label / power +5V_ISO at 223.52,236.22 net +5V_ISO
+label / power +12V_ISO at 76.2,83.82 net +12V_ISO
+label / power +12V_ISO at 76.2,160.02 net +12V_ISO
+label / power +12V_ISO at 134.62,121.92 net +12V_ISO
+label / power +12V_ISO at 134.62,198.12 net +12V_ISO
+label / power +12V_ISO at 142.24,46.99 net +12V_ISO
+label / power +12V_ISO at 187.96,123.19 net +12V_ISO
+label / power +12V_ISO at 187.96,199.39 net +12V_ISO
+label / power +12V_ISO at 233.68,85.09 net +12V_ISO
+label / power +12V_ISO at 233.68,161.29 net +12V_ISO
+label / power GND at 40.64,86.36 net GND
+label / power GND at 40.64,162.56 net GND
+label / power GND at 40.64,238.76 net GND
+label / power GND at 50.8,54.61 net GND
+label / power GND at 50.8,283.21 net GND
+label / power GND at 180.34,45.72 net GND
+label / power GND at 243.84,238.76 net GND
+label / power GND at 317.5,241.3 net GND
+label / power GND_ISO at 60.96,86.36 net GND_ISO
+label / power GND_ISO at 60.96,162.56 net GND_ISO
+label / power GND_ISO at 60.96,238.76 net GND_ISO
+label / power GND_ISO at 76.2,86.36 net GND_ISO
+label / power GND_ISO at 76.2,91.44 net GND_ISO
+label / power GND_ISO at 76.2,162.56 net GND_ISO
+label / power GND_ISO at 76.2,167.64 net GND_ISO
+label / power GND_ISO at 88.9,127 net GND_ISO
+label / power GND_ISO at 88.9,203.2 net GND_ISO
+label / power GND_ISO at 88.9,236.22 net GND_ISO
+label / power GND_ISO at 88.9,243.84 net GND_ISO
+label / power GND_ISO at 96.52,54.61 net GND_ISO
+label / power GND_ISO at 142.24,54.61 net GND_ISO
+label / power GND_ISO at 180.34,88.9 net GND_ISO
+label / power GND_ISO at 180.34,165.1 net GND_ISO
+label / power GND_ISO at 223.52,238.76 net GND_ISO
+label / power GND_ISO at 279.4,245.11 net GND_ISO
+nc / at 134.62,124.46 pin K1 12
+nc / at 134.62,127 pin K1 3
+nc / at 134.62,129.54 pin K1 4
+nc / at 134.62,200.66 pin K2 12
+nc / at 134.62,203.2 pin K2 3
+nc / at 134.62,205.74 pin K2 4
+net +3V3 class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net +3V3 kind power
+net +5V_ISO class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net +5V_ISO kind power
+net +12V_ISO class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net +12V_ISO kind power
+net /BUS_A class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net /BUS_A kind named
+net /BUS_B class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net /BUS_B kind named
+net /COIL1 class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net /COIL1 kind named
+net /COIL2 class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net /COIL2 kind named
+net /DE class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net /DE kind named
+net /DE_ISO class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net /DE_ISO kind named
+net /DRV1 class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net /DRV1 kind named
+net /DRV2 class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net /DRV2 kind named
+net /FAULT_G class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net /FAULT_G kind named
+net /FAULT_ISO class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net /FAULT_ISO kind named
+net /FAULT_N class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net /FAULT_N kind named
+net /GATE1 class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net /GATE1 kind named
+net /GATE2 class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net /GATE2 kind named
+net /LOAD1 class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net /LOAD1 kind named
+net /LOAD2 class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net /LOAD2 kind named
+net /PWM class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net /PWM kind named
+net /PWM_ISO1 class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net /PWM_ISO1 kind named
+net /PWM_ISO2 class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net /PWM_ISO2 kind named
+net /RELAY class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net /RELAY kind named
+net /RELAY_ISO1 class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net /RELAY_ISO1 kind named
+net /RELAY_ISO2 class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net /RELAY_ISO2 kind named
+net /RGATE1 class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net /RGATE1 kind named
+net /RGATE2 class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net /RGATE2 kind named
+net /RXD class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net /RXD kind named
+net /RXD_ISO class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net /RXD_ISO kind named
+net /TXD class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net /TXD kind named
+net /TXD_ISO class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net /TXD_ISO kind named
+net GND class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net GND kind power
+net GND_ISO class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net GND_ISO kind power
+net unconnected-(K1-Pad3) class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net unconnected-(K1-Pad3) kind unconnected
+net unconnected-(K1-Pad4) class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net unconnected-(K1-Pad4) kind unconnected
+net unconnected-(K1-Pad12) class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net unconnected-(K1-Pad12) kind unconnected
+net unconnected-(K2-Pad3) class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net unconnected-(K2-Pad3) kind unconnected
+net unconnected-(K2-Pad4) class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net unconnected-(K2-Pad4) kind unconnected
+net unconnected-(K2-Pad12) class = Default @ sch lvl-16_default_output.kicad_sch note "effective net class"
+net unconnected-(K2-Pad12) kind unconnected
+part D1 field Value = SS14 @ sch lvl-16_default_output.kicad_sch
+part D1 flag dnp = no @ sch lvl-16_default_output.kicad_sch
+part D1 flag exclude_from_sim = no @ sch lvl-16_default_output.kicad_sch
+part D1 flag in_bom = yes @ sch lvl-16_default_output.kicad_sch
+part D1 flag on_board = yes @ sch lvl-16_default_output.kicad_sch
+part D1 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D1 unit 1 sheet / uuid a0160000-0000-4000-8000-000000000118 line 466 at 187.96,127 rot 0
+part D1 value = text SS14 @ sch lvl-16_default_output.kicad_sch note "from the Value field"
+part D2 field Value = SS14 @ sch lvl-16_default_output.kicad_sch
+part D2 flag dnp = no @ sch lvl-16_default_output.kicad_sch
+part D2 flag exclude_from_sim = no @ sch lvl-16_default_output.kicad_sch
+part D2 flag in_bom = yes @ sch lvl-16_default_output.kicad_sch
+part D2 flag on_board = yes @ sch lvl-16_default_output.kicad_sch
+part D2 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D2 unit 1 sheet / uuid a0160000-0000-4000-8000-000000000203 line 656 at 187.96,203.2 rot 0
+part D2 value = text SS14 @ sch lvl-16_default_output.kicad_sch note "from the Value field"
+part J1 field Value = "3.3 V in" @ sch lvl-16_default_output.kicad_sch
+part J1 flag dnp = no @ sch lvl-16_default_output.kicad_sch
+part J1 flag exclude_from_sim = no @ sch lvl-16_default_output.kicad_sch
+part J1 flag in_bom = yes @ sch lvl-16_default_output.kicad_sch
+part J1 flag on_board = yes @ sch lvl-16_default_output.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid a0160000-0000-4000-8000-000000000001 line 194 at 50.8,50.8 rot 0
+part J1 value = qty 3.3 V @ sch lvl-16_default_output.kicad_sch note "from the Value field"
+part J2 field Value = "5 V isolated in" @ sch lvl-16_default_output.kicad_sch
+part J2 flag dnp = no @ sch lvl-16_default_output.kicad_sch
+part J2 flag exclude_from_sim = no @ sch lvl-16_default_output.kicad_sch
+part J2 flag in_bom = yes @ sch lvl-16_default_output.kicad_sch
+part J2 flag on_board = yes @ sch lvl-16_default_output.kicad_sch
+part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J2 unit 1 sheet / uuid a0160000-0000-4000-8000-000000000008 line 216 at 96.52,50.8 rot 0
+part J2 value = qty 5 V @ sch lvl-16_default_output.kicad_sch note "from the Value field"
+part J3 field Value = "12 V isolated in" @ sch lvl-16_default_output.kicad_sch
+part J3 flag dnp = no @ sch lvl-16_default_output.kicad_sch
+part J3 flag exclude_from_sim = no @ sch lvl-16_default_output.kicad_sch
+part J3 flag in_bom = yes @ sch lvl-16_default_output.kicad_sch
+part J3 flag on_board = yes @ sch lvl-16_default_output.kicad_sch
+part J3 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J3 unit 1 sheet / uuid a0160000-0000-4000-8000-000000000015 line 238 at 142.24,50.8 rot 0
+part J3 value = qty 12 V @ sch lvl-16_default_output.kicad_sch note "from the Value field"
+part J4 field Value = "Load 1" @ sch lvl-16_default_output.kicad_sch
+part J4 flag dnp = no @ sch lvl-16_default_output.kicad_sch
+part J4 flag exclude_from_sim = no @ sch lvl-16_default_output.kicad_sch
+part J4 flag in_bom = yes @ sch lvl-16_default_output.kicad_sch
+part J4 flag on_board = yes @ sch lvl-16_default_output.kicad_sch
+part J4 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J4 unit 1 sheet / uuid a0160000-0000-4000-8000-000000000087 line 400 at 233.68,88.9 rot 0
+part J4 value = text "Load 1" @ sch lvl-16_default_output.kicad_sch note "from the Value field"
+part J5 field Value = "Load 2" @ sch lvl-16_default_output.kicad_sch
+part J5 flag dnp = no @ sch lvl-16_default_output.kicad_sch
+part J5 flag exclude_from_sim = no @ sch lvl-16_default_output.kicad_sch
+part J5 flag in_bom = yes @ sch lvl-16_default_output.kicad_sch
+part J5 flag on_board = yes @ sch lvl-16_default_output.kicad_sch
+part J5 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J5 unit 1 sheet / uuid a0160000-0000-4000-8000-000000000172 line 590 at 233.68,165.1 rot 0
+part J5 value = text "Load 2" @ sch lvl-16_default_output.kicad_sch note "from the Value field"
+part J6 field Value = RS-485 @ sch lvl-16_default_output.kicad_sch
+part J6 flag dnp = no @ sch lvl-16_default_output.kicad_sch
+part J6 flag exclude_from_sim = no @ sch lvl-16_default_output.kicad_sch
+part J6 flag in_bom = yes @ sch lvl-16_default_output.kicad_sch
+part J6 flag on_board = yes @ sch lvl-16_default_output.kicad_sch
+part J6 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J6 unit 1 sheet / uuid a0160000-0000-4000-8000-000000000250 line 758 at 142.24,241.3 rot 0
+part J6 value = text RS-485 @ sch lvl-16_default_output.kicad_sch note "from the Value field"
+part J7 field Value = "Fault in" @ sch lvl-16_default_output.kicad_sch
+part J7 flag dnp = no @ sch lvl-16_default_output.kicad_sch
+part J7 flag exclude_from_sim = no @ sch lvl-16_default_output.kicad_sch
+part J7 flag in_bom = yes @ sch lvl-16_default_output.kicad_sch
+part J7 flag on_board = yes @ sch lvl-16_default_output.kicad_sch
+part J7 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J7 unit 1 sheet / uuid a0160000-0000-4000-8000-000000000281 line 824 at 279.4,241.3 rot 0
+part J7 value = text "Fault in" @ sch lvl-16_default_output.kicad_sch note "from the Value field"
+part J8 field Value = "Fault out" @ sch lvl-16_default_output.kicad_sch
+part J8 flag dnp = no @ sch lvl-16_default_output.kicad_sch
+part J8 flag exclude_from_sim = no @ sch lvl-16_default_output.kicad_sch
+part J8 flag in_bom = yes @ sch lvl-16_default_output.kicad_sch
+part J8 flag on_board = yes @ sch lvl-16_default_output.kicad_sch
+part J8 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J8 unit 1 sheet / uuid a0160000-0000-4000-8000-000000000301 line 874 at 50.8,279.4 rot 0
+part J8 value = text "Fault out" @ sch lvl-16_default_output.kicad_sch note "from the Value field"
+part K1 field Value = G5V-1 @ sch lvl-16_default_output.kicad_sch
+part K1 flag dnp = no @ sch lvl-16_default_output.kicad_sch
+part K1 flag exclude_from_sim = no @ sch lvl-16_default_output.kicad_sch
+part K1 flag in_bom = yes @ sch lvl-16_default_output.kicad_sch
+part K1 flag on_board = yes @ sch lvl-16_default_output.kicad_sch
+part K1 lib Relay:Relay_Coil_Test sheet / symbol Relay:Relay_Coil_Test
+part K1 unit 1 sheet / uuid a0160000-0000-4000-8000-000000000106 line 444 at 142.24,127 rot 0
+part K1 value = text G5V-1 @ sch lvl-16_default_output.kicad_sch note "from the Value field"
+part K2 field Value = G5V-1 @ sch lvl-16_default_output.kicad_sch
+part K2 flag dnp = no @ sch lvl-16_default_output.kicad_sch
+part K2 flag exclude_from_sim = no @ sch lvl-16_default_output.kicad_sch
+part K2 flag in_bom = yes @ sch lvl-16_default_output.kicad_sch
+part K2 flag on_board = yes @ sch lvl-16_default_output.kicad_sch
+part K2 lib Relay:Relay_Coil_Test sheet / symbol Relay:Relay_Coil_Test
+part K2 unit 1 sheet / uuid a0160000-0000-4000-8000-000000000191 line 634 at 142.24,203.2 rot 0
+part K2 value = text G5V-1 @ sch lvl-16_default_output.kicad_sch note "from the Value field"
+part Q1 field Value = AO3400A @ sch lvl-16_default_output.kicad_sch
+part Q1 flag dnp = no @ sch lvl-16_default_output.kicad_sch
+part Q1 flag exclude_from_sim = no @ sch lvl-16_default_output.kicad_sch
+part Q1 flag in_bom = yes @ sch lvl-16_default_output.kicad_sch
+part Q1 flag on_board = yes @ sch lvl-16_default_output.kicad_sch
+part Q1 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q1 unit 1 sheet / uuid a0160000-0000-4000-8000-000000000098 line 426 at 96.52,127 rot 0
+part Q1 value = text AO3400A @ sch lvl-16_default_output.kicad_sch note "from the Value field"
+part Q2 field Value = AO3400A @ sch lvl-16_default_output.kicad_sch
+part Q2 flag dnp = no @ sch lvl-16_default_output.kicad_sch
+part Q2 flag exclude_from_sim = no @ sch lvl-16_default_output.kicad_sch
+part Q2 flag in_bom = yes @ sch lvl-16_default_output.kicad_sch
+part Q2 flag on_board = yes @ sch lvl-16_default_output.kicad_sch
+part Q2 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q2 unit 1 sheet / uuid a0160000-0000-4000-8000-000000000183 line 616 at 96.52,203.2 rot 0
+part Q2 value = text AO3400A @ sch lvl-16_default_output.kicad_sch note "from the Value field"
+part Q3 field Value = 2N7002 @ sch lvl-16_default_output.kicad_sch
+part Q3 flag dnp = no @ sch lvl-16_default_output.kicad_sch
+part Q3 flag exclude_from_sim = no @ sch lvl-16_default_output.kicad_sch
+part Q3 flag in_bom = yes @ sch lvl-16_default_output.kicad_sch
+part Q3 flag on_board = yes @ sch lvl-16_default_output.kicad_sch
+part Q3 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q3 unit 1 sheet / uuid a0160000-0000-4000-8000-000000000287 line 840 at 325.12,241.3 rot 0
+part Q3 value = text 2N7002 @ sch lvl-16_default_output.kicad_sch note "from the Value field"
+part Q4 field Value = AO3400A @ sch lvl-16_default_output.kicad_sch
+part Q4 flag dnp = no @ sch lvl-16_default_output.kicad_sch
+part Q4 flag exclude_from_sim = no @ sch lvl-16_default_output.kicad_sch
+part Q4 flag in_bom = yes @ sch lvl-16_default_output.kicad_sch
+part Q4 flag on_board = yes @ sch lvl-16_default_output.kicad_sch
+part Q4 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q4 unit 1 sheet / uuid a0160000-0000-4000-8000-000000000079 line 382 at 187.96,88.9 rot 0
+part Q4 value = text AO3400A @ sch lvl-16_default_output.kicad_sch note "from the Value field"
+part Q5 field Value = AO3400A @ sch lvl-16_default_output.kicad_sch
+part Q5 flag dnp = no @ sch lvl-16_default_output.kicad_sch
+part Q5 flag exclude_from_sim = no @ sch lvl-16_default_output.kicad_sch
+part Q5 flag in_bom = yes @ sch lvl-16_default_output.kicad_sch
+part Q5 flag on_board = yes @ sch lvl-16_default_output.kicad_sch
+part Q5 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q5 unit 1 sheet / uuid a0160000-0000-4000-8000-000000000164 line 572 at 187.96,165.1 rot 0
+part Q5 value = text AO3400A @ sch lvl-16_default_output.kicad_sch note "from the Value field"
+part R1 field Value = 100 @ sch lvl-16_default_output.kicad_sch
+part R1 flag dnp = no @ sch lvl-16_default_output.kicad_sch
+part R1 flag exclude_from_sim = no @ sch lvl-16_default_output.kicad_sch
+part R1 flag in_bom = yes @ sch lvl-16_default_output.kicad_sch
+part R1 flag on_board = yes @ sch lvl-16_default_output.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid a0160000-0000-4000-8000-000000000093 line 416 at 50.8,127 rot 0
+part R1 value = text 100 @ sch lvl-16_default_output.kicad_sch note "from the Value field"
+part R2 field Value = 100 @ sch lvl-16_default_output.kicad_sch
+part R2 flag dnp = no @ sch lvl-16_default_output.kicad_sch
+part R2 flag exclude_from_sim = no @ sch lvl-16_default_output.kicad_sch
+part R2 flag in_bom = yes @ sch lvl-16_default_output.kicad_sch
+part R2 flag on_board = yes @ sch lvl-16_default_output.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid a0160000-0000-4000-8000-000000000178 line 606 at 50.8,203.2 rot 0
+part R2 value = text 100 @ sch lvl-16_default_output.kicad_sch note "from the Value field"
+part R3 field Value = 120 @ sch lvl-16_default_output.kicad_sch
+part R3 flag dnp = no @ sch lvl-16_default_output.kicad_sch
+part R3 flag exclude_from_sim = no @ sch lvl-16_default_output.kicad_sch
+part R3 flag in_bom = yes @ sch lvl-16_default_output.kicad_sch
+part R3 flag on_board = yes @ sch lvl-16_default_output.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid a0160000-0000-4000-8000-000000000255 line 768 at 187.96,241.3 rot 0
+part R3 value = text 120 @ sch lvl-16_default_output.kicad_sch note "from the Value field"
+part R4 field Value = 10k @ sch lvl-16_default_output.kicad_sch
+part R4 flag dnp = no @ sch lvl-16_default_output.kicad_sch
+part R4 flag exclude_from_sim = no @ sch lvl-16_default_output.kicad_sch
+part R4 flag in_bom = yes @ sch lvl-16_default_output.kicad_sch
+part R4 flag on_board = yes @ sch lvl-16_default_output.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid a0160000-0000-4000-8000-000000000295 line 858 at 370.84,241.3 rot 0
+part R4 value = text 10k @ sch lvl-16_default_output.kicad_sch note "from the Value field"
+part R11 field Value = 10 @ sch lvl-16_default_output.kicad_sch
+part R11 flag dnp = no @ sch lvl-16_default_output.kicad_sch
+part R11 flag exclude_from_sim = no @ sch lvl-16_default_output.kicad_sch
+part R11 flag in_bom = yes @ sch lvl-16_default_output.kicad_sch
+part R11 flag on_board = yes @ sch lvl-16_default_output.kicad_sch
+part R11 lib Device:R sheet / symbol Device:R
+part R11 unit 1 sheet / uuid a0160000-0000-4000-8000-000000000074 line 372 at 142.24,88.9 rot 0
+part R11 value = text 10 @ sch lvl-16_default_output.kicad_sch note "from the Value field"
+part R21 field Value = 10 @ sch lvl-16_default_output.kicad_sch
+part R21 flag dnp = no @ sch lvl-16_default_output.kicad_sch
+part R21 flag exclude_from_sim = no @ sch lvl-16_default_output.kicad_sch
+part R21 flag in_bom = yes @ sch lvl-16_default_output.kicad_sch
+part R21 flag on_board = yes @ sch lvl-16_default_output.kicad_sch
+part R21 lib Device:R sheet / symbol Device:R
+part R21 unit 1 sheet / uuid a0160000-0000-4000-8000-000000000159 line 562 at 142.24,165.1 rot 0
+part R21 value = text 10 @ sch lvl-16_default_output.kicad_sch note "from the Value field"
+part U1 field Value = ISO7720D @ sch lvl-16_default_output.kicad_sch
+part U1 flag dnp = no @ sch lvl-16_default_output.kicad_sch
+part U1 flag exclude_from_sim = no @ sch lvl-16_default_output.kicad_sch
+part U1 flag in_bom = yes @ sch lvl-16_default_output.kicad_sch
+part U1 flag on_board = yes @ sch lvl-16_default_output.kicad_sch
+part U1 lib Isolator:Iso_2F0R_Test sheet / symbol Isolator:Iso_2F0R_Test
+part U1 unit 1 sheet / uuid a0160000-0000-4000-8000-000000000039 line 292 at 50.8,88.9 rot 0
+part U1 value = text ISO7720D @ sch lvl-16_default_output.kicad_sch note "from the Value field"
+part U2 field Value = ISO7720FD @ sch lvl-16_default_output.kicad_sch
+part U2 flag dnp = no @ sch lvl-16_default_output.kicad_sch
+part U2 flag exclude_from_sim = no @ sch lvl-16_default_output.kicad_sch
+part U2 flag in_bom = yes @ sch lvl-16_default_output.kicad_sch
+part U2 flag on_board = yes @ sch lvl-16_default_output.kicad_sch
+part U2 lib Isolator:Iso_2F0R_Test sheet / symbol Isolator:Iso_2F0R_Test
+part U2 unit 1 sheet / uuid a0160000-0000-4000-8000-000000000124 line 482 at 50.8,165.1 rot 0
+part U2 value = text ISO7720FD @ sch lvl-16_default_output.kicad_sch note "from the Value field"
+part U3 field Value = UCC27517A @ sch lvl-16_default_output.kicad_sch
+part U3 flag dnp = no @ sch lvl-16_default_output.kicad_sch
+part U3 flag exclude_from_sim = no @ sch lvl-16_default_output.kicad_sch
+part U3 flag in_bom = yes @ sch lvl-16_default_output.kicad_sch
+part U3 flag on_board = yes @ sch lvl-16_default_output.kicad_sch
+part U3 lib Driver_FET:UCC27517A sheet / symbol Driver_FET:UCC27517A
+part U3 unit 1 sheet / uuid a0160000-0000-4000-8000-000000000060 line 338 at 96.52,88.9 rot 0
+part U3 value = text UCC27517A @ sch lvl-16_default_output.kicad_sch note "from the Value field"
+part U4 field Value = UCC27517A @ sch lvl-16_default_output.kicad_sch
+part U4 flag dnp = no @ sch lvl-16_default_output.kicad_sch
+part U4 flag exclude_from_sim = no @ sch lvl-16_default_output.kicad_sch
+part U4 flag in_bom = yes @ sch lvl-16_default_output.kicad_sch
+part U4 flag on_board = yes @ sch lvl-16_default_output.kicad_sch
+part U4 lib Driver_FET:UCC27517A sheet / symbol Driver_FET:UCC27517A
+part U4 unit 1 sheet / uuid a0160000-0000-4000-8000-000000000145 line 528 at 96.52,165.1 rot 0
+part U4 value = text UCC27517A @ sch lvl-16_default_output.kicad_sch note "from the Value field"
+part U5 field Value = ISO7720D @ sch lvl-16_default_output.kicad_sch
+part U5 flag dnp = no @ sch lvl-16_default_output.kicad_sch
+part U5 flag exclude_from_sim = no @ sch lvl-16_default_output.kicad_sch
+part U5 flag in_bom = yes @ sch lvl-16_default_output.kicad_sch
+part U5 flag on_board = yes @ sch lvl-16_default_output.kicad_sch
+part U5 lib Isolator:Iso_2F0R_Test sheet / symbol Isolator:Iso_2F0R_Test
+part U5 unit 1 sheet / uuid a0160000-0000-4000-8000-000000000260 line 778 at 233.68,241.3 rot 0
+part U5 value = text ISO7720D @ sch lvl-16_default_output.kicad_sch note "from the Value field"
+part U6 field Value = ISO7720D @ sch lvl-16_default_output.kicad_sch
+part U6 flag dnp = no @ sch lvl-16_default_output.kicad_sch
+part U6 flag exclude_from_sim = no @ sch lvl-16_default_output.kicad_sch
+part U6 flag in_bom = yes @ sch lvl-16_default_output.kicad_sch
+part U6 flag on_board = yes @ sch lvl-16_default_output.kicad_sch
+part U6 lib Isolator:Iso_2F0R_Test sheet / symbol Isolator:Iso_2F0R_Test
+part U6 unit 1 sheet / uuid a0160000-0000-4000-8000-000000000209 line 672 at 50.8,241.3 rot 0
+part U6 value = text ISO7720D @ sch lvl-16_default_output.kicad_sch note "from the Value field"
+part U7 field Value = SN65HVD72D @ sch lvl-16_default_output.kicad_sch
+part U7 flag dnp = no @ sch lvl-16_default_output.kicad_sch
+part U7 flag exclude_from_sim = no @ sch lvl-16_default_output.kicad_sch
+part U7 flag in_bom = yes @ sch lvl-16_default_output.kicad_sch
+part U7 flag on_board = yes @ sch lvl-16_default_output.kicad_sch
+part U7 lib Interface_UART:SN65HVD72D sheet / symbol Interface_UART:SN65HVD72D
+part U7 unit 1 sheet / uuid a0160000-0000-4000-8000-000000000230 line 718 at 96.52,241.3 rot 0
+part U7 value = text SN65HVD72D @ sch lvl-16_default_output.kicad_sch note "from the Value field"
+part U8 field Value = MCU @ sch lvl-16_default_output.kicad_sch
+part U8 flag dnp = no @ sch lvl-16_default_output.kicad_sch
+part U8 flag exclude_from_sim = no @ sch lvl-16_default_output.kicad_sch
+part U8 flag in_bom = yes @ sch lvl-16_default_output.kicad_sch
+part U8 flag on_board = yes @ sch lvl-16_default_output.kicad_sch
+part U8 lib MCU_Fixture:MCU_IO4 sheet / symbol MCU_Fixture:MCU_IO4
+part U8 unit 1 sheet / uuid a0160000-0000-4000-8000-000000000022 line 260 at 187.96,50.8 rot 0
+part U8 value = text MCU @ sch lvl-16_default_output.kicad_sch note "from the Value field"
+pin D1 1 name K unit 1 net +12V_ISO
+pin D1 1 type = passive @ sch lvl-16_default_output.kicad_sch
+pin D1 2 name A unit 1 net /COIL1
+pin D1 2 type = passive @ sch lvl-16_default_output.kicad_sch
+pin D2 1 name K unit 1 net +12V_ISO
+pin D2 1 type = passive @ sch lvl-16_default_output.kicad_sch
+pin D2 2 name A unit 1 net /COIL2
+pin D2 2 type = passive @ sch lvl-16_default_output.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +3V3
+pin J1 1 type = passive @ sch lvl-16_default_output.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch lvl-16_default_output.kicad_sch
+pin J2 1 name Pin_1 unit 1 net +5V_ISO
+pin J2 1 type = passive @ sch lvl-16_default_output.kicad_sch
+pin J2 2 name Pin_2 unit 1 net GND_ISO
+pin J2 2 type = passive @ sch lvl-16_default_output.kicad_sch
+pin J3 1 name Pin_1 unit 1 net +12V_ISO
+pin J3 1 type = passive @ sch lvl-16_default_output.kicad_sch
+pin J3 2 name Pin_2 unit 1 net GND_ISO
+pin J3 2 type = passive @ sch lvl-16_default_output.kicad_sch
+pin J4 1 name Pin_1 unit 1 net +12V_ISO
+pin J4 1 type = passive @ sch lvl-16_default_output.kicad_sch
+pin J4 2 name Pin_2 unit 1 net /LOAD1
+pin J4 2 type = passive @ sch lvl-16_default_output.kicad_sch
+pin J5 1 name Pin_1 unit 1 net +12V_ISO
+pin J5 1 type = passive @ sch lvl-16_default_output.kicad_sch
+pin J5 2 name Pin_2 unit 1 net /LOAD2
+pin J5 2 type = passive @ sch lvl-16_default_output.kicad_sch
+pin J6 1 name Pin_1 unit 1 net /BUS_A
+pin J6 1 type = passive @ sch lvl-16_default_output.kicad_sch
+pin J6 2 name Pin_2 unit 1 net /BUS_B
+pin J6 2 type = passive @ sch lvl-16_default_output.kicad_sch
+pin J7 1 name Pin_1 unit 1 net /FAULT_ISO
+pin J7 1 type = passive @ sch lvl-16_default_output.kicad_sch
+pin J7 2 name Pin_2 unit 1 net GND_ISO
+pin J7 2 type = passive @ sch lvl-16_default_output.kicad_sch
+pin J8 1 name Pin_1 unit 1 net /FAULT_N
+pin J8 1 type = passive @ sch lvl-16_default_output.kicad_sch
+pin J8 2 name Pin_2 unit 1 net GND
+pin J8 2 type = passive @ sch lvl-16_default_output.kicad_sch
+pin K1 1 name "" unit 1 net +12V_ISO
+pin K1 1 type = passive @ sch lvl-16_default_output.kicad_sch
+pin K1 3 name "" unit 1 nc net unconnected-(K1-Pad3)
+pin K1 3 type = passive @ sch lvl-16_default_output.kicad_sch
+pin K1 4 name "" unit 1 nc net unconnected-(K1-Pad4)
+pin K1 4 type = passive @ sch lvl-16_default_output.kicad_sch
+pin K1 5 name "" unit 1 net /COIL1
+pin K1 5 type = passive @ sch lvl-16_default_output.kicad_sch
+pin K1 12 name "" unit 1 nc net unconnected-(K1-Pad12)
+pin K1 12 type = passive @ sch lvl-16_default_output.kicad_sch
+pin K2 1 name "" unit 1 net +12V_ISO
+pin K2 1 type = passive @ sch lvl-16_default_output.kicad_sch
+pin K2 3 name "" unit 1 nc net unconnected-(K2-Pad3)
+pin K2 3 type = passive @ sch lvl-16_default_output.kicad_sch
+pin K2 4 name "" unit 1 nc net unconnected-(K2-Pad4)
+pin K2 4 type = passive @ sch lvl-16_default_output.kicad_sch
+pin K2 5 name "" unit 1 net /COIL2
+pin K2 5 type = passive @ sch lvl-16_default_output.kicad_sch
+pin K2 12 name "" unit 1 nc net unconnected-(K2-Pad12)
+pin K2 12 type = passive @ sch lvl-16_default_output.kicad_sch
+pin Q1 1 name G unit 1 net /RGATE1
+pin Q1 1 type = input @ sch lvl-16_default_output.kicad_sch
+pin Q1 2 name S unit 1 net GND_ISO
+pin Q1 2 type = passive @ sch lvl-16_default_output.kicad_sch
+pin Q1 3 name D unit 1 net /COIL1
+pin Q1 3 type = passive @ sch lvl-16_default_output.kicad_sch
+pin Q2 1 name G unit 1 net /RGATE2
+pin Q2 1 type = input @ sch lvl-16_default_output.kicad_sch
+pin Q2 2 name S unit 1 net GND_ISO
+pin Q2 2 type = passive @ sch lvl-16_default_output.kicad_sch
+pin Q2 3 name D unit 1 net /COIL2
+pin Q2 3 type = passive @ sch lvl-16_default_output.kicad_sch
+pin Q3 1 name G unit 1 net /FAULT_G
+pin Q3 1 type = input @ sch lvl-16_default_output.kicad_sch
+pin Q3 2 name S unit 1 net GND
+pin Q3 2 type = passive @ sch lvl-16_default_output.kicad_sch
+pin Q3 3 name D unit 1 net /FAULT_N
+pin Q3 3 type = passive @ sch lvl-16_default_output.kicad_sch
+pin Q4 1 name G unit 1 net /GATE1
+pin Q4 1 type = input @ sch lvl-16_default_output.kicad_sch
+pin Q4 2 name S unit 1 net GND_ISO
+pin Q4 2 type = passive @ sch lvl-16_default_output.kicad_sch
+pin Q4 3 name D unit 1 net /LOAD1
+pin Q4 3 type = passive @ sch lvl-16_default_output.kicad_sch
+pin Q5 1 name G unit 1 net /GATE2
+pin Q5 1 type = input @ sch lvl-16_default_output.kicad_sch
+pin Q5 2 name S unit 1 net GND_ISO
+pin Q5 2 type = passive @ sch lvl-16_default_output.kicad_sch
+pin Q5 3 name D unit 1 net /LOAD2
+pin Q5 3 type = passive @ sch lvl-16_default_output.kicad_sch
+pin R1 1 name "" unit 1 net /RELAY_ISO1
+pin R1 1 type = passive @ sch lvl-16_default_output.kicad_sch
+pin R1 2 name "" unit 1 net /RGATE1
+pin R1 2 type = passive @ sch lvl-16_default_output.kicad_sch
+pin R2 1 name "" unit 1 net /RELAY_ISO2
+pin R2 1 type = passive @ sch lvl-16_default_output.kicad_sch
+pin R2 2 name "" unit 1 net /RGATE2
+pin R2 2 type = passive @ sch lvl-16_default_output.kicad_sch
+pin R3 1 name "" unit 1 net /BUS_A
+pin R3 1 type = passive @ sch lvl-16_default_output.kicad_sch
+pin R3 2 name "" unit 1 net /BUS_B
+pin R3 2 type = passive @ sch lvl-16_default_output.kicad_sch
+pin R4 1 name "" unit 1 net +3V3
+pin R4 1 type = passive @ sch lvl-16_default_output.kicad_sch
+pin R4 2 name "" unit 1 net /FAULT_N
+pin R4 2 type = passive @ sch lvl-16_default_output.kicad_sch
+pin R11 1 name "" unit 1 net /DRV1
+pin R11 1 type = passive @ sch lvl-16_default_output.kicad_sch
+pin R11 2 name "" unit 1 net /GATE1
+pin R11 2 type = passive @ sch lvl-16_default_output.kicad_sch
+pin R21 1 name "" unit 1 net /DRV2
+pin R21 1 type = passive @ sch lvl-16_default_output.kicad_sch
+pin R21 2 name "" unit 1 net /GATE2
+pin R21 2 type = passive @ sch lvl-16_default_output.kicad_sch
+pin U1 1 name VDD1 unit 1 net +3V3
+pin U1 1 type = power_in @ sch lvl-16_default_output.kicad_sch
+pin U1 2 name INA unit 1 net /PWM
+pin U1 2 type = input @ sch lvl-16_default_output.kicad_sch
+pin U1 3 name INB unit 1 net /RELAY
+pin U1 3 type = input @ sch lvl-16_default_output.kicad_sch
+pin U1 4 name GND1 unit 1 net GND
+pin U1 4 type = power_in @ sch lvl-16_default_output.kicad_sch
+pin U1 5 name GND2 unit 1 net GND_ISO
+pin U1 5 type = power_in @ sch lvl-16_default_output.kicad_sch
+pin U1 6 name OUTB unit 1 net /RELAY_ISO1
+pin U1 6 type = output @ sch lvl-16_default_output.kicad_sch
+pin U1 7 name OUTA unit 1 net /PWM_ISO1
+pin U1 7 type = output @ sch lvl-16_default_output.kicad_sch
+pin U1 8 name VDD2 unit 1 net +5V_ISO
+pin U1 8 type = power_in @ sch lvl-16_default_output.kicad_sch
+pin U2 1 name VDD1 unit 1 net +3V3
+pin U2 1 type = power_in @ sch lvl-16_default_output.kicad_sch
+pin U2 2 name INA unit 1 net /PWM
+pin U2 2 type = input @ sch lvl-16_default_output.kicad_sch
+pin U2 3 name INB unit 1 net /RELAY
+pin U2 3 type = input @ sch lvl-16_default_output.kicad_sch
+pin U2 4 name GND1 unit 1 net GND
+pin U2 4 type = power_in @ sch lvl-16_default_output.kicad_sch
+pin U2 5 name GND2 unit 1 net GND_ISO
+pin U2 5 type = power_in @ sch lvl-16_default_output.kicad_sch
+pin U2 6 name OUTB unit 1 net /RELAY_ISO2
+pin U2 6 type = output @ sch lvl-16_default_output.kicad_sch
+pin U2 7 name OUTA unit 1 net /PWM_ISO2
+pin U2 7 type = output @ sch lvl-16_default_output.kicad_sch
+pin U2 8 name VDD2 unit 1 net +5V_ISO
+pin U2 8 type = power_in @ sch lvl-16_default_output.kicad_sch
+pin U3 1 name VDD unit 1 net +12V_ISO
+pin U3 1 type = power_in @ sch lvl-16_default_output.kicad_sch
+pin U3 2 name GND unit 1 net GND_ISO
+pin U3 2 type = power_in @ sch lvl-16_default_output.kicad_sch
+pin U3 3 name IN+ unit 1 net /PWM_ISO1
+pin U3 3 type = input @ sch lvl-16_default_output.kicad_sch
+pin U3 4 name IN- unit 1 net GND_ISO
+pin U3 4 type = input @ sch lvl-16_default_output.kicad_sch
+pin U3 5 name OUT unit 1 net /DRV1
+pin U3 5 type = output @ sch lvl-16_default_output.kicad_sch
+pin U4 1 name VDD unit 1 net +12V_ISO
+pin U4 1 type = power_in @ sch lvl-16_default_output.kicad_sch
+pin U4 2 name GND unit 1 net GND_ISO
+pin U4 2 type = power_in @ sch lvl-16_default_output.kicad_sch
+pin U4 3 name IN+ unit 1 net /PWM_ISO2
+pin U4 3 type = input @ sch lvl-16_default_output.kicad_sch
+pin U4 4 name IN- unit 1 net GND_ISO
+pin U4 4 type = input @ sch lvl-16_default_output.kicad_sch
+pin U4 5 name OUT unit 1 net /DRV2
+pin U4 5 type = output @ sch lvl-16_default_output.kicad_sch
+pin U5 1 name VDD1 unit 1 net +5V_ISO
+pin U5 1 type = power_in @ sch lvl-16_default_output.kicad_sch
+pin U5 2 name INA unit 1 net /RXD_ISO
+pin U5 2 type = input @ sch lvl-16_default_output.kicad_sch
+pin U5 3 name INB unit 1 net /FAULT_ISO
+pin U5 3 type = input @ sch lvl-16_default_output.kicad_sch
+pin U5 4 name GND1 unit 1 net GND_ISO
+pin U5 4 type = power_in @ sch lvl-16_default_output.kicad_sch
+pin U5 5 name GND2 unit 1 net GND
+pin U5 5 type = power_in @ sch lvl-16_default_output.kicad_sch
+pin U5 6 name OUTB unit 1 net /FAULT_G
+pin U5 6 type = output @ sch lvl-16_default_output.kicad_sch
+pin U5 7 name OUTA unit 1 net /RXD
+pin U5 7 type = output @ sch lvl-16_default_output.kicad_sch
+pin U5 8 name VDD2 unit 1 net +3V3
+pin U5 8 type = power_in @ sch lvl-16_default_output.kicad_sch
+pin U6 1 name VDD1 unit 1 net +3V3
+pin U6 1 type = power_in @ sch lvl-16_default_output.kicad_sch
+pin U6 2 name INA unit 1 net /DE
+pin U6 2 type = input @ sch lvl-16_default_output.kicad_sch
+pin U6 3 name INB unit 1 net /TXD
+pin U6 3 type = input @ sch lvl-16_default_output.kicad_sch
+pin U6 4 name GND1 unit 1 net GND
+pin U6 4 type = power_in @ sch lvl-16_default_output.kicad_sch
+pin U6 5 name GND2 unit 1 net GND_ISO
+pin U6 5 type = power_in @ sch lvl-16_default_output.kicad_sch
+pin U6 6 name OUTB unit 1 net /TXD_ISO
+pin U6 6 type = output @ sch lvl-16_default_output.kicad_sch
+pin U6 7 name OUTA unit 1 net /DE_ISO
+pin U6 7 type = output @ sch lvl-16_default_output.kicad_sch
+pin U6 8 name VDD2 unit 1 net +5V_ISO
+pin U6 8 type = power_in @ sch lvl-16_default_output.kicad_sch
+pin U7 1 name R unit 1 net /RXD_ISO
+pin U7 1 type = output @ sch lvl-16_default_output.kicad_sch
+pin U7 2 name ~{RE} unit 1 net GND_ISO
+pin U7 2 type = input @ sch lvl-16_default_output.kicad_sch
+pin U7 3 name DE unit 1 net /DE_ISO
+pin U7 3 type = input @ sch lvl-16_default_output.kicad_sch
+pin U7 4 name D unit 1 net /TXD_ISO
+pin U7 4 type = input @ sch lvl-16_default_output.kicad_sch
+pin U7 5 name GND unit 1 net GND_ISO
+pin U7 5 type = power_in @ sch lvl-16_default_output.kicad_sch
+pin U7 6 name A unit 1 net /BUS_A
+pin U7 6 type = bidirectional @ sch lvl-16_default_output.kicad_sch
+pin U7 7 name B unit 1 net /BUS_B
+pin U7 7 type = bidirectional @ sch lvl-16_default_output.kicad_sch
+pin U7 8 name VCC unit 1 net +5V_ISO
+pin U7 8 type = power_in @ sch lvl-16_default_output.kicad_sch
+pin U8 1 name VDD unit 1 net +3V3
+pin U8 1 type = power_in @ sch lvl-16_default_output.kicad_sch
+pin U8 2 name VSS unit 1 net GND
+pin U8 2 type = power_in @ sch lvl-16_default_output.kicad_sch
+pin U8 3 name PA0 unit 1 net /PWM
+pin U8 3 type = bidirectional @ sch lvl-16_default_output.kicad_sch
+pin U8 4 name PA1 unit 1 net /RELAY
+pin U8 4 type = bidirectional @ sch lvl-16_default_output.kicad_sch
+pin U8 5 name PA2 unit 1 net /DE
+pin U8 5 type = bidirectional @ sch lvl-16_default_output.kicad_sch
+pin U8 6 name PA3 unit 1 net /TXD
+pin U8 6 type = bidirectional @ sch lvl-16_default_output.kicad_sch
+pin U8 7 name PA4 unit 1 net /RXD
+pin U8 7 type = bidirectional @ sch lvl-16_default_output.kicad_sch
+sheet / name "" file lvl-16_default_output.kicad_sch uuid /
+source file lvl-16_default_output.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 0711e142aa29a066
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:D_Schottky description "Schottky diode"
+symbol Device:D_Schottky field Description "Schottky diode"
+symbol Device:D_Schottky field Reference D
+symbol Device:D_Schottky field Value D_Schottky
+symbol Device:D_Schottky hash 6555ff281469d822
+symbol Device:D_Schottky pin 1 unit 1 body 1 name K type passive style line
+symbol Device:D_Schottky pin 2 unit 1 body 1 name A type passive style line
+symbol Device:D_Schottky units 1
+symbol Device:Q_NMOS_GSD description "N-MOSFET transistor, gate/source/drain"
+symbol Device:Q_NMOS_GSD field Description "N-MOSFET transistor, gate/source/drain"
+symbol Device:Q_NMOS_GSD field Reference Q
+symbol Device:Q_NMOS_GSD field Value Q_NMOS_GSD
+symbol Device:Q_NMOS_GSD hash 06dd853b5ca1d89f
+symbol Device:Q_NMOS_GSD pin 1 unit 1 body 1 name G type input style line
+symbol Device:Q_NMOS_GSD pin 2 unit 1 body 1 name S type passive style line
+symbol Device:Q_NMOS_GSD pin 3 unit 1 body 1 name D type passive style line
+symbol Device:Q_NMOS_GSD units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 8d4237cb2cb756ad
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Driver_FET:UCC27517A description "Single-channel low-side gate driver"
+symbol Driver_FET:UCC27517A field Description "Single-channel low-side gate driver"
+symbol Driver_FET:UCC27517A field Reference U
+symbol Driver_FET:UCC27517A field Value UCC27517A
+symbol Driver_FET:UCC27517A hash a4493601dd630c9b
+symbol Driver_FET:UCC27517A pin 1 unit 1 body 1 name VDD type power_in style line
+symbol Driver_FET:UCC27517A pin 2 unit 1 body 1 name GND type power_in style line
+symbol Driver_FET:UCC27517A pin 3 unit 1 body 1 name IN+ type input style line
+symbol Driver_FET:UCC27517A pin 4 unit 1 body 1 name IN- type input style line
+symbol Driver_FET:UCC27517A pin 5 unit 1 body 1 name OUT type output style line
+symbol Driver_FET:UCC27517A units 1
+symbol Interface_UART:SN65HVD72D description "RS-485 transceiver, half duplex, 250 kbps, SOIC-8"
+symbol Interface_UART:SN65HVD72D field Description "RS-485 transceiver, half duplex, 250 kbps, SOIC-8"
+symbol Interface_UART:SN65HVD72D field Reference U
+symbol Interface_UART:SN65HVD72D field Value SN65HVD72D
+symbol Interface_UART:SN65HVD72D hash dc9a25f4dcea8dbd
+symbol Interface_UART:SN65HVD72D pin 1 unit 1 body 1 name R type output style line
+symbol Interface_UART:SN65HVD72D pin 2 unit 1 body 1 name ~{RE} type input style line
+symbol Interface_UART:SN65HVD72D pin 3 unit 1 body 1 name DE type input style line
+symbol Interface_UART:SN65HVD72D pin 4 unit 1 body 1 name D type input style line
+symbol Interface_UART:SN65HVD72D pin 5 unit 1 body 1 name GND type power_in style line
+symbol Interface_UART:SN65HVD72D pin 6 unit 1 body 1 name A type bidirectional style line
+symbol Interface_UART:SN65HVD72D pin 7 unit 1 body 1 name B type bidirectional style line
+symbol Interface_UART:SN65HVD72D pin 8 unit 1 body 1 name VCC type power_in style line
+symbol Interface_UART:SN65HVD72D units 1
+symbol Isolator:Iso_2F0R_Test description "Dual-channel digital isolator, both channels one way, test symbol"
+symbol Isolator:Iso_2F0R_Test field Description "Dual-channel digital isolator, both channels one way, test symbol"
+symbol Isolator:Iso_2F0R_Test field Reference U
+symbol Isolator:Iso_2F0R_Test field Value Iso_2F0R_Test
+symbol Isolator:Iso_2F0R_Test hash a5b488ce86340093
+symbol Isolator:Iso_2F0R_Test pin 1 unit 1 body 1 name VDD1 type power_in style line
+symbol Isolator:Iso_2F0R_Test pin 2 unit 1 body 1 name INA type input style line
+symbol Isolator:Iso_2F0R_Test pin 3 unit 1 body 1 name INB type input style line
+symbol Isolator:Iso_2F0R_Test pin 4 unit 1 body 1 name GND1 type power_in style line
+symbol Isolator:Iso_2F0R_Test pin 5 unit 1 body 1 name GND2 type power_in style line
+symbol Isolator:Iso_2F0R_Test pin 6 unit 1 body 1 name OUTB type output style line
+symbol Isolator:Iso_2F0R_Test pin 7 unit 1 body 1 name OUTA type output style line
+symbol Isolator:Iso_2F0R_Test pin 8 unit 1 body 1 name VDD2 type power_in style line
+symbol Isolator:Iso_2F0R_Test units 1
+symbol MCU_Fixture:MCU_IO4 description "Fixture microcontroller"
+symbol MCU_Fixture:MCU_IO4 field Description "Fixture microcontroller"
+symbol MCU_Fixture:MCU_IO4 field Reference U
+symbol MCU_Fixture:MCU_IO4 field Value MCU_IO4
+symbol MCU_Fixture:MCU_IO4 hash a51c2cf0c2e5fd40
+symbol MCU_Fixture:MCU_IO4 pin 1 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Fixture:MCU_IO4 pin 2 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:MCU_IO4 pin 3 unit 1 body 1 name PA0 type bidirectional style line
+symbol MCU_Fixture:MCU_IO4 pin 4 unit 1 body 1 name PA1 type bidirectional style line
+symbol MCU_Fixture:MCU_IO4 pin 5 unit 1 body 1 name PA2 type bidirectional style line
+symbol MCU_Fixture:MCU_IO4 pin 6 unit 1 body 1 name PA3 type bidirectional style line
+symbol MCU_Fixture:MCU_IO4 pin 7 unit 1 body 1 name PA4 type bidirectional style line
+symbol MCU_Fixture:MCU_IO4 units 1
+symbol Relay:Relay_Coil_Test description "Miniature relay, SPDT"
+symbol Relay:Relay_Coil_Test field Description "Miniature relay, SPDT"
+symbol Relay:Relay_Coil_Test field Reference K
+symbol Relay:Relay_Coil_Test field Value Relay_Coil_Test
+symbol Relay:Relay_Coil_Test hash b10c6c2ea586ee4a
+symbol Relay:Relay_Coil_Test pin 1 unit 1 body 1 name "" type passive style line
+symbol Relay:Relay_Coil_Test pin 3 unit 1 body 1 name "" type passive style line
+symbol Relay:Relay_Coil_Test pin 4 unit 1 body 1 name "" type passive style line
+symbol Relay:Relay_Coil_Test pin 5 unit 1 body 1 name "" type passive style line
+symbol Relay:Relay_Coil_Test pin 12 unit 1 body 1 name "" type passive style line
+symbol Relay:Relay_Coil_Test units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 592d8a6e92bbae8b
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:+5V_ISO description "Power symbol +5V_ISO"
+symbol power:+5V_ISO field Description "Power symbol +5V_ISO"
+symbol power:+5V_ISO field Reference "#PWR"
+symbol power:+5V_ISO field Value +5V_ISO
+symbol power:+5V_ISO hash 328e2350ae7084f4
+symbol power:+5V_ISO pin 1 unit 1 body 1 name +5V_ISO type power_in style line
+symbol power:+5V_ISO units 1 power global
+symbol power:+12V_ISO description "Power symbol +12V_ISO"
+symbol power:+12V_ISO field Description "Power symbol +12V_ISO"
+symbol power:+12V_ISO field Reference "#PWR"
+symbol power:+12V_ISO field Value +12V_ISO
+symbol power:+12V_ISO hash b32b61a5e253848a
+symbol power:+12V_ISO pin 1 unit 1 body 1 name +12V_ISO type power_in style line
+symbol power:+12V_ISO units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global
+symbol power:GND_ISO description "Power symbol GND_ISO"
+symbol power:GND_ISO field Description "Power symbol GND_ISO"
+symbol power:GND_ISO field Reference "#PWR"
+symbol power:GND_ISO field Value GND_ISO
+symbol power:GND_ISO hash 395abf7f5faa4733
+symbol power:GND_ISO pin 1 unit 1 body 1 name GND_ISO type power_in style line
+symbol power:GND_ISO units 1 power global

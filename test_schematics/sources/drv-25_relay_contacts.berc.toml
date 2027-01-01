@@ -1,0 +1,18 @@
+[nets."/M1"]
+current = 5
+
+[nets."/VALVE2"]
+current = 4.5
+
+[nets."/M3"]
+current = 2
+
+[nets."/M5"]
+current = 1
+
+[nets."/HEAT6"]
+current = 9
+load = "resistive"
+
+[nets."/VALVE7"]
+current = 1

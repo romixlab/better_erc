@@ -6,7 +6,7 @@
 |---|---|---|
 | suggestion | <span class="berc-dot berc-done">●</span> done | mid, depends on NET-5, NET-12, IMP-9 |
 
-**Data it needs:** graph, part classes, values, rails, rail voltages, pin roles, pin functions, signal following.
+**Data it needs:** graph, part classes, values, rails, rail voltages, pin roles, ADC inputs, signal following.
 
 <!-- berc:facts-end -->
 
@@ -64,5 +64,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             TH3 class = thermistor (derived class from the library symbol)
                             fix: feed the sensor from +2V5, buffered if the reference cannot give the current, or measure +3V3 too
 ```
+
+ANA-17 also fires on the test schematics of other checks: `ana-13_separate_adc`.
 
 <!-- berc:generated-end -->

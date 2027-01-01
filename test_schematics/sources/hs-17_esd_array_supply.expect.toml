@@ -1,0 +1,156 @@
+# What better_erc finds on hs-17_esd_array_supply.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BKF-11"
+subjects = ["net VBUS", "part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board hs-17_esd_array_supply"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D2", "part D4", "part D5", "part D6", "part D7", "part D8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J3", "part J4", "part J5", "part J6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /GATE5", "pin J3.3", "pin U3.4"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /GATE_IN", "pin J3.4", "pin U3.2"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /IO_B", "pin J5.2", "pin U2.17"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /IO_C", "pin J4.2", "pin U2.18"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /LED_A", "pin J4.1", "pin U2.16"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U2"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net VBUS"]
+
+[[finding]]
+check = "DBG-6"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DEC-11"
+subjects = ["net +3V3", "part C2", "part C4"]
+
+[[finding]]
+check = "DEC-7"
+subjects = ["net +5V", "part U3"]
+
+[[finding]]
+check = "HS-17"
+subjects = ["pin D1.5"]
+
+[[finding]]
+check = "HS-17"
+subjects = ["pin D2.5"]
+
+[[finding]]
+check = "HS-17"
+subjects = ["pin D3.4"]
+
+[[finding]]
+check = "HS-17"
+subjects = ["pin D4.5"]
+confidence = "candidate"
+
+[[finding]]
+check = "HS-17"
+subjects = ["pin D5.5"]
+confidence = "candidate"
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /GATE_IN", "pin U3.2"]
+also = ["IO-6"]
+
+[[finding]]
+check = "NAME-3"
+subjects = ["net VBUS", "part J1"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net +5V", "pin J5.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +5V", "pin J5.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +5V", "pin J5.1"]
+
+[[finding]]
+check = "SEQ-10"
+subjects = ["board hs-17_esd_array_supply"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +1V8"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net VBUS"]

@@ -157,6 +157,7 @@ A `Need` is the contract between a check and the design. A check declares its ne
 | `Geometry` (`geometry`) | the sheets' drawing was read: symbol boxes, wires, text extents |
 | `ColourTheme` (`colour-theme`) | a KiCad colour theme was given (`--theme`) |
 | `EcadProject` (`ecad-project`) | a KiCad project file was read with the schematics |
+| `KicadReport` (`kicad-report`) | a JSON report of KiCad's own ERC or DRC was read beside the design, or made by `kicad-cli` when `WIRE-19.run` is `yes` |
 | `PartsLock` (`parts-lock`) | a [parts snapshot](https://berc.vhrd.tech/parts/) is beside the project |
 | `Libraries` (`libraries`) | the setting `libraries.read` is `yes` and the design is a KiCad one; not for a board linked to the project |
 | `MultiBoard` (`multi-board`) | the design joins boards through connectors |

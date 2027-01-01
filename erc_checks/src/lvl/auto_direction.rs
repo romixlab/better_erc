@@ -13,9 +13,10 @@ use erc_analysis::conduction::Element;
 use erc_analysis::graph::net_pins;
 use erc_analysis::names::base;
 use erc_analysis::pins::Drive;
+use erc_analysis::value::format_si;
 use erc_model::class::TranslatorClass;
-use erc_model::part_data::{PullSide, ResetRole};
-use erc_model::{NetId, NetKind, PartClass, PartId, PinId, Provenance};
+use erc_model::part_data::{InnerPull, PullSide, ResetRole};
+use erc_model::{NetId, NetKind, PartClass, PartId, PinId, Provenance, Unit};
 use std::collections::BTreeSet;
 
 /// Words of net names for a clock, which only the controller drives
@@ -299,6 +300,67 @@ pub(super) fn pulls(cx: &Ctx, nets: &[NetId]) -> Vec<(PartId, f64, NetId)> {
         .filter_map(|(edge, far)| match edge.element {
             Element::Resistor(Some(ohms)) if ohms > 0.0 => Some((edge.part, ohms, far)),
             _ => None,
+        })
+        .collect()
+}
+
+/// A pull inside a part that listens to a signal
+pub(super) struct ListenerPull<'c> {
+    pub pin: PinId,
+    pub ohms: f64,
+    pub pull: &'c InnerPull,
+    pub source: &'c Provenance,
+}
+
+impl ListenerPull<'_> {
+    /// `the pull-down inside U3.5 (68 kΩ)`
+    pub fn text(&self, cx: &Ctx) -> String {
+        format!(
+            "{} inside {} ({})",
+            self.what(),
+            pin_list(cx, &[self.pin]),
+            format_si(self.ohms, Unit::Ohm)
+        )
+    }
+
+    fn what(&self) -> &'static str {
+        match self.pull.side {
+            PullSide::Up => "the pull-up",
+            PullSide::Down => "the pull-down",
+        }
+    }
+
+    /// Adds the pull with its source to a finding
+    pub fn state<'c, 'a>(&self, cx: &Ctx, f: FindingBuilder<'c, 'a>) -> FindingBuilder<'c, 'a> {
+        f.related_pins([self.pin]).fact(
+            format!("{} {}", cx.board().pin_name(self.pin), self.what()),
+            format!("{} ({})", format_si(self.ohms, Unit::Ohm), self.pull.doc),
+            self.source.clone(),
+        )
+    }
+}
+
+/// The resistance that the data of a pull names
+pub(super) fn inner_ohms(pull: &InnerPull) -> Option<f64> {
+    let ohms = pull.ohms.as_ref()?;
+    ohms.typ.or(ohms.max).or(ohms.min)
+}
+
+/// The pulls inside the other parts on a signal, without those of pins that drive it, which overrule their own pull.
+/// A pull whose resistance the part data does not name is left out.
+pub(super) fn listener_pulls<'c>(cx: &'c Ctx, signal: &Signal) -> Vec<ListenerPull<'c>> {
+    signal
+        .ends
+        .iter()
+        .filter(|end| end.flow != Some(Flow::Drives))
+        .filter_map(|end| {
+            let pull = cx.pins().get(end.pin)?.pull.as_ref()?;
+            Some(ListenerPull {
+                pin: end.pin,
+                ohms: inner_ohms(&pull.value).filter(|ohms| *ohms > 0.0)?,
+                pull: &pull.value,
+                source: &pull.source,
+            })
         })
         .collect()
 }

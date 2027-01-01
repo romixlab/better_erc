@@ -52,6 +52,8 @@ Each `[[part]]` table is an entry. Only `name` is always required, and no two en
 - `"memory"`: `flash`, `EEPROM`, `SRAM`, `DRAM`, `FRAM`
 - `"transceiver"`: `CAN`, `LIN`, `RS-485`, `RS-232`, `USB`, `Ethernet PHY`
 
+A transistor has its polarity in front: `"N-channel MOSFET"`, `"P-channel MOSFET"`, `"NPN BJT"` or `"PNP BJT"`. Leave the class out for a part with one of each. [LIB-11](checks/lib/lib-11.md) compares it with the symbol.
+
 All values are in SI base units: volts, amperes, farads, ohms, hertz, seconds. Ratings of P-channel MOSFETs are magnitudes, without a sign.
 
 ### The source of each value
@@ -88,6 +90,11 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `clock_error_usb` | | `max` | The same for USB. Left out for an MCU that trims an internal clock by the USB frames, unless its datasheet states the trimmed error |
 | `clock_tolerance_max` | | `max` | The same for the crystal at 25 °C alone, for a datasheet that limits only that |
 | `contact_current` | A | `max` | The current that one contact of a connector is rated for. Where the datasheet gives several ratings by the number of loaded contacts, the one for all contacts of the part |
+| `contact_current_min` | A | `min` | The smallest current that a relay contact switches reliably. A maker who states one pair of a voltage and a current means both, see `contact_voltage_min` |
+| `contact_switch_current` | A | `max` | The largest current that a relay contact may switch, at any voltage |
+| `contact_switch_power` | W | `max` | The largest power that a relay contact may switch at DC, with a resistive load |
+| `contact_switch_voltage` | V | `max` | The largest DC voltage that a relay contact may switch |
+| `contact_voltage_min` | V | `min` | The smallest voltage that a relay contact switches reliably |
 | `core_flux_per_amp` | T/A | | The flux swing in the core of a power inductor for each ampere of ripple, both from peak to peak. A data sheet that gives a K-factor in gauss has it as K · L · 10⁻⁴ |
 | `core_loss` | W | | The core loss of a power inductor at 1 MHz and a flux swing of 0.1 T from peak to peak |
 | `core_loss_b_exp` | | | The power of the flux swing that the core loss grows with: the slope of the lines in a graph of loss over flux |
@@ -99,6 +106,7 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `data_rate_max` | bit/s | `max` | The highest bit rate that a bus transceiver is specified for: 5e6 for a CAN FD transceiver with timing for 5 Mbit/s in the data phase, 1e6 for a classic CAN one |
 | `dropout` | V | | A linear regulator's dropout voltage at full load |
 | `duty_max` | | `max` | The highest duty cycle that a converter reaches, as a fraction |
+| `enable_hysteresis` | V | | How far the enable of a converter has to fall below the level that turned it on before it turns off: the rising threshold less the falling one |
 | `esr` | Ω | `max` | A crystal's equivalent series resistance |
 | `feedback_bias` | A | | The current into a regulator's feedback pin, as a magnitude |
 | `feedback_bottom` | Ω | | The recommended resistor from the feedback pin to ground |
@@ -120,12 +128,15 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `gate_charge` | C | | A MOSFET's total gate charge at the lowest gate voltage that the datasheet gives it for: 48e-9 for 48 nC. Name the gate voltage in `doc` |
 | `gate_current` | A | | The current that the charge pump of a driver gives the gate of a MOSFET to turn it on, for a controller whose datasheet states it: an ideal-diode or hot-swap controller |
 | `gate_drive` | V | | The gate-source voltage that such a driver holds the MOSFET on with |
+| `gate_uvlo` | V | | The supply voltage of a gate driver below which it may hold its outputs off: the falling threshold of its undervoltage lockout, of the driver's supply or the bootstrap supply, whichever is lower. `min` only where the datasheet gives the lowest falling threshold. Else `typ`, the typical rising threshold less the typical hysteresis |
 | `hold_current` | A | `max` | The current that a resettable fuse (PTC) carries without tripping at 20 to 25 °C |
 | `hold_current_85` | A | `max` | The same at 85 °C, from the derating table |
 | `i2c_timeout` | s | | How long SCL may stay low before an SMBus or I2C part resets its bus interface: 25e-3 as `min` and 35e-3 as `max` for an SMBus device. Leave it out for a part that waits without a limit |
 | `in_footroom` | V | `max` | How far above its negative supply the input common-mode range of an op-amp begins, over temperature: 0 if the range includes that supply, -0.1 if it begins 100 mV below it |
 | `in_headroom` | V | `max` | How far below its positive supply the input common-mode range of an op-amp ends, over temperature: 2.0 for VCC - 2 V, -0.1 for a range that ends 100 mV above the supply |
 | `inductance` | H | | The recommended inductor of a converter |
+| `injection_current` | A | `max` | The current that may flow through the clamp diode of one input into the supply |
+| `injection_current_total` | A | `max` | The highest sum of the currents through the clamp diodes of all inputs of a part |
 | `input_cap_effective` | F | | The capacitance that a converter needs at its supply input after DC bias, tolerance and temperature have taken their share, if the datasheet asks for an effective value |
 | `io_sink_total` | A | `max` | The absolute maximum of the current that all pins of a part sink together, or that may flow out of its ground pins |
 | `io_source_total` | A | `max` | The absolute maximum of the current that all pins of a part source together, or that may flow into its supply pins |
@@ -145,9 +156,11 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `luminous_intensity` | cd | | The luminous intensity of an LED on its axis: 0.25 for 250 mcd |
 | `melting_i2t` | A²s | | The melting integral (I²t) of a one-time fuse, for a pulse so short that no heat leaves the element. The nominal value is `typ` |
 | `offset_voltage` | V | `max` | The largest input offset voltage of an op-amp, as a magnitude: 2e-3 for ±2 mV. Use the limit over temperature if the datasheet gives one, and name the temperature in `doc`. A typical value alone is no limit, so leave the key out then |
+| `memory_size` | B | | What a memory part holds, as `typ`: 33554432 for 256 Mbit |
 | `noise_low_frequency` | V | | The input noise of an amplifier from 0.1 Hz to 10 Hz, from peak to peak: 4.7e-6 for 4.7 µVpp. Most datasheets give only `typ` |
 | `offset_drift` | V/K | | How far the input offset voltage of an amplifier or an ADC moves per kelvin, as a magnitude: 1e-6 for 1 µV/°C |
 | `offset_voltage` | V | `max` | The largest input offset voltage of an op-amp, a current-sense amplifier or an ADC, as a magnitude: 2e-3 for ±2 mV. Use the limit over temperature if the datasheet gives one, and name the temperature in `doc`. A typical value alone is no limit, so leave the key out then |
+| `on_resistance` | Ω | `max` | The highest resistance of a load switch between its input and its output, over temperature |
 | `on_time_min` | s | | The shortest on-time of a converter's switch |
 | `osc_gm` | S | `min` | The lowest transconductance, in A/V, of the main crystal oscillator of an MCU, for a datasheet that does not give `osc_gm_crit` |
 | `osc_gm_crit` | S | `max` | The highest critical gain, in A/V, of a crystal that the main oscillator of an MCU starts (Gm_crit_max; some datasheets call it Gm, "maximum critical crystal transconductance") |
@@ -174,12 +187,14 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `reference_noise` | | | The noise of a voltage reference from 0.1 Hz to 10 Hz, from peak to peak, as a fraction of its output: 3e-6 for 3 µVpp/V |
 | `reference_voltage` | V | | The output of a voltage reference, usually a figure of a variant |
 | `reset_delay` | s | | How long an MCU holds itself in reset after its supply has risen: 250e-6 for 250 µs. The pins that select the boot memory are read after it |
+| `reset_threshold` | V | | The falling voltage at which a supply supervisor asserts its output, over temperature: usually a figure of a variant. For a part with a `sense` pin, the voltage at that pin |
 | `reverse_leakage` | A | `max` | The highest reverse leakage current of a zener or a TVS, at the voltage `reverse_leakage_volts`. Name the temperature in `doc` |
 | `reverse_leakage_volts` | V | `max` | The reverse voltage that `reverse_leakage` is given at. Leave it out for a TVS whose leakage is given at its `standoff` voltage |
 | `reverse_recovery` | s | | A diode's reverse recovery time |
 | `reverse_voltage_max` | V | `max` | The reverse voltage that a diode or an LED is rated for: the DC rating if the datasheet also gives a higher peak rating |
 | `ripple_ratio` | | | The recommended peak-to-peak ripple current of the inductor, as a fraction of `iout_max` |
 | `soft_start_time` | s | | The time that a regulator takes to raise its output at start-up: 1e-3 for 1 ms. Leave it out if a capacitor on the board sets it |
+| `sparkover` | V | `min` | The voltage at which a gas discharge tube fires when the voltage rises slowly (100 V/s): the DC sparkover voltage with its tolerance |
 | `standoff` | V | `max` | The reverse stand-off voltage of a TVS |
 | `stray_inductance` | H | | The stray (leakage) inductance of a common-mode choke, which is in series with the differential signal |
 | `supply_current` | A |  | The current that an IC takes while it runs, through all its supply pins together and without what its outputs drive. For a converter, its own current without a load. The typical value is `typ`, the guaranteed highest one `max`. Name the supply voltage, the clock and the temperature in `doc` |
@@ -194,9 +209,12 @@ A value that the datasheet does not state is left out. A check that needs it the
 | `usb_rate` | bit/s | `max` | The highest bit rate that a USB 2.0 transceiver signals at: 480e6 for one with high speed, 12e6 for one with full speed only |
 | `usb_series_resistor` | Ω | | The resistor that a USB 2.0 transceiver needs in series with D+ and with D-, as `typ`: 0 if the datasheet says that none is needed |
 | `uvlo` | V | `max` | The falling input voltage at which the undervoltage lockout (UVLO) of a converter turns it off |
+| `uvlo_hysteresis` | V | | How far the input has to rise above `uvlo` before the lockout turns the converter on again |
+| `varistor_voltage` | V | `min` | A varistor's voltage at 1 mA, with its tolerance |
 | `vds_max` | V | `max` | A MOSFET's drain-source rating |
 | `vfb` | V | | A regulator's feedback reference |
 | `vgs_max` | V | `max` | A MOSFET's gate-source rating |
+| `vgs_reverse_max` | V | `max` | A MOSFET's gate-source rating against the direction that turns it on, as a magnitude. State it only where it is smaller than `vgs_max`, as on many SiC and GaN transistors |
 | `vgs_th` | V | | A MOSFET's gate threshold |
 | `vin` | V | | The recommended supply range |
 | `vin_abs_max` | V | `max` | The absolute maximum of the supply input |
@@ -215,6 +233,7 @@ Each `[[part.pin]]` table describes one pin, or several pins with the same limit
 | `supply` | The part's supply pin that relative levels refer to |
 | `abs_max` | The absolute maximum voltage against ground |
 | `operating_max` | The highest voltage of the recommended operating range |
+| `operating_min` | The lowest voltage of the recommended operating range, for a supply pin |
 | `vih`, `vil` | The lowest voltage that is guaranteed to read high, and the highest that is guaranteed to read low |
 | `when_open` | What the datasheet says of the pin left open: `"allowed"`, `"forbidden"`, or `"required"` for a pin that must not be connected |
 | `pull` | An internal pull: `side` is `"up"` or `"down"`, and `ohms` is a figure |
@@ -229,6 +248,7 @@ Each `[[part.pin]]` table describes one pin, or several pins with the same limit
 | `held_until_powered` | `true` for a reset input that the datasheet wants held until every supply of the part is valid. Leave it out where the datasheet allows a resistor and a capacitor on the reset. |
 | `reset_hold` | How long a reset input has to stay low after the supplies are valid: `{ seconds = 25e-3, released_at = 1.9, doc = "..." }`. `released_at` is the highest voltage at which the rising input ends the reset |
 | `reset_capacitor` | For a reset input that takes no capacitor straight on the pin: `"behind_resistor"` if the maker wants it on the far side of a series resistor, `"none"` if the input needs an edge that a capacitor makes too slow. Leave it out for every other reset. |
+| `spread_clock` | `false` for a clock input whose maker does not allow a clock with spread spectrum |
 | `boot_select` | `true` for the chip select that a boot ROM reads its external memory through, on an MCU without flash of its own |
 | `external_rectifier` | `true` for the switching pin of a converter that is not synchronous: it needs a rectifier diode outside the part |
 | `rmii_ref_clk` | `"in"` or `"out"`: the pin of an Ethernet PHY that takes or gives the 50 MHz reference clock in RMII mode |
@@ -236,12 +256,26 @@ Each `[[part.pin]]` table describes one pin, or several pins with the same limit
 | `ramp_end` | The voltage that a ramp on such a pin has to reach, in volts |
 | `backup_current` | The current that a backup supply pin (VBAT) draws, as a figure, while it alone keeps the part's clock or memory alive. `doc` names the voltage and what stays on |
 | `leakage` | The highest leakage current of the pin while it reads or is switched off, in amperes, without a sign. Where the datasheet gives one per temperature range, it is the figure up to 85 °C, and `doc` names the range |
+| `leakage_hot` | The same above 85 °C. `doc` names the temperature that it holds up to, such as 125 °C |
+| `edge_time_max` | The longest rise or fall time that the datasheet allows at the input, in seconds. Leave it out for an input with hysteresis that takes any edge |
+| `edge_rate_max` | The same for a datasheet that gives the input transition rate in ns/V: 20e-9 for 20 ns/V. Only for a figure that holds at every supply voltage |
+| `edge_rates` | The same where the figure depends on the supply voltage of the input, one row per voltage range with the lowest first: `[{ from = 1.65, rate = 20e-9 }, { from = 3.0, rate = 10e-9 }]`. `from` is the lowest voltage of the range, and the row holds up to the next one |
+| `bus_hold` | The overdrive current of a bus-hold circuit at the input, one row per supply voltage with the lowest first: `[{ supply = 2.7, amps = 300e-6 }, { supply = 3.6, amps = 500e-6 }]`. Use the current that certainly changes the level (IBHLO and IBHHO), the higher of the two, without a sign |
+| `adc_reference` | For an input of an ADC IC that measures from ground to its reference: the name of the pin whose voltage is the full scale. Leave it out for an input with a gain, a differential input, and a range other than the reference |
+| `random_at_power_up` | `true` for an output whose level after power-up is unknown until firmware loads the part, such as the outputs of a shift register without a reset of its output register |
+| `power_up_glitch` | A pulse that the pin drives while the part powers up, with its typical length in seconds: `{ high = true, seconds = 50e-6 }` |
+| `active` | The active level of a control or status signal whose name does not show it: `{ level = "low", means = "stop" }`. `means` is `"go"` (enable, power good) or `"stop"` (shutdown, reset, fault). `drives = true` for an output. Checks take the polarity of an enable, shutdown or reset input from it before its name |
+| `input_lost` | `"low"` or `"high"`: the level that an output of an isolator takes while the side of its input has no supply, or while the input is open |
 | `sink_current` | The highest current that the pin sinks with its low level still at 0.4 V or less, in amperes |
 | `current_max` | The absolute maximum of the pin's output current, in amperes, the lower of sink and source |
 | `current_source` | `false` if the datasheet says that the pin must not be used as a current source, such as for an LED |
 | `output` | How the pin drives its line: `"push_pull"` or `"open_drain"`. Give it where the symbol's pin type often says it wrong or not at all, such as an interrupt output that is push-pull |
 | `fault_output` | `true` for an output that tells of a fault of the part under a name that does not say so, such as `DIAG`. `false` for a pin whose name reads like a fault output and that is none |
 | `rf_dc` | What the datasheet says of DC at an RF pin: `"blocked"` if the part has the series capacitor inside, `"must_block"` if the pin needs one on the board, `"block_or_zero"` if it needs one or a line held at 0 V, `"supplied"` if the part takes its supply through the pin over a choke and needs a capacitor towards the next part |
+| `jtag_level` | `"high"` or `"low"`: the level at which the part's JTAG port works, for a pin that turns the port on or gives its pins another use, such as `JTAGEN`. Give the pin's internal pull in `pull` |
+| `jtag_level_if` | What has to be so in the design inside the part for `jtag_level` to count, as it reads after "if": `"JTAG pin sharing is on in the design"`. The drawing does not show it, so `DBG-27` then lists a candidate only |
+| `restart` | What the pin does in a restart of the board: `"processor_reset"` for the power-on reset input of a processor, `"watchdog_output"` for an output of its watchdog, `"power_cycle_input"` for a reset input of a power manager that can switch its supplies off and on again, `"watchdog_input"` for its input from the processor's watchdog |
+| `flash_port` | The line of a flash controller's port that the pin is: `{ port = "OSPI0", line = "strobe" }`. `line` is `"clock"`, `"strobe"` for the input of the data strobe, or `"loopback_clock"` for the output of a clock that goes back to the strobe pin over the board |
 
 A level has one of three forms: `{ volts = 6.0 }`, `{ of_supply = 0.7 }` for 0.7 × VCC, or `{ above_supply = 0.3 }` for VCC + 0.3 V.
 
@@ -256,7 +290,7 @@ A pin has only one `vih` and one `vil`. If the datasheet gives thresholds that n
 | `sets` | What the pin sets: `{ phy_address = 0 }` for this bit of an Ethernet PHY's MDIO address, `{ rmii = "high" }` for RMII in place of MII when the pin is read at this level, `{ ref_clk_out = "low" }` for a PHY that gives the RMII reference clock at this level, `{ host_config = "low" }` for a part that waits for a controller to configure it over a bus when the pin is read at this level |
 | `led_follows` | `true` if the pin drives an LED after reset, active low when strapped high and active high when strapped low |
 | `resistor_with_load` | `true` if the datasheet asks for an external resistor as soon as the pin is connected to a load |
-| `wrong` | The level at which a finished board does not start as it should: `{ level = "high", effect = "the flash gets 1.8 V" }`. `effect` ends a sentence. `starts_rom = true` says that this level starts the ROM bootloader |
+| `wrong` | The level at which a finished board does not start as it should: `{ level = "high", effect = "the flash gets 1.8 V" }`. `effect` ends a sentence. `starts_rom = true` says that this level starts the ROM bootloader. `overridden_by = "EFUSE_NAME"` names the fuse that, once burned, sets the same in place of the pin |
 | `windows` | The voltages that a strap of more than two levels is read at, lowest first, as shares of the supply in `supply`: `[{ min = 0.0, max = 0.098 }, { min = 0.14, max = 0.191 }]`. Give the pin's internal pull with its spread in `pull` |
 
 When several pins set `rmii`, the part is in RMII mode if each of them is at its level. The same goes for `host_config`. Give each address bit a `[[part.pin]]` table of its own, with the internal pull in `pull`.
@@ -306,6 +340,18 @@ Each `[[part.i2c.strap]]` table describes one address pin. `pin` is its name, an
 - `resistors`: a list such as `[{ ohms = 14300.0, adds = 1 }]` for a pin that is read by its resistor to ground
 
 Leave out a connection that the datasheet does not list. The address is the sum of `address` and what each pin adds. If the datasheet's table is not such a sum, leave out `[part.i2c]`.
+
+## Joined pads of a switch
+
+`[part.joined_pads]` names the pads of a switch or button that are one contact inside it, whether it is pressed or not. A tactile switch with four legs has two such pairs.
+
+```toml
+[part.joined_pads]
+groups = [["1", "2"], ["3", "4"]]
+doc = "DS2345 p. 4, internal connections"
+```
+
+Pads are numbered as in the datasheet's drawing. Leave out a pad that is joined to no other.
 
 ## Card detect switch
 
@@ -447,6 +493,136 @@ doc = "DS6780 output termination p. 3"
 | `pins` | The names of the output pins, both lines of each pair |
 | `standard` | `"hcsl"` for current sources that need a resistor to ground on each line, `"low_power_hcsl"` for push-pull drivers with the same levels that need none, `"lvpecl"` for emitter followers that need a resistor to a lower voltage on each line |
 
+## Spread spectrum
+
+`[part.spread_spectrum]` describes a clock source that can spread its spectrum.
+
+```toml
+[part.spread_spectrum]
+setting = { pins = { names = ["SS1", "SS0"], on = [["low", "high"], ["high", "low"]], open = "high" } }
+outputs = ["CLK0", "CLK0#"]
+doc = "DS6780 table 2 p. 2"
+```
+
+| Key | Meaning |
+|---|---|
+| `setting` | `"always"` for a part that always spreads its clock, `"programmed"` if registers or a memory inside decide, or `pins` with the input pins that decide |
+| `pins.names` | The names of these input pins |
+| `pins.on` | The levels that turn the spread on, as one list for each such setting, in the order of `names` |
+| `pins.open` | What an open pin reads as, if the part has a pull inside |
+| `outputs` | The names of the clock outputs that it acts on |
+| `match` | The part numbers that it applies to. Leave it out if it applies to the whole entry |
+
+A clock input that takes no such clock has `spread_clock = false` in its [pin table](#pins).
+
+## FPGA clock inputs
+
+`[part.clock_inputs]` tells which pins of an FPGA take a clock from outside. The pin names say it, so the table lists words and not pins. A word is what stands between two separators of a name, and `#` stands for a number.
+
+```toml
+[part.clock_inputs]
+marks = ["MRCC", "SRCC"]
+io = ["IO_"]
+other = ["EMCCLK"]
+complement = ["L#N"]
+required = true
+doc = "UG1234 clock inputs p. 30"
+```
+
+| Key | Meaning |
+|---|---|
+| `marks` | The words that mark a clock input |
+| `io` | How the names of the user I/O pins begin. Other pins, such as the reference clock inputs of transceivers, are not judged |
+| `other` | The words of user I/O pins that take a clock for another use, such as the configuration clock |
+| `complement` | The words of the complement line of a pair, which takes no single-ended clock |
+| `required` | `true` if the maker requires these pins for a clock, `false` if the tools can also route a clock from other pins |
+
+## GPIO limits
+
+Each `[[part.gpio_limit]]` table names one pin of an MCU or a module that is no plain GPIO.
+
+```toml
+[[part.gpio_limit]]
+names = ["IO16", "GPIO16"]
+limit = "own_memory"
+match = ["EX200-N?R2*"]
+doc = "DS3456 pin definitions p. 12"
+```
+
+| Key | Meaning |
+|---|---|
+| `names` | The names of this one pin, as the datasheet and common symbols write them |
+| `limit` | `"own_memory"` if the flash or PSRAM inside the part is on the pin, `"input_only"` if the pin has no output driver |
+| `match` | The part numbers that it applies to. Leave it out if it applies to the whole entry |
+
+## ESD arrays with a supply pin
+
+`[part.rail_clamps]` describes an ESD array that has a diode from each line up to a supply pin.
+
+```toml
+[part.rail_clamps]
+supply = "VBUS"
+lines = ["I/O1", "I/O2"]
+doc = "DS4568 functional diagram p. 1"
+```
+
+A line above the supply pin feeds the rail there through the diode. Leave the table out for an array whose supply pin has no diode from the lines.
+
+## Crystals that a function needs
+
+Each `[[part.function_clock]]` table describes a function that works with some crystal frequencies only, fewer than the oscillator takes (`frequency_in`).
+
+```toml
+[[part.function_clock]]
+function = "USB"
+frequencies = [12e6, 16e6]
+pins = ["HSDM", "HSDP"]
+doc = "DS60001527 section 59 p. 1950"
+```
+
+| Key | Meaning |
+|---|---|
+| `function` | The name that a finding gives it |
+| `frequencies` | The crystal frequencies it works with, in Hz |
+| `pins` | Its pins. It counts as used if one of them is connected. Leave the key out for a function that is always in use |
+
+## PCIe lanes
+
+`[part.pcie_lanes]` gives the highest rate that the PCIe transmitters of a part support, in transfers per second. A transmitter for 8 GT/s needs larger coupling capacitors than one for 5 GT/s.
+
+```toml
+[part.pcie_lanes]
+rate_max = 8e9
+doc = "SPRSP92F section 1 p. 2"
+```
+
+Leave the table out for a part whose rate depends on its configuration, such as an FPGA.
+
+## Inputs without a bias of their own
+
+`[part.unbiased_inputs]` lists differential inputs that need a bias from outside when coupling capacitors are in their lines.
+
+```toml
+[part.unbiased_inputs]
+pairs = [["INP0", "INN0"], ["INP1", "INN1"]]
+reference = "VAC_REF"
+doc = "SCAS898C section 7.4.2 p. 11"
+```
+
+`reference` is the pin that gives the bias voltage. Leave it out if the part has none. Leave the table out for a part that biases its inputs inside, or whose datasheet does not say.
+
+## Clock outputs that wait for software
+
+Each `[[part.late_clock]]` table lists clock outputs that give no clock after reset until software sets them up: the clock output of a processor, or a clock generator sold without a configuration.
+
+```toml
+[[part.late_clock]]
+outputs = ["CLKOUT0"]
+doc = "SPRAD21J p. 56"
+```
+
+`match` limits the table to some part numbers of the entry. The clock outputs of an STM32 and of an RP2350 are known from the MCU pin data and need no table.
+
 ## PoE powered devices
 
 `[part.powered_device]` describes the interface controller of a device powered over Ethernet.
@@ -544,6 +720,7 @@ Each `[[part.io_bank]]` table names the general I/O pins that one supply feeds. 
 | `bus_powered_when_high` | The pin of `mode` that selects bus-powered operation when it is high and self-powered operation when it is low, while the hub reads its straps |
 | `lines_high_disable` | `true` if pull-ups on both data lines of a port turn the port off at reset, while the hub reads its straps |
 | `charging` | The straps that let a port charge a device: `pins`, one for each port and on when high, `amps`, the current that VBUS of such a port has to give, and `doc` |
+| `power_when_high` | The output of each port that is high to turn its VBUS on, port 1 first. Leave it out for a hub whose output has a selectable level |
 
 ## ROM bootloader interfaces
 
@@ -608,6 +785,7 @@ doc = "ER1234 section 2.3 p. 7"
 ```toml
 [part.gate_driver]
 outputs = ["HO", "LO"]
+on_high = ["HI", "LI"]
 doc = "DS7890 table 1 p. 3"
 
 [[part.gate_driver.bootstrap]]
@@ -616,6 +794,8 @@ switch = "HS"
 diode = "external"
 doc = "DS7890 section 8.2 p. 13"
 ```
+
+`on_high` and `on_low` name the inputs that turn an output on while high, and while low. A driver with one of each for the same output, as the UCC27517A with IN+ and IN-, lists both.
 
 Each `[[part.gate_driver.bootstrap]]` table describes one high side that runs from a bootstrap capacitor:
 
@@ -723,9 +903,39 @@ Each `[[part.coil]]` table describes one coil of a relay. A relay with a set and
 [[part.coil]]
 pads = ["1", "12"]
 ohms = { min = 160.2, typ = 178.0, max = 195.8, doc = "DS4567 coil data p. 9, 20 °C, ±10 %" }
+pick_up = { max = 3.75, doc = "DS4567 coil data p. 9, 20 °C" }
+voltage = { max = 5.25, doc = "DS4567 recommended drive p. 10" }
 ```
 
-`pads` are the pad numbers of the coil's two ends, because relay symbols seldom name their pins. [DRV-9](checks/drv/drv-9.md) looks for the flyback diode on these pads. `ohms` is a figure with the DC resistance of the coil.
+`pads` are the pad numbers of the coil's two ends, because relay symbols seldom name their pins. [DRV-9](checks/drv/drv-9.md) looks for the flyback diode on these pads. `ohms` is a figure with the DC resistance of the coil. `pick_up` is optional: its `max` is the voltage at which every relay has pulled in, also called the operating or set voltage. `voltage` is optional too: its `max` is the highest voltage that the datasheet allows or recommends across the coil.
+
+## Relay contacts
+
+Each `[[part.contact]]` table describes one pole of a relay, and each `[[part.contact_load]]` table one load at DC that the contacts are rated to switch.
+
+```toml
+[[part.contact]]
+common = "1"
+normally_open = "3"
+normally_closed = "4"
+doc = "DS4567 terminal arrangement p. 3"
+
+[[part.contact_load]]
+kind = "inductive"
+volts = 30.0
+amperes = 4.0
+doc = "DS4567 ratings p. 1, 4 A at 30 VDC"
+```
+
+| Key | Meaning |
+|---|---|
+| `common` | The pad of the moving contact |
+| `normally_open` | The pad that it reaches with the coil on. For a latching relay, after the set pulse |
+| `normally_closed` | The pad that it rests on with the coil off. For a latching relay, after the reset pulse. Leave out the one of the two that the relay does not have |
+| `kind` | `resistive`, `inductive`, `motor` or `lamp` |
+| `volts`, `amperes` | The DC voltage and the current of the rating |
+
+State only ratings at DC: a rating at AC says nothing about DC, where the arc does not go out by itself. The figures `contact_switch_current`, `contact_switch_voltage`, `contact_switch_power`, `contact_current_min` and `contact_voltage_min` of the entry hold for all its contacts. [DRV-25](checks/drv/drv-25.md) compares the loads with them, and [DRV-26](checks/drv/drv-26.md) reads which pads belong to one pole.
 
 ## Optocouplers
 
@@ -804,6 +1014,27 @@ Only a capacitor or a resistor can have a selection.
 
 The ESR of a regulator's output capacitor belongs in the figure `output_esr`, not here.
 
+## Supplies of unused functions
+
+Each `[[part.unused_supply]]` table says where the supply pins of a function go when the board does not use the function. [SHORT-5](checks/short/short-5.md) reads it.
+
+```toml
+[[part.unused_supply]]
+function = "USB"
+pins = ["VDDA_USB"]
+signals = ["USB_DP", "USB_DM"]
+to = "ground"
+doc = "DS1234 table 5-3 p. 40"
+```
+
+| Key | Meaning |
+|---|---|
+| `function` | The name of the function in a message |
+| `pins` | The names of its supply pins |
+| `signals` | The names of the pins that are connected only when the function is used |
+| `to` | `"supply"` if the pins must be powered all the same, `"ground"`, or `"supply_or_ground"` |
+| `match` | The part numbers of the entry that it applies to. Without it, all |
+
 ## The output capacitors of a switching regulator
 
 A switching regulator has its output capacitors behind the inductor, at none of its pins. If its loop is made for one kind of capacitor, each `[[part.output_select]]` table states that with the keys of [`[[part.required.select]]`](#what-kind-of-part). Write one only if the datasheet says that the other kinds make the loop unstable or do not work.
@@ -864,10 +1095,83 @@ then = ["VDDIO"]
 doc = "DS1234 section 5.5 p. 26"
 ```
 
+`one_way_sense` marks a current-sense amplifier that reads a current in one direction only and has no reference pin to raise its output at no current, so that [ANA-27](checks/ana/ana-27.md) finds it at a shunt that carries current both ways.
+
+```toml
+one_way_sense = { is = true, doc = "DS1234 section 8.1 p. 16" }
+```
+
 `any_supply_order` marks a part whose datasheet lets its supplies come up in any order, so that [SEQ-1](checks/seq/seq-1.md) does not list it. Leave the key out if the datasheet does not say. It cannot stand beside a `supply_order`.
 
 ```toml
 any_supply_order = { is = true, doc = "DS1234 section 8.3 p. 15" }
+```
+
+## Limits between supplies
+
+Each `[[part.supply_relation]]` table states how two supplies of a part have to stand to each other while the part is powered. `level` is `equal` or `not_below`: the supplies in `pins` are equal to those in `to`, or at least as high. `within` is the difference in volts that the datasheet allows. Leave it out if the datasheet gives no figure. `ramp = true` says that the datasheet wants the relation while the supplies rise and fall too. [SEQ-13](checks/seq/seq-13.md) reads the table, and [SEQ-7](checks/seq/seq-7.md) the relations with `ramp`.
+
+```toml
+[[part.supply_relation]]
+pins = ["VDDIN"]
+level = "equal"
+to = ["VDDIO"]
+doc = "DS1234 section 7.2 p. 41"
+```
+
+Each `[[part.supply_ramp]]` table states how fast supplies may rise, for [SEQ-14](checks/seq/seq-14.md). `rate` is in volts per second: `min` is the slowest rise and `max` the fastest. Convert 18 mV/µs to 18e3, and 20 µs/V as the shortest time to a `max` of 50e3. `match` limits the table to some part numbers of the entry.
+
+```toml
+[[part.supply_ramp]]
+pins = ["VDDIO", "VDDIN"]
+rate = { min = 1.9e3, max = 30e3, doc = "DS1234 table 58-3 p. 1902" }
+```
+
+Each `[[part.function_supply]]` table names a function that needs a higher supply than the part itself, for [PIN-18](checks/pin/pin-18.md). `pins` are the signal pins that carry the function, `supplies` the supply pins it needs, and `volts` the lowest voltage as `min`.
+
+```toml
+[[part.function_supply]]
+function = "USB"
+pins = ["HSDP", "HSDM"]
+supplies = ["VDDUTMII", "VDDIO"]
+volts = { min = 3.0, doc = "DS1234 section 7.2 p. 41" }
+```
+
+`[part.output_ramp]` says how fast a load switch raises its output. `open` is the time in seconds per volt with nothing at `pin`, and `per_farad` what each farad there adds: 0.55 µs/V per picofarad is 5.5e5.
+
+```toml
+[part.output_ramp]
+pin = "CT"
+open = 30e-6
+per_farad = 5.5e5
+doc = "DS1234 equation 3 p. 14"
+```
+
+## Supervisors
+
+`[part.supervisor]` describes a supply supervisor, a reset generator or an external watchdog, for [SEQ-11](checks/seq/seq-11.md) and [SEQ-12](checks/seq/seq-12.md). Its threshold is the figure `reset_threshold`.
+
+```toml
+[part.supervisor]
+outputs = ["RESET"]
+watchdog_input = "WDI"
+watchdog_off_open = true
+doc = "DS1234 table 5-1 p. 4"
+```
+
+| Key | Meaning |
+|---|---|
+| `outputs` | The pins that tell of a low supply or a missed kick |
+| `sense` | The pin whose voltage is compared with the threshold. Leave it out for a part that watches its own supply |
+| `watchdog_input` | The pin that firmware has to toggle in time |
+| `watchdog_off_open` | `true` if the datasheet says that an open watchdog input turns the watchdog off |
+
+## Boot ROM and flash memory
+
+`boot_ends_continuous_read` belongs to a processor that starts from a flash memory outside. It says whether the boot ROM first brings the memory back from continuous read and quad command modes, so that a reset of the processor alone finds it readable. It says nothing of the 4-byte address mode. Leave the key out if the document does not say.
+
+```toml
+boot_ends_continuous_read = { is = true, doc = "DS1234 section 5.2 p. 340" }
 ```
 
 ## Precision grades

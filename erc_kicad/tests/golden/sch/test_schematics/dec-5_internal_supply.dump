@@ -1,0 +1,330 @@
+board dec-5_internal_supply
+label / local VCORE_2 at 107.7,92.46 net /VCORE_2
+label / local VCORE_2 at 130,96.19 net /VCORE_2
+label / local VCORE_2 at 149.92,95 net /VCORE_2
+label / local VCORE_3 at 107.7,142.46 net /VCORE_3
+label / local VCORE_3 at 130,146.19 net /VCORE_3
+label / local VCORE_3 at 157.3,142.46 net /VCORE_3
+label / local VCORE_5 at 252.7,42.46 net /VCORE_5
+label / local VCORE_5 at 275,46.19 net /VCORE_5
+label / local VCORE_5 at 279.68,45 net /VCORE_5
+label / power +1V8 at 24.92,62 net +1V8
+label / power +1V8 at 252.7,92.46 net +1V8
+label / power +1V8 at 285,96.19 net +1V8
+label / power +3V3 at 24.92,40 net +3V3
+label / power +3V3 at 82.3,42.46 net +3V3
+label / power +3V3 at 82.3,92.46 net +3V3
+label / power +3V3 at 82.3,142.46 net +3V3
+label / power +3V3 at 227.3,42.46 net +3V3
+label / power +3V3 at 227.3,92.46 net +3V3
+label / power GND at 24.92,42.54 net GND
+label / power GND at 24.92,64.54 net GND
+label / power GND at 82.3,45 net GND
+label / power GND at 82.3,95 net GND
+label / power GND at 82.3,145 net GND
+label / power GND at 130,103.81 net GND
+label / power GND at 130,153.81 net GND
+label / power GND at 149.92,97.54 net GND
+label / power GND at 157.3,145 net GND
+label / power GND at 227.3,45 net GND
+label / power GND at 227.3,95 net GND
+label / power GND at 275,53.81 net GND
+label / power GND at 285,103.81 net GND
+nc / at 107.7,42.46 pin U1 3
+nc / at 107.7,45 pin U1 4
+nc / at 107.7,95 pin U2 4
+nc / at 107.7,145 pin U3 4
+nc / at 252.7,45 pin U5 4
+nc / at 252.7,95 pin U6 4
+net +1V8 class = Default @ sch dec-5_internal_supply.kicad_sch note "effective net class"
+net +1V8 kind power
+net +3V3 class = Default @ sch dec-5_internal_supply.kicad_sch note "effective net class"
+net +3V3 kind power
+net /VCORE_2 class = Default @ sch dec-5_internal_supply.kicad_sch note "effective net class"
+net /VCORE_2 kind named
+net /VCORE_3 class = Default @ sch dec-5_internal_supply.kicad_sch note "effective net class"
+net /VCORE_3 kind named
+net /VCORE_5 class = Default @ sch dec-5_internal_supply.kicad_sch note "effective net class"
+net /VCORE_5 kind named
+net GND class = Default @ sch dec-5_internal_supply.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U1-OUT-Pad4) class = Default @ sch dec-5_internal_supply.kicad_sch note "effective net class"
+net unconnected-(U1-OUT-Pad4) kind unconnected
+net unconnected-(U1-VCAP-Pad3) class = Default @ sch dec-5_internal_supply.kicad_sch note "effective net class"
+net unconnected-(U1-VCAP-Pad3) kind unconnected
+net unconnected-(U2-OUT-Pad4) class = Default @ sch dec-5_internal_supply.kicad_sch note "effective net class"
+net unconnected-(U2-OUT-Pad4) kind unconnected
+net unconnected-(U3-OUT-Pad4) class = Default @ sch dec-5_internal_supply.kicad_sch note "effective net class"
+net unconnected-(U3-OUT-Pad4) kind unconnected
+net unconnected-(U5-OUT-Pad4) class = Default @ sch dec-5_internal_supply.kicad_sch note "effective net class"
+net unconnected-(U5-OUT-Pad4) kind unconnected
+net unconnected-(U6-OUT-Pad4) class = Default @ sch dec-5_internal_supply.kicad_sch note "effective net class"
+net unconnected-(U6-OUT-Pad4) kind unconnected
+part C2 field Description = "Unpolarized capacitor" @ sch dec-5_internal_supply.kicad_sch
+part C2 field Value = 1u @ sch dec-5_internal_supply.kicad_sch
+part C2 flag dnp = no @ sch dec-5_internal_supply.kicad_sch
+part C2 flag exclude_from_sim = no @ sch dec-5_internal_supply.kicad_sch
+part C2 flag in_bom = yes @ sch dec-5_internal_supply.kicad_sch
+part C2 flag on_board = yes @ sch dec-5_internal_supply.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid b3cab597-0000-4000-8000-000000000039 line 365 at 130,100 rot 0
+part C2 value = text 1u @ sch dec-5_internal_supply.kicad_sch note "from the Value field"
+part C3 field Description = "Unpolarized capacitor" @ sch dec-5_internal_supply.kicad_sch
+part C3 field Value = 1u @ sch dec-5_internal_supply.kicad_sch
+part C3 flag dnp = no @ sch dec-5_internal_supply.kicad_sch
+part C3 flag exclude_from_sim = no @ sch dec-5_internal_supply.kicad_sch
+part C3 flag in_bom = yes @ sch dec-5_internal_supply.kicad_sch
+part C3 flag on_board = yes @ sch dec-5_internal_supply.kicad_sch
+part C3 lib Device:C sheet / symbol Device:C
+part C3 unit 1 sheet / uuid b3cab597-0000-4000-8000-000000000063 line 431 at 130,150 rot 0
+part C3 value = text 1u @ sch dec-5_internal_supply.kicad_sch note "from the Value field"
+part C5 field Description = "Unpolarized capacitor" @ sch dec-5_internal_supply.kicad_sch
+part C5 field Value = 1u @ sch dec-5_internal_supply.kicad_sch
+part C5 flag dnp = no @ sch dec-5_internal_supply.kicad_sch
+part C5 flag exclude_from_sim = no @ sch dec-5_internal_supply.kicad_sch
+part C5 flag in_bom = yes @ sch dec-5_internal_supply.kicad_sch
+part C5 flag on_board = yes @ sch dec-5_internal_supply.kicad_sch
+part C5 lib Device:C sheet / symbol Device:C
+part C5 unit 1 sheet / uuid b3cab597-0000-4000-8000-000000000087 line 497 at 275,50 rot 0
+part C5 value = text 1u @ sch dec-5_internal_supply.kicad_sch note "from the Value field"
+part C6 field Description = "Unpolarized capacitor" @ sch dec-5_internal_supply.kicad_sch
+part C6 field Value = 1u @ sch dec-5_internal_supply.kicad_sch
+part C6 flag dnp = no @ sch dec-5_internal_supply.kicad_sch
+part C6 flag exclude_from_sim = no @ sch dec-5_internal_supply.kicad_sch
+part C6 flag in_bom = yes @ sch dec-5_internal_supply.kicad_sch
+part C6 flag on_board = yes @ sch dec-5_internal_supply.kicad_sch
+part C6 lib Device:C sheet / symbol Device:C
+part C6 unit 1 sheet / uuid b3cab597-0000-4000-8000-000000000109 line 561 at 285,100 rot 0
+part C6 value = text 1u @ sch dec-5_internal_supply.kicad_sch note "from the Value field"
+part J1 field Description = "Generic connector, single row" @ sch dec-5_internal_supply.kicad_sch
+part J1 field Value = "3V3 in" @ sch dec-5_internal_supply.kicad_sch
+part J1 flag dnp = no @ sch dec-5_internal_supply.kicad_sch
+part J1 flag exclude_from_sim = no @ sch dec-5_internal_supply.kicad_sch
+part J1 flag in_bom = yes @ sch dec-5_internal_supply.kicad_sch
+part J1 flag on_board = yes @ sch dec-5_internal_supply.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid b3cab597-0000-4000-8000-000000000001 line 255 at 30,40 rot 0
+part J1 value = qty 3.3 V @ sch dec-5_internal_supply.kicad_sch note "from the Value field"
+part J2 field Description = "Generic connector, single row" @ sch dec-5_internal_supply.kicad_sch
+part J2 field Value = "1V8 in" @ sch dec-5_internal_supply.kicad_sch
+part J2 flag dnp = no @ sch dec-5_internal_supply.kicad_sch
+part J2 flag exclude_from_sim = no @ sch dec-5_internal_supply.kicad_sch
+part J2 flag in_bom = yes @ sch dec-5_internal_supply.kicad_sch
+part J2 flag on_board = yes @ sch dec-5_internal_supply.kicad_sch
+part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J2 unit 1 sheet / uuid b3cab597-0000-4000-8000-000000000008 line 280 at 30,62 rot 0
+part J2 value = qty 1.8 V @ sch dec-5_internal_supply.kicad_sch note "from the Value field"
+part J3 field Description = "Generic connector, single row" @ sch dec-5_internal_supply.kicad_sch
+part J3 field Value = Header @ sch dec-5_internal_supply.kicad_sch
+part J3 flag dnp = no @ sch dec-5_internal_supply.kicad_sch
+part J3 flag exclude_from_sim = no @ sch dec-5_internal_supply.kicad_sch
+part J3 flag in_bom = yes @ sch dec-5_internal_supply.kicad_sch
+part J3 flag on_board = yes @ sch dec-5_internal_supply.kicad_sch
+part J3 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J3 unit 1 sheet / uuid b3cab597-0000-4000-8000-000000000045 line 383 at 155,95 rot 0
+part J3 value = text Header @ sch dec-5_internal_supply.kicad_sch note "from the Value field"
+part TP1 field Description = "Test point" @ sch dec-5_internal_supply.kicad_sch
+part TP1 field Value = VCORE @ sch dec-5_internal_supply.kicad_sch
+part TP1 flag dnp = no @ sch dec-5_internal_supply.kicad_sch
+part TP1 flag exclude_from_sim = no @ sch dec-5_internal_supply.kicad_sch
+part TP1 flag in_bom = yes @ sch dec-5_internal_supply.kicad_sch
+part TP1 flag on_board = yes @ sch dec-5_internal_supply.kicad_sch
+part TP1 lib Connector:TestPoint sheet / symbol Connector:TestPoint
+part TP1 unit 1 sheet / uuid b3cab597-0000-4000-8000-000000000093 line 515 at 300,45 rot 0
+part TP1 value = text VCORE @ sch dec-5_internal_supply.kicad_sch note "from the Value field"
+part U1 field Description = "Chip with a core regulator" @ sch dec-5_internal_supply.kicad_sch
+part U1 field Value = CORE-IC @ sch dec-5_internal_supply.kicad_sch
+part U1 flag dnp = no @ sch dec-5_internal_supply.kicad_sch
+part U1 flag exclude_from_sim = no @ sch dec-5_internal_supply.kicad_sch
+part U1 flag in_bom = yes @ sch dec-5_internal_supply.kicad_sch
+part U1 flag on_board = yes @ sch dec-5_internal_supply.kicad_sch
+part U1 lib Sensor_Fixture:Core_IC sheet / symbol Sensor_Fixture:Core_IC
+part U1 unit 1 sheet / uuid b3cab597-0000-4000-8000-000000000016 line 306 at 95,45 rot 0
+part U1 value = text CORE-IC @ sch dec-5_internal_supply.kicad_sch note "from the Value field"
+part U2 field Description = "Chip with a core regulator" @ sch dec-5_internal_supply.kicad_sch
+part U2 field Value = CORE-IC @ sch dec-5_internal_supply.kicad_sch
+part U2 flag dnp = no @ sch dec-5_internal_supply.kicad_sch
+part U2 flag exclude_from_sim = no @ sch dec-5_internal_supply.kicad_sch
+part U2 flag in_bom = yes @ sch dec-5_internal_supply.kicad_sch
+part U2 flag on_board = yes @ sch dec-5_internal_supply.kicad_sch
+part U2 lib Sensor_Fixture:Core_IC sheet / symbol Sensor_Fixture:Core_IC
+part U2 unit 1 sheet / uuid b3cab597-0000-4000-8000-000000000028 line 336 at 95,95 rot 0
+part U2 value = text CORE-IC @ sch dec-5_internal_supply.kicad_sch note "from the Value field"
+part U3 field Description = "Chip with a core regulator" @ sch dec-5_internal_supply.kicad_sch
+part U3 field Value = CORE-IC @ sch dec-5_internal_supply.kicad_sch
+part U3 flag dnp = no @ sch dec-5_internal_supply.kicad_sch
+part U3 flag exclude_from_sim = no @ sch dec-5_internal_supply.kicad_sch
+part U3 flag in_bom = yes @ sch dec-5_internal_supply.kicad_sch
+part U3 flag on_board = yes @ sch dec-5_internal_supply.kicad_sch
+part U3 lib Sensor_Fixture:Core_IC sheet / symbol Sensor_Fixture:Core_IC
+part U3 unit 1 sheet / uuid b3cab597-0000-4000-8000-000000000052 line 402 at 95,145 rot 0
+part U3 value = text CORE-IC @ sch dec-5_internal_supply.kicad_sch note "from the Value field"
+part U4 field Description = Chip @ sch dec-5_internal_supply.kicad_sch
+part U4 field Value = CHIP @ sch dec-5_internal_supply.kicad_sch
+part U4 flag dnp = no @ sch dec-5_internal_supply.kicad_sch
+part U4 flag exclude_from_sim = no @ sch dec-5_internal_supply.kicad_sch
+part U4 flag in_bom = yes @ sch dec-5_internal_supply.kicad_sch
+part U4 flag on_board = yes @ sch dec-5_internal_supply.kicad_sch
+part U4 lib Sensor_Fixture:Small_IC sheet / symbol Sensor_Fixture:Small_IC
+part U4 unit 1 sheet / uuid b3cab597-0000-4000-8000-000000000069 line 449 at 170,145 rot 0
+part U4 value = text CHIP @ sch dec-5_internal_supply.kicad_sch note "from the Value field"
+part U5 field Description = "Chip with a core regulator" @ sch dec-5_internal_supply.kicad_sch
+part U5 field Value = CORE-IC @ sch dec-5_internal_supply.kicad_sch
+part U5 flag dnp = no @ sch dec-5_internal_supply.kicad_sch
+part U5 flag exclude_from_sim = no @ sch dec-5_internal_supply.kicad_sch
+part U5 flag in_bom = yes @ sch dec-5_internal_supply.kicad_sch
+part U5 flag on_board = yes @ sch dec-5_internal_supply.kicad_sch
+part U5 lib Sensor_Fixture:Core_IC sheet / symbol Sensor_Fixture:Core_IC
+part U5 unit 1 sheet / uuid b3cab597-0000-4000-8000-000000000076 line 468 at 240,45 rot 0
+part U5 value = text CORE-IC @ sch dec-5_internal_supply.kicad_sch note "from the Value field"
+part U6 field Description = "Chip with a core regulator" @ sch dec-5_internal_supply.kicad_sch
+part U6 field Value = CORE-IC @ sch dec-5_internal_supply.kicad_sch
+part U6 flag dnp = no @ sch dec-5_internal_supply.kicad_sch
+part U6 flag exclude_from_sim = no @ sch dec-5_internal_supply.kicad_sch
+part U6 flag in_bom = yes @ sch dec-5_internal_supply.kicad_sch
+part U6 flag on_board = yes @ sch dec-5_internal_supply.kicad_sch
+part U6 lib Sensor_Fixture:Core_IC sheet / symbol Sensor_Fixture:Core_IC
+part U6 unit 1 sheet / uuid b3cab597-0000-4000-8000-000000000097 line 525 at 240,95 rot 0
+part U6 value = text CORE-IC @ sch dec-5_internal_supply.kicad_sch note "from the Value field"
+pin C2 1 name "" unit 1 net /VCORE_2
+pin C2 1 type = passive @ sch dec-5_internal_supply.kicad_sch
+pin C2 2 name "" unit 1 net GND
+pin C2 2 type = passive @ sch dec-5_internal_supply.kicad_sch
+pin C3 1 name "" unit 1 net /VCORE_3
+pin C3 1 type = passive @ sch dec-5_internal_supply.kicad_sch
+pin C3 2 name "" unit 1 net GND
+pin C3 2 type = passive @ sch dec-5_internal_supply.kicad_sch
+pin C5 1 name "" unit 1 net /VCORE_5
+pin C5 1 type = passive @ sch dec-5_internal_supply.kicad_sch
+pin C5 2 name "" unit 1 net GND
+pin C5 2 type = passive @ sch dec-5_internal_supply.kicad_sch
+pin C6 1 name "" unit 1 net +1V8
+pin C6 1 type = passive @ sch dec-5_internal_supply.kicad_sch
+pin C6 2 name "" unit 1 net GND
+pin C6 2 type = passive @ sch dec-5_internal_supply.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +3V3
+pin J1 1 type = passive @ sch dec-5_internal_supply.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch dec-5_internal_supply.kicad_sch
+pin J2 1 name Pin_1 unit 1 net +1V8
+pin J2 1 type = passive @ sch dec-5_internal_supply.kicad_sch
+pin J2 2 name Pin_2 unit 1 net GND
+pin J2 2 type = passive @ sch dec-5_internal_supply.kicad_sch
+pin J3 1 name Pin_1 unit 1 net /VCORE_2
+pin J3 1 type = passive @ sch dec-5_internal_supply.kicad_sch
+pin J3 2 name Pin_2 unit 1 net GND
+pin J3 2 type = passive @ sch dec-5_internal_supply.kicad_sch
+pin TP1 1 name 1 unit 1 net /VCORE_5
+pin TP1 1 type = passive @ sch dec-5_internal_supply.kicad_sch
+pin U1 1 name VDD unit 1 net +3V3
+pin U1 1 type = power_in @ sch dec-5_internal_supply.kicad_sch
+pin U1 2 name GND unit 1 net GND
+pin U1 2 type = power_in @ sch dec-5_internal_supply.kicad_sch
+pin U1 3 name VCAP unit 1 nc net unconnected-(U1-VCAP-Pad3)
+pin U1 3 type = power_out @ sch dec-5_internal_supply.kicad_sch
+pin U1 4 name OUT unit 1 nc net unconnected-(U1-OUT-Pad4)
+pin U1 4 type = output @ sch dec-5_internal_supply.kicad_sch
+pin U2 1 name VDD unit 1 net +3V3
+pin U2 1 type = power_in @ sch dec-5_internal_supply.kicad_sch
+pin U2 2 name GND unit 1 net GND
+pin U2 2 type = power_in @ sch dec-5_internal_supply.kicad_sch
+pin U2 3 name VCAP unit 1 net /VCORE_2
+pin U2 3 type = power_out @ sch dec-5_internal_supply.kicad_sch
+pin U2 4 name OUT unit 1 nc net unconnected-(U2-OUT-Pad4)
+pin U2 4 type = output @ sch dec-5_internal_supply.kicad_sch
+pin U3 1 name VDD unit 1 net +3V3
+pin U3 1 type = power_in @ sch dec-5_internal_supply.kicad_sch
+pin U3 2 name GND unit 1 net GND
+pin U3 2 type = power_in @ sch dec-5_internal_supply.kicad_sch
+pin U3 3 name VCAP unit 1 net /VCORE_3
+pin U3 3 type = power_out @ sch dec-5_internal_supply.kicad_sch
+pin U3 4 name OUT unit 1 nc net unconnected-(U3-OUT-Pad4)
+pin U3 4 type = output @ sch dec-5_internal_supply.kicad_sch
+pin U4 1 name VDD unit 1 net /VCORE_3
+pin U4 1 type = power_in @ sch dec-5_internal_supply.kicad_sch
+pin U4 2 name GND unit 1 net GND
+pin U4 2 type = power_in @ sch dec-5_internal_supply.kicad_sch
+pin U5 1 name VDD unit 1 net +3V3
+pin U5 1 type = power_in @ sch dec-5_internal_supply.kicad_sch
+pin U5 2 name GND unit 1 net GND
+pin U5 2 type = power_in @ sch dec-5_internal_supply.kicad_sch
+pin U5 3 name VCAP unit 1 net /VCORE_5
+pin U5 3 type = power_out @ sch dec-5_internal_supply.kicad_sch
+pin U5 4 name OUT unit 1 nc net unconnected-(U5-OUT-Pad4)
+pin U5 4 type = output @ sch dec-5_internal_supply.kicad_sch
+pin U6 1 name VDD unit 1 net +3V3
+pin U6 1 type = power_in @ sch dec-5_internal_supply.kicad_sch
+pin U6 2 name GND unit 1 net GND
+pin U6 2 type = power_in @ sch dec-5_internal_supply.kicad_sch
+pin U6 3 name VCAP unit 1 net +1V8
+pin U6 3 type = power_out @ sch dec-5_internal_supply.kicad_sch
+pin U6 4 name OUT unit 1 nc net unconnected-(U6-OUT-Pad4)
+pin U6 4 type = output @ sch dec-5_internal_supply.kicad_sch
+sheet / name "" file dec-5_internal_supply.kicad_sch uuid /
+source file dec-5_internal_supply.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector:TestPoint description "Test point"
+symbol Connector:TestPoint field Description "Test point"
+symbol Connector:TestPoint field Reference TP
+symbol Connector:TestPoint field Value TestPoint
+symbol Connector:TestPoint hash bb1b5d78f6eab1e0
+symbol Connector:TestPoint pin 1 unit 1 body 1 name 1 type passive style line
+symbol Connector:TestPoint units 1
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash ac314bdc81b2343b
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C fp-filter C_*
+symbol Device:C hash 4b1dacf09c7db8f7
+symbol Device:C keywords "cap capacitor"
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Sensor_Fixture:Core_IC description "Chip with a core regulator"
+symbol Sensor_Fixture:Core_IC field Description "Chip with a core regulator"
+symbol Sensor_Fixture:Core_IC field Reference U
+symbol Sensor_Fixture:Core_IC field Value Core_IC
+symbol Sensor_Fixture:Core_IC hash 184f1f486b6fb28f
+symbol Sensor_Fixture:Core_IC pin 1 unit 1 body 1 name VDD type power_in style line
+symbol Sensor_Fixture:Core_IC pin 2 unit 1 body 1 name GND type power_in style line
+symbol Sensor_Fixture:Core_IC pin 3 unit 1 body 1 name VCAP type power_out style line
+symbol Sensor_Fixture:Core_IC pin 4 unit 1 body 1 name OUT type output style line
+symbol Sensor_Fixture:Core_IC units 1
+symbol Sensor_Fixture:Small_IC description Chip
+symbol Sensor_Fixture:Small_IC field Description Chip
+symbol Sensor_Fixture:Small_IC field Reference U
+symbol Sensor_Fixture:Small_IC field Value Small_IC
+symbol Sensor_Fixture:Small_IC hash 20b2f97266f319c7
+symbol Sensor_Fixture:Small_IC pin 1 unit 1 body 1 name VDD type power_in style line
+symbol Sensor_Fixture:Small_IC pin 2 unit 1 body 1 name GND type power_in style line
+symbol Sensor_Fixture:Small_IC units 1
+symbol power:+1V8 description "Power symbol +1V8"
+symbol power:+1V8 field Description "Power symbol +1V8"
+symbol power:+1V8 field Reference "#PWR"
+symbol power:+1V8 field Value +1V8
+symbol power:+1V8 hash 609bea7ed2fa35c8
+symbol power:+1V8 pin 1 unit 1 body 1 name +1V8 type power_in style line
+symbol power:+1V8 units 1 power global
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 88f453791c40a748
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash 9cf5ae7a3885f333
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

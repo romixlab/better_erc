@@ -1,0 +1,128 @@
+# What better_erc finds on rate-18_coil_voltage.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board rate-18_coil_voltage"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D2", "part D3", "part D4", "part D5", "part D6", "part D7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part K1", "part K2", "part K3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part K4", "part K5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part K6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part K7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2", "part Q3", "part Q4", "part Q5", "part Q6", "part Q7"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +BATT"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /B1", "pin Q1.1"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /B2", "pin Q2.1"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /B3", "pin Q3.1"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /B4", "pin Q4.1"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /B5", "pin Q5.1"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /B6", "pin Q6.1"]
+also = ["IO-6"]
+
+[[finding]]
+check = "IO-10"
+subjects = ["net /B7", "pin Q7.1"]
+also = ["IO-6"]
+
+[[finding]]
+check = "NAME-13"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "NAME-13"
+subjects = ["net +BATT"]
+
+[[finding]]
+check = "RATE-18"
+subjects = ["net +12V", "part K2"]
+
+[[finding]]
+check = "RATE-18"
+subjects = ["net +3V3", "part K1"]
+
+[[finding]]
+check = "RATE-18"
+subjects = ["net +BATT", "part K6"]
+
+[[finding]]
+check = "SEQ-10"
+subjects = ["board rate-18_coil_voltage"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +BATT"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

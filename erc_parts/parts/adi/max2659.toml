@@ -10,6 +10,11 @@ vin = { min = 1.6, typ = 2.85, max = 3.6, doc = "19-0797 DC electrical character
 vin_abs_max = { max = 4.2, doc = "19-0797 absolute maximum ratings p. 2" }
 
 [[part.pin]]
+names = ["SHDN"]
+active = { level = "high", means = "go" }
+doc = "19-0797 pin description p. 6"
+
+[[part.pin]]
 names = ["RFIN"]
 abs_max = { volts = 1.0 }
 rf_dc = "must_block"

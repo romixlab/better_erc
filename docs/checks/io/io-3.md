@@ -20,7 +20,9 @@
 
 **How to check.** For each net with an enable or shutdown pin, collect what can set its level. A pull in either direction, an internal pull from the part data, a rail, or an output that always drives is enough. Where a transistor, diode, switch or connector is on the net, the check stays quiet. The property `default_gpio_state` on the driving part states the level of its pins in reset: `low`, `high`, `pull_down`, `pull_up`, `high_z` or `analog`. Output enables belong to `IO-12`, MOSFET gates to `IO-11`, CAN transceivers to `SER-15`, and regulator enables with nothing on them to `RAIL-24`. The enable of an oscillator usually has an internal pull, so it is reported only if the part data forbids leaving it open.
 
-**Fix.** A pull to the off level.
+The opposite is listed as a candidate: a part whose enables all stand at the off level for good, or whose reset is held. The pin is on ground or a rail, or only a resistor holds it, and nothing but resistors, capacitors and inputs is on its net. A test point, connector, transistor, switch or a resistor that is not fitted keeps it quiet, and so does a part whose outputs are all open or have only capacitors on them. A shutdown pin without an active-low mark in its name counts only if the part data states its active level. `RAIL-15`, `CLK-5` and `MEM-6` report their own cases: an enable whose rail feeds other parts, a reset without a pull-up, and the reset of an eMMC. A part may be off on purpose, so this is never an error.
+
+**Fix.** A pull to the off level. For a part held off for good: the on level, or a waiver that says why it is off.
 
 **References.** SCBA004E §5; RP2350 §9.3 (GPIOs pulled low at reset); AN4899 §6.1.
 
@@ -56,6 +58,31 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: a pull resistor to the off level; if the driver holds that level in reset, state it in its `default_gpio_state` property
 ```
 
-IO-3 also fires on the test schematics of other checks: `bat-3_load_on_battery`, `bat-6_low_lockout`, `bkf-12_pull_ups_to_switched_rail`, `bkf-1_switched_domain`, `bkf-2_lines_across_domains`, `bkf-3_translator_body_diodes`, `bkf-7_fed_through_signals`, `bkf-8_device_off_on_live_bus`, `bkf-9_driven_while_off`, `dbg-15_builds`, `dbg-15_unfitted_memory`, `dbg-15_values`, `dbg-20_stuck_bus`, `dbg-7_enable_pulls`, `i2c-11_device_off_on_live_bus`, `i2c-11_sensors_on_second_sheet`, `i2c-19_segment_pull_ups_off`, `i2c-5_address_collision`, `io-9_bootloader_outputs`, `leak-2_pins_into_other_domains`, `mux-3_free_pins`, `pas-15_capacitors_that_reverse`, `pin-16_sagging_inputs`, `rail-13_disabled_boost`, `rail-15_enable_levels`, `rail-24_open_enables`, `seq-10_product_states`, `seq-7_supply_order`, `test-4_forty_rails`.
+### `io-3_held_off`
+
+<div class="berc-sheet" markdown>
+![The test schematic io-3_held_off](../../assets/schematics/io-3_held_off.svg#only-light){ width="1298" }
+![The test schematic io-3_held_off](../../assets/schematics/io-3_held_off-dark.svg#only-dark){ width="1298" }
+</div>
+
+```text
+  suggestion IO-3 #84k      U1.3 (EN) is low on GND and nothing on the board can change that, so /OUT1 stays off for good
+                            part U1
+                            related: net /OUT1, net GND, pin U1.3
+                            U1.3 = works when high (derived pin name `EN` on a regulator)
+                            fix: tie the pin to its on level or to what switches the part; if it is off on purpose, say so in a waiver
+  suggestion IO-3 #a7q      U10.3 (~{RESET}) is low on GND and nothing on the board can change that, so U10 stays off for good
+                            part U10
+                            related: net GND, pin U10.3
+                            U10.3 = works when high (derived pin name `~{RESET}` on a IC)
+                            fix: tie the pin to its on level or to what switches the part; if it is off on purpose, say so in a waiver
+  suggestion IO-3 #8e9      R1 holds U2.3 (EN) low and nothing on the board can change that, so /OUT2 stays off for good
+                            part U2
+                            related: net /EN2, net /OUT2, part R1, pin U2.3
+                            U2.3 = works when high (derived pin name `EN` on a regulator)
+                            fix: tie the pin to its on level or to what switches the part; if it is off on purpose, say so in a waiver
+```
+
+IO-3 also fires on the test schematics of other checks: `bat-3_load_on_battery`, `bat-6_low_lockout`, `bkf-12_pull_ups_to_switched_rail`, `bkf-1_switched_domain`, `bkf-2_lines_across_domains`, `bkf-3_translator_body_diodes`, `bkf-7_fed_through_signals`, `bkf-8_device_off_on_live_bus`, `bkf-9_driven_while_off`, `dbg-15_builds`, `dbg-15_unfitted_memory`, `dbg-15_values`, `dbg-20_stuck_bus`, `dbg-7_enable_pulls`, `i2c-11_device_off_on_live_bus`, `i2c-11_sensors_on_second_sheet`, `i2c-19_segment_pull_ups_off`, `i2c-5_address_collision`, `io-9_bootloader_outputs`, `leak-2_pins_into_other_domains`, `mux-3_free_pins`, `pas-15_capacitors_that_reverse`, `pin-16_sagging_inputs`, `pin-19_joined_pins`, `rail-13_disabled_boost`, `rail-15_enable_levels`, `rail-15_enables_held_off`, `rail-15_negative_ground`, `rail-24_open_enables`, `rf-5_front_end_controls`, `seq-10_product_states`, `seq-7_supply_order`, `test-4_forty_rails`, `usb-17_id_pin`.
 
 <!-- berc:generated-end -->

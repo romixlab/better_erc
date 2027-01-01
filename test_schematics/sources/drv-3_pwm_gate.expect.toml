@@ -73,6 +73,11 @@ check = "DEC-1"
 subjects = ["net /+3V3"]
 
 [[finding]]
+check = "DRV-20"
+subjects = ["part U2"]
+confidence = "candidate"
+
+[[finding]]
 check = "DRV-3"
 subjects = ["net /HEATER_PWM", "part Q1"]
 confidence = "estimate"

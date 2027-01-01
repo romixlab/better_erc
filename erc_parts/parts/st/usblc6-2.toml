@@ -1,0 +1,11 @@
+[docs]
+DS4260 = "STMicroelectronics USBLC6-2, DS4260 Rev 7, December 2021"
+
+[[part]]
+name = "USBLC6-2"
+match = ["USBLC6-2*"]
+
+[part.rail_clamps]
+supply = "VBUS"
+lines = ["I/O1", "I/O2"]
+doc = "DS4260 functional diagram p. 1"

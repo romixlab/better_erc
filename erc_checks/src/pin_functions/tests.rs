@@ -154,6 +154,8 @@ fn a_part_number_is_read_in_the_variant() {
         variant: VariantId::from_index(0),
         flags,
         fields,
+        symbol: None,
+        pin_map: Default::default(),
     });
     let opts = options("[functions.LITE2]\n3 = \"reset\"\n");
     let count = |variant: Option<&str>| {

@@ -14,7 +14,7 @@
 
 **Looks at.** Fitted diodes with one anode and one cathode pin. With a board file: the pad numbers of the placed footprint and the cathode bar on its silkscreen. The package that the footprint's name states. For transistors, diodes, LEDs and shunt references: the pad names in the [part data](../../part-database.md#pin-names-of-the-pads). For diodes, LEDs and polarized capacitors with two pins: the footprint's KiCad library. LEDs and bidirectional TVS diodes are not compared with the silkscreen.
 
-**What it catches.** A diode whose symbol has its anode on the pad at the footprint's cathode bar, one finding per footprint over all its parts. And a Schottky or rectifier diode with cathode 1 and anode 2 in a three-lead package (SOT-23, SOT-23-3, SOT-323), where no diode is connected that way. A transistor, diode or shunt reference whose symbol gives a pad another function than the datasheet does: gate and source changed, or an anode on the unconnected pad. A dual transistor or diode whose symbol draws pins of two devices as one. And a diode, LED or polarized capacitor on a footprint of KiCad's own libraries whose symbol has the other end on pin 1.
+**What it catches.** A diode whose symbol has its anode on the pad at the footprint's cathode bar, one finding per footprint over all its parts. And a Schottky or rectifier diode with cathode 1 and anode 2 in a three-lead package (SOT-23, SOT-23-3, SOT-323), where no diode is connected that way. A transistor, diode or shunt reference whose symbol gives a pad another function than the datasheet does: gate and source changed, or an anode on the unconnected pad. A dual transistor or diode whose symbol draws pins of two devices as one. And a diode, LED or polarized capacitor on a footprint of KiCad's own libraries whose symbol has the other end on pin 1. And a transistor of the other polarity than its symbol: a P-channel MOSFET drawn as an N-channel one, a PNP transistor drawn as an NPN one.
 
 **Why it matters.** The layout matches the schematic, so ERC and DRC pass, yet the part is mounted reversed by design, or the symbol's pin names are swapped and mislead every review that reads them. A reversed TVS or Schottky conducts at power-up. It happens most where pin numbering differs between packages of the same function: diode symbols number cathode 1 in KiCad, but SOT-23 diodes put the cathode or the common pin on pin 3.
 
@@ -25,6 +25,8 @@
 Where the part data names the pads, compare the symbol's pin names with them, pad by pad. A name that tells no gate, drain, source, base, collector, emitter, anode, cathode or reference is not judged. Neither is a pad that is open inside the part, when the symbol repeats on it the name of a pad drawn right. Pins count as changed only when the pad numbers are known to be those of the package: the footprint's name must state a package with one numbering, without a pin order of its own (`SOT-23_GDS`), and on a placed footprint the pads must lie in that order. Of two devices in one package, the pins that share a number in their names (`G1`, `S1`), or else a unit of the symbol, must be one device in the datasheet too.
 
 In KiCad's libraries `Diode_SMD`, `Diode_THT`, `LED_SMD` and `LED_THT`, pad 1 of a two-pad footprint is the cathode. In the `CP_` footprints of the capacitor libraries it is the positive end. An LED that conducts to ground as mounted has only its pin names swapped: a warning.
+
+The polarity of a transistor's symbol is what its name, description and keywords say (`NMOS`, `N-Channel`, `PNP`). It is compared with the `class` in the part data, and a difference is an error. For a part without that, the Value and the Description field of the placed symbol are read, and a difference is a warning, since either side can be the wrong one. A text that names both polarities, as for a complementary pair, is not judged.
 
 **Fix.** Use a symbol whose pin numbering matches the package (a three-pin diode symbol for SOT-23 diodes), or a footprint with the matching pad numbering; keep the pairing in the library part so it is chosen once.
 
@@ -129,6 +131,21 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             part D4
                             fix: use a symbol with the cathode end on pin 1, then check the nets on both pins
                             input in1:cdeb68062476e89a
+```
+
+### `lib-11_transistor_polarity`
+
+```text
+  error      LIB-11 #xnn    Q1 (symbol Fixture:NMOS_GSD): the symbol is an N-channel MOSFET, and the part is a P-channel MOSFET by the datasheet
+                            part Q1
+                            part = P-channel MOSFET (partdb builtin:aos/ao3401a.toml AO3401A)
+                            fix: find out which polarity the circuit needs: then change the symbol, or the part and its fields
+                            input in1:2b58102e04526fa8
+  warning    LIB-11 #rkf    Q2 (symbol Fixture:NPN_BEC): the symbol is an NPN BJT, and the part is a PNP BJT by the Description field
+                            part Q2
+                            part = PNP BJT (sch lib-11_transistor_polarity.kicad_sch)
+                            fix: find out which polarity the circuit needs: then change the symbol, or the part and its fields
+                            input in1:50424ece55f97fcf
 ```
 
 <!-- berc:generated-end -->

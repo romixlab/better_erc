@@ -41,8 +41,9 @@ fn harness(socket: &Path, fake: &FakeSpacenavd) -> Harness<'static, FootprintRev
     let mut h = Harness::builder()
         .with_size(vec2(1200.0, 900.0))
         .with_step_dt(DT)
+        .with_context_setup(crate::tests::app_fonts)
         .build_ui_state(
-            move |ui, state: &mut FootprintReview| state.ui(ui, Id::new("fp puck")),
+            move |ui, state: &mut FootprintReview| state.ui(ui, Id::unique("fp puck")),
             review,
         );
     h.step();

@@ -37,5 +37,6 @@ References used throughout:
 | [`LVL-13` Level shifter output enable floating or active too early](lvl-13.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`LVL-14` Isolator or transceiver channel against the signal direction](lvl-14.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`LVL-15` Single-MOSFET shifter on a fast push-pull line](lvl-15.md) | warning | <span class="berc-dot berc-done">●</span> done |
+| [`LVL-16` Isolator whose default output is unsafe](lvl-16.md) | warning | <span class="berc-dot berc-done">●</span> done |
 
 <!-- berc:checks-end -->

@@ -94,12 +94,13 @@ The exit code is then 3. `--require` takes need names, repeated or comma-separat
 | `rails`, `rail-voltages` | which nets are rails and grounds, and their voltages |
 | `layout`, `drawing`, `geometry`, `colour-theme` | the board file, the schematic's labels and flags, its drawn geometry, a colour theme |
 | `ecad-project` | the KiCad project file: rule severities and exclusions |
+| `kicad-report` | a JSON report of KiCad's own ERC or DRC ([WIRE-19](checks/wire/wire-19.md)) |
 | `parts-lock`, `part-db` | the [parts snapshot](parts.md), a part database |
 | `libraries` | the KiCad libraries and 3D model files of the PC, read with `libraries.read = "yes"` ([shared settings](project-file.md#shared-settings)) |
 | `multi-board` | boards joined through connectors |
 | `project:KEY` | a project setting a check needs, such as `project:drawing.notes` |
 
-`pin-roles`, `pin-thresholds`, `pin-functions`, `boot-pins`, `conduction`, `passive-roles`, `passive-tech` and `power-states` name what better_erc works out from pin names, part data and the parts between two nets.
+`pin-roles`, `pin-thresholds`, `pin-functions`, `boot-pins`, `adc-inputs`, `conduction`, `passive-roles`, `passive-tech` and `power-states` name what better_erc works out from pin names, part data and the parts between two nets.
 
 ## Output formats
 

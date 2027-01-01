@@ -1,0 +1,13 @@
+[docs]
+SLVSBJ0F = "Texas Instruments TPS22965, SLVSBJ0F, August 2016"
+
+[[part]]
+name = "TPS22965"
+match = ["TPS22965*"]
+class = "load switch"
+
+[part.output_ramp]
+pin = "CT"
+open = 34e-6
+per_farad = 0.38e6
+doc = "SLVSBJ0F equation 1 p. 17, 10 % to 90 % at a VBIAS of 5 V; table 1 gives 41 µs/V at 3.3 V with nothing at CT"

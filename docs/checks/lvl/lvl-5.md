@@ -20,7 +20,7 @@
 
 **Example.** A USART plus a BOOT0 strap to a target processor through one TXB0104: the 10 kΩ BOOT0 pull-down on the target holds the TXB's B side, the output never quite reaches the high level, and the boot mode is random.
 
-**How to check.** For each channel of an auto-direction translator, look at both ends (`NET-7`, pin functions from `NET-12`). A channel with an output at one end, or only inputs at one end, goes one way. A controller's pin counts where its net's name gives a function the vendor's pin data confirms (`TX`, `MOSI`), or where the net is a clock. On a push-pull type (TXB class) a resistor below `pull_min` (50 kΩ) to a rail or ground on either end is reported too. A channel whose direction nothing shows is left alone, as are open-drain lines and lines that `LVL-11` reports. Pairs of MOSFETs are not judged here; `LVL-15` reports them on fast lines.
+**How to check.** For each channel of an auto-direction translator, look at both ends (`NET-7`, pin functions from `NET-12`). A channel with an output at one end, or only inputs at one end, goes one way. A controller's pin counts where its net's name gives a function the vendor's pin data confirms (`TX`, `MOSI`), or where the net is a clock. On a push-pull type (TXB class) a resistor below `pull_min` (50 kΩ) to a rail or ground on either end is reported too. So is a pull inside the part that listens, where the part data gives its value and it and the resistors to the same side together are below `pull_min`. A channel whose direction nothing shows is left alone, as are open-drain lines and lines that `LVL-11` reports. Pairs of MOSFETs are not judged here; `LVL-15` reports them on fast lines.
 
 **Fix.** A fixed-direction translator (TXU0204 class with per-channel directions, or 2T45/1T45 with DIR tied), keeping the auto-direction part only for true bidirectional lines (I2C, 1-Wire, SDIO data).
 
@@ -66,6 +66,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:d68c608e982884ed
 ```
 
-LVL-5 also fires on the test schematics of other checks: `hs-3_buffered_clock`, `i2c-14_push_pull_translator`, `lvl-11_loaded_shifters`, `lvl-6_free_bank`, `lvl-6_shared_free_pins`.
+LVL-5 also fires on the test schematics of other checks: `hs-3_buffered_clock`, `i2c-14_push_pull_translator`, `lvl-11_loaded_shifters`, `lvl-11_receiver_pulls`, `lvl-6_free_bank`, `lvl-6_shared_free_pins`.
 
 <!-- berc:generated-end -->

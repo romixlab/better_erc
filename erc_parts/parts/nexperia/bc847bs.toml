@@ -4,6 +4,7 @@ BC847BS = "Nexperia BC847BS, 15 July 2026"
 [[part]]
 name = "BC847BS"
 match = ["BC847BS*"]
+class = "NPN BJT"
 
 [part.pads]
 names = { 1 = "E1", 2 = "B1", 3 = "C2", 4 = "E2", 5 = "B2", 6 = "C1" }

@@ -1,0 +1,184 @@
+board name-12_reused_sheets
+label /CH1/ global GND at 76.2,54.61 shape passive net GND
+label /CH1/ global GND at 101.6,54.61 shape passive net GND
+label /CH1/ global SIG at 50.8,46.99 shape passive net SIG
+label /CH1/ local MID at 50.8,54.61 net /CH1/MID
+label /CH1/ local MID at 76.2,46.99 net /CH1/MID
+label /CH1/ local MID at 101.6,46.99 net /CH1/MID
+label /CH2/ global GND at 76.2,54.61 shape passive net GND
+label /CH2/ global GND at 101.6,54.61 shape passive net GND
+label /CH2/ global SIG at 50.8,46.99 shape passive net SIG
+label /CH2/ local MID at 50.8,54.61 net /CH2/MID
+label /CH2/ local MID at 76.2,46.99 net /CH2/MID
+label /CH2/ local MID at 101.6,46.99 net /CH2/MID
+label /CH3/ global GND at 76.2,54.61 shape passive net GND
+label /CH3/ global GND at 101.6,54.61 shape passive net GND
+label /CH3/ global SIG at 50.8,46.99 shape passive net SIG
+label /CH3/ local MID at 50.8,54.61 net /CH3/MID
+label /CH3/ local MID at 76.2,46.99 net /CH3/MID
+label /CH3/ local MID at 101.6,46.99 net /CH3/MID
+label /CH4/ global GND at 76.2,54.61 shape passive net GND
+label /CH4/ global GND at 101.6,54.61 shape passive net GND
+label /CH4/ global SIG at 50.8,46.99 shape passive net SIG
+label /CH4/ local MID at 50.8,54.61 net /CH4/MID
+label /CH4/ local MID at 76.2,46.99 net /CH4/MID
+label /CH4/ local MID at 101.6,46.99 net /CH4/MID
+net /CH1/MID class = Default @ pro name-12_reused_sheets.kicad_pro note "effective net class"
+net /CH1/MID kind named
+net /CH2/MID class = Default @ pro name-12_reused_sheets.kicad_pro note "effective net class"
+net /CH2/MID kind named
+net /CH3/MID class = Default @ pro name-12_reused_sheets.kicad_pro note "effective net class"
+net /CH3/MID kind named
+net /CH4/MID class = Default @ pro name-12_reused_sheets.kicad_pro note "effective net class"
+net /CH4/MID kind named
+net GND class = Default @ pro name-12_reused_sheets.kicad_pro note "effective net class"
+net GND kind named
+net SIG class = Default @ pro name-12_reused_sheets.kicad_pro note "effective net class"
+net SIG kind named
+part C1 field Footprint = Capacitor_SMD:C_0402_1005Metric @ sch name-12_reused_sheets_channel.kicad_sch
+part C1 field Value = 100n @ sch name-12_reused_sheets_channel.kicad_sch
+part C1 flag dnp = no @ sch name-12_reused_sheets_channel.kicad_sch
+part C1 flag exclude_from_sim = no @ sch name-12_reused_sheets_channel.kicad_sch
+part C1 flag in_bom = yes @ sch name-12_reused_sheets_channel.kicad_sch
+part C1 flag on_board = yes @ sch name-12_reused_sheets_channel.kicad_sch
+part C1 lib Device:C sheet /CH2/ symbol Device:C
+part C1 unit 1 sheet /CH2/ uuid 9a001201-0000-4000-8000-000000000017 line 46 at 101.6,50.8 rot 0
+part C1 value = text 100n @ sch name-12_reused_sheets_channel.kicad_sch note "from the Value field"
+part C1_A field Footprint = Capacitor_SMD:C_0402_1005Metric @ sch name-12_reused_sheets_channel.kicad_sch
+part C1_A field Value = 100n @ sch name-12_reused_sheets_channel.kicad_sch
+part C1_A flag dnp = no @ sch name-12_reused_sheets_channel.kicad_sch
+part C1_A flag exclude_from_sim = no @ sch name-12_reused_sheets_channel.kicad_sch
+part C1_A flag in_bom = yes @ sch name-12_reused_sheets_channel.kicad_sch
+part C1_A flag on_board = yes @ sch name-12_reused_sheets_channel.kicad_sch
+part C1_A lib Device:C sheet /CH1/ symbol Device:C
+part C1_A unit 1 sheet /CH1/ uuid 9a001201-0000-4000-8000-000000000017 line 46 at 101.6,50.8 rot 0
+part C1_A value = text 100n @ sch name-12_reused_sheets_channel.kicad_sch note "from the Value field"
+part C1_C field Footprint = Capacitor_SMD:C_0402_1005Metric @ sch name-12_reused_sheets_channel.kicad_sch
+part C1_C field Value = 100n @ sch name-12_reused_sheets_channel.kicad_sch
+part C1_C flag dnp = no @ sch name-12_reused_sheets_channel.kicad_sch
+part C1_C flag exclude_from_sim = no @ sch name-12_reused_sheets_channel.kicad_sch
+part C1_C flag in_bom = yes @ sch name-12_reused_sheets_channel.kicad_sch
+part C1_C flag on_board = yes @ sch name-12_reused_sheets_channel.kicad_sch
+part C1_C lib Device:C sheet /CH3/ symbol Device:C
+part C1_C unit 1 sheet /CH3/ uuid 9a001201-0000-4000-8000-000000000017 line 46 at 101.6,50.8 rot 0
+part C1_C unit 1 sheet /CH4/ uuid 9a001201-0000-4000-8000-000000000017 line 46 at 101.6,50.8 rot 0
+part C1_C value = text 100n @ sch name-12_reused_sheets_channel.kicad_sch note "from the Value field"
+part R1_A field Footprint = Resistor_SMD:R_0402_1005Metric @ sch name-12_reused_sheets_channel.kicad_sch
+part R1_A field Value = 10k @ sch name-12_reused_sheets_channel.kicad_sch
+part R1_A flag dnp = no @ sch name-12_reused_sheets_channel.kicad_sch
+part R1_A flag exclude_from_sim = no @ sch name-12_reused_sheets_channel.kicad_sch
+part R1_A flag in_bom = yes @ sch name-12_reused_sheets_channel.kicad_sch
+part R1_A flag on_board = yes @ sch name-12_reused_sheets_channel.kicad_sch
+part R1_A lib Device:R sheet /CH1/ symbol Device:R
+part R1_A unit 1 sheet /CH1/ uuid 9a001201-0000-4000-8000-000000000007 line 28 at 50.8,50.8 rot 0
+part R1_A value = text 10k @ sch name-12_reused_sheets_channel.kicad_sch note "from the Value field"
+part R1_B field Footprint = Resistor_SMD:R_0402_1005Metric @ sch name-12_reused_sheets_channel.kicad_sch
+part R1_B field Value = 10k @ sch name-12_reused_sheets_channel.kicad_sch
+part R1_B flag dnp = no @ sch name-12_reused_sheets_channel.kicad_sch
+part R1_B flag exclude_from_sim = no @ sch name-12_reused_sheets_channel.kicad_sch
+part R1_B flag in_bom = yes @ sch name-12_reused_sheets_channel.kicad_sch
+part R1_B flag on_board = yes @ sch name-12_reused_sheets_channel.kicad_sch
+part R1_B lib Device:R sheet /CH2/ symbol Device:R
+part R1_B unit 1 sheet /CH2/ uuid 9a001201-0000-4000-8000-000000000007 line 28 at 50.8,50.8 rot 0
+part R1_B value = text 10k @ sch name-12_reused_sheets_channel.kicad_sch note "from the Value field"
+part R1_C field Footprint = Resistor_SMD:R_0402_1005Metric @ sch name-12_reused_sheets_channel.kicad_sch
+part R1_C field Value = 10k @ sch name-12_reused_sheets_channel.kicad_sch
+part R1_C flag dnp = no @ sch name-12_reused_sheets_channel.kicad_sch
+part R1_C flag exclude_from_sim = no @ sch name-12_reused_sheets_channel.kicad_sch
+part R1_C flag in_bom = yes @ sch name-12_reused_sheets_channel.kicad_sch
+part R1_C flag on_board = yes @ sch name-12_reused_sheets_channel.kicad_sch
+part R1_C lib Device:R sheet /CH3/ symbol Device:R
+part R1_C unit 1 sheet /CH3/ uuid 9a001201-0000-4000-8000-000000000007 line 28 at 50.8,50.8 rot 0
+part R1_C unit 1 sheet /CH4/ uuid 9a001201-0000-4000-8000-000000000007 line 28 at 50.8,50.8 rot 0
+part R1_C value = text 10k @ sch name-12_reused_sheets_channel.kicad_sch note "from the Value field"
+part R2_A field Footprint = Resistor_SMD:R_0402_1005Metric @ sch name-12_reused_sheets_channel.kicad_sch
+part R2_A field Value = 10k @ sch name-12_reused_sheets_channel.kicad_sch
+part R2_A flag dnp = no @ sch name-12_reused_sheets_channel.kicad_sch
+part R2_A flag exclude_from_sim = no @ sch name-12_reused_sheets_channel.kicad_sch
+part R2_A flag in_bom = yes @ sch name-12_reused_sheets_channel.kicad_sch
+part R2_A flag on_board = yes @ sch name-12_reused_sheets_channel.kicad_sch
+part R2_A lib Device:R sheet /CH1/ symbol Device:R
+part R2_A unit 1 sheet /CH1/ uuid 9a001201-0000-4000-8000-000000000012 line 37 at 76.2,50.8 rot 0
+part R2_A value = text 10k @ sch name-12_reused_sheets_channel.kicad_sch note "from the Value field"
+part R2_C field Footprint = Resistor_SMD:R_0402_1005Metric @ sch name-12_reused_sheets_channel.kicad_sch
+part R2_C field Value = 10k @ sch name-12_reused_sheets_channel.kicad_sch
+part R2_C flag dnp = no @ sch name-12_reused_sheets_channel.kicad_sch
+part R2_C flag exclude_from_sim = no @ sch name-12_reused_sheets_channel.kicad_sch
+part R2_C flag in_bom = yes @ sch name-12_reused_sheets_channel.kicad_sch
+part R2_C flag on_board = yes @ sch name-12_reused_sheets_channel.kicad_sch
+part R2_C lib Device:R sheet /CH3/ symbol Device:R
+part R2_C unit 1 sheet /CH3/ uuid 9a001201-0000-4000-8000-000000000012 line 37 at 76.2,50.8 rot 0
+part R2_C unit 1 sheet /CH4/ uuid 9a001201-0000-4000-8000-000000000012 line 37 at 76.2,50.8 rot 0
+part R2_C value = text 10k @ sch name-12_reused_sheets_channel.kicad_sch note "from the Value field"
+part R5_B field Footprint = Resistor_SMD:R_0402_1005Metric @ sch name-12_reused_sheets_channel.kicad_sch
+part R5_B field Value = 10k @ sch name-12_reused_sheets_channel.kicad_sch
+part R5_B flag dnp = no @ sch name-12_reused_sheets_channel.kicad_sch
+part R5_B flag exclude_from_sim = no @ sch name-12_reused_sheets_channel.kicad_sch
+part R5_B flag in_bom = yes @ sch name-12_reused_sheets_channel.kicad_sch
+part R5_B flag on_board = yes @ sch name-12_reused_sheets_channel.kicad_sch
+part R5_B lib Device:R sheet /CH2/ symbol Device:R
+part R5_B unit 1 sheet /CH2/ uuid 9a001201-0000-4000-8000-000000000012 line 37 at 76.2,50.8 rot 0
+part R5_B value = text 10k @ sch name-12_reused_sheets_channel.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net /CH2/MID
+pin C1 1 type = passive @ sch name-12_reused_sheets_channel.kicad_sch
+pin C1 2 name "" unit 1 net GND
+pin C1 2 type = passive @ sch name-12_reused_sheets_channel.kicad_sch
+pin C1_A 1 name "" unit 1 net /CH1/MID
+pin C1_A 1 type = passive @ sch name-12_reused_sheets_channel.kicad_sch
+pin C1_A 2 name "" unit 1 net GND
+pin C1_A 2 type = passive @ sch name-12_reused_sheets_channel.kicad_sch
+pin C1_C 1 name "" unit 1 net /CH3/MID
+pin C1_C 1 type = passive @ sch name-12_reused_sheets_channel.kicad_sch
+pin C1_C 2 name "" unit 1 net GND
+pin C1_C 2 type = passive @ sch name-12_reused_sheets_channel.kicad_sch
+pin R1_A 1 name "" unit 1 net SIG
+pin R1_A 1 type = passive @ sch name-12_reused_sheets_channel.kicad_sch
+pin R1_A 2 name "" unit 1 net /CH1/MID
+pin R1_A 2 type = passive @ sch name-12_reused_sheets_channel.kicad_sch
+pin R1_B 1 name "" unit 1 net SIG
+pin R1_B 1 type = passive @ sch name-12_reused_sheets_channel.kicad_sch
+pin R1_B 2 name "" unit 1 net /CH2/MID
+pin R1_B 2 type = passive @ sch name-12_reused_sheets_channel.kicad_sch
+pin R1_C 1 name "" unit 1 net SIG
+pin R1_C 1 type = passive @ sch name-12_reused_sheets_channel.kicad_sch
+pin R1_C 2 name "" unit 1 net /CH3/MID
+pin R1_C 2 type = passive @ sch name-12_reused_sheets_channel.kicad_sch
+pin R2_A 1 name "" unit 1 net /CH1/MID
+pin R2_A 1 type = passive @ sch name-12_reused_sheets_channel.kicad_sch
+pin R2_A 2 name "" unit 1 net GND
+pin R2_A 2 type = passive @ sch name-12_reused_sheets_channel.kicad_sch
+pin R2_C 1 name "" unit 1 net /CH3/MID
+pin R2_C 1 type = passive @ sch name-12_reused_sheets_channel.kicad_sch
+pin R2_C 2 name "" unit 1 net GND
+pin R2_C 2 type = passive @ sch name-12_reused_sheets_channel.kicad_sch
+pin R5_B 1 name "" unit 1 net /CH2/MID
+pin R5_B 1 type = passive @ sch name-12_reused_sheets_channel.kicad_sch
+pin R5_B 2 name "" unit 1 net GND
+pin R5_B 2 type = passive @ sch name-12_reused_sheets_channel.kicad_sch
+setting annotation reused_sheet_suffixes = true @ pro name-12_reused_sheets.kicad_pro
+sheet / name "" file name-12_reused_sheets.kicad_sch uuid /
+sheet /CH1/ name CH1 file name-12_reused_sheets_channel.kicad_sch uuid /9a001201-0000-4000-8000-000000000003 page 2 ref-suffix _A
+sheet /CH2/ name CH2 file name-12_reused_sheets_channel.kicad_sch uuid /9a001201-0000-4000-8000-000000000004 page 3 ref-suffix _B
+sheet /CH3/ name CH3 file name-12_reused_sheets_channel.kicad_sch uuid /9a001201-0000-4000-8000-000000000005 page 4 ref-suffix _C
+sheet /CH4/ name CH4 file name-12_reused_sheets_channel.kicad_sch uuid /9a001201-0000-4000-8000-000000000006 page 5 ref-suffix _C
+source file name-12_reused_sheets.kicad_pro
+source file name-12_reused_sheets.kicad_sch
+source file name-12_reused_sheets_channel.kicad_sch
+source tool kicad
+source version 9.0
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 4f61469a234b07ab
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 7be2b59127b371a9
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1

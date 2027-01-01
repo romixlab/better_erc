@@ -1,0 +1,585 @@
+board dbg-27_jtag_enable_level
+label / local +3V3 at 46.99,154.94 net /+3V3
+label / local +3V3 at 46.99,165.1 net /+3V3
+label / local +3V3 at 52.07,33.02 net /+3V3
+label / local +3V3 at 52.07,50.8 net /+3V3
+label / local +3V3 at 52.07,73.66 net /+3V3
+label / local +3V3 at 52.07,91.44 net /+3V3
+label / local +3V3 at 52.07,114.3 net /+3V3
+label / local +3V3 at 52.07,132.08 net /+3V3
+label / local +3V3 at 91.44,154.94 net /+3V3
+label / local +3V3 at 93.98,33.02 net /+3V3
+label / local +3V3 at 93.98,73.66 net /+3V3
+label / local +3V3 at 93.98,114.3 net /+3V3
+label / local +3V3 at 123.19,154.94 net /+3V3
+label / local +3V3 at 127,36.83 net /+3V3
+label / local +3V3 at 127,77.47 net /+3V3
+label / local +3V3 at 127,118.11 net /+3V3
+label / local +3V3 at 147.32,36.83 net /+3V3
+label / local +3V3 at 147.32,77.47 net /+3V3
+label / local +3V3 at 147.32,118.11 net /+3V3
+label / local +3V3 at 165.1,154.94 net /+3V3
+label / local +3V3 at 195.58,154.94 net /+3V3
+label / local CONF_DONE_1 at 52.07,55.88 net /CONF_DONE_1
+label / local CONF_DONE_1 at 147.32,44.45 net /CONF_DONE_1
+label / local CONF_DONE_2 at 52.07,96.52 net /CONF_DONE_2
+label / local CONF_DONE_2 at 147.32,85.09 net /CONF_DONE_2
+label / local CONF_DONE_3 at 52.07,137.16 net /CONF_DONE_3
+label / local CONF_DONE_3 at 147.32,125.73 net /CONF_DONE_3
+label / local GND at 46.99,157.48 net /GND
+label / local GND at 52.07,35.56 net /GND
+label / local GND at 52.07,48.26 net /GND
+label / local GND at 52.07,76.2 net /GND
+label / local GND at 52.07,116.84 net /GND
+label / local GND at 91.44,162.56 net /GND
+label / local GND at 93.98,35.56 net /GND
+label / local GND at 93.98,76.2 net /GND
+label / local GND at 93.98,116.84 net /GND
+label / local GND at 123.19,157.48 net /GND
+label / local GND at 165.1,157.48 net /GND
+label / local GND at 167.64,44.45 net /GND
+label / local GND at 167.64,85.09 net /GND
+label / local GND at 167.64,125.73 net /GND
+label / local GND at 187.96,125.73 net /GND
+label / local GND at 195.58,157.48 net /GND
+label / local JTAGEN_3 at 52.07,129.54 net /JTAGEN_3
+label / local JTAGEN_3 at 187.96,118.11 net /JTAGEN_3
+label / local SWCLK_4 at 46.99,162.56 net /SWCLK_4
+label / local SWCLK_4 at 91.44,160.02 net /SWCLK_4
+label / local SWDIO_4 at 46.99,160.02 net /SWDIO_4
+label / local SWDIO_4 at 91.44,157.48 net /SWDIO_4
+label / local TCK_1 at 52.07,38.1 net /TCK_1
+label / local TCK_1 at 93.98,38.1 net /TCK_1
+label / local TCK_1 at 167.64,36.83 net /TCK_1
+label / local TCK_2 at 52.07,78.74 net /TCK_2
+label / local TCK_2 at 93.98,78.74 net /TCK_2
+label / local TCK_2 at 167.64,77.47 net /TCK_2
+label / local TCK_3 at 52.07,119.38 net /TCK_3
+label / local TCK_3 at 93.98,119.38 net /TCK_3
+label / local TCK_3 at 167.64,118.11 net /TCK_3
+label / local TCK_5 at 123.19,160.02 net /TCK_5
+label / local TCK_5 at 165.1,160.02 net /TCK_5
+label / local TDI_1 at 52.07,43.18 net /TDI_1
+label / local TDI_1 at 93.98,43.18 net /TDI_1
+label / local TDI_2 at 52.07,83.82 net /TDI_2
+label / local TDI_2 at 93.98,83.82 net /TDI_2
+label / local TDI_3 at 52.07,124.46 net /TDI_3
+label / local TDI_3 at 93.98,124.46 net /TDI_3
+label / local TDI_5 at 123.19,165.1 net /TDI_5
+label / local TDI_5 at 165.1,165.1 net /TDI_5
+label / local TDO_1 at 52.07,45.72 net /TDO_1
+label / local TDO_1 at 93.98,45.72 net /TDO_1
+label / local TDO_2 at 52.07,86.36 net /TDO_2
+label / local TDO_2 at 93.98,86.36 net /TDO_2
+label / local TDO_3 at 52.07,127 net /TDO_3
+label / local TDO_3 at 93.98,127 net /TDO_3
+label / local TDO_5 at 123.19,167.64 net /TDO_5
+label / local TDO_5 at 165.1,167.64 net /TDO_5
+label / local TMS_1 at 52.07,40.64 net /TMS_1
+label / local TMS_1 at 93.98,40.64 net /TMS_1
+label / local TMS_2 at 52.07,81.28 net /TMS_2
+label / local TMS_2 at 93.98,81.28 net /TMS_2
+label / local TMS_3 at 52.07,121.92 net /TMS_3
+label / local TMS_3 at 93.98,121.92 net /TMS_3
+label / local TMS_5 at 123.19,162.56 net /TMS_5
+label / local TMS_5 at 165.1,162.56 net /TMS_5
+label / local nSTATUS_1 at 52.07,53.34 net /nSTATUS_1
+label / local nSTATUS_1 at 127,44.45 net /nSTATUS_1
+label / local nSTATUS_2 at 52.07,93.98 net /nSTATUS_2
+label / local nSTATUS_2 at 127,85.09 net /nSTATUS_2
+label / local nSTATUS_3 at 52.07,134.62 net /nSTATUS_3
+label / local nSTATUS_3 at 127,125.73 net /nSTATUS_3
+nc / at 52.07,88.9 pin U2 7
+nc / at 123.19,170.18 pin U5 7
+net /+3V3 class = Default @ sch dbg-27_jtag_enable_level.kicad_sch note "effective net class"
+net /+3V3 kind named
+net /CONF_DONE_1 class = Default @ sch dbg-27_jtag_enable_level.kicad_sch note "effective net class"
+net /CONF_DONE_1 kind named
+net /CONF_DONE_2 class = Default @ sch dbg-27_jtag_enable_level.kicad_sch note "effective net class"
+net /CONF_DONE_2 kind named
+net /CONF_DONE_3 class = Default @ sch dbg-27_jtag_enable_level.kicad_sch note "effective net class"
+net /CONF_DONE_3 kind named
+net /GND class = Default @ sch dbg-27_jtag_enable_level.kicad_sch note "effective net class"
+net /GND kind named
+net /JTAGEN_3 class = Default @ sch dbg-27_jtag_enable_level.kicad_sch note "effective net class"
+net /JTAGEN_3 kind named
+net /SWCLK_4 class = Default @ sch dbg-27_jtag_enable_level.kicad_sch note "effective net class"
+net /SWCLK_4 kind named
+net /SWDIO_4 class = Default @ sch dbg-27_jtag_enable_level.kicad_sch note "effective net class"
+net /SWDIO_4 kind named
+net /TCK_1 class = Default @ sch dbg-27_jtag_enable_level.kicad_sch note "effective net class"
+net /TCK_1 kind named
+net /TCK_2 class = Default @ sch dbg-27_jtag_enable_level.kicad_sch note "effective net class"
+net /TCK_2 kind named
+net /TCK_3 class = Default @ sch dbg-27_jtag_enable_level.kicad_sch note "effective net class"
+net /TCK_3 kind named
+net /TCK_5 class = Default @ sch dbg-27_jtag_enable_level.kicad_sch note "effective net class"
+net /TCK_5 kind named
+net /TDI_1 class = Default @ sch dbg-27_jtag_enable_level.kicad_sch note "effective net class"
+net /TDI_1 kind named
+net /TDI_2 class = Default @ sch dbg-27_jtag_enable_level.kicad_sch note "effective net class"
+net /TDI_2 kind named
+net /TDI_3 class = Default @ sch dbg-27_jtag_enable_level.kicad_sch note "effective net class"
+net /TDI_3 kind named
+net /TDI_5 class = Default @ sch dbg-27_jtag_enable_level.kicad_sch note "effective net class"
+net /TDI_5 kind named
+net /TDO_1 class = Default @ sch dbg-27_jtag_enable_level.kicad_sch note "effective net class"
+net /TDO_1 kind named
+net /TDO_2 class = Default @ sch dbg-27_jtag_enable_level.kicad_sch note "effective net class"
+net /TDO_2 kind named
+net /TDO_3 class = Default @ sch dbg-27_jtag_enable_level.kicad_sch note "effective net class"
+net /TDO_3 kind named
+net /TDO_5 class = Default @ sch dbg-27_jtag_enable_level.kicad_sch note "effective net class"
+net /TDO_5 kind named
+net /TMS_1 class = Default @ sch dbg-27_jtag_enable_level.kicad_sch note "effective net class"
+net /TMS_1 kind named
+net /TMS_2 class = Default @ sch dbg-27_jtag_enable_level.kicad_sch note "effective net class"
+net /TMS_2 kind named
+net /TMS_3 class = Default @ sch dbg-27_jtag_enable_level.kicad_sch note "effective net class"
+net /TMS_3 kind named
+net /TMS_5 class = Default @ sch dbg-27_jtag_enable_level.kicad_sch note "effective net class"
+net /TMS_5 kind named
+net /nSTATUS_1 class = Default @ sch dbg-27_jtag_enable_level.kicad_sch note "effective net class"
+net /nSTATUS_1 kind named
+net /nSTATUS_2 class = Default @ sch dbg-27_jtag_enable_level.kicad_sch note "effective net class"
+net /nSTATUS_2 kind named
+net /nSTATUS_3 class = Default @ sch dbg-27_jtag_enable_level.kicad_sch note "effective net class"
+net /nSTATUS_3 kind named
+net unconnected-(U2-IO{slash}JTAGEN-Pad7) class = Default @ sch dbg-27_jtag_enable_level.kicad_sch note "effective net class"
+net unconnected-(U2-IO{slash}JTAGEN-Pad7) kind unconnected
+net unconnected-(U5-SCAN_EN-Pad7) class = Default @ sch dbg-27_jtag_enable_level.kicad_sch note "effective net class"
+net unconnected-(U5-SCAN_EN-Pad7) kind unconnected
+part J1 field Value = JTAG @ sch dbg-27_jtag_enable_level.kicad_sch
+part J1 flag dnp = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part J1 flag exclude_from_sim = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part J1 flag in_bom = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part J1 flag on_board = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part J1 lib Connector_Generic:Conn_01x06 sheet / symbol Connector_Generic:Conn_01x06
+part J1 unit 1 sheet / uuid db270000-0000-4000-8000-000000000016 line 152 at 106.68,38.1 rot 0
+part J1 value = text JTAG @ sch dbg-27_jtag_enable_level.kicad_sch note "from the Value field"
+part J2 field Value = JTAG @ sch dbg-27_jtag_enable_level.kicad_sch
+part J2 flag dnp = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part J2 flag exclude_from_sim = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part J2 flag in_bom = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part J2 flag on_board = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part J2 lib Connector_Generic:Conn_01x06 sheet / symbol Connector_Generic:Conn_01x06
+part J2 unit 1 sheet / uuid db270000-0000-4000-8000-000000000047 line 226 at 106.68,78.74 rot 0
+part J2 value = text JTAG @ sch dbg-27_jtag_enable_level.kicad_sch note "from the Value field"
+part J3 field Value = JTAG @ sch dbg-27_jtag_enable_level.kicad_sch
+part J3 flag dnp = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part J3 flag exclude_from_sim = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part J3 flag in_bom = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part J3 flag on_board = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part J3 lib Connector_Generic:Conn_01x06 sheet / symbol Connector_Generic:Conn_01x06
+part J3 unit 1 sheet / uuid db270000-0000-4000-8000-000000000078 line 300 at 106.68,119.38 rot 0
+part J3 value = text JTAG @ sch dbg-27_jtag_enable_level.kicad_sch note "from the Value field"
+part J4 field Value = SWD @ sch dbg-27_jtag_enable_level.kicad_sch
+part J4 flag dnp = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part J4 flag exclude_from_sim = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part J4 flag in_bom = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part J4 flag on_board = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part J4 lib Connector_Generic:Conn_01x04 sheet / symbol Connector_Generic:Conn_01x04
+part J4 unit 1 sheet / uuid db270000-0000-4000-8000-0000000000a4 line 374 at 104.14,157.48 rot 0
+part J4 value = text SWD @ sch dbg-27_jtag_enable_level.kicad_sch note "from the Value field"
+part J5 field Value = JTAG @ sch dbg-27_jtag_enable_level.kicad_sch
+part J5 flag dnp = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part J5 flag exclude_from_sim = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part J5 flag in_bom = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part J5 flag on_board = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part J5 lib Connector_Generic:Conn_01x06 sheet / symbol Connector_Generic:Conn_01x06
+part J5 unit 1 sheet / uuid db270000-0000-4000-8000-0000000000bc line 408 at 177.8,160.02 rot 0
+part J5 value = text JTAG @ sch dbg-27_jtag_enable_level.kicad_sch note "from the Value field"
+part J6 field Value = PWR @ sch dbg-27_jtag_enable_level.kicad_sch
+part J6 flag dnp = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part J6 flag exclude_from_sim = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part J6 flag in_bom = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part J6 flag on_board = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part J6 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J6 unit 1 sheet / uuid db270000-0000-4000-8000-0000000000c9 line 426 at 208.28,154.94 rot 0
+part J6 value = text PWR @ sch dbg-27_jtag_enable_level.kicad_sch note "from the Value field"
+part R1 field Value = 10k @ sch dbg-27_jtag_enable_level.kicad_sch
+part R1 flag dnp = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part R1 flag exclude_from_sim = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part R1 flag in_bom = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part R1 flag on_board = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid db270000-0000-4000-8000-000000000023 line 170 at 127,40.64 rot 0
+part R1 value = text 10k @ sch dbg-27_jtag_enable_level.kicad_sch note "from the Value field"
+part R2 field Value = 10k @ sch dbg-27_jtag_enable_level.kicad_sch
+part R2 flag dnp = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part R2 flag exclude_from_sim = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part R2 flag in_bom = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part R2 flag on_board = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid db270000-0000-4000-8000-000000000028 line 180 at 147.32,40.64 rot 0
+part R2 value = text 10k @ sch dbg-27_jtag_enable_level.kicad_sch note "from the Value field"
+part R3 field Value = 10k @ sch dbg-27_jtag_enable_level.kicad_sch
+part R3 flag dnp = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part R3 flag exclude_from_sim = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part R3 flag in_bom = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part R3 flag on_board = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid db270000-0000-4000-8000-00000000002d line 190 at 167.64,40.64 rot 0
+part R3 value = text 10k @ sch dbg-27_jtag_enable_level.kicad_sch note "from the Value field"
+part R4 field Value = 10k @ sch dbg-27_jtag_enable_level.kicad_sch
+part R4 flag dnp = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part R4 flag exclude_from_sim = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part R4 flag in_bom = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part R4 flag on_board = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid db270000-0000-4000-8000-000000000054 line 244 at 127,81.28 rot 0
+part R4 value = text 10k @ sch dbg-27_jtag_enable_level.kicad_sch note "from the Value field"
+part R5 field Value = 10k @ sch dbg-27_jtag_enable_level.kicad_sch
+part R5 flag dnp = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part R5 flag exclude_from_sim = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part R5 flag in_bom = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part R5 flag on_board = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part R5 lib Device:R sheet / symbol Device:R
+part R5 unit 1 sheet / uuid db270000-0000-4000-8000-000000000059 line 254 at 147.32,81.28 rot 0
+part R5 value = text 10k @ sch dbg-27_jtag_enable_level.kicad_sch note "from the Value field"
+part R6 field Value = 10k @ sch dbg-27_jtag_enable_level.kicad_sch
+part R6 flag dnp = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part R6 flag exclude_from_sim = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part R6 flag in_bom = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part R6 flag on_board = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part R6 lib Device:R sheet / symbol Device:R
+part R6 unit 1 sheet / uuid db270000-0000-4000-8000-00000000005e line 264 at 167.64,81.28 rot 0
+part R6 value = text 10k @ sch dbg-27_jtag_enable_level.kicad_sch note "from the Value field"
+part R7 field Value = 10k @ sch dbg-27_jtag_enable_level.kicad_sch
+part R7 flag dnp = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part R7 flag exclude_from_sim = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part R7 flag in_bom = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part R7 flag on_board = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part R7 lib Device:R sheet / symbol Device:R
+part R7 unit 1 sheet / uuid db270000-0000-4000-8000-000000000085 line 318 at 127,121.92 rot 0
+part R7 value = text 10k @ sch dbg-27_jtag_enable_level.kicad_sch note "from the Value field"
+part R8 field Value = 10k @ sch dbg-27_jtag_enable_level.kicad_sch
+part R8 flag dnp = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part R8 flag exclude_from_sim = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part R8 flag in_bom = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part R8 flag on_board = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part R8 lib Device:R sheet / symbol Device:R
+part R8 unit 1 sheet / uuid db270000-0000-4000-8000-00000000008a line 328 at 147.32,121.92 rot 0
+part R8 value = text 10k @ sch dbg-27_jtag_enable_level.kicad_sch note "from the Value field"
+part R9 field Value = 10k @ sch dbg-27_jtag_enable_level.kicad_sch
+part R9 flag dnp = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part R9 flag exclude_from_sim = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part R9 flag in_bom = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part R9 flag on_board = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part R9 lib Device:R sheet / symbol Device:R
+part R9 unit 1 sheet / uuid db270000-0000-4000-8000-00000000008f line 338 at 167.64,121.92 rot 0
+part R9 value = text 10k @ sch dbg-27_jtag_enable_level.kicad_sch note "from the Value field"
+part R10 field Value = 1k @ sch dbg-27_jtag_enable_level.kicad_sch
+part R10 flag dnp = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part R10 flag exclude_from_sim = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part R10 flag in_bom = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part R10 flag on_board = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part R10 lib Device:R sheet / symbol Device:R
+part R10 unit 1 sheet / uuid db270000-0000-4000-8000-000000000094 line 348 at 187.96,121.92 rot 0
+part R10 value = text 1k @ sch dbg-27_jtag_enable_level.kicad_sch note "from the Value field"
+part U1 field Value = 10M08SAE144C8G @ sch dbg-27_jtag_enable_level.kicad_sch
+part U1 flag dnp = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part U1 flag exclude_from_sim = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part U1 flag in_bom = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part U1 flag on_board = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part U1 lib FPGA_Fixture:MAX10 sheet / symbol FPGA_Fixture:MAX10
+part U1 unit 1 sheet / uuid db270000-0000-4000-8000-000000000001 line 126 at 74.93,43.18 rot 0
+part U1 value = text 10M08SAE144C8G @ sch dbg-27_jtag_enable_level.kicad_sch note "from the Value field"
+part U2 field Value = 10M08SAE144C8G @ sch dbg-27_jtag_enable_level.kicad_sch
+part U2 flag dnp = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part U2 flag exclude_from_sim = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part U2 flag in_bom = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part U2 flag on_board = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part U2 lib FPGA_Fixture:MAX10 sheet / symbol FPGA_Fixture:MAX10
+part U2 unit 1 sheet / uuid db270000-0000-4000-8000-000000000032 line 200 at 74.93,83.82 rot 0
+part U2 value = text 10M08SAE144C8G @ sch dbg-27_jtag_enable_level.kicad_sch note "from the Value field"
+part U3 field Value = 10M08SAE144C8G @ sch dbg-27_jtag_enable_level.kicad_sch
+part U3 flag dnp = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part U3 flag exclude_from_sim = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part U3 flag in_bom = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part U3 flag on_board = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part U3 lib FPGA_Fixture:MAX10 sheet / symbol FPGA_Fixture:MAX10
+part U3 unit 1 sheet / uuid db270000-0000-4000-8000-000000000063 line 274 at 74.93,124.46 rot 0
+part U3 value = text 10M08SAE144C8G @ sch dbg-27_jtag_enable_level.kicad_sch note "from the Value field"
+part U4 field Value = ATSAME70Q21B @ sch dbg-27_jtag_enable_level.kicad_sch
+part U4 flag dnp = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part U4 flag exclude_from_sim = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part U4 flag in_bom = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part U4 flag on_board = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part U4 lib MCU_Fixture:SAME70 sheet / symbol MCU_Fixture:SAME70
+part U4 unit 1 sheet / uuid db270000-0000-4000-8000-000000000099 line 358 at 69.85,160.02 rot 0
+part U4 value = text ATSAME70Q21B @ sch dbg-27_jtag_enable_level.kicad_sch note "from the Value field"
+part U5 field Value = EX400 @ sch dbg-27_jtag_enable_level.kicad_sch
+part U5 flag dnp = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part U5 flag exclude_from_sim = no @ sch dbg-27_jtag_enable_level.kicad_sch
+part U5 flag in_bom = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part U5 flag on_board = yes @ sch dbg-27_jtag_enable_level.kicad_sch
+part U5 lib FPGA_Fixture:EX400 sheet / symbol FPGA_Fixture:EX400
+part U5 unit 1 sheet / uuid db270000-0000-4000-8000-0000000000ad line 388 at 146.05,162.56 rot 0
+part U5 value = text EX400 @ sch dbg-27_jtag_enable_level.kicad_sch note "from the Value field"
+pin J1 1 name Pin_1 unit 1 net /+3V3
+pin J1 1 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin J1 2 name Pin_2 unit 1 net /GND
+pin J1 2 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin J1 3 name Pin_3 unit 1 net /TCK_1
+pin J1 3 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin J1 4 name Pin_4 unit 1 net /TMS_1
+pin J1 4 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin J1 5 name Pin_5 unit 1 net /TDI_1
+pin J1 5 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin J1 6 name Pin_6 unit 1 net /TDO_1
+pin J1 6 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin J2 1 name Pin_1 unit 1 net /+3V3
+pin J2 1 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin J2 2 name Pin_2 unit 1 net /GND
+pin J2 2 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin J2 3 name Pin_3 unit 1 net /TCK_2
+pin J2 3 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin J2 4 name Pin_4 unit 1 net /TMS_2
+pin J2 4 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin J2 5 name Pin_5 unit 1 net /TDI_2
+pin J2 5 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin J2 6 name Pin_6 unit 1 net /TDO_2
+pin J2 6 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin J3 1 name Pin_1 unit 1 net /+3V3
+pin J3 1 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin J3 2 name Pin_2 unit 1 net /GND
+pin J3 2 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin J3 3 name Pin_3 unit 1 net /TCK_3
+pin J3 3 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin J3 4 name Pin_4 unit 1 net /TMS_3
+pin J3 4 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin J3 5 name Pin_5 unit 1 net /TDI_3
+pin J3 5 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin J3 6 name Pin_6 unit 1 net /TDO_3
+pin J3 6 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin J4 1 name Pin_1 unit 1 net /+3V3
+pin J4 1 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin J4 2 name Pin_2 unit 1 net /SWDIO_4
+pin J4 2 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin J4 3 name Pin_3 unit 1 net /SWCLK_4
+pin J4 3 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin J4 4 name Pin_4 unit 1 net /GND
+pin J4 4 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin J5 1 name Pin_1 unit 1 net /+3V3
+pin J5 1 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin J5 2 name Pin_2 unit 1 net /GND
+pin J5 2 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin J5 3 name Pin_3 unit 1 net /TCK_5
+pin J5 3 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin J5 4 name Pin_4 unit 1 net /TMS_5
+pin J5 4 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin J5 5 name Pin_5 unit 1 net /TDI_5
+pin J5 5 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin J5 6 name Pin_6 unit 1 net /TDO_5
+pin J5 6 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin J6 1 name Pin_1 unit 1 net /+3V3
+pin J6 1 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin J6 2 name Pin_2 unit 1 net /GND
+pin J6 2 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin R1 1 name "" unit 1 net /+3V3
+pin R1 1 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin R1 2 name "" unit 1 net /nSTATUS_1
+pin R1 2 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin R2 1 name "" unit 1 net /+3V3
+pin R2 1 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin R2 2 name "" unit 1 net /CONF_DONE_1
+pin R2 2 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin R3 1 name "" unit 1 net /TCK_1
+pin R3 1 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin R3 2 name "" unit 1 net /GND
+pin R3 2 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin R4 1 name "" unit 1 net /+3V3
+pin R4 1 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin R4 2 name "" unit 1 net /nSTATUS_2
+pin R4 2 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin R5 1 name "" unit 1 net /+3V3
+pin R5 1 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin R5 2 name "" unit 1 net /CONF_DONE_2
+pin R5 2 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin R6 1 name "" unit 1 net /TCK_2
+pin R6 1 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin R6 2 name "" unit 1 net /GND
+pin R6 2 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin R7 1 name "" unit 1 net /+3V3
+pin R7 1 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin R7 2 name "" unit 1 net /nSTATUS_3
+pin R7 2 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin R8 1 name "" unit 1 net /+3V3
+pin R8 1 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin R8 2 name "" unit 1 net /CONF_DONE_3
+pin R8 2 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin R9 1 name "" unit 1 net /TCK_3
+pin R9 1 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin R9 2 name "" unit 1 net /GND
+pin R9 2 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin R10 1 name "" unit 1 net /JTAGEN_3
+pin R10 1 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin R10 2 name "" unit 1 net /GND
+pin R10 2 type = passive @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U1 1 name VCCIO unit 1 net /+3V3
+pin U1 1 type = power_in @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U1 2 name GND unit 1 net /GND
+pin U1 2 type = power_in @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U1 3 name TCK unit 1 net /TCK_1
+pin U1 3 type = input @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U1 4 name TMS unit 1 net /TMS_1
+pin U1 4 type = input @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U1 5 name TDI unit 1 net /TDI_1
+pin U1 5 type = input @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U1 6 name TDO unit 1 net /TDO_1
+pin U1 6 type = output @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U1 7 name IO/JTAGEN unit 1 net /GND
+pin U1 7 type = bidirectional @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U1 8 name IO/nCONFIG unit 1 net /+3V3
+pin U1 8 type = input @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U1 9 name IO/nSTATUS unit 1 net /nSTATUS_1
+pin U1 9 type = bidirectional @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U1 10 name IO/CONF_DONE unit 1 net /CONF_DONE_1
+pin U1 10 type = bidirectional @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U2 1 name VCCIO unit 1 net /+3V3
+pin U2 1 type = power_in @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U2 2 name GND unit 1 net /GND
+pin U2 2 type = power_in @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U2 3 name TCK unit 1 net /TCK_2
+pin U2 3 type = input @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U2 4 name TMS unit 1 net /TMS_2
+pin U2 4 type = input @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U2 5 name TDI unit 1 net /TDI_2
+pin U2 5 type = input @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U2 6 name TDO unit 1 net /TDO_2
+pin U2 6 type = output @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U2 7 name IO/JTAGEN unit 1 nc net unconnected-(U2-IO{slash}JTAGEN-Pad7)
+pin U2 7 type = bidirectional @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U2 8 name IO/nCONFIG unit 1 net /+3V3
+pin U2 8 type = input @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U2 9 name IO/nSTATUS unit 1 net /nSTATUS_2
+pin U2 9 type = bidirectional @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U2 10 name IO/CONF_DONE unit 1 net /CONF_DONE_2
+pin U2 10 type = bidirectional @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U3 1 name VCCIO unit 1 net /+3V3
+pin U3 1 type = power_in @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U3 2 name GND unit 1 net /GND
+pin U3 2 type = power_in @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U3 3 name TCK unit 1 net /TCK_3
+pin U3 3 type = input @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U3 4 name TMS unit 1 net /TMS_3
+pin U3 4 type = input @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U3 5 name TDI unit 1 net /TDI_3
+pin U3 5 type = input @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U3 6 name TDO unit 1 net /TDO_3
+pin U3 6 type = output @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U3 7 name IO/JTAGEN unit 1 net /JTAGEN_3
+pin U3 7 type = bidirectional @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U3 8 name IO/nCONFIG unit 1 net /+3V3
+pin U3 8 type = input @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U3 9 name IO/nSTATUS unit 1 net /nSTATUS_3
+pin U3 9 type = bidirectional @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U3 10 name IO/CONF_DONE unit 1 net /CONF_DONE_3
+pin U3 10 type = bidirectional @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U4 1 name VDDIO unit 1 net /+3V3
+pin U4 1 type = power_in @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U4 2 name GND unit 1 net /GND
+pin U4 2 type = power_in @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U4 3 name PB6/SWDIO unit 1 net /SWDIO_4
+pin U4 3 type = bidirectional @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U4 4 name PB7/SWCLK unit 1 net /SWCLK_4
+pin U4 4 type = bidirectional @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U4 5 name JTAGSEL unit 1 net /+3V3
+pin U4 5 type = input @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U5 1 name VCCIO unit 1 net /+3V3
+pin U5 1 type = power_in @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U5 2 name GND unit 1 net /GND
+pin U5 2 type = power_in @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U5 3 name TCK unit 1 net /TCK_5
+pin U5 3 type = input @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U5 4 name TMS unit 1 net /TMS_5
+pin U5 4 type = input @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U5 5 name TDI unit 1 net /TDI_5
+pin U5 5 type = input @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U5 6 name TDO unit 1 net /TDO_5
+pin U5 6 type = output @ sch dbg-27_jtag_enable_level.kicad_sch
+pin U5 7 name SCAN_EN unit 1 nc net unconnected-(U5-SCAN_EN-Pad7)
+pin U5 7 type = input @ sch dbg-27_jtag_enable_level.kicad_sch
+sheet / name "" file dbg-27_jtag_enable_level.kicad_sch uuid /
+source file dbg-27_jtag_enable_level.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row, 01x02"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row, 01x02"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 800a442d63f8fb44
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Connector_Generic:Conn_01x04 description "Generic connector, single row, 01x04"
+symbol Connector_Generic:Conn_01x04 field Description "Generic connector, single row, 01x04"
+symbol Connector_Generic:Conn_01x04 field Reference J
+symbol Connector_Generic:Conn_01x04 field Value Conn_01x04
+symbol Connector_Generic:Conn_01x04 hash 46b483fa8a60b8fd
+symbol Connector_Generic:Conn_01x04 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x04 units 1
+symbol Connector_Generic:Conn_01x06 description "Generic connector, single row, 01x06"
+symbol Connector_Generic:Conn_01x06 field Description "Generic connector, single row, 01x06"
+symbol Connector_Generic:Conn_01x06 field Reference J
+symbol Connector_Generic:Conn_01x06 field Value Conn_01x06
+symbol Connector_Generic:Conn_01x06 hash 1959ee7768aaca2f
+symbol Connector_Generic:Conn_01x06 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 5 unit 1 body 1 name Pin_5 type passive style line
+symbol Connector_Generic:Conn_01x06 pin 6 unit 1 body 1 name Pin_6 type passive style line
+symbol Connector_Generic:Conn_01x06 units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 1e11949c34c60a56
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol FPGA_Fixture:EX400 description FPGA
+symbol FPGA_Fixture:EX400 field Description FPGA
+symbol FPGA_Fixture:EX400 field Reference U
+symbol FPGA_Fixture:EX400 field Value EX400
+symbol FPGA_Fixture:EX400 hash 7733cffdbba34fa8
+symbol FPGA_Fixture:EX400 pin 1 unit 1 body 1 name VCCIO type power_in style line
+symbol FPGA_Fixture:EX400 pin 2 unit 1 body 1 name GND type power_in style line
+symbol FPGA_Fixture:EX400 pin 3 unit 1 body 1 name TCK type input style line
+symbol FPGA_Fixture:EX400 pin 4 unit 1 body 1 name TMS type input style line
+symbol FPGA_Fixture:EX400 pin 5 unit 1 body 1 name TDI type input style line
+symbol FPGA_Fixture:EX400 pin 6 unit 1 body 1 name TDO type output style line
+symbol FPGA_Fixture:EX400 pin 7 unit 1 body 1 name SCAN_EN type input style line
+symbol FPGA_Fixture:EX400 units 1
+symbol FPGA_Fixture:MAX10 description FPGA
+symbol FPGA_Fixture:MAX10 field Description FPGA
+symbol FPGA_Fixture:MAX10 field Reference U
+symbol FPGA_Fixture:MAX10 field Value MAX10
+symbol FPGA_Fixture:MAX10 hash 9d954b21919ebe98
+symbol FPGA_Fixture:MAX10 pin 1 unit 1 body 1 name VCCIO type power_in style line
+symbol FPGA_Fixture:MAX10 pin 2 unit 1 body 1 name GND type power_in style line
+symbol FPGA_Fixture:MAX10 pin 3 unit 1 body 1 name TCK type input style line
+symbol FPGA_Fixture:MAX10 pin 4 unit 1 body 1 name TMS type input style line
+symbol FPGA_Fixture:MAX10 pin 5 unit 1 body 1 name TDI type input style line
+symbol FPGA_Fixture:MAX10 pin 6 unit 1 body 1 name TDO type output style line
+symbol FPGA_Fixture:MAX10 pin 7 unit 1 body 1 name IO/JTAGEN type bidirectional style line
+symbol FPGA_Fixture:MAX10 pin 8 unit 1 body 1 name IO/nCONFIG type input style line
+symbol FPGA_Fixture:MAX10 pin 9 unit 1 body 1 name IO/nSTATUS type bidirectional style line
+symbol FPGA_Fixture:MAX10 pin 10 unit 1 body 1 name IO/CONF_DONE type bidirectional style line
+symbol FPGA_Fixture:MAX10 units 1
+symbol MCU_Fixture:SAME70 description Microcontroller
+symbol MCU_Fixture:SAME70 field Description Microcontroller
+symbol MCU_Fixture:SAME70 field Reference U
+symbol MCU_Fixture:SAME70 field Value SAME70
+symbol MCU_Fixture:SAME70 hash b962986171adf584
+symbol MCU_Fixture:SAME70 pin 1 unit 1 body 1 name VDDIO type power_in style line
+symbol MCU_Fixture:SAME70 pin 2 unit 1 body 1 name GND type power_in style line
+symbol MCU_Fixture:SAME70 pin 3 unit 1 body 1 name PB6/SWDIO type bidirectional style line
+symbol MCU_Fixture:SAME70 pin 4 unit 1 body 1 name PB7/SWCLK type bidirectional style line
+symbol MCU_Fixture:SAME70 pin 5 unit 1 body 1 name JTAGSEL type input style line
+symbol MCU_Fixture:SAME70 units 1

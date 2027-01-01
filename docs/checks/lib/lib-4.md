@@ -49,7 +49,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: type the pad power_in or passive in the library
   warning    LIB-4 #dzq     symbol 74xGxx:2G08_VCC_Passive_Test types U4.8 (VCC) as passive, but the part data makes it a supply pin
                             part U4, pin U4.8
-                            U4.8 = a supply pin (SCES198N table 6.1 p. 4, table 6.3 p. 5) (partdb builtin:ti/sn74lvc2g08.toml SN74LVC2G08)
+                            U4.8 = a supply pin (SCES198N table 6.1 p. 4, table 6.3 p. 5; SCES198N recommended operating conditions p. 5) (partdb builtin:ti/sn74lvc2g08.toml SN74LVC2G08)
                             fix: type the pin power_in in the library
 ```
 

@@ -1,0 +1,173 @@
+board lib-16_pin_maps
+fp U1 gfx F.CrtYd width 0.05 rect 97.5,98 102.5,102
+fp U1 lib Fixture:DFN-6 value LDO_DFN side front at 100,100 rot 0 mount smd
+fp U1 text F.Fab LDO_DFN at 100,100 size 1
+fp U1 text F.SilkS U1 at 100,100 size 1
+fp U2 gfx F.CrtYd width 0.05 rect 112.5,98 117.5,102
+fp U2 lib Fixture:DFN-5 value LDO_DFN side front at 115,100 rot 0 mount smd
+fp U2 text F.Fab LDO_DFN at 115,100 size 1
+fp U2 text F.SilkS U2 at 115,100 size 1
+fp U3 gfx F.CrtYd width 0.05 rect 127.5,98 132.5,102
+fp U3 lib Fixture:SOT-4 value LDO_SOT side front at 130,100 rot 0 mount smd
+fp U3 text F.Fab LDO_SOT at 130,100 size 1
+fp U3 text F.SilkS U3 at 130,100 size 1
+fp U4 gfx F.CrtYd width 0.05 rect 142.5,98 147.5,102
+fp U4 lib Fixture:SOT-4 value LDO_SOT side front at 145,100 rot 0 mount smd
+fp U4 text F.Fab LDO_SOT at 145,100 size 1
+fp U4 text F.SilkS U4 at 145,100 size 1
+label / local EN at 43.18,50.8 net /EN
+label / local EN at 93.98,50.8 net /EN
+label / local EN at 144.78,50.8 net /EN
+label / local EN at 195.58,50.8 net /EN
+label / local GND at 43.18,48.26 net /GND
+label / local GND at 93.98,48.26 net /GND
+label / local GND at 144.78,48.26 net /GND
+label / local GND at 195.58,48.26 net /GND
+label / local VIN at 43.18,45.72 net /VIN
+label / local VIN at 93.98,45.72 net /VIN
+label / local VIN at 144.78,45.72 net /VIN
+label / local VIN at 195.58,45.72 net /VIN
+label / local VOUT at 43.18,55.88 net /VOUT
+label / local VOUT at 93.98,55.88 net /VOUT
+label / local VOUT at 144.78,55.88 net /VOUT
+label / local VOUT at 195.58,55.88 net /VOUT
+layout file lib-16_pin_maps.kicad_pcb
+net /EN class = Default @ sch lib-16_pin_maps.kicad_sch note "effective net class"
+net /EN kind named
+net /GND class = Default @ sch lib-16_pin_maps.kicad_sch note "effective net class"
+net /GND kind named
+net /VIN class = Default @ sch lib-16_pin_maps.kicad_sch note "effective net class"
+net /VIN kind named
+net /VOUT class = Default @ sch lib-16_pin_maps.kicad_sch note "effective net class"
+net /VOUT kind named
+net unconnected-(U1-NC-Pad4) class = Default @ sch lib-16_pin_maps.kicad_sch note "effective net class"
+net unconnected-(U1-NC-Pad4) kind unconnected
+net unconnected-(U2-NC-Pad4) class = Default @ sch lib-16_pin_maps.kicad_sch note "effective net class"
+net unconnected-(U2-NC-Pad4) kind unconnected
+net unconnected-(U3-NC-Pad4) class = Default @ sch lib-16_pin_maps.kicad_sch note "effective net class"
+net unconnected-(U3-NC-Pad4) kind unconnected
+net unconnected-(U4-NC-Pad4) class = Default @ sch lib-16_pin_maps.kicad_sch note "effective net class"
+net unconnected-(U4-NC-Pad4) kind unconnected
+pad U1 1 kind smd shape rect at 99,99.05 rot 0 size 0.6,0.6 layers F.Cu,F.Paste,F.Mask net /VIN
+pad U1 2 kind smd shape rect at 99,100 rot 0 size 0.6,0.6 layers F.Cu,F.Paste,F.Mask net /VIN
+pad U1 3 kind smd shape rect at 99,100.95 rot 0 size 0.6,0.6 layers F.Cu,F.Paste,F.Mask net /GND
+pad U1 4 kind smd shape rect at 101,100.95 rot 0 size 0.6,0.6 layers F.Cu,F.Paste,F.Mask net /EN
+pad U1 5 kind smd shape rect at 101,100 rot 0 size 0.6,0.6 layers F.Cu,F.Paste,F.Mask
+pad U1 6 kind smd shape rect at 101,99.05 rot 0 size 0.6,0.6 layers F.Cu,F.Paste,F.Mask net /VOUT
+pad U2 1 kind smd shape rect at 114,99.05 rot 0 size 0.6,0.6 layers F.Cu,F.Paste,F.Mask net /VIN
+pad U2 2 kind smd shape rect at 114,100 rot 0 size 0.6,0.6 layers F.Cu,F.Paste,F.Mask net /GND
+pad U2 3 kind smd shape rect at 114,100.95 rot 0 size 0.6,0.6 layers F.Cu,F.Paste,F.Mask
+pad U2 4 kind smd shape rect at 116,100.95 rot 0 size 0.6,0.6 layers F.Cu,F.Paste,F.Mask
+pad U2 5 kind smd shape rect at 116,100 rot 0 size 0.6,0.6 layers F.Cu,F.Paste,F.Mask net /VOUT
+pad U3 1 kind smd shape rect at 129,99.05 rot 0 size 0.6,0.6 layers F.Cu,F.Paste,F.Mask net /VIN
+pad U3 2 kind smd shape rect at 129,100 rot 0 size 0.6,0.6 layers F.Cu,F.Paste,F.Mask net /GND
+pad U3 4 kind smd shape rect at 129,100.95 rot 0 size 0.6,0.6 layers F.Cu,F.Paste,F.Mask
+pad U3 5 kind smd shape rect at 131,100.95 rot 0 size 0.6,0.6 layers F.Cu,F.Paste,F.Mask net /VOUT
+pad U4 1 kind smd shape rect at 144,99.05 rot 0 size 0.6,0.6 layers F.Cu,F.Paste,F.Mask net /VIN
+pad U4 2 kind smd shape rect at 144,100 rot 0 size 0.6,0.6 layers F.Cu,F.Paste,F.Mask net /GND
+pad U4 4 kind smd shape rect at 144,100.95 rot 0 size 0.6,0.6 layers F.Cu,F.Paste,F.Mask net /EN
+pad U4 5 kind smd shape rect at 146,100.95 rot 0 size 0.6,0.6 layers F.Cu,F.Paste,F.Mask net /VOUT
+part U1 field Footprint = Fixture:DFN-6 @ sch lib-16_pin_maps.kicad_sch
+part U1 field Value = LDO_DFN @ sch lib-16_pin_maps.kicad_sch
+part U1 flag dnp = no @ sch lib-16_pin_maps.kicad_sch
+part U1 flag exclude_from_sim = no @ sch lib-16_pin_maps.kicad_sch
+part U1 flag in_bom = yes @ sch lib-16_pin_maps.kicad_sch
+part U1 flag on_board = yes @ sch lib-16_pin_maps.kicad_sch
+part U1 lib Fixture:LDO_MAPS sheet / symbol Fixture:LDO_MAPS
+part U1 unit 1 sheet / uuid 2b160000-0000-4000-8000-000000000006 line 27 at 50.8,50.8 rot 0
+part U1 value = text LDO_DFN @ sch lib-16_pin_maps.kicad_sch note "from the Value field"
+part U2 field Footprint = Fixture:DFN-5 @ sch lib-16_pin_maps.kicad_sch
+part U2 field Value = LDO_DFN @ sch lib-16_pin_maps.kicad_sch
+part U2 flag dnp = no @ sch lib-16_pin_maps.kicad_sch
+part U2 flag exclude_from_sim = no @ sch lib-16_pin_maps.kicad_sch
+part U2 flag in_bom = yes @ sch lib-16_pin_maps.kicad_sch
+part U2 flag on_board = yes @ sch lib-16_pin_maps.kicad_sch
+part U2 lib Fixture:LDO_MAPS sheet / symbol Fixture:LDO_MAPS
+part U2 unit 1 sheet / uuid 2b160000-0000-4000-8000-000000000016 line 41 at 101.6,50.8 rot 0
+part U2 value = text LDO_DFN @ sch lib-16_pin_maps.kicad_sch note "from the Value field"
+part U3 field Footprint = Fixture:SOT-4 @ sch lib-16_pin_maps.kicad_sch
+part U3 field Value = LDO_SOT @ sch lib-16_pin_maps.kicad_sch
+part U3 flag dnp = no @ sch lib-16_pin_maps.kicad_sch
+part U3 flag exclude_from_sim = no @ sch lib-16_pin_maps.kicad_sch
+part U3 flag in_bom = yes @ sch lib-16_pin_maps.kicad_sch
+part U3 flag on_board = yes @ sch lib-16_pin_maps.kicad_sch
+part U3 lib Fixture:LDO_MAPS sheet / symbol Fixture:LDO_MAPS
+part U3 unit 1 sheet / uuid 2b160000-0000-4000-8000-000000000026 line 55 at 152.4,50.8 rot 0
+part U3 value = text LDO_SOT @ sch lib-16_pin_maps.kicad_sch note "from the Value field"
+part U4 field Footprint = Fixture:SOT-4 @ sch lib-16_pin_maps.kicad_sch
+part U4 field Value = LDO_SOT @ sch lib-16_pin_maps.kicad_sch
+part U4 flag dnp = no @ sch lib-16_pin_maps.kicad_sch
+part U4 flag exclude_from_sim = no @ sch lib-16_pin_maps.kicad_sch
+part U4 flag in_bom = yes @ sch lib-16_pin_maps.kicad_sch
+part U4 flag on_board = yes @ sch lib-16_pin_maps.kicad_sch
+part U4 lib Fixture:LDO_MAPS sheet / symbol Fixture:LDO_MAPS
+part U4 unit 1 sheet / uuid 2b160000-0000-4000-8000-000000000036 line 69 at 203.2,50.8 rot 0 pin-map library edits 3 4
+part U4 value = text LDO_SOT @ sch lib-16_pin_maps.kicad_sch note "from the Value field"
+pcbnet /EN
+pcbnet /GND
+pcbnet /VIN
+pcbnet /VOUT
+pin U1 1 name IN unit 1 net /VIN
+pin U1 1 type = power_in @ sch lib-16_pin_maps.kicad_sch
+pin U1 2 name IN unit 1 net /VIN
+pin U1 2 type = power_in @ sch lib-16_pin_maps.kicad_sch
+pin U1 3 name GND unit 1 net /GND
+pin U1 3 type = power_in @ sch lib-16_pin_maps.kicad_sch
+pin U1 4 name EN unit 1 net /EN
+pin U1 4 type = input @ sch lib-16_pin_maps.kicad_sch
+pin U1 5 name NC unit 1 nc net unconnected-(U1-NC-Pad4)
+pin U1 5 type = no_connect @ sch lib-16_pin_maps.kicad_sch
+pin U1 6 name OUT unit 1 net /VOUT
+pin U1 6 type = power_out @ sch lib-16_pin_maps.kicad_sch
+pin U2 1 name IN unit 1 net /VIN
+pin U2 1 type = power_in @ sch lib-16_pin_maps.kicad_sch
+pin U2 2 name GND unit 1 net /GND
+pin U2 2 type = power_in @ sch lib-16_pin_maps.kicad_sch
+pin U2 3 name NC unit 1 nc net unconnected-(U2-NC-Pad4)
+pin U2 3 type = no_connect @ sch lib-16_pin_maps.kicad_sch
+pin U2 5 name OUT unit 1 net /VOUT
+pin U2 5 type = power_out @ sch lib-16_pin_maps.kicad_sch
+pin U2 9 name EN unit 1 net /EN
+pin U2 9 type = input @ sch lib-16_pin_maps.kicad_sch
+pin U3 1 #2 name IN unit 1 net /VIN
+pin U3 1 #2 type = power_in @ sch lib-16_pin_maps.kicad_sch
+pin U3 1 name EN unit 1 net /EN
+pin U3 1 type = input @ sch lib-16_pin_maps.kicad_sch
+pin U3 2 name GND unit 1 net /GND
+pin U3 2 type = power_in @ sch lib-16_pin_maps.kicad_sch
+pin U3 4 name NC unit 1 nc net unconnected-(U3-NC-Pad4)
+pin U3 4 type = no_connect @ sch lib-16_pin_maps.kicad_sch
+pin U3 5 name OUT unit 1 net /VOUT
+pin U3 5 type = power_out @ sch lib-16_pin_maps.kicad_sch
+pin U4 1 name IN unit 1 net /VIN
+pin U4 1 type = power_in @ sch lib-16_pin_maps.kicad_sch
+pin U4 2 name GND unit 1 net /GND
+pin U4 2 type = power_in @ sch lib-16_pin_maps.kicad_sch
+pin U4 4 #2 name NC unit 1 nc net unconnected-(U4-NC-Pad4)
+pin U4 4 #2 type = no_connect @ sch lib-16_pin_maps.kicad_sch
+pin U4 4 name EN unit 1 net /EN
+pin U4 4 type = input @ sch lib-16_pin_maps.kicad_sch
+pin U4 5 name OUT unit 1 net /VOUT
+pin U4 5 type = power_out @ sch lib-16_pin_maps.kicad_sch
+sheet / name "" file lib-16_pin_maps.kicad_sch uuid /
+source file lib-16_pin_maps.kicad_pcb
+source file lib-16_pin_maps.kicad_sch
+source tool kicad
+source version 10.99
+symbol Fixture:LDO_MAPS description "Linear regulator"
+symbol Fixture:LDO_MAPS field Description "Linear regulator"
+symbol Fixture:LDO_MAPS field Reference U
+symbol Fixture:LDO_MAPS field Value LDO_MAPS
+symbol Fixture:LDO_MAPS footprint Fixture:DFN-5 map DFN5
+symbol Fixture:LDO_MAPS footprint Fixture:DFN-6 map DFN6
+symbol Fixture:LDO_MAPS footprint Fixture:SOT-4 map SOT4
+symbol Fixture:LDO_MAPS hash dbf4bab17e93923b
+symbol Fixture:LDO_MAPS pin 1 unit 1 body 1 name IN type power_in style line
+symbol Fixture:LDO_MAPS pin 2 unit 1 body 1 name GND type power_in style line
+symbol Fixture:LDO_MAPS pin 3 unit 1 body 1 name EN type input style line
+symbol Fixture:LDO_MAPS pin 4 unit 1 body 1 name NC type no_connect style line
+symbol Fixture:LDO_MAPS pin 5 unit 1 body 1 name OUT type power_out style line
+symbol Fixture:LDO_MAPS pin-map DFN5 3 9 4 3 7 4
+symbol Fixture:LDO_MAPS pin-map DFN6 1 [1,2] 2 3 3 4 4 5 5 6
+symbol Fixture:LDO_MAPS pin-map SOT4 3 1
+symbol Fixture:LDO_MAPS units 1

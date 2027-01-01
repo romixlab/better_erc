@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-done">●</span> done | mid, depends on RPT-11, CFG-2 |
 
-**Data it needs:** graph, part classes, values, rails, rail voltages, pin roles, pin functions, signal following, part data, project file: nets.current.
+**Data it needs:** graph, part classes, values, rails, rail voltages, pin roles, ADC inputs, signal following, part data, project file: nets.current.
 
 <!-- berc:facts-end -->
 
@@ -67,5 +67,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: a higher gain, up to 3270 with this shunt, or a larger shunt
                             input in1:da7008b077d3ac3f
 ```
+
+ANA-15 also fires on the test schematics of other checks: `ana-13_separate_adc`.
 
 <!-- berc:generated-end -->

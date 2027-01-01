@@ -51,4 +51,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: a resistor at the part, 1-100 kΩ: SWDIO, TMS and TDI up to the IO supply, SWCLK and TCK down or to the side the datasheet names, nTRST down where a probe drives it and up where none does
 ```
 
+DBG-22 also fires on the test schematics of other checks: `dbg-27_jtag_enable_level`.
+
 <!-- berc:generated-end -->

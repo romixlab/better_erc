@@ -1240,6 +1240,8 @@ fn check(args: CheckArgs) -> ExitCode {
             parts: None,
             // KiCad's, when `libraries.read` asks
             libraries: None,
+            // Those beside the design, or KiCad's own when `WIRE-19.run` asks
+            kicad_reports: None,
         },
         require: args.require,
         fail_on: match args.fail_on {

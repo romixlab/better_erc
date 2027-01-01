@@ -688,6 +688,15 @@ fn own_ground(cx: &Ctx, part: PartId) -> Option<NetId> {
 }
 
 impl GateDrive {
+    /// The largest gate-source voltage against the direction that turns the MOSFET on, as a magnitude, with the rails at
+    /// their highest. `None` with a zener from gate to source, which conducts that way as a diode.
+    pub fn reverse(&self, cx: &Ctx) -> Option<f64> {
+        if self.clamp.is_some() {
+            return None;
+        }
+        Some(-self.vgs(cx)?.off).filter(|volts| *volts > 0.0)
+    }
+
     /// The gate-source voltages over the known states; `None` when the source is on no rail or ground with a
     /// voltage, or no state is known
     pub fn vgs(&self, cx: &Ctx) -> Option<Vgs> {

@@ -41,7 +41,7 @@ pub(in crate::views::sheets) struct Powered {
 
 /// Whether a setting is on, as it is until the person turns it off
 fn is_on(ctx: &Context, key: &str) -> bool {
-    let kept = ctx.data_mut(|d| d.get_persisted::<bool>(Id::new(key)));
+    let kept = ctx.data_mut(|d| d.get_persisted::<bool>(Id::unique(key)));
     kept.unwrap_or(true)
 }
 
@@ -127,7 +127,7 @@ fn switch(
     let setting = setting.default_text("On");
     s.value(setting, &mut on, &true, |ui, on| ui.switch(on, label));
     if on != was {
-        ctx.data_mut(|d| d.insert_persisted(Id::new(key), on));
+        ctx.data_mut(|d| d.insert_persisted(Id::unique(key), on));
     }
 }
 

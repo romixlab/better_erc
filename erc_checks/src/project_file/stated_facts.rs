@@ -3,6 +3,7 @@
 
 use super::intent::Intent;
 use super::{ProjectFileError, Reader, kind, show};
+use erc_model::part_data::LoadKind;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
 use std::fmt;
@@ -18,6 +19,33 @@ pub trait Word: Copy + Eq + Sized + 'static {
 
     /// What it says about the board
     fn about(self) -> &'static str;
+}
+
+impl Word for LoadKind {
+    const ALL: &'static [LoadKind] = &[
+        LoadKind::Resistive,
+        LoadKind::Inductive,
+        LoadKind::Motor,
+        LoadKind::Lamp,
+    ];
+
+    fn name(self) -> &'static str {
+        match self {
+            LoadKind::Resistive => "resistive",
+            LoadKind::Inductive => "inductive",
+            LoadKind::Motor => "motor",
+            LoadKind::Lamp => "lamp",
+        }
+    }
+
+    fn about(self) -> &'static str {
+        match self {
+            LoadKind::Resistive => "a load that takes the same current at all times",
+            LoadKind::Inductive => "a coil or a winding, which arcs when its switch opens",
+            LoadKind::Motor => "a motor, which takes several times its current at the start",
+            LoadKind::Lamp => "a filament lamp, which takes far more current while it is cold",
+        }
+    }
 }
 
 /// How far the design is from a product, as `stage` states it

@@ -1,0 +1,262 @@
+board short-1_switch_contacts
+label / local KEY_2 at 117.3,42.46 net /KEY_2
+label / local KEY_2 at 117.3,45 net /KEY_2
+label / local KEY_2 at 142.7,42.46 net /KEY_2
+label / local KEY_2 at 142.7,45 net /KEY_2
+label / local KEY_2 at 165,48.81 net /KEY_2
+label / local KEY_3 at 85,91.19 net /KEY_3
+label / local KEY_3 at 105,113.81 net /KEY_3
+label / local KEY_4 at 127.3,92.46 net /KEY_4
+label / local KEY_4 at 127.3,95 net /KEY_4
+label / local KEY_4 at 175,98.81 net /KEY_4
+label / local KEY_5 at 202.3,92.46 net /KEY_5
+label / local KEY_5 at 250,98.81 net /KEY_5
+label / local LED_A at 227.7,92.46 net /LED_A
+label / local LED_A at 270,98.81 net /LED_A
+label / power +3V3 at 24.92,40 net +3V3
+label / power +3V3 at 105,106.19 net +3V3
+label / power +3V3 at 165,41.19 net +3V3
+label / power +3V3 at 175,91.19 net +3V3
+label / power +3V3 at 250,91.19 net +3V3
+label / power +3V3 at 270,91.19 net +3V3
+label / power GND at 24.92,42.54 net GND
+label / power GND at 85,41.19 net GND
+label / power GND at 85,48.81 net GND
+label / power GND at 85,98.81 net GND
+label / power GND at 152.7,92.46 net GND
+label / power GND at 152.7,95 net GND
+label / power GND at 202.3,95 net GND
+label / power GND at 227.7,95 net GND
+net +3V3 class = Default @ sch short-1_switch_contacts.kicad_sch note "effective net class"
+net +3V3 kind power
+net /KEY_2 class = Default @ sch short-1_switch_contacts.kicad_sch note "effective net class"
+net /KEY_2 kind named
+net /KEY_3 class = Default @ sch short-1_switch_contacts.kicad_sch note "effective net class"
+net /KEY_3 kind named
+net /KEY_4 class = Default @ sch short-1_switch_contacts.kicad_sch note "effective net class"
+net /KEY_4 kind named
+net /KEY_5 class = Default @ sch short-1_switch_contacts.kicad_sch note "effective net class"
+net /KEY_5 kind named
+net /LED_A class = Default @ sch short-1_switch_contacts.kicad_sch note "effective net class"
+net /LED_A kind named
+net GND class = Default @ sch short-1_switch_contacts.kicad_sch note "effective net class"
+net GND kind power
+part J1 field Description = "Generic connector, single row" @ sch short-1_switch_contacts.kicad_sch
+part J1 field Value = PWR @ sch short-1_switch_contacts.kicad_sch
+part J1 flag dnp = no @ sch short-1_switch_contacts.kicad_sch
+part J1 flag exclude_from_sim = no @ sch short-1_switch_contacts.kicad_sch
+part J1 flag in_bom = yes @ sch short-1_switch_contacts.kicad_sch
+part J1 flag on_board = yes @ sch short-1_switch_contacts.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 1c5a8157-0000-4000-8000-000000000001 line 230 at 30,40 rot 0
+part J1 value = text PWR @ sch short-1_switch_contacts.kicad_sch note "from the Value field"
+part R1 field Description = Resistor @ sch short-1_switch_contacts.kicad_sch
+part R1 field Value = 10k @ sch short-1_switch_contacts.kicad_sch
+part R1 flag dnp = no @ sch short-1_switch_contacts.kicad_sch
+part R1 flag exclude_from_sim = no @ sch short-1_switch_contacts.kicad_sch
+part R1 flag in_bom = yes @ sch short-1_switch_contacts.kicad_sch
+part R1 flag on_board = yes @ sch short-1_switch_contacts.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 1c5a8157-0000-4000-8000-000000000025 line 296 at 165,45 rot 0
+part R1 value = text 10k @ sch short-1_switch_contacts.kicad_sch note "from the Value field"
+part R2 field Description = Resistor @ sch short-1_switch_contacts.kicad_sch
+part R2 field Value = 10k @ sch short-1_switch_contacts.kicad_sch
+part R2 flag dnp = no @ sch short-1_switch_contacts.kicad_sch
+part R2 flag exclude_from_sim = no @ sch short-1_switch_contacts.kicad_sch
+part R2 flag in_bom = yes @ sch short-1_switch_contacts.kicad_sch
+part R2 flag on_board = yes @ sch short-1_switch_contacts.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid 1c5a8157-0000-4000-8000-000000000038 line 333 at 105,110 rot 0
+part R2 value = text 10k @ sch short-1_switch_contacts.kicad_sch note "from the Value field"
+part R3 field Description = Resistor @ sch short-1_switch_contacts.kicad_sch
+part R3 field Value = 10k @ sch short-1_switch_contacts.kicad_sch
+part R3 flag dnp = no @ sch short-1_switch_contacts.kicad_sch
+part R3 flag exclude_from_sim = no @ sch short-1_switch_contacts.kicad_sch
+part R3 flag in_bom = yes @ sch short-1_switch_contacts.kicad_sch
+part R3 flag on_board = yes @ sch short-1_switch_contacts.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid 1c5a8157-0000-4000-8000-000000000055 line 380 at 175,95 rot 0
+part R3 value = text 10k @ sch short-1_switch_contacts.kicad_sch note "from the Value field"
+part R4 field Description = Resistor @ sch short-1_switch_contacts.kicad_sch
+part R4 field Value = 10k @ sch short-1_switch_contacts.kicad_sch
+part R4 flag dnp = no @ sch short-1_switch_contacts.kicad_sch
+part R4 flag exclude_from_sim = no @ sch short-1_switch_contacts.kicad_sch
+part R4 flag in_bom = yes @ sch short-1_switch_contacts.kicad_sch
+part R4 flag on_board = yes @ sch short-1_switch_contacts.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid 1c5a8157-0000-4000-8000-000000000072 line 427 at 250,95 rot 0
+part R4 value = text 10k @ sch short-1_switch_contacts.kicad_sch note "from the Value field"
+part R5 field Description = Resistor @ sch short-1_switch_contacts.kicad_sch
+part R5 field Value = 1k @ sch short-1_switch_contacts.kicad_sch
+part R5 flag dnp = no @ sch short-1_switch_contacts.kicad_sch
+part R5 flag exclude_from_sim = no @ sch short-1_switch_contacts.kicad_sch
+part R5 flag in_bom = yes @ sch short-1_switch_contacts.kicad_sch
+part R5 flag on_board = yes @ sch short-1_switch_contacts.kicad_sch
+part R5 lib Device:R sheet / symbol Device:R
+part R5 unit 1 sheet / uuid 1c5a8157-0000-4000-8000-000000000078 line 445 at 270,95 rot 0
+part R5 value = text 1k @ sch short-1_switch_contacts.kicad_sch note "from the Value field"
+part SW1 field Description = "Push button switch, generic, two pins" @ sch short-1_switch_contacts.kicad_sch
+part SW1 field Value = RESET @ sch short-1_switch_contacts.kicad_sch
+part SW1 flag dnp = no @ sch short-1_switch_contacts.kicad_sch
+part SW1 flag exclude_from_sim = no @ sch short-1_switch_contacts.kicad_sch
+part SW1 flag in_bom = yes @ sch short-1_switch_contacts.kicad_sch
+part SW1 flag on_board = yes @ sch short-1_switch_contacts.kicad_sch
+part SW1 lib Switch:SW_Push sheet / symbol Switch:SW_Push
+part SW1 unit 1 sheet / uuid 1c5a8157-0000-4000-8000-000000000009 line 256 at 85,45 rot 0
+part SW1 value = text RESET @ sch short-1_switch_contacts.kicad_sch note "from the Value field"
+part SW2 field Description = "Push button with four pins, 1 and 2 joined, 3 and 4 joined" @ sch short-1_switch_contacts.kicad_sch
+part SW2 field Value = KEY @ sch short-1_switch_contacts.kicad_sch
+part SW2 flag dnp = no @ sch short-1_switch_contacts.kicad_sch
+part SW2 flag exclude_from_sim = no @ sch short-1_switch_contacts.kicad_sch
+part SW2 flag in_bom = yes @ sch short-1_switch_contacts.kicad_sch
+part SW2 flag on_board = yes @ sch short-1_switch_contacts.kicad_sch
+part SW2 lib Switch:SW_Push_4Pin sheet / symbol Switch:SW_Push_4Pin
+part SW2 unit 1 sheet / uuid 1c5a8157-0000-4000-8000-000000000016 line 281 at 130,45 rot 0
+part SW2 value = text KEY @ sch short-1_switch_contacts.kicad_sch note "from the Value field"
+part SW3 field Description = "Push button switch, generic, two pins" @ sch short-1_switch_contacts.kicad_sch
+part SW3 field Value = KEY @ sch short-1_switch_contacts.kicad_sch
+part SW3 flag dnp = no @ sch short-1_switch_contacts.kicad_sch
+part SW3 flag exclude_from_sim = no @ sch short-1_switch_contacts.kicad_sch
+part SW3 flag in_bom = yes @ sch short-1_switch_contacts.kicad_sch
+part SW3 flag on_board = yes @ sch short-1_switch_contacts.kicad_sch
+part SW3 lib Switch:SW_Push sheet / symbol Switch:SW_Push
+part SW3 unit 1 sheet / uuid 1c5a8157-0000-4000-8000-000000000032 line 315 at 85,95 rot 0
+part SW3 value = text KEY @ sch short-1_switch_contacts.kicad_sch note "from the Value field"
+part SW4 field Description = "Push button with four pins, 1 and 2 joined, 3 and 4 joined" @ sch short-1_switch_contacts.kicad_sch
+part SW4 field Value = KEY @ sch short-1_switch_contacts.kicad_sch
+part SW4 flag dnp = no @ sch short-1_switch_contacts.kicad_sch
+part SW4 flag exclude_from_sim = no @ sch short-1_switch_contacts.kicad_sch
+part SW4 flag in_bom = yes @ sch short-1_switch_contacts.kicad_sch
+part SW4 flag on_board = yes @ sch short-1_switch_contacts.kicad_sch
+part SW4 lib Switch:SW_Push_4Pin sheet / symbol Switch:SW_Push_4Pin
+part SW4 unit 1 sheet / uuid 1c5a8157-0000-4000-8000-000000000044 line 351 at 140,95 rot 0
+part SW4 value = text KEY @ sch short-1_switch_contacts.kicad_sch note "from the Value field"
+part SW5 field Description = "Push button with an LED" @ sch short-1_switch_contacts.kicad_sch
+part SW5 field Value = KEY @ sch short-1_switch_contacts.kicad_sch
+part SW5 flag dnp = no @ sch short-1_switch_contacts.kicad_sch
+part SW5 flag exclude_from_sim = no @ sch short-1_switch_contacts.kicad_sch
+part SW5 flag in_bom = yes @ sch short-1_switch_contacts.kicad_sch
+part SW5 flag on_board = yes @ sch short-1_switch_contacts.kicad_sch
+part SW5 lib Switch:SW_Push_Lit sheet / symbol Switch:SW_Push_Lit
+part SW5 unit 1 sheet / uuid 1c5a8157-0000-4000-8000-000000000061 line 398 at 215,95 rot 0
+part SW5 value = text KEY @ sch short-1_switch_contacts.kicad_sch note "from the Value field"
+pin J1 1 name Pin_1 unit 1 net +3V3
+pin J1 1 type = passive @ sch short-1_switch_contacts.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch short-1_switch_contacts.kicad_sch
+pin R1 1 name "" unit 1 net +3V3
+pin R1 1 type = passive @ sch short-1_switch_contacts.kicad_sch
+pin R1 2 name "" unit 1 net /KEY_2
+pin R1 2 type = passive @ sch short-1_switch_contacts.kicad_sch
+pin R2 1 name "" unit 1 net +3V3
+pin R2 1 type = passive @ sch short-1_switch_contacts.kicad_sch
+pin R2 2 name "" unit 1 net /KEY_3
+pin R2 2 type = passive @ sch short-1_switch_contacts.kicad_sch
+pin R3 1 name "" unit 1 net +3V3
+pin R3 1 type = passive @ sch short-1_switch_contacts.kicad_sch
+pin R3 2 name "" unit 1 net /KEY_4
+pin R3 2 type = passive @ sch short-1_switch_contacts.kicad_sch
+pin R4 1 name "" unit 1 net +3V3
+pin R4 1 type = passive @ sch short-1_switch_contacts.kicad_sch
+pin R4 2 name "" unit 1 net /KEY_5
+pin R4 2 type = passive @ sch short-1_switch_contacts.kicad_sch
+pin R5 1 name "" unit 1 net +3V3
+pin R5 1 type = passive @ sch short-1_switch_contacts.kicad_sch
+pin R5 2 name "" unit 1 net /LED_A
+pin R5 2 type = passive @ sch short-1_switch_contacts.kicad_sch
+pin SW1 1 name "" unit 1 net GND
+pin SW1 1 type = passive @ sch short-1_switch_contacts.kicad_sch
+pin SW1 2 name "" unit 1 net GND
+pin SW1 2 type = passive @ sch short-1_switch_contacts.kicad_sch
+pin SW2 1 name 1 unit 1 net /KEY_2
+pin SW2 1 type = passive @ sch short-1_switch_contacts.kicad_sch
+pin SW2 2 name 2 unit 1 net /KEY_2
+pin SW2 2 type = passive @ sch short-1_switch_contacts.kicad_sch
+pin SW2 3 name 3 unit 1 net /KEY_2
+pin SW2 3 type = passive @ sch short-1_switch_contacts.kicad_sch
+pin SW2 4 name 4 unit 1 net /KEY_2
+pin SW2 4 type = passive @ sch short-1_switch_contacts.kicad_sch
+pin SW3 1 name "" unit 1 net /KEY_3
+pin SW3 1 type = passive @ sch short-1_switch_contacts.kicad_sch
+pin SW3 2 name "" unit 1 net GND
+pin SW3 2 type = passive @ sch short-1_switch_contacts.kicad_sch
+pin SW4 1 name 1 unit 1 net /KEY_4
+pin SW4 1 type = passive @ sch short-1_switch_contacts.kicad_sch
+pin SW4 2 name 2 unit 1 net /KEY_4
+pin SW4 2 type = passive @ sch short-1_switch_contacts.kicad_sch
+pin SW4 3 name 3 unit 1 net GND
+pin SW4 3 type = passive @ sch short-1_switch_contacts.kicad_sch
+pin SW4 4 name 4 unit 1 net GND
+pin SW4 4 type = passive @ sch short-1_switch_contacts.kicad_sch
+pin SW5 1 name 1 unit 1 net /KEY_5
+pin SW5 1 type = passive @ sch short-1_switch_contacts.kicad_sch
+pin SW5 2 name 2 unit 1 net GND
+pin SW5 2 type = passive @ sch short-1_switch_contacts.kicad_sch
+pin SW5 3 name A unit 1 net /LED_A
+pin SW5 3 type = passive @ sch short-1_switch_contacts.kicad_sch
+pin SW5 4 name K unit 1 net GND
+pin SW5 4 type = passive @ sch short-1_switch_contacts.kicad_sch
+sheet / name "" file short-1_switch_contacts.kicad_sch uuid /
+source file short-1_switch_contacts.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash ac314bdc81b2343b
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R fp-filter R_*
+symbol Device:R hash 940ebb30c6258aac
+symbol Device:R keywords "R res resistor"
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Switch:SW_Push description "Push button switch, generic, two pins"
+symbol Switch:SW_Push field Description "Push button switch, generic, two pins"
+symbol Switch:SW_Push field Reference SW
+symbol Switch:SW_Push field Value SW_Push
+symbol Switch:SW_Push hash 996806668be7e38f
+symbol Switch:SW_Push pin 1 unit 1 body 1 name "" type passive style line
+symbol Switch:SW_Push pin 2 unit 1 body 1 name "" type passive style line
+symbol Switch:SW_Push units 1
+symbol Switch:SW_Push_4Pin description "Push button with four pins, 1 and 2 joined, 3 and 4 joined"
+symbol Switch:SW_Push_4Pin field Description "Push button with four pins, 1 and 2 joined, 3 and 4 joined"
+symbol Switch:SW_Push_4Pin field Reference SW
+symbol Switch:SW_Push_4Pin field Value SW_Push_4Pin
+symbol Switch:SW_Push_4Pin hash f8abb35ccd0c6a7f
+symbol Switch:SW_Push_4Pin pin 1 unit 1 body 1 name 1 type passive style line
+symbol Switch:SW_Push_4Pin pin 2 unit 1 body 1 name 2 type passive style line
+symbol Switch:SW_Push_4Pin pin 3 unit 1 body 1 name 3 type passive style line
+symbol Switch:SW_Push_4Pin pin 4 unit 1 body 1 name 4 type passive style line
+symbol Switch:SW_Push_4Pin units 1
+symbol Switch:SW_Push_Lit description "Push button with an LED"
+symbol Switch:SW_Push_Lit field Description "Push button with an LED"
+symbol Switch:SW_Push_Lit field Reference SW
+symbol Switch:SW_Push_Lit field Value SW_Push_Lit
+symbol Switch:SW_Push_Lit hash cc9800cc42cd5d78
+symbol Switch:SW_Push_Lit pin 1 unit 1 body 1 name 1 type passive style line
+symbol Switch:SW_Push_Lit pin 2 unit 1 body 1 name 2 type passive style line
+symbol Switch:SW_Push_Lit pin 3 unit 1 body 1 name A type passive style line
+symbol Switch:SW_Push_Lit pin 4 unit 1 body 1 name K type passive style line
+symbol Switch:SW_Push_Lit units 1
+symbol power:+3V3 description "Power symbol +3V3"
+symbol power:+3V3 field Description "Power symbol +3V3"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash 88f453791c40a748
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash 9cf5ae7a3885f333
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

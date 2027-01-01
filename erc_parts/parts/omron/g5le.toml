@@ -1,5 +1,6 @@
 [docs]
 K100-E1-07 = "Omron G5LE PCB Power Relay, Cat. No. K100-E1-07"
+K100-E1-08 = "Omron G5LE PCB Power Relay, Cat. No. K100-E1-08, 2018"
 
 [[part]]
 name = "G5LE 5 V"
@@ -7,10 +8,34 @@ match = ["G5LE-1?DC5", "G5LE-14?DC5", "G5LE-1A?DC5", "G5LE-1A4?DC5"]
 
 [part.figures]
 isolation_rms = { max = 2000.0, doc = "K100-E1-07 characteristics p. 1, coil to contacts, 1 minute" }
+contact_switch_current = { max = 10.0, doc = "K100-E1-08 ratings p. 1" }
+contact_switch_voltage = { max = 125.0, doc = "K100-E1-08 ratings p. 1, 125 VDC" }
+contact_current_min = { min = 0.1, doc = "K100-E1-08 characteristics p. 2, failure rate P level, reference value, 100 mA at 5 VDC" }
+contact_voltage_min = { min = 5.0, doc = "K100-E1-08 characteristics p. 2, failure rate P level, reference value, 100 mA at 5 VDC" }
 
 [[part.coil]]
 pads = ["2", "5"]
 ohms = { min = 56.7, typ = 63.0, max = 69.3, doc = "K100-E1-07 coil ratings p. 1, 23 °C, ±10 %, pads p. 2" }
+pick_up = { max = 3.75, doc = "K100-E1-07 coil ratings p. 1, 23 °C, 75 %" }
+voltage = { max = 8.5, doc = "K100-E1-07 coil ratings p. 1, 23 °C, 170 %" }
+
+[[part.contact]]
+common = "1"
+normally_open = "3"
+normally_closed = "4"
+doc = "K100-E1-08 terminal arrangement p. 3, pad 4 on the changeover type only"
+
+[[part.contact_load]]
+kind = "resistive"
+volts = 30.0
+amperes = 8.0
+doc = "K100-E1-08 ratings p. 1, 8 A at 30 VDC"
+
+[[part.contact_load]]
+kind = "inductive"
+volts = 30.0
+amperes = 4.0
+doc = "K100-E1-08 ratings p. 1, 4 A at 30 VDC"
 
 [[part]]
 name = "G5LE 12 V"
@@ -18,10 +43,34 @@ match = ["G5LE-1?DC12", "G5LE-14?DC12", "G5LE-1A?DC12", "G5LE-1A4?DC12"]
 
 [part.figures]
 isolation_rms = { max = 2000.0, doc = "K100-E1-07 characteristics p. 1, coil to contacts, 1 minute" }
+contact_switch_current = { max = 10.0, doc = "K100-E1-08 ratings p. 1" }
+contact_switch_voltage = { max = 125.0, doc = "K100-E1-08 ratings p. 1, 125 VDC" }
+contact_current_min = { min = 0.1, doc = "K100-E1-08 characteristics p. 2, failure rate P level, reference value, 100 mA at 5 VDC" }
+contact_voltage_min = { min = 5.0, doc = "K100-E1-08 characteristics p. 2, failure rate P level, reference value, 100 mA at 5 VDC" }
 
 [[part.coil]]
 pads = ["2", "5"]
 ohms = { min = 324.0, typ = 360.0, max = 396.0, doc = "K100-E1-07 coil ratings p. 1, 23 °C, ±10 %, pads p. 2" }
+pick_up = { max = 9.0, doc = "K100-E1-07 coil ratings p. 1, 23 °C, 75 %" }
+voltage = { max = 20.4, doc = "K100-E1-07 coil ratings p. 1, 23 °C, 170 %" }
+
+[[part.contact]]
+common = "1"
+normally_open = "3"
+normally_closed = "4"
+doc = "K100-E1-08 terminal arrangement p. 3, pad 4 on the changeover type only"
+
+[[part.contact_load]]
+kind = "resistive"
+volts = 30.0
+amperes = 8.0
+doc = "K100-E1-08 ratings p. 1, 8 A at 30 VDC"
+
+[[part.contact_load]]
+kind = "inductive"
+volts = 30.0
+amperes = 4.0
+doc = "K100-E1-08 ratings p. 1, 4 A at 30 VDC"
 
 [[part]]
 name = "G5LE 24 V"
@@ -29,7 +78,31 @@ match = ["G5LE-1?DC24", "G5LE-14?DC24", "G5LE-1A?DC24", "G5LE-1A4?DC24"]
 
 [part.figures]
 isolation_rms = { max = 2000.0, doc = "K100-E1-07 characteristics p. 1, coil to contacts, 1 minute" }
+contact_switch_current = { max = 10.0, doc = "K100-E1-08 ratings p. 1" }
+contact_switch_voltage = { max = 125.0, doc = "K100-E1-08 ratings p. 1, 125 VDC" }
+contact_current_min = { min = 0.1, doc = "K100-E1-08 characteristics p. 2, failure rate P level, reference value, 100 mA at 5 VDC" }
+contact_voltage_min = { min = 5.0, doc = "K100-E1-08 characteristics p. 2, failure rate P level, reference value, 100 mA at 5 VDC" }
 
 [[part.coil]]
 pads = ["2", "5"]
 ohms = { min = 1296.0, typ = 1440.0, max = 1584.0, doc = "K100-E1-07 coil ratings p. 1, 23 °C, ±10 %, pads p. 2" }
+pick_up = { max = 18.0, doc = "K100-E1-07 coil ratings p. 1, 23 °C, 75 %" }
+voltage = { max = 40.8, doc = "K100-E1-07 coil ratings p. 1, 23 °C, 170 %" }
+
+[[part.contact]]
+common = "1"
+normally_open = "3"
+normally_closed = "4"
+doc = "K100-E1-08 terminal arrangement p. 3, pad 4 on the changeover type only"
+
+[[part.contact_load]]
+kind = "resistive"
+volts = 30.0
+amperes = 8.0
+doc = "K100-E1-08 ratings p. 1, 8 A at 30 VDC"
+
+[[part.contact_load]]
+kind = "inductive"
+volts = 30.0
+amperes = 4.0
+doc = "K100-E1-08 ratings p. 1, 4 A at 30 VDC"

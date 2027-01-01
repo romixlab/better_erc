@@ -6,13 +6,13 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | mid, depends on NET-12, IMP-1 |
 
-**Missing:** straps of MCUs other than STM32 and the ESP32-WROOM-32E, cards on a strap, pulls of MCUs without reset data.
+**Missing:** straps of MCUs other than STM32, ESP32-WROOM-32E, ESP32-S3, ESP32-C3 and ESP32-C6, cards on a strap, pulls of MCUs without reset data.
 
 **Data it needs:** graph, part classes, values, rails, pin roles, signal following.
 
 <!-- berc:facts-end -->
 
-**Looks at.** The pins that the part data marks as straps (Ethernet PHYs, USB hubs, the ESP32-WROOM-32E) and the BOOT0 pins of STM32 MCUs that read them as delivered; the resistors that set their level, and the pins of other chips on the same net or behind resistors. Straps of other MCUs, and cards on a strap, are not judged.
+**Looks at.** The pins that the part data marks as straps (Ethernet PHYs, USB hubs, the ESP32-WROOM-32E, ESP32-S3, ESP32-C3 and ESP32-C6) and the BOOT0 pins of STM32 MCUs that read them as delivered; the resistors that set their level, and the pins of other chips on the same net or behind resistors. Straps of other MCUs, and cards on a strap, are not judged.
 
 **What it catches.** A strap pin that also carries a peripheral signal (an SD data line, a UART, an LED, a PHY input), with the peripheral connected directly instead of through a series resistor.
 

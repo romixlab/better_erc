@@ -114,4 +114,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: one regulator for the current needed, a part made for paralleling with ballast, or ORing diodes when two sources are meant (PIN-12)
 ```
 
+RAIL-18 also fires on the test schematics of other checks: `lib-16_pin_maps`, `lib-32_variant_pins`.
+
 <!-- berc:generated-end -->

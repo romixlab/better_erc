@@ -45,7 +45,8 @@ static META: CheckMeta = CheckMeta {
     ],
 };
 
-/// What usual thick-film chip resistors are rated for, watts by imperial case code
+/// What usual thick-film chip resistors are rated for, watts by imperial case code. An 0603 above
+/// [`FULL_0603_OHMS_MAX`] has [`HIGH_OHM_0603_WATTS`].
 const CHIP_WATTS: [(&str, f64); 9] = [
     ("01005", 0.03),
     ("0201", 0.05),
@@ -57,6 +58,12 @@ const CHIP_WATTS: [(&str, f64); 9] = [
     ("2010", 0.75),
     ("2512", 1.0),
 ];
+
+/// The highest resistance of an 0603 with the rating in [`CHIP_WATTS`], ohms: RK73B has 1.1 kΩ to 22 MΩ with less
+const FULL_0603_OHMS_MAX: f64 = 1e3;
+
+/// What an 0603 of more resistance is rated for, watts
+const HIGH_OHM_0603_WATTS: f64 = 0.1;
 
 /// The most power a resistor may take
 struct Rated {
@@ -85,9 +92,19 @@ fn stated_rating(cx: &Ctx, part: PartId) -> Option<Rated> {
 fn usual_rating(cx: &Ctx, part: PartId) -> Option<Rated> {
     let package = Package::of(cx.board(), part)?;
     let code = CaseSize::parse(package.size?)?.code();
-    let (_, watts) = CHIP_WATTS.iter().find(|(size, _)| *size == code)?;
+    let (_, usual) = CHIP_WATTS.iter().find(|(size, _)| *size == code)?;
+    let high_ohm = cx
+        .values()
+        .get(part)
+        .value
+        .is_some_and(|ohms| ohms > FULL_0603_OHMS_MAX);
+    let watts = if code == "0603" && high_ohm {
+        HIGH_OHM_0603_WATTS
+    } else {
+        *usual
+    };
     Some(Rated {
-        watts: *watts,
+        watts,
         source: Provenance::Assumed {
             rule: format!(
                 "a usual thick-film resistor in {code}: KOA RK73B, applications and ratings p. 2"
@@ -264,6 +281,16 @@ mod tests {
                 "SHORT-4:net +3V3|net GND|part R1",
                 "SHORT-4:net +5V|net GND|part R3|part R4",
             ]
+        );
+    }
+
+    #[test]
+    fn rating_of_an_0603_by_its_value() {
+        // R1, 1.2 kΩ on 12 V, takes 0.12 W and is rated for 0.1 W. Right: R2 (1 kΩ on 11 V takes 0.121 W of 0.125 W),
+        // R3 (1.5 kΩ on 12 V takes 0.096 W)
+        assert_eq!(
+            crate::testing::fingerprints(&super::Short4, "short-4_rating_by_value"),
+            ["SHORT-4:net +12V|net GND|part R1"]
         );
     }
 

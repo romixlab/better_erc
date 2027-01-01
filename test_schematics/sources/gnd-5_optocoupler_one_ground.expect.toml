@@ -1,0 +1,54 @@
+# What better_erc finds on gnd-5_optocoupler_one_ground.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board gnd-5_optocoupler_one_ground"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V_ISO"]
+
+[[finding]]
+check = "GND-5"
+subjects = ["net GND", "part U1"]
+confidence = "candidate"
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part R12", "part R21", "part R22", "part R31"]
+
+[[finding]]
+check = "SEQ-10"
+subjects = ["board gnd-5_optocoupler_one_ground"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V_ISO"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND_ISO"]

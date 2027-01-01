@@ -1,0 +1,242 @@
+# What better_erc finds on dbg-25_two_hosts.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BKF-11"
+subjects = ["net /VBUS", "part J11", "part J12"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board dbg-25_two_hosts"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J13", "part J2", "part J3", "part J5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J11", "part J12"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10", "part U4", "part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U3", "part U7", "part U9"]
+
+[[finding]]
+check = "BOM-7"
+subjects = ["part J1", "part J3"]
+confidence = "candidate"
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J11"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J12"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /RX_3", "pin J2.3", "pin U3.4"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /TCK_1", "pin J1.3", "pin U1.3"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /TCK_5", "pin J3.3", "pin U5.3"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /TDI_1", "pin J1.5", "pin U1.5"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /TDI_5", "pin J3.5", "pin U5.5"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /TDO_1", "pin J1.6", "pin U1.6"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /TDO_5", "pin J3.6", "pin U5.6"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /TMS_1", "pin J1.4", "pin U1.4"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /TMS_5", "pin J3.4", "pin U5.4"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /TX_3", "pin J2.4", "pin U3.3"]
+
+[[finding]]
+check = "CONN-2"
+subjects = ["net /TX_9", "pin J5.1", "pin U9.3"]
+
+[[finding]]
+check = "DBG-10"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "DBG-11"
+subjects = ["net /RX_3", "pin J2.3", "pin U3.4", "pin U4.5"]
+
+[[finding]]
+check = "DBG-11"
+subjects = ["net /RX_7", "pin U7.4", "pin U8.5"]
+
+[[finding]]
+check = "DBG-11"
+subjects = ["net /RX_9", "pin U10.5", "pin U9.4"]
+
+[[finding]]
+check = "DBG-11"
+subjects = ["net /TX_3", "pin J2.4", "pin U3.3", "pin U4.6"]
+
+[[finding]]
+check = "DBG-11"
+subjects = ["net /TX_7", "pin U7.3", "pin U8.6"]
+
+[[finding]]
+check = "DBG-11"
+subjects = ["net /TX_9", "pin J5.1", "pin U10.6", "pin U9.3"]
+
+[[finding]]
+check = "DBG-2"
+subjects = ["part J1", "part U1", "pin U1.3", "pin U1.4", "pin U1.5", "pin U1.6"]
+
+[[finding]]
+check = "DBG-2"
+subjects = ["part J3", "part U5", "pin U5.3", "pin U5.4", "pin U5.5", "pin U5.6"]
+
+[[finding]]
+check = "DBG-25"
+subjects = ["part J1", "part U2", "pin U2.5", "pin U2.8"]
+
+[[finding]]
+check = "DBG-25"
+subjects = ["part J2", "part U4", "pin U4.5"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U1", "part U3", "part U5", "part U7", "part U9"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VBUS"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "NAME-3"
+subjects = ["net /VBUS", "part J11"]
+
+[[finding]]
+check = "NAME-4"
+subjects = ["net /RX_3", "pin U3.4", "pin U4.5"]
+
+[[finding]]
+check = "NAME-4"
+subjects = ["net /RX_7", "pin U7.4", "pin U8.5"]
+
+[[finding]]
+check = "NAME-4"
+subjects = ["net /RX_9", "pin U10.5", "pin U9.4"]
+
+[[finding]]
+check = "NAME-4"
+subjects = ["net /TX_3", "pin U3.3", "pin U4.6"]
+
+[[finding]]
+check = "NAME-4"
+subjects = ["net /TX_7", "pin U7.3", "pin U8.6"]
+
+[[finding]]
+check = "NAME-4"
+subjects = ["net /TX_9", "pin U10.6", "pin U9.3"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part J11", "part J3", "part J5"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+3V3", "pin J1.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+3V3", "pin J13.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+3V3", "pin J2.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+3V3", "pin J3.1"]
+
+[[finding]]
+check = "SEQ-10"
+subjects = ["board dbg-25_two_hosts"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U10", "pin U10.3", "pin U10.4"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U6", "pin U6.3", "pin U6.4"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U8", "pin U8.3", "pin U8.4"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VBUS"]
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /RX_9"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /USB_N3", "net /USB_P3", "pin U6.3", "pin U6.4"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /USB_N4", "net /USB_P4", "pin U8.3", "pin U8.4"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /USB_N5", "net /USB_P5", "pin U10.3", "pin U10.4"]

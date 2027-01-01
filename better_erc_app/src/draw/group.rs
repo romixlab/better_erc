@@ -5,8 +5,8 @@ use super::sign::{Side, with_icon};
 use crate::session::{GroupFilter, Request};
 use better_erc::workspace::{Item, ItemRef, Scope};
 use egui::{
-    Button, CornerRadius, Rect, Response, RichText, Sense, TextStyle, TextWrapMode, Ui, WidgetInfo,
-    WidgetText, WidgetType, pos2, vec2,
+    Button, CornerRadius, Rect, Response, RichText, Role, Sense, TextStyle, TextWrapMode, Ui,
+    WidgetInfo, WidgetText, pos2, vec2,
 };
 use ve_theme::icons::{Icon, IconImage, ph};
 use ve_theme::{Tokens, UiExt};
@@ -131,7 +131,7 @@ impl<F: GroupFilter> Filtered<'_, F> {
                 ui.muted_label(click);
             });
         let name = format!("Clear the page's filter: {label}");
-        chip.widget_info(|| WidgetInfo::labeled(WidgetType::Button, true, &name));
+        chip.widget_info(|| WidgetInfo::labeled(Role::Button, true, &name));
         if chip.clicked() {
             self.clear(out);
         }
@@ -185,9 +185,7 @@ impl PanelRow<'_> {
         let size = vec2(ui.available_width(), ROW_HEIGHT);
         let response = ui.add_enabled_ui(is_on, |ui| ui.allocate_response(size, sense));
         let response = response.inner;
-        response.widget_info(|| {
-            WidgetInfo::selected(WidgetType::SelectableLabel, is_on, is_current, self.label)
-        });
+        response.widget_info(|| WidgetInfo::selected(Role::Button, is_on, is_current, self.label));
         if ui.is_rect_visible(response.rect) {
             self.paint(ui, &response);
         }

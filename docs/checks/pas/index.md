@@ -115,5 +115,7 @@ References used throughout:
 | [`PAS-39` Iron-powder inductor run hot](pas-39.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`PAS-40` Precision circuit with general-grade passives](pas-40.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`PAS-41` Precision passives where the circuit does not need them](pas-41.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`PAS-42` Converter behind an undamped input filter](pas-42.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`PAS-43` Passive that no maker offers in its case size](pas-43.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 
 <!-- berc:checks-end -->

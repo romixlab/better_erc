@@ -1,0 +1,279 @@
+board conn-10_few_returns
+label / local G1 at 68.58,129.54 net /G1
+label / local G1 at 236.22,129.54 net /G1
+label / local G2 at 124.46,129.54 net /G2
+label / local G2 at 236.22,132.08 net /G2
+label / local G3 at 180.34,129.54 net /G3
+label / local G3 at 236.22,134.62 net /G3
+label / local V1 at 40.64,137.16 net /V1
+label / local V1 at 68.58,134.62 net /V1
+label / local V1 at 101.6,140.97 net /V1
+label / local V2 at 40.64,139.7 net /V2
+label / local V2 at 124.46,134.62 net /V2
+label / local V2 at 157.48,140.97 net /V2
+label / local V3 at 40.64,142.24 net /V3
+label / local V3 at 180.34,134.62 net /V3
+label / local V3 at 213.36,140.97 net /V3
+label / power +24V at 40.64,38.1 net +24V
+label / power +24V at 40.64,40.64 net +24V
+label / power +24V at 40.64,43.18 net +24V
+label / power +24V at 40.64,83.82 net +24V
+label / power +24V at 40.64,86.36 net +24V
+label / power +24V at 40.64,129.54 net +24V
+label / power +24V at 40.64,132.08 net +24V
+label / power +24V at 40.64,134.62 net +24V
+label / power +24V at 73.66,31.75 net +24V
+label / power +24V at 101.6,123.19 net +24V
+label / power +24V at 157.48,123.19 net +24V
+label / power +24V at 213.36,123.19 net +24V
+label / power GND at 40.64,45.72 net GND
+label / power GND at 40.64,88.9 net GND
+label / power GND at 40.64,91.44 net GND
+label / power GND at 40.64,144.78 net GND
+label / power GND at 68.58,132.08 net GND
+label / power GND at 73.66,49.53 net GND
+label / power GND at 124.46,132.08 net GND
+label / power GND at 180.34,132.08 net GND
+label / power GND at 236.22,137.16 net GND
+net +24V class = Default @ sch conn-10_few_returns.kicad_sch note "effective net class"
+net +24V kind power
+net /G1 class = Default @ sch conn-10_few_returns.kicad_sch note "effective net class"
+net /G1 kind named
+net /G2 class = Default @ sch conn-10_few_returns.kicad_sch note "effective net class"
+net /G2 kind named
+net /G3 class = Default @ sch conn-10_few_returns.kicad_sch note "effective net class"
+net /G3 kind named
+net /V1 class = Default @ sch conn-10_few_returns.kicad_sch note "effective net class"
+net /V1 kind named
+net /V2 class = Default @ sch conn-10_few_returns.kicad_sch note "effective net class"
+net /V2 kind named
+net /V3 class = Default @ sch conn-10_few_returns.kicad_sch note "effective net class"
+net /V3 kind named
+net GND class = Default @ sch conn-10_few_returns.kicad_sch note "effective net class"
+net GND kind power
+part C1 field Value = 1u @ sch conn-10_few_returns.kicad_sch
+part C1 flag dnp = no @ sch conn-10_few_returns.kicad_sch
+part C1 flag exclude_from_sim = no @ sch conn-10_few_returns.kicad_sch
+part C1 flag in_bom = yes @ sch conn-10_few_returns.kicad_sch
+part C1 flag on_board = yes @ sch conn-10_few_returns.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid da120014-0000-4000-8000-000000000000 line 142 at 73.66,40.64 rot 0
+part C1 value = text 1u @ sch conn-10_few_returns.kicad_sch note "from the Value field"
+part D1 field Value = SS54 @ sch conn-10_few_returns.kicad_sch
+part D1 flag dnp = no @ sch conn-10_few_returns.kicad_sch
+part D1 flag exclude_from_sim = no @ sch conn-10_few_returns.kicad_sch
+part D1 flag in_bom = yes @ sch conn-10_few_returns.kicad_sch
+part D1 flag on_board = yes @ sch conn-10_few_returns.kicad_sch
+part D1 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D1 unit 1 sheet / uuid da120055-0000-4000-8000-000000000000 line 297 at 101.6,132.08 rot 0
+part D1 value = text SS54 @ sch conn-10_few_returns.kicad_sch note "from the Value field"
+part D2 field Value = SS54 @ sch conn-10_few_returns.kicad_sch
+part D2 flag dnp = no @ sch conn-10_few_returns.kicad_sch
+part D2 flag exclude_from_sim = no @ sch conn-10_few_returns.kicad_sch
+part D2 flag in_bom = yes @ sch conn-10_few_returns.kicad_sch
+part D2 flag on_board = yes @ sch conn-10_few_returns.kicad_sch
+part D2 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D2 unit 1 sheet / uuid da120068-0000-4000-8000-000000000000 line 340 at 157.48,132.08 rot 0
+part D2 value = text SS54 @ sch conn-10_few_returns.kicad_sch note "from the Value field"
+part D3 field Value = SS54 @ sch conn-10_few_returns.kicad_sch
+part D3 flag dnp = no @ sch conn-10_few_returns.kicad_sch
+part D3 flag exclude_from_sim = no @ sch conn-10_few_returns.kicad_sch
+part D3 flag in_bom = yes @ sch conn-10_few_returns.kicad_sch
+part D3 flag on_board = yes @ sch conn-10_few_returns.kicad_sch
+part D3 lib Device:D_Schottky sheet / symbol Device:D_Schottky
+part D3 unit 1 sheet / uuid da12007b-0000-4000-8000-000000000000 line 383 at 213.36,132.08 rot 0
+part D3 value = text SS54 @ sch conn-10_few_returns.kicad_sch note "from the Value field"
+part J1 field Value = Supply @ sch conn-10_few_returns.kicad_sch
+part J1 flag dnp = no @ sch conn-10_few_returns.kicad_sch
+part J1 flag exclude_from_sim = no @ sch conn-10_few_returns.kicad_sch
+part J1 flag in_bom = yes @ sch conn-10_few_returns.kicad_sch
+part J1 flag on_board = yes @ sch conn-10_few_returns.kicad_sch
+part J1 lib Connector_Generic:Conn_01x04 sheet / symbol Connector_Generic:Conn_01x04
+part J1 unit 1 sheet / uuid da120003-0000-4000-8000-000000000000 line 95 at 55.88,43.18 rot 0
+part J1 value = text Supply @ sch conn-10_few_returns.kicad_sch note "from the Value field"
+part J2 field Value = "Supply out" @ sch conn-10_few_returns.kicad_sch
+part J2 flag dnp = no @ sch conn-10_few_returns.kicad_sch
+part J2 flag exclude_from_sim = no @ sch conn-10_few_returns.kicad_sch
+part J2 flag in_bom = yes @ sch conn-10_few_returns.kicad_sch
+part J2 flag on_board = yes @ sch conn-10_few_returns.kicad_sch
+part J2 lib Connector_Generic:Conn_01x04 sheet / symbol Connector_Generic:Conn_01x04
+part J2 unit 1 sheet / uuid da12001e-0000-4000-8000-000000000000 line 170 at 55.88,88.9 rot 0
+part J2 value = text "Supply out" @ sch conn-10_few_returns.kicad_sch note "from the Value field"
+part J3 field Value = Valves @ sch conn-10_few_returns.kicad_sch
+part J3 flag dnp = no @ sch conn-10_few_returns.kicad_sch
+part J3 flag exclude_from_sim = no @ sch conn-10_few_returns.kicad_sch
+part J3 flag in_bom = yes @ sch conn-10_few_returns.kicad_sch
+part J3 flag on_board = yes @ sch conn-10_few_returns.kicad_sch
+part J3 lib Connector_Generic:Conn_01x07 sheet / symbol Connector_Generic:Conn_01x07
+part J3 unit 1 sheet / uuid da120030-0000-4000-8000-000000000000 line 218 at 58.42,129.54 rot 0
+part J3 value = text Valves @ sch conn-10_few_returns.kicad_sch note "from the Value field"
+part J4 field Value = Control @ sch conn-10_few_returns.kicad_sch
+part J4 flag dnp = no @ sch conn-10_few_returns.kicad_sch
+part J4 flag exclude_from_sim = no @ sch conn-10_few_returns.kicad_sch
+part J4 flag in_bom = yes @ sch conn-10_few_returns.kicad_sch
+part J4 flag on_board = yes @ sch conn-10_few_returns.kicad_sch
+part J4 lib Connector_Generic:Conn_01x04 sheet / symbol Connector_Generic:Conn_01x04
+part J4 unit 1 sheet / uuid da120083-0000-4000-8000-000000000000 line 403 at 251.46,134.62 rot 0
+part J4 value = text Control @ sch conn-10_few_returns.kicad_sch note "from the Value field"
+part Q1 field Value = AO3400A @ sch conn-10_few_returns.kicad_sch
+part Q1 flag dnp = no @ sch conn-10_few_returns.kicad_sch
+part Q1 flag exclude_from_sim = no @ sch conn-10_few_returns.kicad_sch
+part Q1 flag in_bom = yes @ sch conn-10_few_returns.kicad_sch
+part Q1 flag on_board = yes @ sch conn-10_few_returns.kicad_sch
+part Q1 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q1 unit 1 sheet / uuid da12004a-0000-4000-8000-000000000000 line 274 at 81.28,132.08 rot 0
+part Q1 value = text AO3400A @ sch conn-10_few_returns.kicad_sch note "from the Value field"
+part Q2 field Value = AO3400A @ sch conn-10_few_returns.kicad_sch
+part Q2 flag dnp = no @ sch conn-10_few_returns.kicad_sch
+part Q2 flag exclude_from_sim = no @ sch conn-10_few_returns.kicad_sch
+part Q2 flag in_bom = yes @ sch conn-10_few_returns.kicad_sch
+part Q2 flag on_board = yes @ sch conn-10_few_returns.kicad_sch
+part Q2 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q2 unit 1 sheet / uuid da12005d-0000-4000-8000-000000000000 line 317 at 137.16,132.08 rot 0
+part Q2 value = text AO3400A @ sch conn-10_few_returns.kicad_sch note "from the Value field"
+part Q3 field Value = AO3400A @ sch conn-10_few_returns.kicad_sch
+part Q3 flag dnp = no @ sch conn-10_few_returns.kicad_sch
+part Q3 flag exclude_from_sim = no @ sch conn-10_few_returns.kicad_sch
+part Q3 flag in_bom = yes @ sch conn-10_few_returns.kicad_sch
+part Q3 flag on_board = yes @ sch conn-10_few_returns.kicad_sch
+part Q3 lib Device:Q_NMOS_GSD sheet / symbol Device:Q_NMOS_GSD
+part Q3 unit 1 sheet / uuid da120070-0000-4000-8000-000000000000 line 360 at 193.04,132.08 rot 0
+part Q3 value = text AO3400A @ sch conn-10_few_returns.kicad_sch note "from the Value field"
+pin C1 1 name "" unit 1 net +24V
+pin C1 1 type = passive @ sch conn-10_few_returns.kicad_sch
+pin C1 2 name "" unit 1 net GND
+pin C1 2 type = passive @ sch conn-10_few_returns.kicad_sch
+pin D1 1 name K unit 1 net +24V
+pin D1 1 type = passive @ sch conn-10_few_returns.kicad_sch
+pin D1 2 name A unit 1 net /V1
+pin D1 2 type = passive @ sch conn-10_few_returns.kicad_sch
+pin D2 1 name K unit 1 net +24V
+pin D2 1 type = passive @ sch conn-10_few_returns.kicad_sch
+pin D2 2 name A unit 1 net /V2
+pin D2 2 type = passive @ sch conn-10_few_returns.kicad_sch
+pin D3 1 name K unit 1 net +24V
+pin D3 1 type = passive @ sch conn-10_few_returns.kicad_sch
+pin D3 2 name A unit 1 net /V3
+pin D3 2 type = passive @ sch conn-10_few_returns.kicad_sch
+pin J1 1 name Pin_1 unit 1 net +24V
+pin J1 1 type = passive @ sch conn-10_few_returns.kicad_sch
+pin J1 2 name Pin_2 unit 1 net +24V
+pin J1 2 type = passive @ sch conn-10_few_returns.kicad_sch
+pin J1 3 name Pin_3 unit 1 net +24V
+pin J1 3 type = passive @ sch conn-10_few_returns.kicad_sch
+pin J1 4 name Pin_4 unit 1 net GND
+pin J1 4 type = passive @ sch conn-10_few_returns.kicad_sch
+pin J2 1 name Pin_1 unit 1 net +24V
+pin J2 1 type = passive @ sch conn-10_few_returns.kicad_sch
+pin J2 2 name Pin_2 unit 1 net +24V
+pin J2 2 type = passive @ sch conn-10_few_returns.kicad_sch
+pin J2 3 name Pin_3 unit 1 net GND
+pin J2 3 type = passive @ sch conn-10_few_returns.kicad_sch
+pin J2 4 name Pin_4 unit 1 net GND
+pin J2 4 type = passive @ sch conn-10_few_returns.kicad_sch
+pin J3 1 name Pin_1 unit 1 net +24V
+pin J3 1 type = passive @ sch conn-10_few_returns.kicad_sch
+pin J3 2 name Pin_2 unit 1 net +24V
+pin J3 2 type = passive @ sch conn-10_few_returns.kicad_sch
+pin J3 3 name Pin_3 unit 1 net +24V
+pin J3 3 type = passive @ sch conn-10_few_returns.kicad_sch
+pin J3 4 name Pin_4 unit 1 net /V1
+pin J3 4 type = passive @ sch conn-10_few_returns.kicad_sch
+pin J3 5 name Pin_5 unit 1 net /V2
+pin J3 5 type = passive @ sch conn-10_few_returns.kicad_sch
+pin J3 6 name Pin_6 unit 1 net /V3
+pin J3 6 type = passive @ sch conn-10_few_returns.kicad_sch
+pin J3 7 name Pin_7 unit 1 net GND
+pin J3 7 type = passive @ sch conn-10_few_returns.kicad_sch
+pin J4 1 name Pin_1 unit 1 net /G1
+pin J4 1 type = passive @ sch conn-10_few_returns.kicad_sch
+pin J4 2 name Pin_2 unit 1 net /G2
+pin J4 2 type = passive @ sch conn-10_few_returns.kicad_sch
+pin J4 3 name Pin_3 unit 1 net /G3
+pin J4 3 type = passive @ sch conn-10_few_returns.kicad_sch
+pin J4 4 name Pin_4 unit 1 net GND
+pin J4 4 type = passive @ sch conn-10_few_returns.kicad_sch
+pin Q1 1 name G unit 1 net /G1
+pin Q1 1 type = input @ sch conn-10_few_returns.kicad_sch
+pin Q1 2 name S unit 1 net GND
+pin Q1 2 type = passive @ sch conn-10_few_returns.kicad_sch
+pin Q1 3 name D unit 1 net /V1
+pin Q1 3 type = passive @ sch conn-10_few_returns.kicad_sch
+pin Q2 1 name G unit 1 net /G2
+pin Q2 1 type = input @ sch conn-10_few_returns.kicad_sch
+pin Q2 2 name S unit 1 net GND
+pin Q2 2 type = passive @ sch conn-10_few_returns.kicad_sch
+pin Q2 3 name D unit 1 net /V2
+pin Q2 3 type = passive @ sch conn-10_few_returns.kicad_sch
+pin Q3 1 name G unit 1 net /G3
+pin Q3 1 type = input @ sch conn-10_few_returns.kicad_sch
+pin Q3 2 name S unit 1 net GND
+pin Q3 2 type = passive @ sch conn-10_few_returns.kicad_sch
+pin Q3 3 name D unit 1 net /V3
+pin Q3 3 type = passive @ sch conn-10_few_returns.kicad_sch
+sheet / name "" file conn-10_few_returns.kicad_sch uuid /
+source file conn-10_few_returns.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x04 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x04 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x04 field Reference J
+symbol Connector_Generic:Conn_01x04 field Value Conn_01x04
+symbol Connector_Generic:Conn_01x04 hash 3d4317adeefc598f
+symbol Connector_Generic:Conn_01x04 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x04 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x04 units 1
+symbol Connector_Generic:Conn_01x07 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x07 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x07 field Reference J
+symbol Connector_Generic:Conn_01x07 field Value Conn_01x07
+symbol Connector_Generic:Conn_01x07 hash c33a8499d665b689
+symbol Connector_Generic:Conn_01x07 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x07 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x07 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x07 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x07 pin 5 unit 1 body 1 name Pin_5 type passive style line
+symbol Connector_Generic:Conn_01x07 pin 6 unit 1 body 1 name Pin_6 type passive style line
+symbol Connector_Generic:Conn_01x07 pin 7 unit 1 body 1 name Pin_7 type passive style line
+symbol Connector_Generic:Conn_01x07 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Device:D_Schottky description "Schottky diode"
+symbol Device:D_Schottky field Description "Schottky diode"
+symbol Device:D_Schottky field Reference D
+symbol Device:D_Schottky field Value D_Schottky
+symbol Device:D_Schottky hash 6555ff281469d822
+symbol Device:D_Schottky pin 1 unit 1 body 1 name K type passive style line
+symbol Device:D_Schottky pin 2 unit 1 body 1 name A type passive style line
+symbol Device:D_Schottky units 1
+symbol Device:Q_NMOS_GSD description "N-MOSFET transistor, gate/source/drain"
+symbol Device:Q_NMOS_GSD field Description "N-MOSFET transistor, gate/source/drain"
+symbol Device:Q_NMOS_GSD field Reference Q
+symbol Device:Q_NMOS_GSD field Value Q_NMOS_GSD
+symbol Device:Q_NMOS_GSD hash 06dd853b5ca1d89f
+symbol Device:Q_NMOS_GSD pin 1 unit 1 body 1 name G type input style line
+symbol Device:Q_NMOS_GSD pin 2 unit 1 body 1 name S type passive style line
+symbol Device:Q_NMOS_GSD pin 3 unit 1 body 1 name D type passive style line
+symbol Device:Q_NMOS_GSD units 1
+symbol power:+24V description "Power symbol +24V"
+symbol power:+24V field Description "Power symbol +24V"
+symbol power:+24V field Reference "#PWR"
+symbol power:+24V field Value +24V
+symbol power:+24V hash 62e37999fe76aae9
+symbol power:+24V pin 1 unit 1 body 1 name +24V type power_in style line
+symbol power:+24V units 1 power global
+symbol power:GND description "Power symbol GND"
+symbol power:GND field Description "Power symbol GND"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash b3d7b78f63fe31f5
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

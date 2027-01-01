@@ -16,6 +16,8 @@ soft_start_time = { typ = 1e-3, doc = "DS44123 p. 5" }
 iout_max = { max = 0.6, doc = "DS44123 p. 1" }
 on_time_min = { typ = 60e-9, doc = "DS44123 p. 5" }
 inductance = { min = 4.7e-6, max = 33e-6, doc = "DS44123 p. 13" }
+uvlo_hysteresis = { typ = 0.44, doc = "DS44123 p. 5" }
+enable_hysteresis = { typ = 0.11, doc = "DS44123 p. 5, 1.21 V rising less 1.10 V falling" }
 
 [[part.pin]]
 names = ["EN"]

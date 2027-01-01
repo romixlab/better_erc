@@ -1,0 +1,47 @@
+# Gas discharge tubes with three electrodes, 5 mm: the sparkover is from each line to ground
+
+[docs]
+BOURNS-2038 = "Bourns 2038-xx-SM series, REV. Q 10/26"
+
+[[part]]
+name = "2038"
+
+[[part.variant]]
+match = ["2038-15-*"]
+figures.sparkover = { min = 112.5, typ = 150.0, max = 187.5, doc = "BOURNS-2038 characteristics p. 1, 100 V/s" }
+
+[[part.variant]]
+match = ["2038-20-*"]
+figures.sparkover = { min = 150.0, typ = 200.0, max = 250.0, doc = "BOURNS-2038 characteristics p. 1, 100 V/s" }
+
+[[part.variant]]
+match = ["2038-23-*"]
+figures.sparkover = { min = 172.5, typ = 230.0, max = 287.5, doc = "BOURNS-2038 characteristics p. 1, 100 V/s" }
+
+[[part.variant]]
+match = ["2038-30-*"]
+figures.sparkover = { min = 225.0, typ = 300.0, max = 375.0, doc = "BOURNS-2038 characteristics p. 1, 100 V/s" }
+
+[[part.variant]]
+match = ["2038-35-*"]
+figures.sparkover = { min = 262.5, typ = 350.0, max = 437.5, doc = "BOURNS-2038 characteristics p. 1, 100 V/s" }
+
+[[part.variant]]
+match = ["2038-42-*"]
+figures.sparkover = { min = 315.0, typ = 420.0, max = 525.0, doc = "BOURNS-2038 characteristics p. 1, 100 V/s" }
+
+[[part.variant]]
+match = ["2038-47-*"]
+figures.sparkover = { min = 352.5, typ = 470.0, max = 587.5, doc = "BOURNS-2038 characteristics p. 1, 100 V/s" }
+
+[[part.variant]]
+match = ["2038-60-*"]
+figures.sparkover = { min = 450.0, typ = 600.0, max = 750.0, doc = "BOURNS-2038 characteristics p. 1, 100 V/s" }
+
+[[part.variant]]
+match = ["2038-80-*"]
+figures.sparkover = { min = 600.0, typ = 800.0, max = 1000.0, doc = "BOURNS-2038 characteristics p. 1, 100 V/s" }
+
+[[part.variant]]
+match = ["2038-110-*"]
+figures.sparkover = { min = 825.0, typ = 1100.0, max = 1375.0, doc = "BOURNS-2038 characteristics p. 1, 100 V/s" }

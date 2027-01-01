@@ -33,7 +33,11 @@ static META: CheckMeta = CheckMeta {
 fn rail_of<'s>(scene: &Scene<'s>, pin: PinRef) -> Option<(&'s str, Vec<usize>)> {
     let g = scene.geometry;
     let tie = scene.ties.iter().find(|t| t.pins.contains(&pin))?;
-    let power = |s: &&PinRef| g.symbols[s.symbol].power;
+    // A PWR_FLAG says where the rail's power comes in; it is no symbol of the rail
+    let power = |s: &&PinRef| {
+        let symbol = &g.symbols[s.symbol];
+        symbol.power && symbol.value != "PWR_FLAG"
+    };
     let symbols: Vec<usize> = tie.pins.iter().filter(power).map(|p| p.symbol).collect();
     let others = tie
         .pins
@@ -185,6 +189,11 @@ inventory::submit!(Registered(&Draw30));
 mod tests {
     /// A connector with these pins, number and name each, down its left side, every one but VBUS on a ground symbol of its own
     fn grounded(pins: &[(&str, &str)]) -> String {
+        with_flags(pins, &[])
+    }
+
+    /// [`grounded`], with a `PWR_FLAG` also on the pins at these places
+    fn with_flags(pins: &[(&str, &str)], flags: &[usize]) -> String {
         let font = "(effects (font (size 1.27 1.27)))";
         let property = |name: &str, value: &str| {
             format!("(property \"{name}\" \"{value}\" (at 0 0 0) {font})")
@@ -214,16 +223,31 @@ mod tests {
             .filter(|i| pins[*i].1 != "VBUS")
             .map(|i| placed("GND", &format!("#PWR0{i}"), 43.18, 50.8 + row(i), i + 1))
             .collect();
+        let flags: String = flags
+            .iter()
+            .map(|i| {
+                placed(
+                    "PWR_FLAG",
+                    &format!("#FLG0{i}"),
+                    43.18,
+                    50.8 + row(*i),
+                    i + 50,
+                )
+            })
+            .collect();
         format!(
             "(kicad_sch (version 20231120) (generator \"eeschema\") (generator_version \"8.0\") \
              (uuid \"eb000000-0000-4000-8000-000000000000\") (paper \"A4\") (lib_symbols \
              (symbol \"Test:Conn\" {} (symbol \"Conn_1_1\" (rectangle (start -5.08 2.54) (end 5.08 -12.7) \
              (stroke (width 0.254) (type default)) (fill (type none))) {drawn})) \
              (symbol \"Test:GND\" (power) (pin_names (offset 0)) {} (symbol \"GND_1_1\" \
-             (pin power_in line (at 0 0 270) (length 0) (name \"GND\" {font}) (number \"1\" {font}))))) \
-             {} {grounds} (sheet_instances (path \"/\" (page \"1\"))))",
+             (pin power_in line (at 0 0 270) (length 0) (name \"GND\" {font}) (number \"1\" {font})))) \
+             (symbol \"Test:PWR_FLAG\" (power) (pin_names (offset 0)) {} (symbol \"PWR_FLAG_1_1\" \
+             (pin power_out line (at 0 0 90) (length 0) (name \"pwr\" {font}) (number \"1\" {font}))))) \
+             {} {grounds} {flags} (sheet_instances (path \"/\" (page \"1\"))))",
             fields("J", "Conn"),
             fields("#PWR", "GND"),
+            fields("#FLG", "PWR_FLAG"),
             placed("Conn", "J1", 50.8, 50.8, 0),
         )
     }
@@ -240,6 +264,19 @@ mod tests {
         assert_eq!(found(&contacts), ["DRAW-30:item J1 pins A1, A12|sheet /"]);
         let shells = [("S1", "SHIELD"), ("S2", "SHIELD"), ("A1", "GND")];
         assert_eq!(found(&shells), ["DRAW-30:item J1 pins S1, S2|sheet /"]);
+    }
+
+    #[test]
+    fn a_power_flag_is_no_symbol_of_the_rail() {
+        let found = |pins: &[(&str, &str)], flags: &[usize]| {
+            crate::testing::fingerprints_of(&super::Draw30, &with_flags(pins, flags))
+        };
+        let one = [("1", "GND"), ("2", "VBUS")];
+        assert_eq!(found(&one, &[0]), Vec::<String>::new());
+        // A flag alone on a pin is no rail either
+        assert_eq!(found(&one, &[0, 1]), Vec::<String>::new());
+        let two = [("1", "GND"), ("2", "GND"), ("3", "VBUS")];
+        assert_eq!(found(&two, &[0]), ["DRAW-30:item J1 pins 1, 2|sheet /"]);
     }
 
     #[test]

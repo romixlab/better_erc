@@ -7,4 +7,4 @@ code:
   - erc_checks/src/seq/seq_7.rs
 ---
 
-Missing: the power-down order, times and voltage limits.
+Missing: the power-down order, and the times that a datasheet gives between supplies.

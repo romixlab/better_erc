@@ -24,7 +24,7 @@ References used throughout:
 | [`RATE-3` Shunt power above its rating](rate-3.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`RATE-4` MOSFET Vds above its rating](rate-4.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`RATE-5` MOSFET dissipation too high](rate-5.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`RATE-6` LDO current above its rating](rate-6.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`RATE-6` Regulator current above its rating](rate-6.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`RATE-7` LED too bright](rate-7.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`RATE-8` Temperature ranges that do not fit together](rate-8.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`RATE-9` Resistor voltage above its rating](rate-9.md) | warning | <span class="berc-dot berc-done">●</span> done |
@@ -36,7 +36,7 @@ References used throughout:
 | [`RATE-15` Inductor saturates below the converter's peak current](rate-15.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`RATE-16` Ceramic capacitor DC-bias derating ignored](rate-16.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`RATE-17` Electrolytic or tantalum without derating](rate-17.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`RATE-18` Relay, solenoid or motor current above its driver's rating](rate-18.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`RATE-18` Relay, solenoid or motor beyond its driver or coil rating](rate-18.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`RATE-19` Parts on a PD-capable VBUS rated below 22 V](rate-19.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`RATE-20` Bus termination resistors not rated for a bus fault](rate-20.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`RATE-21` Linear regulator dissipation too high for its package](rate-21.md) | warning | <span class="berc-dot berc-done">●</span> done |
@@ -50,5 +50,6 @@ References used throughout:
 | [`RATE-29` Zero-ohm jumper above its current rating](rate-29.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`RATE-30` Film capacitor dV/dt rating below the circuit's slew](rate-30.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`RATE-31` Capacitors in series without voltage balancing](rate-31.md) | warning | <span class="berc-dot berc-done">●</span> done |
+| [`RATE-32` Surge stages without an impedance between them](rate-32.md) | warning | <span class="berc-dot berc-done">●</span> done |
 
 <!-- berc:checks-end -->

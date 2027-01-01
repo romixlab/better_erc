@@ -1,6 +1,8 @@
 //! `USB-14` USB hub straps or VBUS detect not per the datasheet
 
-use super::hub_modes::{charging_ports, disabled_ports, power_mode};
+use super::hub_modes::{
+    charging_ports, disabled_ports, half_disabled_ports, inverted_switches, power_mode,
+};
 use super::usb_vbus::joined;
 use super::usb_vbus_ports::usb_kind;
 use crate::boot::boot_pins::{Level, level};
@@ -32,7 +34,7 @@ static META: CheckMeta = CheckMeta {
         Need::Conduction,
         Need::PartDb,
     ],
-    overlaps: &[],
+    overlaps: &["HS-4", "LOGIC-8"],
     params: &[],
 };
 
@@ -67,7 +69,8 @@ impl Check for Usb14 {
     }
 
     /// For each hub with part data: the VBUS detect input, the mode and strap pins that nothing holds, and what the
-    /// straps say of the soldered ports, the supply, the ports that are off and those that charge
+    /// straps say of the soldered ports, the supply, the ports that are off and those that charge, and the switches that turn on with the
+    /// wrong level
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         hubs(cx)
             .flat_map(|hub| {
@@ -78,6 +81,8 @@ impl Check for Usb14 {
                     power_mode(cx, &hub),
                     disabled_ports(cx, &hub),
                     charging_ports(cx, &hub),
+                    half_disabled_ports(cx, &hub),
+                    inverted_switches(cx, &hub),
                 ]
             })
             .flatten()
@@ -396,6 +401,41 @@ mod tests {
                 "USB-14:part U8"
             ],
             "{found:?}"
+        );
+    }
+
+    #[test]
+    fn hub_port_disable_and_switch_polarity() {
+        // U1: unused port 1 with a pull-up on D- alone. U2: port 1 behind U5, whose EN is active low. Right: U3 with
+        // both lines of port 1 pulled up, U4 with the active-high version U6
+        let found = crate::testing::fingerprints(&super::Usb14, "usb-14_hub_port_power");
+        assert_eq!(found, ["USB-14:part U1", "USB-14:part U2"], "{found:?}");
+    }
+
+    #[test]
+    fn a_port_fault_is_reported_once() {
+        // The lone pull-up is also an unequal pair, and the active-low switch also a clash of levels
+        let mut checks = crate::meta::registered();
+        checks.retain(|check| ["USB-14", "HS-4", "LOGIC-8"].contains(&check.meta().id));
+        let design = crate::testing::design("usb-14_hub_port_power");
+        let report = crate::run_with(&checks, &design, &crate::RunOptions::default()).unwrap();
+        let mut found: Vec<(&str, Vec<&str>)> = report
+            .findings
+            .iter()
+            .map(|f| {
+                (
+                    f.fingerprint_names(),
+                    f.also.iter().map(String::as_str).collect(),
+                )
+            })
+            .collect();
+        found.sort();
+        assert_eq!(
+            found,
+            [
+                ("USB-14:part U1", vec!["HS-4"]),
+                ("USB-14:part U2", vec!["LOGIC-8"]),
+            ]
         );
     }
 

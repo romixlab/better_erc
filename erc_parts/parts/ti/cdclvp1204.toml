@@ -1,0 +1,16 @@
+[docs]
+SCAS880F = "Texas Instruments CDCLVP1204, SCAS880F, September 2015"
+
+[[part]]
+name = "CDCLVP1204"
+match = ["CDCLVP1204*"]
+
+[part.clock_outputs]
+pins = ["OUTP0", "OUTN0", "OUTP1", "OUTN1", "OUTP2", "OUTN2", "OUTP3", "OUTN3"]
+standard = "lvpecl"
+doc = "SCAS880F pin functions, section 8.1 p. 15"
+
+[part.unbiased_inputs]
+pairs = [["INP0", "INN0"], ["INP1", "INN1"]]
+reference = "VAC_REF"
+doc = "SCAS880F pin functions, figure 9 p. 14"

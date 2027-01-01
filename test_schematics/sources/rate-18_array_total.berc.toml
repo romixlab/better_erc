@@ -1,0 +1,38 @@
+[nets."/M1_LOW"]
+current = "400 mA"
+
+[nets."/M2_LOW"]
+current = "400 mA"
+
+[nets."/M3_LOW"]
+current = "400 mA"
+
+[nets."/M4_LOW"]
+current = "400 mA"
+
+[nets."/M5_LOW"]
+current = "400 mA"
+
+[nets."/M6_LOW"]
+current = "400 mA"
+
+[nets."/M7_LOW"]
+current = "400 mA"
+
+[nets."/M11_LOW"]
+current = "400 mA"
+
+[nets."/M12_LOW"]
+current = "400 mA"
+
+[nets."/M13_LOW"]
+current = "400 mA"
+
+[nets."/M14_LOW"]
+current = "400 mA"
+
+[nets."/M15_LOW"]
+current = "400 mA"
+
+[nets."/M16_LOW"]
+current = "400 mA"

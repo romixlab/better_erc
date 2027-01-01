@@ -53,5 +53,6 @@ References used throughout:
 | [`ANA-24` Weakest link wastes a precise part of its chain](ana-24.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`ANA-25` Over-specified part a chain cannot use](ana-25.md) | suggestion | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`ANA-26` Signal beyond the supply of an analog switch or mux](ana-26.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`ANA-27` Two-way current read in one direction only](ana-27.md) | warning | <span class="berc-dot berc-done">●</span> done |
 
 <!-- berc:checks-end -->

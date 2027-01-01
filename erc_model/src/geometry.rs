@@ -166,6 +166,9 @@ pub struct DrawnPin {
     /// The number with its size and alignment, in `number_box`
     #[serde(default)]
     pub number_text: Option<Text>,
+    /// The pads a pin map gives it; empty for a pin that goes to the pad of its number
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub pads: Vec<String>,
 }
 
 impl DrawnPin {
@@ -175,9 +178,14 @@ impl DrawnPin {
         Pt::new(self.at.x - dx * self.length, self.at.y - dy * self.length)
     }
 
-    /// The pin numbers it stands for: several for a stacked pin (`[1,3-5]`)
+    /// The numbers of the board's pins it stands for: its pads by the pin map, else its number, several for a stacked
+    /// pin (`[1,3-5]`)
     pub fn numbers(&self) -> Vec<String> {
-        stacked_numbers(&self.number)
+        if self.pads.is_empty() {
+            stacked_numbers(&self.number)
+        } else {
+            self.pads.clone()
+        }
     }
 }
 

@@ -7,4 +7,4 @@ code:
   - erc_checks/src/pin/pin_16.rs
 ---
 
-Missing: hysteresis against the cable's drop; batteries other than lithium; a supervisor on the output.
+Missing: an input below the output on batteries other than lithium; enable hysteresis set by a current (LV14360); a supervisor on the output.

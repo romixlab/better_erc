@@ -32,5 +32,6 @@ References used throughout:
 | [`DEC-11` Parallel ceramic capacitors a decade apart](dec-11.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`DEC-12` Polarized capacitor connected the wrong way round](dec-12.md) | error | <span class="berc-dot berc-done">●</span> done |
 | [`DEC-13` Datasheet bias or set resistor missing, off or too loose](dec-13.md) | warning | <span class="berc-dot berc-done">●</span> done |
+| [`DEC-14` Capacitor bank whose common node has no ground](dec-14.md) | error | <span class="berc-dot berc-done">●</span> done |
 
 <!-- berc:checks-end -->

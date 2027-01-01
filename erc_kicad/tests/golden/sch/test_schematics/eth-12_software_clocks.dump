@@ -1,0 +1,496 @@
+board eth-12_software_clocks
+label / local CLKOUT at 43.18,121.92 net /CLKOUT
+label / local CLKOUT at 43.18,160.02 net /CLKOUT
+label / local CLKOUT at 45.72,33.02 net /CLKOUT
+label / local GEN0 at 40.64,93.98 net /GEN0
+label / local GEN0 at 99.06,121.92 net /GEN0
+label / local GEN1 at 40.64,91.44 net /GEN1
+label / local GEN1 at 40.64,198.12 net /GEN1
+label / local MDC at 43.18,132.08 net /MDC
+label / local MDC at 43.18,170.18 net /MDC
+label / local MDC at 45.72,38.1 net /MDC
+label / local MDC at 99.06,132.08 net /MDC
+label / local MDC at 104.14,170.18 net /MDC
+label / local MDIO at 43.18,129.54 net /MDIO
+label / local MDIO at 43.18,167.64 net /MDIO
+label / local MDIO at 45.72,40.64 net /MDIO
+label / local MDIO at 99.06,129.54 net /MDIO
+label / local MDIO at 104.14,167.64 net /MDIO
+label / local MDIO at 119.38,35.56 net /MDIO
+label / local RST1 at 43.18,127 net /RST1
+label / local RST1 at 76.2,124.46 net /RST1
+label / local RST2 at 99.06,127 net /RST2
+label / local RST2 at 132.08,124.46 net /RST2
+label / local RST3 at 43.18,165.1 net /RST3
+label / local RST3 at 45.72,48.26 net /RST3
+label / local RST3 at 76.2,154.94 net /RST3
+label / local RST4 at 104.14,165.1 net /RST4
+label / local RST4 at 137.16,162.56 net /RST4
+label / local RST5 at 40.64,203.2 net /RST5
+label / local RST5 at 88.9,200.66 net /RST5
+label / local SCL at 40.64,78.74 net /SCL
+label / local SCL at 45.72,43.18 net /SCL
+label / local SCL at 93.98,35.56 net /SCL
+label / local SDA at 40.64,81.28 net /SDA
+label / local SDA at 45.72,45.72 net /SDA
+label / local SDA at 106.68,35.56 net /SDA
+label / local WKUP_CLK at 45.72,35.56 net /WKUP_CLK
+label / local WKUP_CLK at 104.14,160.02 net /WKUP_CLK
+label / local XA at 40.64,73.66 net /XA
+label / local XA at 73.66,71.12 net /XA
+label / local XB at 40.64,76.2 net /XB
+label / local XB at 73.66,78.74 net /XB
+label / power +3V3 at 40.64,71.12 net +3V3
+label / power +3V3 at 40.64,86.36 net +3V3
+label / power +3V3 at 40.64,193.04 net +3V3
+label / power +3V3 at 43.18,116.84 net +3V3
+label / power +3V3 at 43.18,154.94 net +3V3
+label / power +3V3 at 45.72,30.48 net +3V3
+label / power +3V3 at 76.2,116.84 net +3V3
+label / power +3V3 at 88.9,193.04 net +3V3
+label / power +3V3 at 93.98,27.94 net +3V3
+label / power +3V3 at 99.06,116.84 net +3V3
+label / power +3V3 at 104.14,154.94 net +3V3
+label / power +3V3 at 106.68,27.94 net +3V3
+label / power +3V3 at 111.76,193.04 net +3V3
+label / power +3V3 at 119.38,27.94 net +3V3
+label / power +3V3 at 132.08,116.84 net +3V3
+label / power +3V3 at 137.16,154.94 net +3V3
+label / power GND at 40.64,88.9 net GND
+label / power GND at 40.64,195.58 net GND
+label / power GND at 43.18,119.38 net GND
+label / power GND at 43.18,157.48 net GND
+label / power GND at 45.72,27.94 net GND
+label / power GND at 76.2,162.56 net GND
+label / power GND at 99.06,119.38 net GND
+label / power GND at 104.14,157.48 net GND
+label / power GND at 111.76,195.58 net GND
+nc / at 40.64,83.82 pin U11 6
+nc / at 40.64,200.66 pin U5 32
+nc / at 43.18,124.46 pin U1 4
+nc / at 43.18,162.56 pin U3 4
+nc / at 99.06,124.46 pin U2 4
+nc / at 104.14,162.56 pin U4 4
+net +3V3 class = Default @ sch eth-12_software_clocks.kicad_sch note "effective net class"
+net +3V3 kind power
+net /CLKOUT class = Default @ sch eth-12_software_clocks.kicad_sch note "effective net class"
+net /CLKOUT kind named
+net /GEN0 class = Default @ sch eth-12_software_clocks.kicad_sch note "effective net class"
+net /GEN0 kind named
+net /GEN1 class = Default @ sch eth-12_software_clocks.kicad_sch note "effective net class"
+net /GEN1 kind named
+net /MDC class = Default @ sch eth-12_software_clocks.kicad_sch note "effective net class"
+net /MDC kind named
+net /MDIO class = Default @ sch eth-12_software_clocks.kicad_sch note "effective net class"
+net /MDIO kind named
+net /RST1 class = Default @ sch eth-12_software_clocks.kicad_sch note "effective net class"
+net /RST1 kind named
+net /RST2 class = Default @ sch eth-12_software_clocks.kicad_sch note "effective net class"
+net /RST2 kind named
+net /RST3 class = Default @ sch eth-12_software_clocks.kicad_sch note "effective net class"
+net /RST3 kind named
+net /RST4 class = Default @ sch eth-12_software_clocks.kicad_sch note "effective net class"
+net /RST4 kind named
+net /RST5 class = Default @ sch eth-12_software_clocks.kicad_sch note "effective net class"
+net /RST5 kind named
+net /SCL class = Default @ sch eth-12_software_clocks.kicad_sch note "effective net class"
+net /SCL kind named
+net /SDA class = Default @ sch eth-12_software_clocks.kicad_sch note "effective net class"
+net /SDA kind named
+net /WKUP_CLK class = Default @ sch eth-12_software_clocks.kicad_sch note "effective net class"
+net /WKUP_CLK kind named
+net /XA class = Default @ sch eth-12_software_clocks.kicad_sch note "effective net class"
+net /XA kind named
+net /XB class = Default @ sch eth-12_software_clocks.kicad_sch note "effective net class"
+net /XB kind named
+net GND class = Default @ sch eth-12_software_clocks.kicad_sch note "effective net class"
+net GND kind power
+net unconnected-(U1-XO-Pad4) class = Default @ sch eth-12_software_clocks.kicad_sch note "effective net class"
+net unconnected-(U1-XO-Pad4) kind unconnected
+net unconnected-(U2-XO-Pad4) class = Default @ sch eth-12_software_clocks.kicad_sch note "effective net class"
+net unconnected-(U2-XO-Pad4) kind unconnected
+net unconnected-(U3-XO-Pad4) class = Default @ sch eth-12_software_clocks.kicad_sch note "effective net class"
+net unconnected-(U3-XO-Pad4) kind unconnected
+net unconnected-(U4-XO-Pad4) class = Default @ sch eth-12_software_clocks.kicad_sch note "effective net class"
+net unconnected-(U4-XO-Pad4) kind unconnected
+net unconnected-(U5-XTALOUT-Pad32) class = Default @ sch eth-12_software_clocks.kicad_sch note "effective net class"
+net unconnected-(U5-XTALOUT-Pad32) kind unconnected
+net unconnected-(U11-CLK2-Pad6) class = Default @ sch eth-12_software_clocks.kicad_sch note "effective net class"
+net unconnected-(U11-CLK2-Pad6) kind unconnected
+part J1 field Value = 3V3 @ sch eth-12_software_clocks.kicad_sch
+part J1 flag dnp = no @ sch eth-12_software_clocks.kicad_sch
+part J1 flag exclude_from_sim = no @ sch eth-12_software_clocks.kicad_sch
+part J1 flag in_bom = yes @ sch eth-12_software_clocks.kicad_sch
+part J1 flag on_board = yes @ sch eth-12_software_clocks.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 88c11982-0000-4000-8000-000000000180 line 521 at 121.92,193.04 rot 0
+part J1 value = qty 3.3 V @ sch eth-12_software_clocks.kicad_sch note "from the Value field"
+part R1 field Value = 10k @ sch eth-12_software_clocks.kicad_sch
+part R1 flag dnp = no @ sch eth-12_software_clocks.kicad_sch
+part R1 flag exclude_from_sim = no @ sch eth-12_software_clocks.kicad_sch
+part R1 flag in_bom = yes @ sch eth-12_software_clocks.kicad_sch
+part R1 flag on_board = yes @ sch eth-12_software_clocks.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 88c11982-0000-4000-8000-000000000086 line 317 at 76.2,120.65 rot 0
+part R1 value = text 10k @ sch eth-12_software_clocks.kicad_sch note "from the Value field"
+part R2 field Value = 10k @ sch eth-12_software_clocks.kicad_sch
+part R2 flag dnp = no @ sch eth-12_software_clocks.kicad_sch
+part R2 flag exclude_from_sim = no @ sch eth-12_software_clocks.kicad_sch
+part R2 flag in_bom = yes @ sch eth-12_software_clocks.kicad_sch
+part R2 flag on_board = yes @ sch eth-12_software_clocks.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid 88c11982-0000-4000-8000-000000000109 line 365 at 132.08,120.65 rot 0
+part R2 value = text 10k @ sch eth-12_software_clocks.kicad_sch note "from the Value field"
+part R3 field Value = 10k @ sch eth-12_software_clocks.kicad_sch
+part R3 flag dnp = no @ sch eth-12_software_clocks.kicad_sch
+part R3 flag exclude_from_sim = no @ sch eth-12_software_clocks.kicad_sch
+part R3 flag in_bom = yes @ sch eth-12_software_clocks.kicad_sch
+part R3 flag on_board = yes @ sch eth-12_software_clocks.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid 88c11982-0000-4000-8000-000000000132 line 413 at 76.2,158.75 rot 0
+part R3 value = text 10k @ sch eth-12_software_clocks.kicad_sch note "from the Value field"
+part R4 field Value = 10k @ sch eth-12_software_clocks.kicad_sch
+part R4 flag dnp = no @ sch eth-12_software_clocks.kicad_sch
+part R4 flag exclude_from_sim = no @ sch eth-12_software_clocks.kicad_sch
+part R4 flag in_bom = yes @ sch eth-12_software_clocks.kicad_sch
+part R4 flag on_board = yes @ sch eth-12_software_clocks.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid 88c11982-0000-4000-8000-000000000155 line 461 at 137.16,158.75 rot 0
+part R4 value = text 10k @ sch eth-12_software_clocks.kicad_sch note "from the Value field"
+part R5 field Value = 10k @ sch eth-12_software_clocks.kicad_sch
+part R5 flag dnp = no @ sch eth-12_software_clocks.kicad_sch
+part R5 flag exclude_from_sim = no @ sch eth-12_software_clocks.kicad_sch
+part R5 flag in_bom = yes @ sch eth-12_software_clocks.kicad_sch
+part R5 flag on_board = yes @ sch eth-12_software_clocks.kicad_sch
+part R5 lib Device:R sheet / symbol Device:R
+part R5 unit 1 sheet / uuid 88c11982-0000-4000-8000-000000000174 line 505 at 88.9,196.85 rot 0
+part R5 value = text 10k @ sch eth-12_software_clocks.kicad_sch note "from the Value field"
+part R10 field Value = 2.2k @ sch eth-12_software_clocks.kicad_sch
+part R10 flag dnp = no @ sch eth-12_software_clocks.kicad_sch
+part R10 flag exclude_from_sim = no @ sch eth-12_software_clocks.kicad_sch
+part R10 flag in_bom = yes @ sch eth-12_software_clocks.kicad_sch
+part R10 flag on_board = yes @ sch eth-12_software_clocks.kicad_sch
+part R10 lib Device:R sheet / symbol Device:R
+part R10 unit 1 sheet / uuid 88c11982-0000-4000-8000-000000000022 line 183 at 93.98,31.75 rot 0
+part R10 value = text 2.2k @ sch eth-12_software_clocks.kicad_sch note "from the Value field"
+part R11 field Value = 2.2k @ sch eth-12_software_clocks.kicad_sch
+part R11 flag dnp = no @ sch eth-12_software_clocks.kicad_sch
+part R11 flag exclude_from_sim = no @ sch eth-12_software_clocks.kicad_sch
+part R11 flag in_bom = yes @ sch eth-12_software_clocks.kicad_sch
+part R11 flag on_board = yes @ sch eth-12_software_clocks.kicad_sch
+part R11 lib Device:R sheet / symbol Device:R
+part R11 unit 1 sheet / uuid 88c11982-0000-4000-8000-000000000028 line 199 at 106.68,31.75 rot 0
+part R11 value = text 2.2k @ sch eth-12_software_clocks.kicad_sch note "from the Value field"
+part R12 field Value = 1.5k @ sch eth-12_software_clocks.kicad_sch
+part R12 flag dnp = no @ sch eth-12_software_clocks.kicad_sch
+part R12 flag exclude_from_sim = no @ sch eth-12_software_clocks.kicad_sch
+part R12 flag in_bom = yes @ sch eth-12_software_clocks.kicad_sch
+part R12 flag on_board = yes @ sch eth-12_software_clocks.kicad_sch
+part R12 lib Device:R sheet / symbol Device:R
+part R12 unit 1 sheet / uuid 88c11982-0000-4000-8000-000000000034 line 215 at 119.38,31.75 rot 0
+part R12 value = text 1.5k @ sch eth-12_software_clocks.kicad_sch note "from the Value field"
+part U1 field Value = RMII_PHY @ sch eth-12_software_clocks.kicad_sch
+part U1 flag dnp = no @ sch eth-12_software_clocks.kicad_sch
+part U1 flag exclude_from_sim = no @ sch eth-12_software_clocks.kicad_sch
+part U1 flag in_bom = yes @ sch eth-12_software_clocks.kicad_sch
+part U1 flag on_board = yes @ sch eth-12_software_clocks.kicad_sch
+part U1 lib Interface_Fixture:RMII_PHY_XI sheet / symbol Interface_Fixture:RMII_PHY_XI
+part U1 unit 1 sheet / uuid 88c11982-0000-4000-8000-000000000069 line 285 at 53.34,124.46 rot 0
+part U1 value = text RMII_PHY @ sch eth-12_software_clocks.kicad_sch note "from the Value field"
+part U2 field Value = RMII_PHY @ sch eth-12_software_clocks.kicad_sch
+part U2 flag dnp = no @ sch eth-12_software_clocks.kicad_sch
+part U2 flag exclude_from_sim = no @ sch eth-12_software_clocks.kicad_sch
+part U2 flag in_bom = yes @ sch eth-12_software_clocks.kicad_sch
+part U2 flag on_board = yes @ sch eth-12_software_clocks.kicad_sch
+part U2 lib Interface_Fixture:RMII_PHY_XI sheet / symbol Interface_Fixture:RMII_PHY_XI
+part U2 unit 1 sheet / uuid 88c11982-0000-4000-8000-000000000092 line 333 at 109.22,124.46 rot 0
+part U2 value = text RMII_PHY @ sch eth-12_software_clocks.kicad_sch note "from the Value field"
+part U3 field Value = RMII_PHY @ sch eth-12_software_clocks.kicad_sch
+part U3 flag dnp = no @ sch eth-12_software_clocks.kicad_sch
+part U3 flag exclude_from_sim = no @ sch eth-12_software_clocks.kicad_sch
+part U3 flag in_bom = yes @ sch eth-12_software_clocks.kicad_sch
+part U3 flag on_board = yes @ sch eth-12_software_clocks.kicad_sch
+part U3 lib Interface_Fixture:RMII_PHY_XI sheet / symbol Interface_Fixture:RMII_PHY_XI
+part U3 unit 1 sheet / uuid 88c11982-0000-4000-8000-000000000115 line 381 at 53.34,162.56 rot 0
+part U3 value = text RMII_PHY @ sch eth-12_software_clocks.kicad_sch note "from the Value field"
+part U4 field Value = RMII_PHY @ sch eth-12_software_clocks.kicad_sch
+part U4 flag dnp = no @ sch eth-12_software_clocks.kicad_sch
+part U4 flag exclude_from_sim = no @ sch eth-12_software_clocks.kicad_sch
+part U4 flag in_bom = yes @ sch eth-12_software_clocks.kicad_sch
+part U4 flag on_board = yes @ sch eth-12_software_clocks.kicad_sch
+part U4 lib Interface_Fixture:RMII_PHY_XI sheet / symbol Interface_Fixture:RMII_PHY_XI
+part U4 unit 1 sheet / uuid 88c11982-0000-4000-8000-000000000138 line 429 at 114.3,162.56 rot 0
+part U4 value = text RMII_PHY @ sch eth-12_software_clocks.kicad_sch note "from the Value field"
+part U5 field Value = USB2514B-AEZC @ sch eth-12_software_clocks.kicad_sch
+part U5 flag dnp = no @ sch eth-12_software_clocks.kicad_sch
+part U5 flag exclude_from_sim = no @ sch eth-12_software_clocks.kicad_sch
+part U5 flag in_bom = yes @ sch eth-12_software_clocks.kicad_sch
+part U5 flag on_board = yes @ sch eth-12_software_clocks.kicad_sch
+part U5 lib Interface_USB:USB2514B sheet / symbol Interface_USB:USB2514B
+part U5 unit 1 sheet / uuid 88c11982-0000-4000-8000-000000000161 line 477 at 58.42,198.12 rot 0
+part U5 value = text USB2514B-AEZC @ sch eth-12_software_clocks.kicad_sch note "from the Value field"
+part U10 field Value = AM6254ATCGGAALW @ sch eth-12_software_clocks.kicad_sch
+part U10 flag dnp = no @ sch eth-12_software_clocks.kicad_sch
+part U10 flag exclude_from_sim = no @ sch eth-12_software_clocks.kicad_sch
+part U10 flag in_bom = yes @ sch eth-12_software_clocks.kicad_sch
+part U10 flag on_board = yes @ sch eth-12_software_clocks.kicad_sch
+part U10 lib Processor_TI:AM625 sheet / symbol Processor_TI:AM625
+part U10 unit 1 sheet / uuid 88c11982-0000-4000-8000-000000000001 line 147 at 63.5,38.1 rot 0
+part U10 value = text AM6254ATCGGAALW @ sch eth-12_software_clocks.kicad_sch note "from the Value field"
+part U11 field Value = Si5351A-B-GT @ sch eth-12_software_clocks.kicad_sch
+part U11 flag dnp = no @ sch eth-12_software_clocks.kicad_sch
+part U11 flag exclude_from_sim = no @ sch eth-12_software_clocks.kicad_sch
+part U11 flag in_bom = yes @ sch eth-12_software_clocks.kicad_sch
+part U11 flag on_board = yes @ sch eth-12_software_clocks.kicad_sch
+part U11 lib Oscillator:Si5351A-B-GT sheet / symbol Oscillator:Si5351A-B-GT
+part U11 unit 1 sheet / uuid 88c11982-0000-4000-8000-000000000040 line 231 at 50.8,81.28 rot 0
+part U11 value = text Si5351A-B-GT @ sch eth-12_software_clocks.kicad_sch note "from the Value field"
+part Y1 field Value = 25MHz @ sch eth-12_software_clocks.kicad_sch
+part Y1 flag dnp = no @ sch eth-12_software_clocks.kicad_sch
+part Y1 flag exclude_from_sim = no @ sch eth-12_software_clocks.kicad_sch
+part Y1 flag in_bom = yes @ sch eth-12_software_clocks.kicad_sch
+part Y1 flag on_board = yes @ sch eth-12_software_clocks.kicad_sch
+part Y1 lib Device:Crystal sheet / symbol Device:Crystal
+part Y1 unit 1 sheet / uuid 88c11982-0000-4000-8000-000000000064 line 275 at 73.66,74.93 rot 0
+part Y1 value = qty 25000000 Hz @ sch eth-12_software_clocks.kicad_sch note "from the Value field"
+pin J1 1 name Pin_1 unit 1 net +3V3
+pin J1 1 type = passive @ sch eth-12_software_clocks.kicad_sch
+pin J1 2 name Pin_2 unit 1 net GND
+pin J1 2 type = passive @ sch eth-12_software_clocks.kicad_sch
+pin R1 1 name "" unit 1 net +3V3
+pin R1 1 type = passive @ sch eth-12_software_clocks.kicad_sch
+pin R1 2 name "" unit 1 net /RST1
+pin R1 2 type = passive @ sch eth-12_software_clocks.kicad_sch
+pin R2 1 name "" unit 1 net +3V3
+pin R2 1 type = passive @ sch eth-12_software_clocks.kicad_sch
+pin R2 2 name "" unit 1 net /RST2
+pin R2 2 type = passive @ sch eth-12_software_clocks.kicad_sch
+pin R3 1 name "" unit 1 net /RST3
+pin R3 1 type = passive @ sch eth-12_software_clocks.kicad_sch
+pin R3 2 name "" unit 1 net GND
+pin R3 2 type = passive @ sch eth-12_software_clocks.kicad_sch
+pin R4 1 name "" unit 1 net +3V3
+pin R4 1 type = passive @ sch eth-12_software_clocks.kicad_sch
+pin R4 2 name "" unit 1 net /RST4
+pin R4 2 type = passive @ sch eth-12_software_clocks.kicad_sch
+pin R5 1 name "" unit 1 net +3V3
+pin R5 1 type = passive @ sch eth-12_software_clocks.kicad_sch
+pin R5 2 name "" unit 1 net /RST5
+pin R5 2 type = passive @ sch eth-12_software_clocks.kicad_sch
+pin R10 1 name "" unit 1 net +3V3
+pin R10 1 type = passive @ sch eth-12_software_clocks.kicad_sch
+pin R10 2 name "" unit 1 net /SCL
+pin R10 2 type = passive @ sch eth-12_software_clocks.kicad_sch
+pin R11 1 name "" unit 1 net +3V3
+pin R11 1 type = passive @ sch eth-12_software_clocks.kicad_sch
+pin R11 2 name "" unit 1 net /SDA
+pin R11 2 type = passive @ sch eth-12_software_clocks.kicad_sch
+pin R12 1 name "" unit 1 net +3V3
+pin R12 1 type = passive @ sch eth-12_software_clocks.kicad_sch
+pin R12 2 name "" unit 1 net /MDIO
+pin R12 2 type = passive @ sch eth-12_software_clocks.kicad_sch
+pin U1 4 name XO unit 1 nc net unconnected-(U1-XO-Pad4)
+pin U1 4 type = output @ sch eth-12_software_clocks.kicad_sch
+pin U1 5 name XI/CLKIN unit 1 net /CLKOUT
+pin U1 5 type = input @ sch eth-12_software_clocks.kicad_sch
+pin U1 9 name VDDIO unit 1 net +3V3
+pin U1 9 type = power_in @ sch eth-12_software_clocks.kicad_sch
+pin U1 12 name MDIO unit 1 net /MDIO
+pin U1 12 type = bidirectional @ sch eth-12_software_clocks.kicad_sch
+pin U1 13 name MDC unit 1 net /MDC
+pin U1 13 type = input @ sch eth-12_software_clocks.kicad_sch
+pin U1 15 name ~{RST} unit 1 net /RST1
+pin U1 15 type = input @ sch eth-12_software_clocks.kicad_sch
+pin U1 25 name VSS unit 1 net GND
+pin U1 25 type = power_in @ sch eth-12_software_clocks.kicad_sch
+pin U2 4 name XO unit 1 nc net unconnected-(U2-XO-Pad4)
+pin U2 4 type = output @ sch eth-12_software_clocks.kicad_sch
+pin U2 5 name XI/CLKIN unit 1 net /GEN0
+pin U2 5 type = input @ sch eth-12_software_clocks.kicad_sch
+pin U2 9 name VDDIO unit 1 net +3V3
+pin U2 9 type = power_in @ sch eth-12_software_clocks.kicad_sch
+pin U2 12 name MDIO unit 1 net /MDIO
+pin U2 12 type = bidirectional @ sch eth-12_software_clocks.kicad_sch
+pin U2 13 name MDC unit 1 net /MDC
+pin U2 13 type = input @ sch eth-12_software_clocks.kicad_sch
+pin U2 15 name ~{RST} unit 1 net /RST2
+pin U2 15 type = input @ sch eth-12_software_clocks.kicad_sch
+pin U2 25 name VSS unit 1 net GND
+pin U2 25 type = power_in @ sch eth-12_software_clocks.kicad_sch
+pin U3 4 name XO unit 1 nc net unconnected-(U3-XO-Pad4)
+pin U3 4 type = output @ sch eth-12_software_clocks.kicad_sch
+pin U3 5 name XI/CLKIN unit 1 net /CLKOUT
+pin U3 5 type = input @ sch eth-12_software_clocks.kicad_sch
+pin U3 9 name VDDIO unit 1 net +3V3
+pin U3 9 type = power_in @ sch eth-12_software_clocks.kicad_sch
+pin U3 12 name MDIO unit 1 net /MDIO
+pin U3 12 type = bidirectional @ sch eth-12_software_clocks.kicad_sch
+pin U3 13 name MDC unit 1 net /MDC
+pin U3 13 type = input @ sch eth-12_software_clocks.kicad_sch
+pin U3 15 name ~{RST} unit 1 net /RST3
+pin U3 15 type = input @ sch eth-12_software_clocks.kicad_sch
+pin U3 25 name VSS unit 1 net GND
+pin U3 25 type = power_in @ sch eth-12_software_clocks.kicad_sch
+pin U4 4 name XO unit 1 nc net unconnected-(U4-XO-Pad4)
+pin U4 4 type = output @ sch eth-12_software_clocks.kicad_sch
+pin U4 5 name XI/CLKIN unit 1 net /WKUP_CLK
+pin U4 5 type = input @ sch eth-12_software_clocks.kicad_sch
+pin U4 9 name VDDIO unit 1 net +3V3
+pin U4 9 type = power_in @ sch eth-12_software_clocks.kicad_sch
+pin U4 12 name MDIO unit 1 net /MDIO
+pin U4 12 type = bidirectional @ sch eth-12_software_clocks.kicad_sch
+pin U4 13 name MDC unit 1 net /MDC
+pin U4 13 type = input @ sch eth-12_software_clocks.kicad_sch
+pin U4 15 name ~{RST} unit 1 net /RST4
+pin U4 15 type = input @ sch eth-12_software_clocks.kicad_sch
+pin U4 25 name VSS unit 1 net GND
+pin U4 25 type = power_in @ sch eth-12_software_clocks.kicad_sch
+pin U5 5 name VDDA33 unit 1 net +3V3
+pin U5 5 type = power_in @ sch eth-12_software_clocks.kicad_sch
+pin U5 26 name ~{RESET} unit 1 net /RST5
+pin U5 26 type = input @ sch eth-12_software_clocks.kicad_sch
+pin U5 32 name XTALOUT unit 1 nc net unconnected-(U5-XTALOUT-Pad32)
+pin U5 32 type = output @ sch eth-12_software_clocks.kicad_sch
+pin U5 33 name XTALIN/CLKIN unit 1 net /GEN1
+pin U5 33 type = input @ sch eth-12_software_clocks.kicad_sch
+pin U5 37 name VSS unit 1 net GND
+pin U5 37 type = power_in @ sch eth-12_software_clocks.kicad_sch
+pin U10 A1 name VSS unit 1 net GND
+pin U10 A1 type = power_in @ sch eth-12_software_clocks.kicad_sch
+pin U10 A12 name WKUP_CLKOUT0 unit 1 net /WKUP_CLK
+pin U10 A12 type = output @ sch eth-12_software_clocks.kicad_sch
+pin U10 A16 name I2C0_SDA unit 1 net /SDA
+pin U10 A16 type = bidirectional @ sch eth-12_software_clocks.kicad_sch
+pin U10 A18 name CLKOUT0 unit 1 net /CLKOUT
+pin U10 A18 type = output @ sch eth-12_software_clocks.kicad_sch
+pin U10 AB22 name MDIO0_MDIO unit 1 net /MDIO
+pin U10 AB22 type = bidirectional @ sch eth-12_software_clocks.kicad_sch
+pin U10 AD24 name MDIO0_MDC unit 1 net /MDC
+pin U10 AD24 type = output @ sch eth-12_software_clocks.kicad_sch
+pin U10 B1 name VDDSHV0 unit 1 net +3V3
+pin U10 B1 type = power_in @ sch eth-12_software_clocks.kicad_sch
+pin U10 B16 name I2C0_SCL unit 1 net /SCL
+pin U10 B16 type = bidirectional @ sch eth-12_software_clocks.kicad_sch
+pin U10 D1 name GPIO0_1 unit 1 net /RST3
+pin U10 D1 type = bidirectional @ sch eth-12_software_clocks.kicad_sch
+pin U11 1 name VDD unit 1 net +3V3
+pin U11 1 type = power_in @ sch eth-12_software_clocks.kicad_sch
+pin U11 2 name XA unit 1 net /XA
+pin U11 2 type = input @ sch eth-12_software_clocks.kicad_sch
+pin U11 3 name XB unit 1 net /XB
+pin U11 3 type = bidirectional @ sch eth-12_software_clocks.kicad_sch
+pin U11 4 name SCL unit 1 net /SCL
+pin U11 4 type = input @ sch eth-12_software_clocks.kicad_sch
+pin U11 5 name SDA unit 1 net /SDA
+pin U11 5 type = bidirectional @ sch eth-12_software_clocks.kicad_sch
+pin U11 6 name CLK2 unit 1 nc net unconnected-(U11-CLK2-Pad6)
+pin U11 6 type = output @ sch eth-12_software_clocks.kicad_sch
+pin U11 7 name VDDO unit 1 net +3V3
+pin U11 7 type = power_in @ sch eth-12_software_clocks.kicad_sch
+pin U11 8 name GND unit 1 net GND
+pin U11 8 type = power_in @ sch eth-12_software_clocks.kicad_sch
+pin U11 9 name CLK1 unit 1 net /GEN1
+pin U11 9 type = output @ sch eth-12_software_clocks.kicad_sch
+pin U11 10 name CLK0 unit 1 net /GEN0
+pin U11 10 type = output @ sch eth-12_software_clocks.kicad_sch
+pin Y1 1 name 1 unit 1 net /XA
+pin Y1 1 type = passive @ sch eth-12_software_clocks.kicad_sch
+pin Y1 2 name 2 unit 1 net /XB
+pin Y1 2 type = passive @ sch eth-12_software_clocks.kicad_sch
+sheet / name "" file eth-12_software_clocks.kicad_sch uuid /
+source file eth-12_software_clocks.kicad_sch
+source tool kicad
+source version 8.0
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row, 01x02"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row, 01x02"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash e13ce388b36030c2
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:Crystal description "Two pin crystal"
+symbol Device:Crystal field Description "Two pin crystal"
+symbol Device:Crystal field Reference Y
+symbol Device:Crystal field Value Crystal
+symbol Device:Crystal hash 3d5b872a9218a21f
+symbol Device:Crystal pin 1 unit 1 body 1 name 1 type passive style line
+symbol Device:Crystal pin 2 unit 1 body 1 name 2 type passive style line
+symbol Device:Crystal units 1
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash 21e1df3397d9fb9f
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Interface_Fixture:RMII_PHY_XI description "10/100 Ethernet transceiver, RMII, some of its pins"
+symbol Interface_Fixture:RMII_PHY_XI field Description "10/100 Ethernet transceiver, RMII, some of its pins"
+symbol Interface_Fixture:RMII_PHY_XI field Reference U
+symbol Interface_Fixture:RMII_PHY_XI field Value RMII_PHY_XI
+symbol Interface_Fixture:RMII_PHY_XI hash 97f371a766f8ac9f
+symbol Interface_Fixture:RMII_PHY_XI pin 4 unit 1 body 1 name XO type output style line
+symbol Interface_Fixture:RMII_PHY_XI pin 5 unit 1 body 1 name XI/CLKIN type input style line
+symbol Interface_Fixture:RMII_PHY_XI pin 9 unit 1 body 1 name VDDIO type power_in style line
+symbol Interface_Fixture:RMII_PHY_XI pin 12 unit 1 body 1 name MDIO type bidirectional style line
+symbol Interface_Fixture:RMII_PHY_XI pin 13 unit 1 body 1 name MDC type input style line
+symbol Interface_Fixture:RMII_PHY_XI pin 15 unit 1 body 1 name ~{RST} type input style line
+symbol Interface_Fixture:RMII_PHY_XI pin 25 unit 1 body 1 name VSS type power_in style line
+symbol Interface_Fixture:RMII_PHY_XI units 1
+symbol Interface_USB:USB2514B description "USB 2.0 hi-speed hub controller, four ports, some of its pins"
+symbol Interface_USB:USB2514B field Description "USB 2.0 hi-speed hub controller, four ports, some of its pins"
+symbol Interface_USB:USB2514B field Reference U
+symbol Interface_USB:USB2514B field Value USB2514B
+symbol Interface_USB:USB2514B hash 080247692ec510b5
+symbol Interface_USB:USB2514B pin 5 unit 1 body 1 name VDDA33 type power_in style line
+symbol Interface_USB:USB2514B pin 26 unit 1 body 1 name ~{RESET} type input style line
+symbol Interface_USB:USB2514B pin 32 unit 1 body 1 name XTALOUT type output style line
+symbol Interface_USB:USB2514B pin 33 unit 1 body 1 name XTALIN/CLKIN type input style line
+symbol Interface_USB:USB2514B pin 37 unit 1 body 1 name VSS type power_in style line
+symbol Interface_USB:USB2514B units 1
+symbol Oscillator:Si5351A-B-GT description "I2C programmable any-frequency CMOS clock generator, MSOP-10"
+symbol Oscillator:Si5351A-B-GT field Description "I2C programmable any-frequency CMOS clock generator, MSOP-10"
+symbol Oscillator:Si5351A-B-GT field Reference U
+symbol Oscillator:Si5351A-B-GT field Value Si5351A-B-GT
+symbol Oscillator:Si5351A-B-GT hash cf0dc3d1b1304712
+symbol Oscillator:Si5351A-B-GT pin 1 unit 1 body 1 name VDD type power_in style line
+symbol Oscillator:Si5351A-B-GT pin 2 unit 1 body 1 name XA type input style line
+symbol Oscillator:Si5351A-B-GT pin 3 unit 1 body 1 name XB type bidirectional style line
+symbol Oscillator:Si5351A-B-GT pin 4 unit 1 body 1 name SCL type input style line
+symbol Oscillator:Si5351A-B-GT pin 5 unit 1 body 1 name SDA type bidirectional style line
+symbol Oscillator:Si5351A-B-GT pin 6 unit 1 body 1 name CLK2 type output style line
+symbol Oscillator:Si5351A-B-GT pin 7 unit 1 body 1 name VDDO type power_in style line
+symbol Oscillator:Si5351A-B-GT pin 8 unit 1 body 1 name GND type power_in style line
+symbol Oscillator:Si5351A-B-GT pin 9 unit 1 body 1 name CLK1 type output style line
+symbol Oscillator:Si5351A-B-GT pin 10 unit 1 body 1 name CLK0 type output style line
+symbol Oscillator:Si5351A-B-GT units 1
+symbol Processor_TI:AM625 description "Arm processor, some of its pins"
+symbol Processor_TI:AM625 field Description "Arm processor, some of its pins"
+symbol Processor_TI:AM625 field Reference U
+symbol Processor_TI:AM625 field Value AM625
+symbol Processor_TI:AM625 hash 59b5d30ccafc5512
+symbol Processor_TI:AM625 pin A1 unit 1 body 1 name VSS type power_in style line
+symbol Processor_TI:AM625 pin A12 unit 1 body 1 name WKUP_CLKOUT0 type output style line
+symbol Processor_TI:AM625 pin A16 unit 1 body 1 name I2C0_SDA type bidirectional style line
+symbol Processor_TI:AM625 pin A18 unit 1 body 1 name CLKOUT0 type output style line
+symbol Processor_TI:AM625 pin AB22 unit 1 body 1 name MDIO0_MDIO type bidirectional style line
+symbol Processor_TI:AM625 pin AD24 unit 1 body 1 name MDIO0_MDC type output style line
+symbol Processor_TI:AM625 pin B1 unit 1 body 1 name VDDSHV0 type power_in style line
+symbol Processor_TI:AM625 pin B16 unit 1 body 1 name I2C0_SCL type bidirectional style line
+symbol Processor_TI:AM625 pin D1 unit 1 body 1 name GPIO0_1 type bidirectional style line
+symbol Processor_TI:AM625 units 1
+symbol power:+3V3 description "Power symbol"
+symbol power:+3V3 field Description "Power symbol"
+symbol power:+3V3 field Reference "#PWR"
+symbol power:+3V3 field Value +3V3
+symbol power:+3V3 hash a386c9150e5e1a7e
+symbol power:+3V3 pin 1 unit 1 body 1 name +3V3 type power_in style line
+symbol power:+3V3 units 1 power global
+symbol power:GND description "Power symbol"
+symbol power:GND field Description "Power symbol"
+symbol power:GND field Reference "#PWR"
+symbol power:GND field Value GND
+symbol power:GND hash fe1c0e2eabd0bcc4
+symbol power:GND pin 1 unit 1 body 1 name GND type power_in style line
+symbol power:GND units 1 power global

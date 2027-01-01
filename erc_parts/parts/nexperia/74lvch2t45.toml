@@ -1,0 +1,21 @@
+[docs]
+74LVC_LVCH2T45 = "Nexperia 74LVC2T45, 74LVCH2T45, rev. 14, 30 April 2024"
+
+# Only the LVCH type has the bus-hold circuit.
+[[part]]
+name = "74LVCH2T45"
+match = ["74LVCH2T45*"]
+
+[[part.pin]]
+names = ["1A", "2A"]
+supply = "VCC(A)"
+edge_rates = [{ from = 1.2, rate = 20e-9 }, { from = 3.0, rate = 10e-9 }, { from = 4.5, rate = 5e-9 }]
+bus_hold = [{ supply = 1.6, amps = 125e-6 }, { supply = 1.95, amps = 200e-6 }, { supply = 2.7, amps = 300e-6 }, { supply = 3.6, amps = 500e-6 }, { supply = 5.5, amps = 900e-6 }]
+doc = "74LVC_LVCH2T45 transition rate p. 5, overdrive current p. 7"
+
+[[part.pin]]
+names = ["1B", "2B"]
+supply = "VCC(B)"
+edge_rates = [{ from = 1.2, rate = 20e-9 }, { from = 3.0, rate = 10e-9 }, { from = 4.5, rate = 5e-9 }]
+bus_hold = [{ supply = 1.6, amps = 125e-6 }, { supply = 1.95, amps = 200e-6 }, { supply = 2.7, amps = 300e-6 }, { supply = 3.6, amps = 500e-6 }, { supply = 5.5, amps = 900e-6 }]
+doc = "74LVC_LVCH2T45 transition rate p. 5, overdrive current p. 7"

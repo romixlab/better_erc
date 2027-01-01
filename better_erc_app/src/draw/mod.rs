@@ -33,6 +33,10 @@ mod sign;
 mod source;
 mod supply;
 
+/// For `TableBuilder::edge_margin`: the cells at the left and the right edge of a table stand in line with what is
+/// above it, and their margin does not take room from their text
+pub(crate) const TABLE_EDGE: egui::Vec2b = egui::Vec2b { x: false, y: true };
+
 pub use all::{ALL, All};
 pub use board::{BoardInks, board_mark, board_mark_named, board_text, on_board};
 pub(crate) use board::{MARK, paint_mark, share_board_colours};

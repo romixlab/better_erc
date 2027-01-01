@@ -1,0 +1,210 @@
+# What better_erc finds on pin-19_joined_pins.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board pin-19_joined_pins"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5", "part J6", "part J7", "part J8", "part J9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Q1", "part Q2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4", "part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U6"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J8"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J9"]
+
+[[finding]]
+check = "DBG-10"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U6"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3_B"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3_C"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3_D"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3_E"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3_F"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /OUT_D1"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /OUT_D2"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VOUT_A"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +3V3", "pin U1.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +3V3", "pin U2.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +3V3", "pin U3.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +3V3", "pin U4.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /EN_1", "pin U5.2"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /EN_2", "pin U5.6"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /GATE", "part Q1"]
+
+[[finding]]
+check = "IO-11"
+subjects = ["net /GATE", "part Q2"]
+
+[[finding]]
+check = "IO-3"
+subjects = ["net /EN_1", "pin U5.2"]
+
+[[finding]]
+check = "IO-3"
+subjects = ["net /EN_2", "pin U5.6"]
+
+[[finding]]
+check = "NAME-13"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "PIN-19"
+subjects = ["net +3V3_B", "part U2"]
+confidence = "candidate"
+
+[[finding]]
+check = "PIN-19"
+subjects = ["net /SRC_1", "net GND", "part Q1"]
+
+[[finding]]
+check = "PIN-19"
+subjects = ["net /VOUT_A", "net /VOUT_A_1", "part U1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +3V3", "pin J1.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +3V3", "pin J8.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +3V3", "pin J9.1"]
+
+[[finding]]
+check = "SEQ-10"
+subjects = ["board pin-19_joined_pins"]
+
+[[finding]]
+check = "TEST-1"
+subjects = ["part U1", "pin U1.6"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3_C"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3_D"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3_E"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3_F"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /OUT_D1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /OUT_D2"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VOUT_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VOUT_A_1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /EN_1"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /EN_2"]
+
+[[finding]]
+check = "WIRE-1"
+subjects = ["net /VOUT_A_1", "pin U1.6"]

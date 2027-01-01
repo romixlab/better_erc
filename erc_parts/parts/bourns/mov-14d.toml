@@ -1,0 +1,147 @@
+# Metal oxide varistors with a 14 mm disc. The code after 14D is the voltage at 1 mA, which every maker uses.
+
+[docs]
+BOURNS-MOV14D = "Bourns MOV-14DxxxK series, REV. 07/25"
+
+[[part]]
+name = "MOV-14D"
+
+[[part.variant]]
+match = ["MOV-14D180K*", "14D180K*"]
+figures.varistor_voltage = { min = 16.0, typ = 18.0, max = 20.0, doc = "BOURNS-MOV14D electrical characteristics p. 1, 1 mA" }
+
+[[part.variant]]
+match = ["MOV-14D220K*", "14D220K*"]
+figures.varistor_voltage = { min = 20.0, typ = 22.0, max = 24.0, doc = "BOURNS-MOV14D electrical characteristics p. 1, 1 mA" }
+
+[[part.variant]]
+match = ["MOV-14D270K*", "14D270K*"]
+figures.varistor_voltage = { min = 24.0, typ = 27.0, max = 30.0, doc = "BOURNS-MOV14D electrical characteristics p. 1, 1 mA" }
+
+[[part.variant]]
+match = ["MOV-14D330K*", "14D330K*"]
+figures.varistor_voltage = { min = 30.0, typ = 33.0, max = 36.0, doc = "BOURNS-MOV14D electrical characteristics p. 1, 1 mA" }
+
+[[part.variant]]
+match = ["MOV-14D390K*", "14D390K*"]
+figures.varistor_voltage = { min = 35.0, typ = 39.0, max = 43.0, doc = "BOURNS-MOV14D electrical characteristics p. 1, 1 mA" }
+
+[[part.variant]]
+match = ["MOV-14D470K*", "14D470K*"]
+figures.varistor_voltage = { min = 42.0, typ = 47.0, max = 52.0, doc = "BOURNS-MOV14D electrical characteristics p. 1, 1 mA" }
+
+[[part.variant]]
+match = ["MOV-14D560K*", "14D560K*"]
+figures.varistor_voltage = { min = 50.0, typ = 56.0, max = 62.0, doc = "BOURNS-MOV14D electrical characteristics p. 1, 1 mA" }
+
+[[part.variant]]
+match = ["MOV-14D680K*", "14D680K*"]
+figures.varistor_voltage = { min = 61.0, typ = 68.0, max = 75.0, doc = "BOURNS-MOV14D electrical characteristics p. 1, 1 mA" }
+
+[[part.variant]]
+match = ["MOV-14D820K*", "14D820K*"]
+figures.varistor_voltage = { min = 74.0, typ = 82.0, max = 90.0, doc = "BOURNS-MOV14D electrical characteristics p. 1, 1 mA" }
+
+[[part.variant]]
+match = ["MOV-14D101K*", "14D101K*"]
+figures.varistor_voltage = { min = 90.0, typ = 100.0, max = 110.0, doc = "BOURNS-MOV14D electrical characteristics p. 1, 1 mA" }
+
+[[part.variant]]
+match = ["MOV-14D121K*", "14D121K*"]
+figures.varistor_voltage = { min = 108.0, typ = 120.0, max = 132.0, doc = "BOURNS-MOV14D electrical characteristics p. 1, 1 mA" }
+
+[[part.variant]]
+match = ["MOV-14D151K*", "14D151K*"]
+figures.varistor_voltage = { min = 135.0, typ = 150.0, max = 165.0, doc = "BOURNS-MOV14D electrical characteristics p. 1, 1 mA" }
+
+[[part.variant]]
+match = ["MOV-14D181K*", "14D181K*"]
+figures.varistor_voltage = { min = 162.0, typ = 180.0, max = 198.0, doc = "BOURNS-MOV14D electrical characteristics p. 1, 1 mA" }
+
+[[part.variant]]
+match = ["MOV-14D201K*", "14D201K*"]
+figures.varistor_voltage = { min = 185.0, typ = 200.0, max = 225.0, doc = "BOURNS-MOV14D electrical characteristics p. 1, 1 mA" }
+
+[[part.variant]]
+match = ["MOV-14D221K*", "14D221K*"]
+figures.varistor_voltage = { min = 198.0, typ = 220.0, max = 242.0, doc = "BOURNS-MOV14D electrical characteristics p. 1, 1 mA" }
+
+[[part.variant]]
+match = ["MOV-14D241K*", "14D241K*"]
+figures.varistor_voltage = { min = 216.0, typ = 240.0, max = 264.0, doc = "BOURNS-MOV14D electrical characteristics p. 1, 1 mA" }
+
+[[part.variant]]
+match = ["MOV-14D271K*", "14D271K*"]
+figures.varistor_voltage = { min = 243.0, typ = 270.0, max = 297.0, doc = "BOURNS-MOV14D electrical characteristics p. 1, 1 mA" }
+
+[[part.variant]]
+match = ["MOV-14D301K*", "14D301K*"]
+figures.varistor_voltage = { min = 270.0, typ = 300.0, max = 330.0, doc = "BOURNS-MOV14D electrical characteristics p. 1, 1 mA" }
+
+[[part.variant]]
+match = ["MOV-14D331K*", "14D331K*"]
+figures.varistor_voltage = { min = 297.0, typ = 330.0, max = 363.0, doc = "BOURNS-MOV14D electrical characteristics p. 1, 1 mA" }
+
+[[part.variant]]
+match = ["MOV-14D361K*", "14D361K*"]
+figures.varistor_voltage = { min = 324.0, typ = 360.0, max = 396.0, doc = "BOURNS-MOV14D electrical characteristics p. 1, 1 mA" }
+
+[[part.variant]]
+match = ["MOV-14D391K*", "14D391K*"]
+figures.varistor_voltage = { min = 351.0, typ = 390.0, max = 429.0, doc = "BOURNS-MOV14D electrical characteristics p. 1, 1 mA" }
+
+[[part.variant]]
+match = ["MOV-14D431K*", "14D431K*"]
+figures.varistor_voltage = { min = 387.0, typ = 430.0, max = 473.0, doc = "BOURNS-MOV14D electrical characteristics p. 1, 1 mA" }
+
+[[part.variant]]
+match = ["MOV-14D471K*", "14D471K*"]
+figures.varistor_voltage = { min = 423.0, typ = 470.0, max = 517.0, doc = "BOURNS-MOV14D electrical characteristics p. 1, 1 mA" }
+
+[[part.variant]]
+match = ["MOV-14D511K*", "14D511K*"]
+figures.varistor_voltage = { min = 459.0, typ = 510.0, max = 561.0, doc = "BOURNS-MOV14D electrical characteristics p. 1, 1 mA" }
+
+[[part.variant]]
+match = ["MOV-14D561K*", "14D561K*"]
+figures.varistor_voltage = { min = 504.0, typ = 560.0, max = 616.0, doc = "BOURNS-MOV14D electrical characteristics p. 1, 1 mA" }
+
+[[part.variant]]
+match = ["MOV-14D621K*", "14D621K*"]
+figures.varistor_voltage = { min = 558.0, typ = 620.0, max = 682.0, doc = "BOURNS-MOV14D electrical characteristics p. 1, 1 mA" }
+
+[[part.variant]]
+match = ["MOV-14D681K*", "14D681K*"]
+figures.varistor_voltage = { min = 612.0, typ = 680.0, max = 748.0, doc = "BOURNS-MOV14D electrical characteristics p. 1, 1 mA" }
+
+[[part.variant]]
+match = ["MOV-14D751K*", "14D751K*"]
+figures.varistor_voltage = { min = 675.0, typ = 750.0, max = 825.0, doc = "BOURNS-MOV14D electrical characteristics p. 1, 1 mA" }
+
+[[part.variant]]
+match = ["MOV-14D781K*", "14D781K*"]
+figures.varistor_voltage = { min = 702.0, typ = 780.0, max = 858.0, doc = "BOURNS-MOV14D electrical characteristics p. 1, 1 mA" }
+
+[[part.variant]]
+match = ["MOV-14D821K*", "14D821K*"]
+figures.varistor_voltage = { min = 738.0, typ = 820.0, max = 902.0, doc = "BOURNS-MOV14D electrical characteristics p. 1, 1 mA" }
+
+[[part.variant]]
+match = ["MOV-14D911K*", "14D911K*"]
+figures.varistor_voltage = { min = 819.0, typ = 910.0, max = 1001.0, doc = "BOURNS-MOV14D electrical characteristics p. 1, 1 mA" }
+
+[[part.variant]]
+match = ["MOV-14D102K*", "14D102K*"]
+figures.varistor_voltage = { min = 900.0, typ = 1000.0, max = 1100.0, doc = "BOURNS-MOV14D electrical characteristics p. 1, 1 mA" }
+
+[[part.variant]]
+match = ["MOV-14D112K*", "14D112K*"]
+figures.varistor_voltage = { min = 990.0, typ = 1100.0, max = 1210.0, doc = "BOURNS-MOV14D electrical characteristics p. 1, 1 mA" }
+
+[[part.variant]]
+match = ["MOV-14D152K*", "14D152K*"]
+figures.varistor_voltage = { min = 1350.0, typ = 1500.0, max = 1650.0, doc = "BOURNS-MOV14D electrical characteristics p. 1, 1 mA" }
+
+[[part.variant]]
+match = ["MOV-14D182K*", "14D182K*"]
+figures.varistor_voltage = { min = 1620.0, typ = 1800.0, max = 1980.0, doc = "BOURNS-MOV14D electrical characteristics p. 1, 1 mA" }

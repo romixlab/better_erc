@@ -56,6 +56,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: turn the LED round in the schematic, and check the footprint's pad 1 against the datasheet's cathode mark
 ```
 
-BOM-8 also fires on the test schematics of other checks: `eth-7_led_straps`, `leak-5_battery_leds`, `lib-11_transistor_pads`, `pas-29_inrush_bypass`, `rate-24_led_reverse_voltage`.
+BOM-8 also fires on the test schematics of other checks: `drv-22_parallel_leds`, `eth-7_led_straps`, `leak-5_battery_leds`, `lib-11_transistor_pads`, `pas-29_inrush_bypass`, `pin-18_usb_on_low_supply`, `rate-24_led_reverse_voltage`.
 
 <!-- berc:generated-end -->

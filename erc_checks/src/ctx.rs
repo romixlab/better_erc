@@ -6,6 +6,7 @@ use crate::clk::clk_parts;
 use crate::eth::eth_8;
 use crate::finding::FindingBuilder;
 use crate::internals::PartSettings;
+use crate::kicad_report::KicadReports;
 use crate::libraries::{FootprintModels, Libraries};
 use crate::link::settings::BoardSettings;
 use crate::lvl::level_links::{self, Link};
@@ -27,7 +28,7 @@ use erc_analysis::drawing::Drawing;
 use erc_analysis::fast::{FastNet, FastNets, Inputs as FastInputs, Why};
 use erc_analysis::passive_role::{Circuit, PassiveRoles};
 use erc_analysis::passive_tech::{PassiveTech, Sources};
-use erc_analysis::pins::Pins;
+use erc_analysis::pins::{PinUse, Pins};
 use erc_analysis::power_states::PowerStates;
 use erc_analysis::power_tree::PowerTree;
 use erc_analysis::scene::Scene;
@@ -35,7 +36,9 @@ use erc_analysis::{Feeds, I2cBuses, Interfaces, PartClasses, Power, PowerOptions
 use erc_model::geometry::{Colour, Theme};
 use erc_model::layout::BoardData;
 use erc_model::part_data::McuPins;
-use erc_model::{Board, BoardId, Design, NetId, PartId, Provenance, VariantId, View};
+use erc_model::{
+    Board, BoardId, Design, NetId, PartClass, PartId, Provenance, VariantId, View,
+};
 use erc_parts::PartsLock;
 use erc_parts::db::BoardParts;
 use serde::{Deserialize, Serialize};
@@ -592,7 +595,8 @@ impl Availability {
             | Need::PinThresholds
             | Need::PinFunctions
             | Need::PartDb
-            | Need::BootPins => pin_and_part_data(need, cx, &components),
+            | Need::BootPins
+            | Need::AdcInputs => pin_and_part_data(need, cx, &components),
             Need::PowerStates => {
                 if cx.power_states().sources.is_empty() {
                     missing(
@@ -633,6 +637,17 @@ impl Availability {
                     )
                 }
             }
+            Need::KicadReport => match cx.kicad_reports() {
+                Some(found) if !found.reports.is_empty() => Availability::Available,
+                Some(found) if !found.gaps.is_empty() => missing(&found.gaps.join("; ")),
+                _ if board.source.tool != "kicad" => {
+                    missing("no KiCad design: KiCad's own checks have nothing to run on")
+                }
+                Some(_) => lacks("no report of KiCad's ERC or DRC", ""),
+                None => missing(
+                    "the reports of KiCad's ERC and DRC were not read: those of a linked board are not, check that board by itself",
+                ),
+            },
             // Derating factors have defaults in code: never missing
             Need::Project(key) if key == "derating" || key.starts_with("derating.") => {
                 Availability::Available
@@ -680,6 +695,27 @@ fn pin_and_part_data(need: Need, cx: &Ctx, components: &[PartId]) -> Availabilit
                 !cx.mcu_pins().pins.is_empty()
                     || pins.any(|p| p.strap.as_ref().is_some_and(|s| s.wrong.is_some())),
                 "no MCU the vendor pin data covers, and no part data that gives the wrong level of a strap",
+                "NET-12",
+            )
+        }
+        Need::AdcInputs => {
+            let (board, pins) = (cx.board(), cx.pins());
+            let of_an_adc = |part: &PartId| {
+                let class = cx.classes().get(*part);
+                class.is_ic() && !matches!(class, PartClass::Opamp | PartClass::Comparator)
+            };
+            let by_data = |part: &PartId| {
+                let entry = cx.part_data().get(*part);
+                entry.is_some_and(|e| e.data.pins.iter().any(|p| p.adc_reference.is_some()))
+            };
+            let mut ics = components.iter().filter(|part| of_an_adc(part));
+            (
+                !cx.mcu_pins().pins.is_empty()
+                    || ics.any(|part| {
+                        let mut own = board.part(*part).pins.iter();
+                        by_data(part) || own.any(|pin| pins.what(*pin) == Some(PinUse::AnalogInput))
+                    }),
+                "no MCU the vendor pin data covers, and no pin named as the input of an ADC",
                 "NET-12",
             )
         }
@@ -740,6 +776,7 @@ pub struct Ctx<'a> {
     config: &'a Config,
     parts: Option<&'a PartsLock>,
     libraries: Option<&'a dyn Libraries>,
+    kicad_reports: Option<&'a KicadReports>,
     linked: LinkedBoards<'a>,
     boards: &'a [BoardSettings],
     footprint_models: OnceLock<Vec<FootprintModels>>,
@@ -784,6 +821,7 @@ impl<'a> Ctx<'a> {
             config,
             parts: None,
             libraries: None,
+            kicad_reports: None,
             linked: LinkedBoards::attached(design),
             boards: &[],
             footprint_models: OnceLock::new(),
@@ -833,6 +871,17 @@ impl<'a> Ctx<'a> {
     pub fn with_libraries(mut self, libraries: Option<&'a dyn Libraries>) -> Ctx<'a> {
         self.libraries = libraries;
         self
+    }
+
+    /// The context with the reports of KiCad's own checks (Need::KicadReport)
+    pub fn with_kicad_reports(mut self, reports: Option<&'a KicadReports>) -> Ctx<'a> {
+        self.kicad_reports = reports;
+        self
+    }
+
+    /// The reports of KiCad's own checks (Need::KicadReport)
+    pub fn kicad_reports(&self) -> Option<&'a KicadReports> {
+        self.kicad_reports
     }
 
     /// The context of the boards `linked` tells of, joined into the one of this context

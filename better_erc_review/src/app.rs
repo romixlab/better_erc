@@ -116,7 +116,7 @@ impl eframe::App for ReviewApp {
             self.review.open_path(ui.ctx(), &path);
         }
         let review = &mut self.review;
-        let slots = Slots::new().centre(|ui| review.ui(ui, Id::new("review")));
+        let slots = Slots::new().centre(|ui| review.ui(ui, Id::unique("review")));
         let out = self.shell.show(ui, slots);
         if let Some(guard) = self.guard.take() {
             guard.first_frame_done();

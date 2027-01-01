@@ -1,4 +1,5 @@
 [docs]
+ESP32-C3 = "Espressif ESP32-C3 Series Datasheet, version 2.5"
 ESP32-C3-HDG = "Espressif ESP32-C3 Hardware Design Guidelines, release master, 14 December 2026"
 
 # The chip alone: a module brings its own main crystal
@@ -8,4 +9,32 @@ match = ["ESP32-C3", "ESP32-C3F*"]
 
 [part.figures]
 clock_tolerance_max = { max = 10e-6, doc = "ESP32-C3-HDG section 1.3.5 p. 11" }
+frequency_in = { min = 40e6, max = 40e6, doc = "ESP32-C3-HDG section 1.3.5 p. 11" }
 low_speed_esr = { max = 70e3, doc = "ESP32-C3-HDG section 1.3.5 p. 12" }
+
+# The boot mode, with IO8
+[[part.pin]]
+names = ["IO9", "GPIO9"]
+pull = { side = "up", ohms = { typ = 45e3, doc = "ESP32-C3 table 5-4 p. 56" }, doc = "ESP32-C3 table 3-1 p. 30" }
+strap = { wrong = { level = "low", effect = "the chip starts its ROM bootloader instead of the flash", starts_rom = true } }
+doc = "ESP32-C3 table 3-3 p. 31, table 3-1 p. 30"
+
+[[part.pin]]
+names = ["IO2", "GPIO2"]
+strap = {}
+doc = "ESP32-C3 table 3-1 p. 30"
+
+[[part.pin]]
+names = ["IO8", "GPIO8"]
+strap = {}
+doc = "ESP32-C3 table 3-1 p. 30"
+
+[[part.pin]]
+names = ["GPIO18", "IO18"]
+power_up_glitch = { high = true, seconds = 50e-6 }
+doc = "ESP32-C3-HDG table 6 p. 14"
+
+[[part.pin]]
+names = ["MTCK", "GPIO6", "IO6", "MTDO", "GPIO7", "IO7", "GPIO10", "IO10", "U0RXD"]
+power_up_glitch = { high = false, seconds = 5e-9 }
+doc = "ESP32-C3-HDG table 6 p. 14"

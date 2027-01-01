@@ -1,0 +1,223 @@
+# What better_erc finds on pin-7_limited_source.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-1"
+subjects = ["part C10", "part C3", "part C4", "part C9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board pin-7_limited_source"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part F1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part F2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part F3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part F4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part F5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4", "part J5", "part J6", "part J7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U4"]
+
+[[finding]]
+check = "BOM-16"
+subjects = ["part R11", "part R12", "part R5", "part R6"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +12V_F"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3_B"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3_BF"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3_D"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3_DF"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V_A"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V_AF"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V_C"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V_CF"]
+
+[[finding]]
+check = "DBG-5"
+subjects = ["part U1", "pin U1.4"]
+
+[[finding]]
+check = "DBG-5"
+subjects = ["part U3", "pin U3.4"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +12V", "pin U2.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +12V", "pin U4.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +5V", "pin U1.3"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net +5V", "pin U3.3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW_B", "part U2"]
+
+[[finding]]
+check = "DRV-7"
+subjects = ["net /SW_D", "part U4"]
+
+[[finding]]
+check = "NAME-13"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "NAME-13"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part C4", "part C9"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part L2", "part L8"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part R1", "part R11", "part R5", "part R7"]
+
+[[finding]]
+check = "PIN-1"
+subjects = ["net +12V_F", "pin J7.1"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +12V", "pin J2.1"]
+
+[[finding]]
+check = "PIN-5"
+subjects = ["net +12V_F", "pin J7.1"]
+
+[[finding]]
+check = "PIN-6"
+subjects = ["net +12V", "net +12V_F", "part J2", "part J7", "part U2", "part U4"]
+
+[[finding]]
+check = "PIN-7"
+subjects = ["net +3V3_B", "net +3V3_BF", "part F2"]
+confidence = "estimate"
+
+[[finding]]
+check = "PIN-7"
+subjects = ["net +5V_A", "net +5V_AF", "part F1"]
+confidence = "estimate"
+
+[[finding]]
+check = "SEQ-10"
+subjects = ["board pin-7_limited_source"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +12V_F"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3_B"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3_BF"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3_D"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3_DF"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V_A"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V_AF"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V_C"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V_CF"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

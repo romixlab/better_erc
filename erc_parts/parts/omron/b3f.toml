@@ -1,0 +1,11 @@
+[docs]
+A070 = "Omron B3F tactile switch, A070-E1-08"
+
+# Only the standard models: others, such as the radial ones, have their terminals elsewhere.
+[[part]]
+name = "B3F-10xx, B3F-11xx"
+match = ["B3F-10*", "B3F-11*"]
+
+[part.joined_pads]
+groups = [["1", "2"], ["3", "4"]]
+doc = "A070 terminal arrangement p. 4, B3F-10xx and B3F-11xx"

@@ -1,0 +1,68 @@
+[docs]
+SLLSEP4K = "Texas Instruments ISO7740, ISO7741, ISO7742, SLLSEP4K, August 2026"
+
+# The suffix F gives the default level of the outputs: the longer pattern of the second entry wins.
+
+[[part]]
+name = "ISO7740, ISO7741, ISO7742"
+match = ["ISO7740*", "ISO7741*", "ISO7742*"]
+
+[part.figures]
+vin = { min = 2.25, max = 5.5, doc = "SLLSEP4K table 5.3 p. 7" }
+vin_abs_max = { max = 6.0, doc = "SLLSEP4K table 5.1 p. 6" }
+
+[[part.pin]]
+names = ["INA", "INB", "INC", "IND"]
+doc = "SLLSEP4K table 4-1 p. 5"
+
+[[part.pin]]
+names = ["OUTA", "OUTB", "OUTC", "OUTD"]
+input_lost = "high"
+doc = "SLLSEP4K table 7-2 p. 29, input side without supply or input open"
+
+[[part.pin]]
+names = ["EN1", "EN2"]
+when_open = "allowed"
+doc = "SLLSEP4K table 4-1 p. 5"
+
+[[part.pin]]
+names = ["VCC1", "VCC2"]
+abs_max = { volts = 6.0 }
+operating_max = { volts = 5.5 }
+doc = "SLLSEP4K table 5.1 p. 6, table 5.3 p. 7"
+
+[[part.pin]]
+names = ["GND1", "GND2"]
+doc = "SLLSEP4K table 4-1 p. 5"
+
+[[part]]
+name = "ISO7740F, ISO7741F, ISO7742F"
+match = ["ISO7740F*", "ISO7741F*", "ISO7742F*"]
+
+[part.figures]
+vin = { min = 2.25, max = 5.5, doc = "SLLSEP4K table 5.3 p. 7" }
+vin_abs_max = { max = 6.0, doc = "SLLSEP4K table 5.1 p. 6" }
+
+[[part.pin]]
+names = ["INA", "INB", "INC", "IND"]
+doc = "SLLSEP4K table 4-1 p. 5"
+
+[[part.pin]]
+names = ["OUTA", "OUTB", "OUTC", "OUTD"]
+input_lost = "low"
+doc = "SLLSEP4K table 7-2 p. 29, input side without supply or input open"
+
+[[part.pin]]
+names = ["EN1", "EN2"]
+when_open = "allowed"
+doc = "SLLSEP4K table 4-1 p. 5"
+
+[[part.pin]]
+names = ["VCC1", "VCC2"]
+abs_max = { volts = 6.0 }
+operating_max = { volts = 5.5 }
+doc = "SLLSEP4K table 5.1 p. 6, table 5.3 p. 7"
+
+[[part.pin]]
+names = ["GND1", "GND2"]
+doc = "SLLSEP4K table 4-1 p. 5"

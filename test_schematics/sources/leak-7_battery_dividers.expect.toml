@@ -5,6 +5,11 @@ check = "BAT-1"
 subjects = ["part BT1"]
 
 [[finding]]
+check = "BAT-8"
+subjects = ["part BT1"]
+confidence = "candidate"
+
+[[finding]]
 check = "BOM-1"
 subjects = ["part R1", "part R10", "part R11", "part R12", "part R13", "part R2", "part R8", "part R9"]
 

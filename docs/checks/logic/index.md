@@ -20,7 +20,7 @@ References used throughout:
 | Check | Severity | Status |
 |---|---|---|
 | [`LOGIC-1` GPIO connections that contradict each other](logic-1.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |
-| [`LOGIC-2` IO shared by two MCUs or SoCs](logic-2.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
+| [`LOGIC-2` IO shared by two MCUs or SoCs](logic-2.md) | warning | <span class="berc-dot berc-done">●</span> done |
 | [`LOGIC-3` High fan-out signal without a buffer](logic-3.md) | suggestion | <span class="berc-dot berc-done">●</span> done |
 | [`LOGIC-4` Total IO current of an IC or bank too high](logic-4.md) | warning | <span class="berc-dot berc-in-progress">◐</span> in progress |
 | [`LOGIC-5` Dependency loop in bring-up, update or recovery](logic-5.md) | error | <span class="berc-dot berc-in-progress">◐</span> in progress |

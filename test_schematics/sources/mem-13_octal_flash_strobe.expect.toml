@@ -1,0 +1,164 @@
+# What better_erc finds on mem-13_octal_flash_strobe.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board mem-13_octal_flash_strobe"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U3", "part U5", "part U7", "part U9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10", "part U8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2", "part U4", "part U6"]
+
+[[finding]]
+check = "BOOT-12"
+subjects = ["part U10"]
+
+[[finding]]
+check = "BOOT-12"
+subjects = ["part U8"]
+
+[[finding]]
+check = "CLK-7"
+subjects = ["net /RST", "pin U2.A4", "pin U4.A4", "pin U6.A4"]
+
+[[finding]]
+check = "DBG-10"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U1", "part U3", "part U5", "part U7", "part U9"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "LOGIC-8"
+subjects = ["net /CS_1", "part U2"]
+
+[[finding]]
+check = "LOGIC-8"
+subjects = ["net /CS_3", "part U4"]
+
+[[finding]]
+check = "LOGIC-8"
+subjects = ["net /CS_5", "part U6"]
+
+[[finding]]
+check = "LOGIC-8"
+subjects = ["net /CS_7", "part U8"]
+
+[[finding]]
+check = "LOGIC-8"
+subjects = ["net /CS_9", "part U10"]
+
+[[finding]]
+check = "LOGIC-8"
+subjects = ["net /RST", "part U2", "part U4", "part U6"]
+
+[[finding]]
+check = "MEM-13"
+subjects = ["part U8", "pin U7.13", "pin U7.14"]
+confidence = "candidate"
+
+[[finding]]
+check = "MEM-13"
+subjects = ["pin U2.C3"]
+
+[[finding]]
+check = "MEM-13"
+subjects = ["pin U4.C3"]
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /CS_1", "pin U2.C2"]
+cause = "LOGIC-8"
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /CS_3", "pin U4.C2"]
+cause = "LOGIC-8"
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /CS_5", "pin U6.C2"]
+cause = "LOGIC-8"
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /CS_7", "pin U8.1"]
+cause = "LOGIC-8"
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /CS_9", "pin U10.1"]
+cause = "LOGIC-8"
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /D2_1", "pin U2.C4"]
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /D2_3", "pin U4.C4"]
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /D2_5", "pin U6.C4"]
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /RST", "pin U2.A4", "pin U4.A4", "pin U6.A4"]
+cause = "LOGIC-8"
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+3V3", "pin J1.1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /CLK_1"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /CLK_3"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /CLK_5"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /CLK_7"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /CLK_9"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /RST"]

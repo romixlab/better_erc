@@ -26,7 +26,7 @@ static META: CheckMeta = CheckMeta {
         Need::Rails,
         Need::RailVoltages,
         Need::PinRoles,
-        Need::PinFunctions,
+        Need::AdcInputs,
         Need::Conduction,
     ],
     overlaps: &[],
@@ -234,5 +234,12 @@ mod tests {
             ],
             "{found:?}"
         );
+    }
+
+    #[test]
+    fn separate_adc() {
+        // A board without an MCU: the MCP3208 U1 measures against +2V5, and TH1 is fed from +5V. Right: TH2 from +2V5
+        let found = crate::testing::fingerprints(&super::Ana17, "ana-13_separate_adc");
+        assert_eq!(found, ["ANA-17:part TH1|pin U1.3"], "{found:?}");
     }
 }

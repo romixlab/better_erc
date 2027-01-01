@@ -4,7 +4,9 @@ use super::pin_text::{PinText, Same, alternates, same_pin};
 use super::*;
 use crate::value::Values;
 use erc_model::class::{LogicFamily, MemoryKind, RegulatorKind};
-use erc_model::part_data::{McuPin, PartData, PeripheralSignal, PinData, PullSide};
+use erc_model::part_data::{
+    ActiveLevel, ActiveMeaning, McuPin, PartData, PeripheralSignal, PinData, PullSide, StrapLevel,
+};
 use erc_model::{
     Board, EcadPinType, Fact, Facts, Field, FunctionKind, Net, NetKind, Part, PartClass, PartFlags,
     PinInst, Provenance, SheetId, StatedFunction, Value,
@@ -656,6 +658,55 @@ fn data_goes_before_the_generic_levels() {
 }
 
 #[test]
+fn data_sets_the_polarity_a_name_leaves_open() {
+    let mut b = Board::default();
+    let u1 = add(
+        &mut b,
+        "U1",
+        "Regulator_Switching:EXAMPLE",
+        &[
+            ("SHDN", T::Input, 1, "+5V"),
+            ("EN", T::Input, 1, "GND"),
+            ("VIN", T::PowerIn, 1, "+5V"),
+            ("GND", T::PowerIn, 1, "GND"),
+        ],
+    );
+    let stated = |name: &str, level: StrapLevel| PinData {
+        names: vec![name.to_owned()],
+        active: Some(ActiveLevel {
+            level,
+            means: ActiveMeaning::Go,
+            drives: false,
+        }),
+        doc: "table 1".to_owned(),
+        ..PinData::default()
+    };
+    let entry = PartEntry {
+        file: "converter.toml".to_owned(),
+        entry: "EXAMPLE".to_owned(),
+        data: PartData {
+            pins: vec![
+                stated("SHDN", StrapLevel::High),
+                stated("EN", StrapLevel::Low),
+            ],
+            ..PartData::default()
+        },
+    };
+    let ids = b.part(u1).pins.clone();
+    let by_name = model(&b, &BTreeMap::new(), &McuPins::default());
+    let by_data = model(&b, &BTreeMap::from([(u1, entry)]), &McuPins::default());
+    let runs_high = |pins: &Pins, i: usize| pins.what(ids[i]).and_then(PinUse::runs_high);
+    assert_eq!(
+        [runs_high(&by_name, 0), runs_high(&by_name, 1)],
+        [Some(false), Some(true)]
+    );
+    assert_eq!(
+        [runs_high(&by_data, 0), runs_high(&by_data, 1)],
+        [Some(true), Some(false)]
+    );
+}
+
+#[test]
 fn a_port_with_a_crystal_is_an_oscillator_pin() {
     let mut b = Board::default();
     let u1 = add(
@@ -694,6 +745,45 @@ fn a_port_with_a_crystal_is_an_oscillator_pin() {
     assert_eq!(pins.what(ids[0]), Some(U::CrystalIn));
     assert_eq!(pins.what(ids[1]), Some(U::Gpio));
     assert_eq!(pins.get(ids[1]).unwrap().reset, None);
+}
+
+#[test]
+fn a_port_shared_with_the_oscillator() {
+    let mut b = Board::default();
+    let u1 = add(
+        &mut b,
+        "U1",
+        "MCU_Microchip_SAME:ATSAME70N21A-A",
+        &[
+            ("XIN/PB9", T::Bidirectional, 1, "XI"),
+            ("XOUT/PB8", T::Bidirectional, 1, "XO"),
+            ("PA7/XIN32", T::Bidirectional, 1, "LED"),
+        ],
+    );
+    add(
+        &mut b,
+        "Y1",
+        "Device:Crystal",
+        &[("1", T::Passive, 1, "XI"), ("2", T::Passive, 1, "XO")],
+    );
+    let ids = b.part(u1).pins.clone();
+    let pins = model(&b, &BTreeMap::new(), &McuPins::default());
+    assert_eq!(pins.what(ids[0]), Some(U::CrystalIn));
+    assert_eq!(pins.what(ids[1]), Some(U::CrystalOut));
+    // Without a crystal on its net the pin stays a port
+    assert_eq!(pins.what(ids[2]), Some(U::Gpio));
+}
+
+#[test]
+fn the_ends_of_a_crystal_are_no_data_pair() {
+    check(
+        PartClass::Soc,
+        "ESP32-D0WD-V3",
+        &[
+            ("XTAL_P", T::Input, Some(U::CrystalIn)),
+            ("XTAL_N", T::Output, Some(U::CrystalOut)),
+        ],
+    );
 }
 
 #[test]

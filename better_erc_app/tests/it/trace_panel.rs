@@ -118,6 +118,7 @@ fn scroll(h: &mut App, points: f32) {
         delta: vec2(0.0, -points),
         phase: TouchPhase::Move,
         modifiers: Modifiers::NONE,
+        source: egui::MouseWheelSource::Unknown,
     });
     settle(h);
 }

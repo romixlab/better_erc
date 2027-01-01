@@ -7,5 +7,6 @@ mod bat_4;
 mod bat_5;
 mod bat_6;
 mod bat_7;
+mod bat_8;
 pub(crate) mod lithium;
 mod pin_net;

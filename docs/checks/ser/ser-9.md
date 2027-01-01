@@ -82,6 +82,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: 120 Ω behind a switch, a mechanical relay or a solder jumper
 ```
 
-SER-9 also fires on the test schematics of other checks: `rate-20_termination_fault`, `ser-10_rs485_idle_bias`, `ser-23_bus_ground`.
+SER-9 also fires on the test schematics of other checks: `lvl-16_default_output`, `rate-20_termination_fault`, `ser-10_rs485_idle_bias`, `ser-23_bus_ground`.
 
 <!-- berc:generated-end -->

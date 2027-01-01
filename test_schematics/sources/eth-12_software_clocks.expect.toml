@@ -1,0 +1,205 @@
+# What better_erc finds on eth-12_software_clocks.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-1"
+subjects = ["part R10", "part R11", "part R12"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board eth-12_software_clocks"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U2", "part U3", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U10"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U11"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part Y1"]
+
+[[finding]]
+check = "CLK-18"
+subjects = ["net /CLKOUT", "pin U10.A18"]
+
+[[finding]]
+check = "CLK-5"
+subjects = ["net /RST3", "pin U3.15"]
+
+[[finding]]
+check = "CLK-7"
+subjects = ["net /RST1", "pin U1.15"]
+
+[[finding]]
+check = "CLK-7"
+subjects = ["net /RST2", "pin U2.15"]
+
+[[finding]]
+check = "CLK-7"
+subjects = ["net /RST3", "pin U3.15"]
+
+[[finding]]
+check = "CLK-7"
+subjects = ["net /RST4", "pin U4.15"]
+
+[[finding]]
+check = "CLK-7"
+subjects = ["net /RST5", "pin U5.26"]
+
+[[finding]]
+check = "DBG-10"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-18"
+subjects = ["net /SCL", "net /SDA"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "ETH-12"
+subjects = ["pin U1.15"]
+
+[[finding]]
+check = "ETH-12"
+subjects = ["pin U2.15"]
+
+[[finding]]
+check = "ETH-12"
+subjects = ["pin U5.26"]
+confidence = "candidate"
+
+[[finding]]
+check = "LOGIC-8"
+subjects = ["net /RST1", "part U1"]
+
+[[finding]]
+check = "LOGIC-8"
+subjects = ["net /RST2", "part U2"]
+
+[[finding]]
+check = "LOGIC-8"
+subjects = ["net /RST3", "part U3"]
+
+[[finding]]
+check = "LOGIC-8"
+subjects = ["net /RST4", "part U4"]
+
+[[finding]]
+check = "LOGIC-8"
+subjects = ["net /RST5", "part U5"]
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /RST1", "pin U1.15"]
+cause = "LOGIC-8"
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /RST2", "pin U2.15"]
+cause = "LOGIC-8"
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /RST3", "pin U3.15"]
+cause = "LOGIC-8"
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /RST4", "pin U4.15"]
+cause = "LOGIC-8"
+
+[[finding]]
+check = "NAME-10"
+subjects = ["net /RST5", "pin U5.26"]
+cause = "LOGIC-8"
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part R10", "part R5"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part U10", "part U5"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +3V3", "pin J1.1"]
+
+[[finding]]
+check = "RAIL-19"
+subjects = ["net +3V3", "pin U5.5"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SCL"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-5"
+subjects = ["net /SDA"]
+cause = "DBG-18"
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /CLKOUT"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /GEN0"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /GEN1"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /RST1"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /RST2"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /RST3"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /RST4"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /RST5"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /WKUP_CLK"]

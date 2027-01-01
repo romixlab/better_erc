@@ -1,0 +1,140 @@
+# What better_erc finds on drv-25_relay_contacts.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board drv-25_relay_contacts"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part D1", "part D2", "part D3", "part D7", "part D9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J3", "part J4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J6"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part K1", "part K8"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part K2", "part K3", "part K4", "part K5", "part K6", "part K7", "part K9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part M1", "part M3", "part M5", "part M9"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part SOL2", "part SOL7"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J2"]
+
+[[finding]]
+check = "CONN-4"
+subjects = ["part J3"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U1"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +24V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +30V"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "DRV-25"
+subjects = ["net /HEAT6", "part K6"]
+confidence = "candidate"
+
+[[finding]]
+check = "DRV-25"
+subjects = ["net /M1", "part K1"]
+
+[[finding]]
+check = "DRV-25"
+subjects = ["net /M3", "part K3"]
+confidence = "estimate"
+
+[[finding]]
+check = "DRV-25"
+subjects = ["net /M5", "part K5"]
+confidence = "candidate"
+
+[[finding]]
+check = "DRV-25"
+subjects = ["net /SENSE4", "part K4"]
+
+[[finding]]
+check = "DRV-25"
+subjects = ["net /VALVE2", "part K2"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part D3", "part D7", "part D9"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part J4", "part J6"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part M1", "part M3", "part M5", "part M9"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part R14", "part R18", "part R4", "part R8"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part SOL2", "part SOL7"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net +3V3", "pin J1.4"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +24V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +30V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net +5V"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net GND"]

@@ -981,14 +981,14 @@ part U2 flag on_board = yes @ sch usb-14_hub_power_modes.kicad_sch
 part U2 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
 part U2 unit 1 sheet / uuid e5700002-0000-4000-8000-000000000014 line 144 at 88.9,68.58 rot 0
 part U2 value = text LDO_3V3 @ sch usb-14_hub_power_modes.kicad_sch note "from the Value field"
-part U3 field Value = AP22652 @ sch usb-14_hub_power_modes.kicad_sch
+part U3 field Value = AP22653 @ sch usb-14_hub_power_modes.kicad_sch
 part U3 flag dnp = no @ sch usb-14_hub_power_modes.kicad_sch
 part U3 flag exclude_from_sim = no @ sch usb-14_hub_power_modes.kicad_sch
 part U3 flag in_bom = yes @ sch usb-14_hub_power_modes.kicad_sch
 part U3 flag on_board = yes @ sch usb-14_hub_power_modes.kicad_sch
-part U3 lib Power_Management:AP22652 sheet / symbol Power_Management:AP22652
+part U3 lib Power_Management:AP22653 sheet / symbol Power_Management:AP22653
 part U3 unit 1 sheet / uuid e5700002-0000-4000-8000-000000000113 line 318 at 279.4,38.1 rot 0
-part U3 value = text AP22652 @ sch usb-14_hub_power_modes.kicad_sch note "from the Value field"
+part U3 value = text AP22653 @ sch usb-14_hub_power_modes.kicad_sch note "from the Value field"
 part U4 field Value = USB2514B @ sch usb-14_hub_power_modes.kicad_sch
 part U4 flag dnp = no @ sch usb-14_hub_power_modes.kicad_sch
 part U4 flag exclude_from_sim = no @ sch usb-14_hub_power_modes.kicad_sch
@@ -1029,14 +1029,14 @@ part U8 flag on_board = yes @ sch usb-14_hub_power_modes.kicad_sch
 part U8 lib Interface_USB:USB2514B sheet / symbol Interface_USB:USB2514B
 part U8 unit 1 sheet / uuid e5700002-0000-4000-8000-000000000542 line 1077 at 165.1,213.36 rot 0
 part U8 value = text USB2514B @ sch usb-14_hub_power_modes.kicad_sch note "from the Value field"
-part U9 field Value = AP22652 @ sch usb-14_hub_power_modes.kicad_sch
+part U9 field Value = AP22653 @ sch usb-14_hub_power_modes.kicad_sch
 part U9 flag dnp = no @ sch usb-14_hub_power_modes.kicad_sch
 part U9 flag exclude_from_sim = no @ sch usb-14_hub_power_modes.kicad_sch
 part U9 flag in_bom = yes @ sch usb-14_hub_power_modes.kicad_sch
 part U9 flag on_board = yes @ sch usb-14_hub_power_modes.kicad_sch
-part U9 lib Power_Management:AP22652 sheet / symbol Power_Management:AP22652
+part U9 lib Power_Management:AP22653 sheet / symbol Power_Management:AP22653
 part U9 unit 1 sheet / uuid e5700002-0000-4000-8000-000000000622 line 1212 at 279.4,213.36 rot 0
-part U9 value = text AP22652 @ sch usb-14_hub_power_modes.kicad_sch note "from the Value field"
+part U9 value = text AP22653 @ sch usb-14_hub_power_modes.kicad_sch note "from the Value field"
 part U10 field Value = USB2514B @ sch usb-14_hub_power_modes.kicad_sch
 part U10 flag dnp = no @ sch usb-14_hub_power_modes.kicad_sch
 part U10 flag exclude_from_sim = no @ sch usb-14_hub_power_modes.kicad_sch
@@ -1061,30 +1061,30 @@ part U12 flag on_board = yes @ sch usb-14_hub_power_modes.kicad_sch
 part U12 lib Interface_USB:USB2514B sheet / symbol Interface_USB:USB2514B
 part U12 unit 1 sheet / uuid e5700002-0000-4000-8000-000000000866 line 1641 at 165.1,330.2 rot 0
 part U12 value = text USB2514B @ sch usb-14_hub_power_modes.kicad_sch note "from the Value field"
-part U13 field Value = AP22652 @ sch usb-14_hub_power_modes.kicad_sch
+part U13 field Value = AP22653 @ sch usb-14_hub_power_modes.kicad_sch
 part U13 flag dnp = no @ sch usb-14_hub_power_modes.kicad_sch
 part U13 flag exclude_from_sim = no @ sch usb-14_hub_power_modes.kicad_sch
 part U13 flag in_bom = yes @ sch usb-14_hub_power_modes.kicad_sch
 part U13 flag on_board = yes @ sch usb-14_hub_power_modes.kicad_sch
-part U13 lib Power_Management:AP22652 sheet / symbol Power_Management:AP22652
+part U13 lib Power_Management:AP22653 sheet / symbol Power_Management:AP22653
 part U13 unit 1 sheet / uuid e5700002-0000-4000-8000-000000000946 line 1776 at 279.4,330.2 rot 0
-part U13 value = text AP22652 @ sch usb-14_hub_power_modes.kicad_sch note "from the Value field"
-part U14 field Value = AP22652 @ sch usb-14_hub_power_modes.kicad_sch
+part U13 value = text AP22653 @ sch usb-14_hub_power_modes.kicad_sch note "from the Value field"
+part U14 field Value = AP22653 @ sch usb-14_hub_power_modes.kicad_sch
 part U14 flag dnp = no @ sch usb-14_hub_power_modes.kicad_sch
 part U14 flag exclude_from_sim = no @ sch usb-14_hub_power_modes.kicad_sch
 part U14 flag in_bom = yes @ sch usb-14_hub_power_modes.kicad_sch
 part U14 flag on_board = yes @ sch usb-14_hub_power_modes.kicad_sch
-part U14 lib Power_Management:AP22652 sheet / symbol Power_Management:AP22652
+part U14 lib Power_Management:AP22653 sheet / symbol Power_Management:AP22653
 part U14 unit 1 sheet / uuid e5700002-0000-4000-8000-000000000275 line 600 at 279.4,96.52 rot 0
-part U14 value = text AP22652 @ sch usb-14_hub_power_modes.kicad_sch note "from the Value field"
-part U15 field Value = AP22652 @ sch usb-14_hub_power_modes.kicad_sch
+part U14 value = text AP22653 @ sch usb-14_hub_power_modes.kicad_sch note "from the Value field"
+part U15 field Value = AP22653 @ sch usb-14_hub_power_modes.kicad_sch
 part U15 flag dnp = no @ sch usb-14_hub_power_modes.kicad_sch
 part U15 flag exclude_from_sim = no @ sch usb-14_hub_power_modes.kicad_sch
 part U15 flag in_bom = yes @ sch usb-14_hub_power_modes.kicad_sch
 part U15 flag on_board = yes @ sch usb-14_hub_power_modes.kicad_sch
-part U15 lib Power_Management:AP22652 sheet / symbol Power_Management:AP22652
+part U15 lib Power_Management:AP22653 sheet / symbol Power_Management:AP22653
 part U15 unit 1 sheet / uuid e5700002-0000-4000-8000-000000000452 line 912 at 279.4,154.94 rot 0
-part U15 value = text AP22652 @ sch usb-14_hub_power_modes.kicad_sch note "from the Value field"
+part U15 value = text AP22653 @ sch usb-14_hub_power_modes.kicad_sch note "from the Value field"
 part U16 field Value = LDO_3V3 @ sch usb-14_hub_power_modes.kicad_sch
 part U16 flag dnp = no @ sch usb-14_hub_power_modes.kicad_sch
 part U16 flag exclude_from_sim = no @ sch usb-14_hub_power_modes.kicad_sch
@@ -1093,14 +1093,14 @@ part U16 flag on_board = yes @ sch usb-14_hub_power_modes.kicad_sch
 part U16 lib Regulator_Linear:LDO_Test sheet / symbol Regulator_Linear:LDO_Test
 part U16 unit 1 sheet / uuid e5700002-0000-4000-8000-000000000516 line 1026 at 88.9,243.84 rot 0
 part U16 value = text LDO_3V3 @ sch usb-14_hub_power_modes.kicad_sch note "from the Value field"
-part U17 field Value = AP22652 @ sch usb-14_hub_power_modes.kicad_sch
+part U17 field Value = AP22653 @ sch usb-14_hub_power_modes.kicad_sch
 part U17 flag dnp = no @ sch usb-14_hub_power_modes.kicad_sch
 part U17 flag exclude_from_sim = no @ sch usb-14_hub_power_modes.kicad_sch
 part U17 flag in_bom = yes @ sch usb-14_hub_power_modes.kicad_sch
 part U17 flag on_board = yes @ sch usb-14_hub_power_modes.kicad_sch
-part U17 lib Power_Management:AP22652 sheet / symbol Power_Management:AP22652
+part U17 lib Power_Management:AP22653 sheet / symbol Power_Management:AP22653
 part U17 unit 1 sheet / uuid e5700002-0000-4000-8000-000000000776 line 1476 at 279.4,271.78 rot 0
-part U17 value = text AP22652 @ sch usb-14_hub_power_modes.kicad_sch note "from the Value field"
+part U17 value = text AP22653 @ sch usb-14_hub_power_modes.kicad_sch note "from the Value field"
 part U18 field Value = LDO_3V3 @ sch usb-14_hub_power_modes.kicad_sch
 part U18 flag dnp = no @ sch usb-14_hub_power_modes.kicad_sch
 part U18 flag exclude_from_sim = no @ sch usb-14_hub_power_modes.kicad_sch
@@ -1728,18 +1728,18 @@ symbol Interface_USB:USB2514B pin 30 unit 1 body 1 name USBDM_UP type bidirectio
 symbol Interface_USB:USB2514B pin 31 unit 1 body 1 name USBDP_UP type bidirectional style line
 symbol Interface_USB:USB2514B pin 37 unit 1 body 1 name VSS type power_in style line
 symbol Interface_USB:USB2514B units 1
-symbol Power_Management:AP22652 description "Load switch with an adjustable current limit"
-symbol Power_Management:AP22652 field Description "Load switch with an adjustable current limit"
-symbol Power_Management:AP22652 field Reference U
-symbol Power_Management:AP22652 field Value AP22652
-symbol Power_Management:AP22652 hash ed38083fc2584d03
-symbol Power_Management:AP22652 pin 1 unit 1 body 1 name OUT type power_out style line
-symbol Power_Management:AP22652 pin 2 unit 1 body 1 name ILIM type passive style line
-symbol Power_Management:AP22652 pin 3 unit 1 body 1 name ~{FAULT} type open_collector style line
-symbol Power_Management:AP22652 pin 4 unit 1 body 1 name EN type input style line
-symbol Power_Management:AP22652 pin 5 unit 1 body 1 name GND type power_in style line
-symbol Power_Management:AP22652 pin 6 unit 1 body 1 name IN type power_in style line
-symbol Power_Management:AP22652 units 1
+symbol Power_Management:AP22653 description "Load switch with an adjustable current limit"
+symbol Power_Management:AP22653 field Description "Load switch with an adjustable current limit"
+symbol Power_Management:AP22653 field Reference U
+symbol Power_Management:AP22653 field Value AP22653
+symbol Power_Management:AP22653 hash 8b99f8056bf58b93
+symbol Power_Management:AP22653 pin 1 unit 1 body 1 name OUT type power_out style line
+symbol Power_Management:AP22653 pin 2 unit 1 body 1 name ILIM type passive style line
+symbol Power_Management:AP22653 pin 3 unit 1 body 1 name ~{FAULT} type open_collector style line
+symbol Power_Management:AP22653 pin 4 unit 1 body 1 name EN type input style line
+symbol Power_Management:AP22653 pin 5 unit 1 body 1 name GND type power_in style line
+symbol Power_Management:AP22653 pin 6 unit 1 body 1 name IN type power_in style line
+symbol Power_Management:AP22653 units 1
 symbol Regulator_Linear:LDO_Test description "Low dropout regulator, test symbol"
 symbol Regulator_Linear:LDO_Test field Description "Low dropout regulator, test symbol"
 symbol Regulator_Linear:LDO_Test field Reference U

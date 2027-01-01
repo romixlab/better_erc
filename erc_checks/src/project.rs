@@ -725,6 +725,16 @@ impl Project {
         run.config
             .read_paths(&self.dir)
             .map_err(CheckError::Setting)?;
+        if run.kicad_reports.is_none() {
+            let boards = &self.imported.design.boards;
+            let place = crate::kicad_report::find::Place {
+                dir: &self.dir,
+                main: &self.main,
+                files: boards.first().map_or(&[], |b| &b.source.files),
+            };
+            let found = crate::kicad_report::find::of_design(place, &run.config);
+            run.kicad_reports = Some(Arc::new(found));
+        }
         let (mut report, kept) = run_analysed(&self.imported, &run, keep)?;
         if let Some(b) = &opts.baseline {
             report.compare(b);
@@ -749,7 +759,8 @@ impl Project {
                     &run.config,
                 )
                 .with_parts(run.parts.as_deref())
-                .with_libraries(run.libraries.as_deref());
+                .with_libraries(run.libraries.as_deref())
+                .with_kicad_reports(run.kicad_reports.as_deref());
                 if let Availability::Missing { why } = cx.availability(*need) {
                     unavailable.push(Unavailable {
                         need: need.slug(),

@@ -53,7 +53,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   warning    DRV-21 #26d    Q1 is neither off nor on with SW1 closed: its gate rests 388.235 mV from its source, and its threshold is 400 mV to 1 V
                             net /GATE1, part Q1
                             related: net +3V3, net /LOAD1, part R1, part R2, part SW1
-                            Q1 type = P-channel MOSFET (derived class from the library symbol)
+                            Q1 type = P-channel MOSFET (partdb builtin:toshiba/ssm3j35mfv.toml SSM3J35MFV)
                             R1 = 10 kΩ (sch drv-21_gate_near_threshold.kicad_sch)
                             R2 = 75 kΩ (sch drv-21_gate_near_threshold.kicad_sch)
                             +3V3 voltage = 3.3 V (derived voltage from the net name)
@@ -64,7 +64,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   warning    DRV-21 #crg    Q2 is neither off nor on with nothing driving its gate: its gate rests 891.892 mV from its source, and its threshold is 500 mV to 1.3 V
                             net /GATE2, part Q2
                             related: net +3V3, net /LOAD2, part R3, part R4
-                            Q2 type = P-channel MOSFET (derived class from the library symbol)
+                            Q2 type = P-channel MOSFET (partdb builtin:aos/ao3401a.toml AO3401A)
                             R3 = 10 kΩ (sch drv-21_gate_near_threshold.kicad_sch)
                             R4 = 27 kΩ (sch drv-21_gate_near_threshold.kicad_sch)
                             +3V3 voltage = 3.3 V (derived voltage from the net name)
@@ -75,7 +75,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   warning    DRV-21 #hta    Q7 is neither off nor on with SW4 closed: its gate rests 701.575 mV from its source, and its threshold is 600 mV to 1.1 V
                             net /GATE7, part Q7
                             related: net /LOAD7, net /SHUNT7, part R11, part R15, part SW4
-                            Q7 type = N-channel MOSFET (derived class from the library symbol)
+                            Q7 type = N-channel MOSFET (partdb builtin:toshiba/ssm3k16fv.toml SSM3K16FV)
                             R11 = 100 kΩ (sch drv-21_gate_near_threshold.kicad_sch)
                             R15 = 27 kΩ (sch drv-21_gate_near_threshold.kicad_sch)
                             +3V3 voltage = 3.3 V (derived voltage from the net name)
@@ -96,7 +96,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   warning    DRV-21 #v8m    Q1 is neither off nor on with SW1 closed: its gate rests 750 mV from its source, and its threshold is 500 mV to 1.3 V
                             net /GATE1, part Q1
                             related: net +12V, net /OUT1, part D1, part R1, part R2, part SW1
-                            Q1 type = P-channel MOSFET (derived class from the library symbol)
+                            Q1 type = P-channel MOSFET (partdb builtin:aos/ao3401a.toml AO3401A)
                             R1 = 10 kΩ (sch drv-21_gate_with_diodes.kicad_sch)
                             R2 = 150 kΩ (sch drv-21_gate_with_diodes.kicad_sch)
                             +12V voltage = 12 V (derived voltage from the net name)
@@ -107,7 +107,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   warning    DRV-21 #f9p    Q2 is neither off nor on with nothing driving its gate: its gate rests 891.892 mV from its source, and its threshold is 600 mV to 1.1 V
                             net /GATE2, part Q2
                             related: net /OUT2, net GND, part D2, part R3, part R4, part R5
-                            Q2 type = N-channel MOSFET (derived class from the library symbol)
+                            Q2 type = N-channel MOSFET (partdb builtin:toshiba/ssm3k16fv.toml SSM3K16FV)
                             R3 = 27 kΩ (sch drv-21_gate_with_diodes.kicad_sch)
                             R4 = 10 kΩ (sch drv-21_gate_with_diodes.kicad_sch)
                             R5 = 100 Ω (sch drv-21_gate_with_diodes.kicad_sch)

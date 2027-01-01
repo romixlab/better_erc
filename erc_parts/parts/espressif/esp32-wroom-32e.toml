@@ -8,33 +8,33 @@ match = ["ESP32-WROOM-32E*", "ESP32-WROOM-32UE*"]
 # The boot mode, with IO2
 [[part.pin]]
 names = ["IO0"]
-pull = { side = "up", doc = "ESP32-WROOM-32E table 4 p. 13" }
+pull = { side = "up", ohms = { typ = 45e3, doc = "ESP32-WROOM-32E table 15 p. 29" }, doc = "ESP32-WROOM-32E table 4 p. 13" }
 strap = { wrong = { level = "low", effect = "the module starts its ROM bootloader instead of the flash", starts_rom = true } }
 doc = "ESP32-WROOM-32E table 4 p. 13, table 3 p. 11, table 6 p. 14"
 
 [[part.pin]]
 names = ["IO2"]
-pull = { side = "down", doc = "ESP32-WROOM-32E table 4 p. 13" }
+pull = { side = "down", ohms = { typ = 45e3, doc = "ESP32-WROOM-32E table 15 p. 29" }, doc = "ESP32-WROOM-32E table 4 p. 13" }
 strap = {}
 doc = "ESP32-WROOM-32E table 4 p. 13, table 3 p. 11"
 
 # MTDI: the voltage of the flash supply
 [[part.pin]]
 names = ["IO12"]
-pull = { side = "down", doc = "ESP32-WROOM-32E table 4 p. 13" }
-strap = { wrong = { level = "high", effect = "the module runs its 3.3 V flash from the internal 1.8 V LDO" } }
+pull = { side = "down", ohms = { typ = 45e3, doc = "ESP32-WROOM-32E table 15 p. 29" }, doc = "ESP32-WROOM-32E table 4 p. 13" }
+strap = { wrong = { level = "high", effect = "the module runs its 3.3 V flash from the internal 1.8 V LDO", overridden_by = "EFUSE_SDIO_FORCE" } }
 doc = "ESP32-WROOM-32E table 4 p. 13, table 3 p. 11, section 4.2 p. 15"
 
 # MTDO: messages on U0TXD at start, and with IO5 the timing of the SDIO slave
 [[part.pin]]
 names = ["IO15"]
-pull = { side = "up", doc = "ESP32-WROOM-32E table 4 p. 13" }
+pull = { side = "up", ohms = { typ = 45e3, doc = "ESP32-WROOM-32E table 15 p. 29" }, doc = "ESP32-WROOM-32E table 4 p. 13" }
 strap = {}
 doc = "ESP32-WROOM-32E table 4 p. 13, table 3 p. 11"
 
 [[part.pin]]
 names = ["IO5"]
-pull = { side = "up", doc = "ESP32-WROOM-32E table 4 p. 13" }
+pull = { side = "up", ohms = { typ = 45e3, doc = "ESP32-WROOM-32E table 15 p. 29" }, doc = "ESP32-WROOM-32E table 4 p. 13" }
 strap = {}
 doc = "ESP32-WROOM-32E table 4 p. 13, table 3 p. 12"
 
@@ -42,3 +42,31 @@ doc = "ESP32-WROOM-32E table 4 p. 13, table 3 p. 12"
 name = "UART0"
 pins = ["TXD0", "RXD0"]
 doc = "ESP32-WROOM-32E table 3 p. 12, table 6 p. 14"
+
+# Inputs without an output driver
+[[part.gpio_limit]]
+names = ["SENSOR_VP", "GPIO36", "IO36", "I36"]
+limit = "input_only"
+doc = "ESP32-WROOM-32E table 3 p. 11, type I"
+
+[[part.gpio_limit]]
+names = ["SENSOR_VN", "GPIO39", "IO39", "I39"]
+limit = "input_only"
+doc = "ESP32-WROOM-32E table 3 p. 11, type I"
+
+[[part.gpio_limit]]
+names = ["IO34", "GPIO34", "I34"]
+limit = "input_only"
+doc = "ESP32-WROOM-32E table 3 p. 11, type I"
+
+[[part.gpio_limit]]
+names = ["IO35", "GPIO35", "I35"]
+limit = "input_only"
+doc = "ESP32-WROOM-32E table 3 p. 11, type I"
+
+# The PSRAM of the R2 variants
+[[part.gpio_limit]]
+names = ["IO16", "GPIO16"]
+limit = "own_memory"
+match = ["ESP32-WROOM-32E-N*R2*", "ESP32-WROOM-32UE-N*R2*"]
+doc = "ESP32-WROOM-32E table 3 note 3 p. 12"

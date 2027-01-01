@@ -12,13 +12,13 @@
 
 **Looks at.** The netlist.
 
-**What it catches.** A two-terminal part (resistor, capacitor, inductor, ferrite, diode) or two terminals of a transistor that sit on the same net, so the part does nothing.
+**What it catches.** A two-terminal part (resistor, capacitor, inductor, ferrite, diode), two terminals of a transistor, or both contacts of a switch that sit on the same net, so the part does nothing.
 
 **Why it matters.** Nobody places a resistor to short it out. Both ends on one net nearly always means two labels that collided: a port and a net label with the same name, a label copied with its neighbour's text, or two sheets that both used a generic name like `OUT`. The part is harmless; what the collision joined elsewhere usually is not.
 
 **Example.** A current-sense shunt R12 between `VBAT` and `VBAT_SENSE`, where an ADC divider on another sheet also labelled its top `VBAT`: fine so far. A later edit renames the shunt's load side `VBAT` too, and R12 now has both pads on `VBAT`: the sense amplifier reads zero forever, and the load is joined to the battery through nothing.
 
-**How to check.** For every part, compare the nets of its terminals; two terminals of a passive, or gate-source, drain-source, base-emitter on one net, is a finding (FET G-S on one net can be deliberate in a diode-connected stage, which the waiver covers).
+**How to check.** For every part, compare the nets of its terminals; two terminals of a passive, or gate-source, drain-source, base-emitter on one net, is a finding (a switch counts with two contacts, or with four that are joined in pairs; FET G-S on one net can be deliberate in a diode-connected stage, which the waiver covers).
 
 **Fix.** Find the label that merged the two nets (`WIRE-2`, `WIRE-12`) and rename it.
 
@@ -49,6 +49,24 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
   error      SHORT-1 #ncb   Q1 (MOSFET): G and S on Net-(Q1-G), the part is shorted out
                             net Net-(Q1-G), part Q1
                             class = MOSFET (derived class from the library symbol)
+                            fix: find the label that merged the two nets (WIRE-2, WIRE-12) and rename it
+```
+
+### `short-1_switch_contacts`
+
+<div class="berc-sheet" markdown>
+![The test schematic short-1_switch_contacts](../../assets/schematics/short-1_switch_contacts.svg#only-light){ width="2085" }
+![The test schematic short-1_switch_contacts](../../assets/schematics/short-1_switch_contacts-dark.svg#only-dark){ width="2085" }
+</div>
+
+```text
+  error      SHORT-1 #h8x   SW2 (switch): all contacts on /KEY_2, the part is shorted out
+                            net /KEY_2, part SW2
+                            class = switch (derived class from the library symbol)
+                            fix: find the label that merged the two nets (WIRE-2, WIRE-12) and rename it
+  error      SHORT-1 #965   SW1 (switch): all contacts on GND, the part is shorted out
+                            net GND, part SW1
+                            class = switch (derived class from the library symbol)
                             fix: find the label that merged the two nets (WIRE-2, WIRE-12) and rename it
 ```
 

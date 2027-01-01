@@ -1,4 +1,5 @@
 [docs]
+AN2606 = "STMicroelectronics Introduction to system memory boot mode on STM32 MCUs, AN2606 Rev 71, November 2026"
 AN2867 = "STMicroelectronics Oscillator design guide for STM8AF/AL/S, STM32 MCUs and MPUs, AN2867 Rev. 24, February 2026"
 DS5319 = "STMicroelectronics STM32F103x8 and STM32F103xB, DS5319 Rev 20, July 2025"
 DocID13587 = "STMicroelectronics STM32F103x8 and STM32F103xB, DocID13587 Rev 17, August 2015"
@@ -17,6 +18,8 @@ low_speed_cap_load = { max = 7e-12, doc = "DocID13587 table 23 p. 55" }
 low_speed_gm_crit = { max = 1.0e-6, doc = "AN2867 table 5 p. 25" }
 osc_gm = { min = 25e-3, doc = "DS5319 table 22 p. 52, at startup" }
 usb_pull_up = { typ = 1500.0, doc = "DocID13587 table 44 p. 74, to 3.0 V to 3.6 V" }
+injection_current = { max = 5e-3, doc = "DS5319 table 7 p. 37, a pin that is not five-volt tolerant" }
+injection_current_total = { max = 25e-3, doc = "DS5319 table 7 p. 37" }
 
 # Five-volt tolerant (FT). PD0 and PD1 are so in the 100-pin package only, and are left out.
 [[part.pin]]
@@ -80,4 +83,25 @@ names = [
     "PG9", "PG10", "PG11", "PG12", "PG13", "PG14", "PG15",
 ]
 reset_input = true
+reset = "high_z"
 doc = "RM0008 section 9.1.1 p. 160"
+
+[[part.supply_relation]]
+pins = ["VDDA"]
+level = "equal"
+to = ["VDD"]
+within = 0.3
+ramp = true
+doc = "DS5319 table 9 note 2 p. 38"
+
+[[part.function_supply]]
+function = "USB"
+pins = ["PA11", "PA12"]
+supplies = ["VDD"]
+volts = { min = 3.0, doc = "DS5319 table 45 p. 73" }
+
+[[part.rom_interface]]
+name = "USART1"
+pins = ["PA9", "PA10"]
+drives_high = ["PA9"]
+doc = "AN2606 table 46 p. 120, TX push-pull with a pull-up"

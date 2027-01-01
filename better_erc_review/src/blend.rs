@@ -145,7 +145,7 @@ struct View {
 
 /// The id under which [`register`] notes in egui's memory that the blend pass is there
 fn flag_id() -> egui::Id {
-    egui::Id::new("footprint review blend pass")
+    egui::Id::unique("footprint review blend pass")
 }
 
 /// Whether the blend pass was registered for this egui context's renderer
@@ -339,7 +339,7 @@ impl egui_wgpu::CallbackTrait for BlendPass {
             .as_ref()
             .is_none_or(|(g, _)| *g != self.page.generation)
         {
-            let [w, h] = self.page.image.size;
+            let [w, h] = self.page.image.resolution();
             let size = wgpu::Extent3d {
                 width: w as u32,
                 height: h as u32,
@@ -359,7 +359,7 @@ impl egui_wgpu::CallbackTrait for BlendPass {
                     view_formats: &[],
                 },
                 wgpu::util::TextureDataOrder::LayerMajor,
-                bytemuck::cast_slice(&self.page.image.pixels),
+                bytemuck::cast_slice(self.page.image.pixels()),
             );
             let view = texture.create_view(&wgpu::TextureViewDescriptor::default());
             r.page = Some((self.page.generation, view));

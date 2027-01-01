@@ -55,6 +55,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: an output for each of them where both are needed at once; nothing where they are alternatives
 ```
 
-LOGIC-1 also fires on the test schematics of other checks: `io-4_default_states`.
+LOGIC-1 also fires on the test schematics of other checks: `io-4_default_states`, `io-5_random_outputs`.
 
 <!-- berc:generated-end -->

@@ -113,11 +113,17 @@ impl Board {
         let map = sort_remap(&mut self.symbols, |s| Nat(s.name.clone()));
         for p in &mut self.parts {
             p.symbol = p.symbol.map(|s| SymbolId::from_index(map[s.index()]));
+            for v in &mut p.variants {
+                v.symbol = v.symbol.map(|s| SymbolId::from_index(map[s.index()]));
+            }
         }
         for s in &mut self.symbols {
             s.footprint_filters.sort();
             s.fields.sort();
             s.unit_names.sort();
+            s.pin_maps.sort_by(|a, b| natural_cmp(&a.name, &b.name));
+            s.footprint_maps
+                .sort_by(|a, b| natural_cmp(&a.footprint, &b.footprint));
             s.pins.sort_by(|a, b| {
                 natural_cmp(&a.number, &b.number)
                     .then(a.unit.cmp(&b.unit))
@@ -241,6 +247,7 @@ impl Board {
             &mut s.drc_severities,
             &mut s.drc_exclusions,
             &mut s.rules,
+            &mut s.annotation,
         ] {
             list.sort_by(|a, b| natural_cmp(&a.key, &b.key));
         }
@@ -281,6 +288,7 @@ impl Board {
             &mut s.drc_severities,
             &mut s.drc_exclusions,
             &mut s.rules,
+            &mut s.annotation,
         ] {
             list.iter_mut().for_each(|p| p.value.canonicalize());
         }

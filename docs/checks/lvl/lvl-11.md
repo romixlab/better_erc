@@ -18,7 +18,7 @@
 
 **Example.** A debug adapter drives a target's SWD lines through a TXS0102. Into a 10 kΩ SWCLK pull-down and 200 Ω + 5V6 zener protection on the target, SWCLK highs reach only 2.3-2.5 V at 1 MHz and about 2.0 V at 4 MHz, and SWDIO highs ramp over microseconds. A direction-controlled 2T45-class translator per line avoids this.
 
-**How to check.** For every translator with internal pull-ups at both ends of a channel (`NET-7`), follow the side it drives to its loads (`NET-10`); without a known direction, both sides. A pull-down is reported when the pull-ups, internal and external, leave a high below `high_level_min` (0.7) of the supply. A connector (a cable) and capacitors to a rail or ground above `capacitance_max` (70 pF) are reported only where a pin or a net's name shows the signal to be push-pull. Open-drain lines such as I2C are left out. The capacitance of traces and pins is not counted. The 0.7 is a chosen value, the high threshold of a CMOS input.
+**How to check.** For every translator with internal pull-ups at both ends of a channel (`NET-7`), follow the side it drives to its loads (`NET-10`); without a known direction, both sides. A pull-down is reported when the pull-ups, internal and external, leave a high below `high_level_min` (0.7) of the supply. A pull inside the part that listens counts like a resistor on the line, where the part data gives its value. A connector (a cable) and capacitors to a rail or ground above `capacitance_max` (70 pF) are reported only where a pin or a net's name shows the signal to be push-pull. Open-drain lines such as I2C are left out. The capacitance of traces and pins is not counted. The 0.7 is a chosen value, the high threshold of a CMOS input.
 
 **Fix.** A direction-controlled translator (SN74AXC2T45, SN74LVC2T45, 1T45 per line) for push-pull signals; keep auto-direction parts for open-drain lines without heavy loads.
 
@@ -71,6 +71,19 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             U4.3 internal pull-up = 10 kΩ (SCES640L section 7.3.5 p. 17, off with OE low) (partdb builtin:ti/txs0102.toml TXS0102)
                             fix: a translator with a direction pin or fixed directions, which drives the level all the time
                             input in1:264487b8ed3b9810
+```
+
+### `lvl-11_receiver_pulls`
+
+```text
+  warning    LVL-11 #gm5    U2 drives only the edges of a push-pull signal hard, then its internal pull-ups hold the high: the high of U2.7 (B1) reaches only 3.377 V on +5V against R1 and the pull-down inside U3.6 (LI) (68 kΩ)
+                            part U2
+                            related: net +5V, net /LI_A, part R1, pin U2.7, pin U3.6
+                            U3.6 (LI) = listens (sch lvl-11_receiver_pulls.kicad_sch)
+                            U2.7 internal pull-up = 10 kΩ (SCES640L section 7.3.5 p. 17, off with OE low) (partdb builtin:ti/txs0102.toml TXS0102)
+                            U3.6 the pull-down = 68 kΩ (SLUSBL4D section 6.3.1 p. 12) (partdb builtin:ti/ucc27211a.toml UCC27211A)
+                            fix: a translator with a direction pin or fixed directions, which drives the level all the time
+                            input in1:41b96fda54284145
 ```
 
 <!-- berc:generated-end -->

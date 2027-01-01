@@ -151,6 +151,10 @@ pub enum Need {
     MultiBoard,
     /// Pins that choose the boot memory at reset, from the vendor pin data (NET-12) or the straps of the part data (CFG-5)
     BootPins,
+    /// A JSON report of KiCad's own ERC or DRC on the design ([`crate::kicad_report`])
+    KicadReport,
+    /// Inputs of an ADC: of an MCU from the vendor pin data (NET-12), of another IC by pin name or part data (NET-7, CFG-5)
+    AdcInputs,
 }
 
 impl Need {
@@ -166,6 +170,7 @@ impl Need {
             Need::PinThresholds => "pin thresholds".into(),
             Need::PinFunctions => "pin functions".into(),
             Need::BootPins => "boot pins".into(),
+            Need::AdcInputs => "ADC inputs".into(),
             Need::PowerStates => "power states".into(),
             Need::Conduction => "signal following".into(),
             Need::PassiveRoles => "passive roles".into(),
@@ -183,6 +188,7 @@ impl Need {
             Need::Libraries => "libraries".into(),
             Need::Project(key) => format!("project file: {key}"),
             Need::MultiBoard => "multi-board".into(),
+            Need::KicadReport => "KiCad report".into(),
         }
     }
 }
@@ -230,6 +236,8 @@ impl Need {
         Need::Libraries,
         Need::MultiBoard,
         Need::BootPins,
+        Need::KicadReport,
+        Need::AdcInputs,
     ];
 
     /// The name on a command line (`pin-roles`, `project:nets.voltage`)
@@ -244,6 +252,7 @@ impl Need {
             Need::PinThresholds => "pin-thresholds".into(),
             Need::PinFunctions => "pin-functions".into(),
             Need::BootPins => "boot-pins".into(),
+            Need::AdcInputs => "adc-inputs".into(),
             Need::PowerStates => "power-states".into(),
             Need::Conduction => "conduction".into(),
             Need::PassiveRoles => "passive-roles".into(),
@@ -261,6 +270,7 @@ impl Need {
             Need::Libraries => "libraries".into(),
             Need::Project(key) => format!("project:{key}"),
             Need::MultiBoard => "multi-board".into(),
+            Need::KicadReport => "kicad-report".into(),
         }
     }
 
@@ -290,6 +300,9 @@ impl Need {
             Need::PinFunctions | Need::BootPins => {
                 "give the MCU's full part number in its value or MPN field"
             }
+            Need::AdcInputs => {
+                "give the MCU's full part number in its value or MPN field, or name the inputs of an ADC as its datasheet does"
+            }
             Need::PassiveTech => "add MPN fields, or `Dielectric` fields on the capacitors",
             Need::Layout => "import the project with its .kicad_pcb",
             Need::Board(data) => data.give(),
@@ -304,6 +317,9 @@ impl Need {
                 "--set libraries.read=yes, or `read = \"yes\"` under `[libraries]` in the project file"
             }
             Need::MultiBoard => "join boards through connectors in the project file",
+            Need::KicadReport => {
+                "write them beside the design with `kicad-cli sch erc --format json` and `kicad-cli pcb drc --format json --schematic-parity`, or let this run start kicad-cli with --set WIRE-19.run=yes"
+            }
             Need::Graph
             | Need::PartClasses
             | Need::Values
@@ -327,6 +343,9 @@ impl Need {
             Need::PinThresholds => "input thresholds and output levels (NET-7)",
             Need::PinFunctions => "alternate and reset-time pin functions (NET-12)",
             Need::BootPins => "pins that choose the boot memory at reset (NET-12, CFG-5)",
+            Need::AdcInputs => {
+                "inputs of an ADC, in an MCU or an IC of its own (NET-7, NET-12, CFG-5)"
+            }
             Need::PowerStates => "which rails can be off while others are on (NET-8)",
             Need::Conduction => "signal following through parts (NET-10)",
             Need::PassiveRoles => "what each passive is for (NET-23)",
@@ -350,6 +369,7 @@ impl Need {
                 "a key of the better_erc project file (CFG-2), or a setting given with --set"
             }
             Need::MultiBoard => "several boards joined through connectors (NET-13)",
+            Need::KicadReport => "a JSON report of KiCad's own ERC or DRC on the design",
         }
     }
 }

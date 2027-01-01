@@ -1,0 +1,32 @@
+[docs]
+IS25LX256-A14 = "ISSI IS25LX256/128 and IS25WX256/128 Octal Flash Memory, Rev. A14, 12 May 2026"
+
+[[part]]
+name = "IS25LX256"
+match = ["IS25LX256*"]
+
+[part.figures]
+memory_size = { typ = 33554432.0, doc = "IS25LX256-A14 p. 2" }
+vin = { min = 2.7, max = 3.6, doc = "IS25LX256-A14 section 9.1 p. 80" }
+vin_abs_max = { max = 4.0, doc = "IS25LX256-A14 section 9.1 p. 80" }
+
+[[part.pin]]
+names = ["RESET"]
+pull = { side = "up", doc = "IS25LX256-A14 section 2 p. 7" }
+when_open = "allowed"
+doc = "IS25LX256-A14 section 2 p. 7"
+
+[[part]]
+name = "IS25WX256"
+match = ["IS25WX256*"]
+
+[part.figures]
+memory_size = { typ = 33554432.0, doc = "IS25LX256-A14 p. 2" }
+vin = { min = 1.7, max = 2.0, doc = "IS25LX256-A14 section 9.1 p. 80" }
+vin_abs_max = { max = 2.5, doc = "IS25LX256-A14 section 9.1 p. 80" }
+
+[[part.pin]]
+names = ["RESET"]
+pull = { side = "up", doc = "IS25LX256-A14 section 2 p. 7" }
+when_open = "allowed"
+doc = "IS25LX256-A14 section 2 p. 7"

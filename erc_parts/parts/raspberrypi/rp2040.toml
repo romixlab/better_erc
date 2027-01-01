@@ -5,9 +5,24 @@ RP-008371-DS-3 = "Raspberry Pi RP2040 Datasheet, RP-008371-DS-3, release 14"
 name = "RP2040"
 match = ["RP2040*"]
 
+[part.boot_ends_continuous_read]
+is = true
+doc = "RP-008371-DS-3 section 2.8.1.2 p. 132"
+
 [part.figures]
 frequency_in = { min = 1e6, max = 15e6, doc = "RP-008371-DS-3 section 2.16.1 p. 211" }
 io_sink_total = { max = 0.05, doc = "RP-008371-DS-3 table 646 p. 593" }
 io_source_total = { max = 0.05, doc = "RP-008371-DS-3 table 646 p. 593" }
 usb_pull_up = { typ = 0.0, doc = "RP-008371-DS-3 table 1 p. 13, built in" }
 usb_series_resistor = { typ = 27.0, doc = "RP-008371-DS-3 table 1 p. 13" }
+
+[[part.pin]]
+names = ["QSPI_SS"]
+boot_select = true
+doc = "RP-008371-DS-3 section 2.8.1.2 p. 132"
+
+[[part.function_clock]]
+function = "the USB bootloader"
+frequencies = [12e6]
+pins = ["USB_DM", "USB_DP"]
+doc = "RP-008371-DS-3 table 1 p. 13"

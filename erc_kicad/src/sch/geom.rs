@@ -1025,6 +1025,7 @@ fn place_pin(
         number_box: None,
         name_text: None,
         number_text: None,
+        pads: Vec::new(),
     };
     if p.hidden {
         return pin;

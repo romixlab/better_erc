@@ -16,6 +16,7 @@ References used throughout:
 - **Wikipedia, CAN bus** · "Layers", physical layer: the de facto DE-9 pinout (2 CAN-L, 3 GND, 7 CAN-H, 9 V+) and the 0 V rail along the bus. [en.wikipedia.org/wiki/CAN_bus](https://en.wikipedia.org/wiki/CAN_bus)
 - **Ott** · Henry W. Ott, *Electromagnetic Compatibility Engineering* (Wiley, 2009): §2.15 shield terminations, §2.16 ribbon cables, chapter 15 (ESD: §15.5 preventing ESD entry, §15.7 ESD grounding), §16.2 PCB-to-chassis ground connection.
 - **Johnson & Graham** · *High-Speed Digital Design: A Handbook of Black Magic* (Prentice Hall, 1993): chapter 9 (connectors: §9.1 mutual inductance and crosstalk, §9.5 ground under a connector, §9.9 power handling), chapter 10 (ribbon cables).
+- **ECSS-Q-ST-30-11C** · ECSS, *Derating - EEE components*, ECSS-Q-ST-30-11C Rev.2 (2021), clause 6.11 (connectors). [ecss.nl](https://ecss.nl/wp-content/uploads/2022/07/ECSS-Q-ST-30-11C-Rev.2(23June2021).pdf)
 - **IEC 61000-4-2** · *Electromagnetic compatibility (EMC) - Part 4-2: Testing and measurement techniques - Electrostatic discharge immunity test* (by title).
 - **IEC 62368-1** · *Audio/video, information and communication technology equipment - Part 1: Safety requirements* (by title; clearance and creepage).
 - **IPC-2221** · *Generic Standard on Printed Board Design* (by title; conductor spacing by voltage).
