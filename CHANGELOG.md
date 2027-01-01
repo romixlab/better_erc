@@ -79,7 +79,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Part data for the i.MX 93, PCA9451A, W25Q256JV, IS25LX256 and IS25WX256, and flash sizes (CFG-5).
 - Boot straps with an LED on them, and a setting for burned flash voltage fuses (BOOT-3).
 - Boot straps of the ESP32-S3, ESP32-C3 and ESP32-C6, as chips and modules (BOOT-3, BOOT-5).
-- SPI devices whose chip select is always low are candidates after an MCU reset (DBG-20).
+- A reset pin that only other inputs share counts as not driven (DBG-20, BOOT-12).
 - WIRE-19 reports the open violations of KiCad's own ERC and DRC from their JSON reports (WIRE-19).
 - BOM-24 compares exported BOM and placement files with the board: parts, DNP marks, sides and values (BOM-24).
 - `kicad-report` is a need `--require` takes: a JSON report of KiCad's ERC or DRC (WIRE-19).
