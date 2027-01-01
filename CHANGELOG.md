@@ -17,6 +17,11 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - BOM-24 compares exported BOM and placement files with the board: parts, DNP marks, sides and values (BOM-24).
 - `kicad-report` is a need `--require` takes: a JSON report of KiCad's ERC or DRC (WIRE-19).
 
+### Fixed
+
+- BOM-17 no longer compares the values of connectors, test points, switches and jumpers: they name a use (BOM-17).
+- DRAW-30 no longer counts a `PWR_FLAG` as a symbol of the rail (DRAW-30).
+
 ## [0.37.0] - 2026-12-31
 
 ### Changed
