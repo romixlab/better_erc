@@ -11,6 +11,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+## [0.39.0] - 2027-01-02
+
 ### Added
 
 - A check names the board data it needs; where the file lacks it, the check is not run and says why (NET-17).
