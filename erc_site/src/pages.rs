@@ -73,16 +73,7 @@ pub fn build(repo: &Path, out: &Path) -> Result<String, Error> {
     for (path, text) in &pages {
         write(&out.join(path), text)?;
     }
-    let assets = repo.join("website/assets");
-    for from in files_below(&assets)? {
-        let to = out
-            .join(ASSETS)
-            .join(from.strip_prefix(&assets).expect("it is below the folder"));
-        if let Some(dir) = to.parent() {
-            std::fs::create_dir_all(dir).map_err(|e| Error::io(dir, e))?;
-        }
-        std::fs::copy(&from, &to).map_err(|e| Error::io(&from, e))?;
-    }
+    copy_assets(&repo.join("website/assets"), &out.join(ASSETS))?;
     sitemap(out, &site.addresses())?;
     missing_pages(&repo.join("docs"), out)?;
     let settings: usize = site.recordings.iter().map(Recording::len).sum();
@@ -92,6 +83,17 @@ pub fn build(repo: &Path, out: &Path) -> Result<String, Error> {
         site.recordings.len(),
         recorded.as_secs_f32()
     ))
+}
+
+fn copy_assets(assets: &Path, to: &Path) -> Result<(), Error> {
+    for from in files_below(assets)? {
+        let to = to.join(from.strip_prefix(assets).expect("it is below the folder"));
+        if let Some(dir) = to.parent() {
+            std::fs::create_dir_all(dir).map_err(|e| Error::io(dir, e))?;
+        }
+        std::fs::copy(&from, &to).map_err(|e| Error::io(&from, e))?;
+    }
+    Ok(())
 }
 
 /// Refuses an address that the book has
@@ -280,10 +282,6 @@ impl Site {
 
     fn slot(&self, slot: &str, page: &Page, depth: usize) -> Result<String, Error> {
         let (name, rest) = slot.split_once(' ').unwrap_or((slot, ""));
-        let demo = || {
-            page.demo
-                .ok_or_else(|| self.wrong(page, format!("{{{{{slot}}}}} on a page without a demo")))
-        };
         Ok(match name {
             "root" => "../".repeat(page.address.matches('/').count()),
             "version" => VERSION.to_owned(),
@@ -291,11 +289,6 @@ impl Site {
             "done" => self.atlas.count(Status::Done).to_string(),
             "progress" => self.atlas.count(Status::InProgress).to_string(),
             "planned" => self.atlas.count(Status::Planned).to_string(),
-            "title" => escape(&demo()?.demo.title),
-            "summary" => escape(&demo()?.demo.summary),
-            "name" => demo()?.demo.name.clone(),
-            "settings" => demo()?.demo.settings().len().to_string(),
-            "content" => self.fill(page.content, page, depth + 1)?,
             "cards" => self.cards(page)?,
             "book" => {
                 let entry = self.atlas.catalogue.entry(rest);
@@ -307,8 +300,30 @@ impl Site {
                 let path = self.website.join("partials").join(format!("{rest}.html"));
                 self.fill(read(&path)?.trim_end(), page, depth + 1)?
             }
+            _ => self.slot_of_demo(name, rest, page, depth)?,
+        })
+    }
+
+    /// The slots that only a page with a demo has
+    fn slot_of_demo(
+        &self,
+        name: &str,
+        rest: &str,
+        page: &Page,
+        depth: usize,
+    ) -> Result<String, Error> {
+        let demo = || {
+            page.demo
+                .ok_or_else(|| self.wrong(page, format!("{{{{{name}}}}} on a page without a demo")))
+        };
+        Ok(match name {
+            "title" => escape(&demo()?.demo.title),
+            "summary" => escape(&demo()?.demo.summary),
+            "name" => demo()?.demo.name.clone(),
+            "settings" => demo()?.demo.settings().len().to_string(),
+            "content" => self.fill(page.content, page, depth + 1)?,
             "said" | "only" => self.held(name, rest, page, demo()?)?,
-            _ => return Err(self.wrong(page, format!("no slot {{{{{slot}}}}}"))),
+            _ => return Err(self.wrong(page, format!("no slot {{{{{name}}}}}"))),
         })
     }
 

@@ -8,7 +8,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
 /// The most settings a demo may have: each one is a run of the checker
-pub const SETTINGS_MAX: usize = 2000;
+const SETTINGS_MAX: usize = 2000;
 
 /// The most options of one control: a setting is written with one character for each control
 const OPTIONS_MAX: usize = 36;
