@@ -162,6 +162,39 @@ impl Word for Leakage {
     }
 }
 
+/// The side of a connector that the plug goes in at, as the library draws its footprint
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Opening {
+    Up,
+    Down,
+    Left,
+    Right,
+}
+
+impl Word for Opening {
+    const ALL: &'static [Opening] =
+        &[Opening::Up, Opening::Down, Opening::Left, Opening::Right];
+
+    fn name(self) -> &'static str {
+        match self {
+            Opening::Up => "up",
+            Opening::Down => "down",
+            Opening::Left => "left",
+            Opening::Right => "right",
+        }
+    }
+
+    fn about(self) -> &'static str {
+        match self {
+            Opening::Up => "the plug goes in at the top of the footprint",
+            Opening::Down => "the plug goes in at the bottom of the footprint",
+            Opening::Left => "the plug goes in at the left of the footprint",
+            Opening::Right => "the plug goes in at the right of the footprint",
+        }
+    }
+}
+
 /// How the parts are mounted, as `mounting` states it
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]

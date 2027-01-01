@@ -180,6 +180,7 @@ bus_nodes = 32
 | `self_test` | `true` when a production test or the firmware tests every pin with a loopback plug, as on a harness connector |
 | `positive_pin` | the pin of a battery connector that the positive terminal of your packs meets, as text: `"1"` |
 | `own_supply` | `true` when the device on the connector has a supply of its own and may be on while this board is off; `false` when it is a passive part, such as a sensor element, or gets its supply from this board another way |
+| `opening` | `up`, `down`, `left`, or `right`: the side of the connector that the plug goes in at, as the footprint is drawn in its library, before it is turned or put on the back |
 
 ## Say who delays the RGMII clocks
 
