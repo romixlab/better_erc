@@ -15,4 +15,4 @@ mod seq_6;
 mod seq_7;
 mod seq_8;
 mod seq_9;
-mod supervision;
+pub(crate) mod supervision;

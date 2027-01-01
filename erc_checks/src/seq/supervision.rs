@@ -1,4 +1,4 @@
-//! What `SEQ-11` and `SEQ-12` share: the voltage supervisors and watchdogs of a board, with the pins that tell of a
+//! What `SEQ-11`, `SEQ-12` and `BAT-8` share: the voltage supervisors and watchdogs of a board, with the pins that tell of a
 //! fault and the pin that firmware kicks.
 
 use crate::Ctx;
@@ -10,7 +10,7 @@ use erc_model::{EcadPinType, PartId, PinId};
 const LIBRARY: &str = "Power_Supervisor:";
 
 /// A supervisor or watchdog, by its part data or its symbol
-pub(super) struct Guard {
+pub(crate) struct Guard {
     pub part: PartId,
     /// The reset and watchdog outputs
     pub outputs: Vec<PinId>,
@@ -18,7 +18,7 @@ pub(super) struct Guard {
 }
 
 /// The pin that firmware has to toggle in time
-pub(super) struct Watchdog {
+pub(crate) struct Watchdog {
     pub pin: PinId,
     /// The datasheet says that an open pin turns the watchdog off
     pub is_off_open: bool,

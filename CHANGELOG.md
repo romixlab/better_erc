@@ -20,6 +20,14 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Supplies of one part whose levels break a relation of its datasheet are reported (SEQ-13).
 - Supplies that rise faster or slower than a part on them allows are reported (SEQ-14).
 - Supplies that have to rise together and come from separate sources are reported (SEQ-7).
+- A rail that only an open jumper or a selector header without a stated position supplies is reported (RAIL-27).
+- A supply below what USB needs is reported on boards that use the USB of the part (PIN-18).
+- Pins of one power terminal on different nets are reported, and those partly left open listed (PIN-19).
+- Controllers on a fixed battery that nothing can restart are listed (BAT-8).
+
+### Fixed
+
+- RAIL-1 and RAIL-5 follow power through jumpers with three pads (RAIL-5).
 
 ## [0.37.0] - 2026-12-31
 

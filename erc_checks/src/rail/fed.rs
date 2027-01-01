@@ -39,21 +39,35 @@ struct Passage {
 /// - A diode whose anode sits on a rail with a voltage feeds its cathode's net, whether or not a source reaches that
 ///   rail (a reverse-protection or diode-OR feed): an unfed rail is its own finding, and the nets behind it are not
 ///   reported again. The cathode's net sits a diode drop below the rail and keeps no voltage of its own.
+/// - A jumper with a common pin passes a fed net on to the common pin and from it, never from one throw to another.
 /// - An analog switch passes a fed net on to the other end of a channel, never from one throw to another.
 /// - A diode bridge with a fed AC input feeds both of its outputs.
 /// - A bidirectional load switch passes power either way.
 /// - A supply a chip makes itself feeds the net of its pin: an internal regulator's output, a charge pump's
 ///   reservoir. The nets of a flying capacitor carry the pump's own drive.
 pub(crate) fn fed(cx: &Ctx, meta: &CheckMeta) -> Reached {
-    let pass = feeds_power(cx, meta);
+    fed_without(cx, meta, &BTreeSet::new())
+}
+
+/// What [`fed`] gives with some parts taken off the board
+pub(super) fn fed_without(cx: &Ctx, meta: &CheckMeta, absent: &BTreeSet<PartId>) -> Reached {
+    let feeds_power = feeds_power(cx, meta);
+    let pass = |l: &Link| !absent.contains(&l.part) && feeds_power(l);
     let feeds = cx.feeds();
-    let mut fed = feeds.fed_by(SOURCES, &pass);
+    let starts = feeds.sources.iter().filter(|(_, sources)| {
+        sources
+            .iter()
+            .any(|s| !absent.contains(&s.part) && SOURCES.contains(&s.kind))
+    });
+    let mut fed = feeds.reach(starts.map(|(net, _)| *net), &pass);
     for (net, path) in from_rails(cx).into_iter().chain(made_inside(cx)) {
         grow(cx, &pass, &mut fed, net, &path);
     }
     let mut passages = selectors(cx);
     passages.extend(bridges(cx).iter().flat_map(Bridge::passages));
     passages.extend(two_way_switches(cx));
+    passages.extend(jumpers(cx));
+    passages.retain(|p| !absent.contains(&p.part));
     let ground = |net: NetId| cx.power().is_ground(net);
     passages.retain(|p| !ground(p.from) && !ground(p.to));
     loop {
@@ -183,6 +197,23 @@ fn selectors(cx: &Ctx) -> Vec<Passage> {
                 from,
                 to,
                 own_source,
+            })
+        })
+        .collect()
+}
+
+/// Both ways through each position of the jumpers, those with a common pin among them, which are no links of the feeds
+fn jumpers(cx: &Ctx) -> Vec<Passage> {
+    cx.conduction()
+        .edges
+        .iter()
+        .filter(|e| cx.classes().get(e.part) == PartClass::Jumper)
+        .flat_map(|e| {
+            [(e.a, e.b), (e.b, e.a)].map(|(from, to)| Passage {
+                part: e.part,
+                from,
+                to,
+                own_source: false,
             })
         })
         .collect()

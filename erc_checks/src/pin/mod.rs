@@ -10,6 +10,8 @@ pub(crate) mod pin_14;
 mod pin_15;
 mod pin_16;
 mod pin_17;
+mod pin_18;
+mod pin_19;
 mod pin_2;
 mod pin_3;
 mod pin_4;

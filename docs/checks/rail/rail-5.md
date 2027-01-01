@@ -23,6 +23,7 @@
 Some parts bring power on without being a series part:
 
 - An analog switch passes a sourced net to the other end of its channel: the COM pin of a selector is sourced when one of its throws is. A throw never sources another throw.
+- A jumper sources one side from the other, also when it is drawn open, and a jumper with three pads sources its common pad from either end. A rail that only such a jumper supplies is [`RAIL-27`](rail-27.md).
 - A diode bridge with a sourced AC input sources both its `+` and its `-` output.
 - A bidirectional load switch (`VBUS` and `VINT` sides) passes power either way. Its own output pin does not count as the source of its other side.
 - A supply a chip makes itself (`VCAP`, `VDDCR`, `VCOMH`) sources its net, which needs a capacitor only.
