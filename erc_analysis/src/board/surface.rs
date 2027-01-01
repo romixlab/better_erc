@@ -23,6 +23,8 @@ pub struct Surface {
     drawn: usize,
     /// The holes without plating
     holes: Vec<Vec<Pt>>,
+    /// The ends of all edges, each once
+    corners: Vec<Pt>,
 }
 
 /// A piece of copper that a way starts or ends at
@@ -118,7 +120,13 @@ impl Surface {
             .filter_map(|p| Some(pad_hole(p)?.into_iter().map(place).collect()))
             .collect();
         edges.extend(holes.iter().flat_map(|h| joined(h, true)));
+        let places: BTreeSet<(i64, i64)> = edges
+            .iter()
+            .flat_map(|e| [e.a, e.b])
+            .map(|p| (p.x, p.y))
+            .collect();
         Surface {
+            corners: places.into_iter().map(|(x, y)| Pt::new(x, y)).collect(),
             edges,
             drawn,
             holes,
@@ -238,16 +246,9 @@ impl Surface {
 
     /// The corners that a way shorter than `within` can turn at
     fn corners(&self, ends: [&End; 2], within: f64) -> Vec<Corner> {
-        let places: BTreeSet<(i64, i64)> = self
-            .edges
+        self.corners
             .iter()
-            .flat_map(|e| [e.a, e.b])
-            .map(|p| (p.x, p.y))
-            .collect();
-        places
-            .into_iter()
-            .filter_map(|(x, y)| {
-                let at = Pt::new(x, y);
+            .filter_map(|&at| {
                 let boxed: i64 = ends
                     .iter()
                     .map(|e| e.bbox.separation(Rect::of(at, at)).max(0))

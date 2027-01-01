@@ -337,8 +337,13 @@ fn apart(surface: &Surface, limits: &Limits, a: &Item, b: &Item) -> Option<(Near
     let Limits { required, slot } = *limits;
     let clear = |near: &Near| surface.open(near.from, near.to, slot);
     let straight = a.extent.nearest(&b.extent, required, &clear);
-    if let Some(near) = straight.filter(|n| clear(n)) {
-        return (near.gap < required - ROUNDING_NM).then_some((near, false));
+    match (straight, &a.extent, &b.extent) {
+        // No way is shorter than the straight line
+        (Some(near), ..) if near.gap >= required - ROUNDING_NM => return None,
+        (Some(near), ..) if clear(&near) => return Some((near, false)),
+        // Of two areas only the clear places were looked at
+        (Some(_), ..) | (None, Extent::Area(_), Extent::Area(_)) => {}
+        (None, ..) => return None,
     }
     let [from_a, from_b] = [a, b].map(|i| move |p: Pt| i.extent.reach(p, required));
     let ends = [

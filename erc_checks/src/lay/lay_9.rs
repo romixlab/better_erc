@@ -250,8 +250,8 @@ impl Check for Lay9 {
 
     /// On a board the project marks as machine assembled (`assembly` of `LAY-8`) with no rails planned: no pair of
     /// opposite edges with a strip free of machine-placed parts, to hold the board by; else fewer than two unplated
-    /// holes to locate it by. A board file without an
-    /// outline is a draft, and one with several copies of a part is a panel: neither is looked at.
+    /// holes to locate it by. A board file without an outline is a draft, and one with several copies of a part is a
+    /// panel: neither is looked at.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
         let Some(layout) = b.layout.as_ref() else {
