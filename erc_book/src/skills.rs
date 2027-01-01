@@ -46,6 +46,9 @@ const FEATURES_LEFT_OUT: &[(&str, &str)] = &[
     ("IMP-21", "behind `berc fp model`"),
     ("RPT-26", "behind the PAS and RATE checks"),
     ("TOOL-21", "for programs that use the library"),
+    ("TOOL-33", "the website, for readers in a browser"),
+    ("TOOL-34", "a page of the website, for readers in a browser"),
+    ("TOOL-35", "pages of the website, for readers in a browser"),
 ];
 
 /// Where the blocks come from

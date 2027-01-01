@@ -10,7 +10,7 @@ repo_name = "romixlab/better_erc"
 edit_uri = "edit/main/docs/"
 
 nav = [
-    { "Introduction" = "index.md" },
+    { "Introduction" = "book.md" },
     { "Getting started" = "start.md" },
     { "What better_erc does" = "features.md" },
     { "The app" = "app.md" },
@@ -50,6 +50,7 @@ nav = [
         { "The inside of a chip" = "part-circuits.md" },
         { "What an order code says" = "part-series.md" },
         { "Developing better_erc" = "development.md" },
+        { "Adding an interactive check" = "interactive-checks.md" },
     ] },
     # berc:checks-nav (written by `just book`, do not edit by hand)
     { "Checks" = [

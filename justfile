@@ -171,9 +171,14 @@ skills-text:
 docs: book docs-assets
     uv run zensical serve
 
-# Build the book strict into site/
+# Build the book strict into site/, and the website beside it (erc_site)
 docs-build: book docs-assets
     uv run zensical build --clean --strict
+    cargo run -q -p erc_site -- build site
+
+# Copy the site that docs-build made to OUT, so that it opens from files without a server
+site-preview OUT:
+    cargo run -q -p erc_site -- preview site {{ quote(OUT) }}
 
 # What the book needs beside its pages, none of it in git: the logo files in docs/assets/logo, the book kit's
 # assets (the code colours) and the footer's build stamp with the script that shows its age
