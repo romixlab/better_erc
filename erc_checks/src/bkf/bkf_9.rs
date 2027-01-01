@@ -7,6 +7,7 @@ use super::bkf_lines::pins_text;
 use crate::conn::conn_12_rating::connector_fact;
 use crate::dbg::debug_pins::{DebugLine, DebugPort};
 use crate::dbg::{pin_reach, programmable};
+use crate::losses::{about, datasheet};
 use crate::lvl::level_links::Network;
 use crate::meta::*;
 use crate::text::{and_list, designators};
@@ -280,6 +281,54 @@ struct Behind {
     debug: bool,
 }
 
+/// What the lines of a connector push into one part together
+struct Total {
+    part: PartId,
+    amps: f64,
+    /// The most that the part's data allows, and where it says so
+    limit: Option<(f64, Provenance)>,
+}
+
+impl Total {
+    fn is_above(&self) -> bool {
+        self.limit
+            .as_ref()
+            .is_some_and(|(limit, _)| self.amps > *limit)
+    }
+}
+
+/// The sum of the currents through the clamp diodes of each part that takes more than one line. Left out is a part with
+/// a line that no resistor limits.
+fn totals(cx: &Ctx, ways: &[Way]) -> Vec<Total> {
+    let mut lines: BTreeMap<PartId, BTreeMap<PinId, f64>> = BTreeMap::new();
+    for way in ways {
+        if let Through::Clamp(pin) = way.through {
+            let line = lines
+                .entry(cx.board().pin(pin).part)
+                .or_default()
+                .entry(way.contact)
+                .or_insert(0.0);
+            // Two pins of a part on one line share the current of its resistor
+            *line = line.max(way.amps());
+        }
+    }
+    lines
+        .into_iter()
+        .filter(|(_, lines)| lines.len() > 1 && lines.values().all(|amps| amps.is_finite()))
+        .map(|(part, lines)| {
+            let figure = cx
+                .part_data()
+                .get(part)
+                .and_then(|entry| entry.data.figures.get("injection_current_total"));
+            Total {
+                part,
+                amps: lines.values().sum(),
+                limit: figure.and_then(|f| Some((f.max?, datasheet(f)))),
+            }
+        })
+        .collect()
+}
+
 fn finding(cx: &Ctx, connector: PartId, behind: Behind, ways: &[Way]) -> Finding {
     let Behind { stated, debug } = behind;
     let b = cx.board();
@@ -314,11 +363,22 @@ fn finding(cx: &Ctx, connector: PartId, behind: Behind, ways: &[Way]) -> Finding
     let rail_names: Vec<&str> = rails.iter().map(|net| b.net(*net).name.as_str()).collect();
     let who = designators(cx, [connector]);
     let amps = ways.iter().map(Way::amps).fold(0.0, f64::max);
-    let current = if amps.is_finite() {
+    let mut current = if amps.is_finite() {
         format!("up to {} a line", format_si(amps, Unit::Ampere))
     } else {
         "with no resistor in the way".to_owned()
     };
+    let totals = totals(cx, ways);
+    for total in &totals {
+        let name = &b.part(total.part).designator;
+        current += &format!(", {} in all into {name}", about(total.amps, Unit::Ampere));
+        if let Some((limit, _)) = total.limit.as_ref().filter(|_| total.is_above()) {
+            current += &format!(
+                ", above the {} that its clamp diodes stand together",
+                about(*limit, Unit::Ampere)
+            );
+        }
+    }
     let why = if debug {
         format!(
             "{who} carries a debug port without a reference voltage, so a probe cannot tell that this board is off"
@@ -374,6 +434,20 @@ fn finding(cx: &Ctx, connector: PartId, behind: Behind, ways: &[Way]) -> Finding
             .input(format!("{name}.volts"), way.volts)
             .input(format!("{name}.ohms"), way.ohms);
     }
+    for total in totals {
+        let name = &b.part(total.part).designator;
+        f = f.input(
+            format!("{name}.total"),
+            about(total.amps, Unit::Ampere),
+        );
+        if let Some((limit, source)) = total.limit {
+            f = f.fact(
+                format!("{name} total clamp current allowed"),
+                about(limit, Unit::Ampere),
+                source,
+            );
+        }
+    }
     f.fact(
         OFF_CURRENT_MAX.name,
         format_si(cx.param(&META, OFF_CURRENT_MAX.name), Unit::Ampere),
@@ -420,6 +494,28 @@ mod tests {
                 ("BKF-9:part J2", Severity::Warning)
             ]
         );
+    }
+
+    #[test]
+    fn total_of_a_connector() {
+        // Ten lines behind 1 kΩ each push 2.6 mA into U1 from J1, above its total of 20 mA; the four of J2 stay below
+        // that of U2
+        let case = "bkf-9_clamp_total";
+        let report = report_with(&super::Bkf9, case, &with_project(case));
+        let said = |connector: &str| {
+            let start = format!("{connector} ");
+            let mut messages = report.findings.iter().map(|f| f.message.clone());
+            messages
+                .find(|message| message.starts_with(&start))
+                .expect("it is found")
+        };
+        let above = said("J1");
+        assert!(
+            above.ends_with("26 mA in all into U1, above the 20 mA that its clamp diodes stand together"),
+            "{above}"
+        );
+        let below = said("J2");
+        assert!(below.ends_with("10.4 mA in all into U2"), "{below}");
     }
 
     #[test]
