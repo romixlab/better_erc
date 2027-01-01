@@ -116,6 +116,8 @@ struct PartTable {
     _circuit: Option<serde::de::IgnoredAny>,
     #[serde(default)]
     any_supply_order: Option<Behaviour>,
+    #[serde(default)]
+    boot_ends_continuous_read: Option<Behaviour>,
 }
 
 /// One `[[part.variant]]` table
@@ -611,6 +613,7 @@ impl Problems<'_> {
                 transformer: part.transformer,
                 primary_sense: part.primary_sense,
                 any_supply_order: part.any_supply_order,
+                boot_ends_continuous_read: part.boot_ends_continuous_read,
             },
             variants,
         }
@@ -790,6 +793,13 @@ impl Problems<'_> {
             if let Some(ohms) = &input.termination {
                 self.figure(&format!("{key}.lvds_input.termination"), ohms);
             }
+        }
+        if pin
+            .flash_port
+            .as_ref()
+            .is_some_and(|f| f.port.trim().is_empty())
+        {
+            self.add(format!("{key}.flash_port.port"), "empty");
         }
         self.doc(key, &pin.doc);
     }
@@ -1049,6 +1059,10 @@ impl Problems<'_> {
             ("light_load_skips", &part.light_load_skips),
             ("i2c_stretch_unsupported", &part.i2c_stretch_unsupported),
             ("any_supply_order", &part.any_supply_order),
+            (
+                "boot_ends_continuous_read",
+                &part.boot_ends_continuous_read,
+            ),
         ] {
             if let Some(behaviour) = behaviour {
                 self.doc(key, &behaviour.doc);
@@ -1451,7 +1465,9 @@ mod tests {
         super::read((file, Origin::Project), text, &|_| None, errors)
     }
 
-    use erc_model::part_data::{DetectSwitch, SenseLeg};
+    use erc_model::part_data::{
+        DetectSwitch, FlashPortLine, RestartPin, SenseLeg, StrapLevel,
+    };
 
     const FILE: &str = r#"
 [docs]
@@ -2209,6 +2225,36 @@ doc = "DS1 p. 5"
             errors[0].starts_with("ex.toml: part.EX100.supply_order[0].then: "),
             "{errors:?}"
         );
+    }
+
+    #[test]
+    fn pins_of_a_restart_and_of_a_flash_port() {
+        let data = r#"[part.boot_ends_continuous_read]
+is = true
+doc = "DS1 p. 6"
+
+[[part.pin]]
+names = ["JTAGEN"]
+jtag_level = "high"
+restart = "power_cycle_input"
+flash_port = { port = "OSPI0", line = "strobe" }
+doc = "DS1 p. 5"
+
+[[part.required]]"#;
+        let text = FILE.replacen("[[part.required]]", data, 1);
+        let mut errors = Vec::new();
+        let entries = read("ex.toml", &text, &mut errors);
+        assert_eq!(errors, []);
+        let data = entries[0].data();
+        assert!(data.boot_ends_continuous_read.as_ref().unwrap().is);
+        let pin = data.pins.iter().find(|p| p.names == ["JTAGEN"]).unwrap();
+        assert_eq!(pin.jtag_level, Some(StrapLevel::High));
+        assert_eq!(pin.restart, Some(RestartPin::PowerCycleInput));
+        let port = pin.flash_port.as_ref().unwrap();
+        assert_eq!(port.line, FlashPortLine::Strobe);
+        let (entries, errors) = errors_of(&text.replacen("\"OSPI0\"", "\" \"", 1));
+        assert_eq!(entries, 0);
+        assert!(errors[0].contains("flash_port.port"), "{errors:?}");
     }
 
     #[test]

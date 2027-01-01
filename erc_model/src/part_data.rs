@@ -325,8 +325,49 @@ pub struct PinData {
     /// What the maker says of a capacitor on a reset input, where the usual one straight on the pin is wrong
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub reset_capacitor: Option<ResetCapacitor>,
+    /// The level at which the JTAG port of the part works: a pin that turns the port on, or another use of its pins
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub jtag_level: Option<StrapLevel>,
+    /// What the pin has to do with a restart of the whole board
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub restart: Option<RestartPin>,
+    /// The line of a flash controller's port that the pin is
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub flash_port: Option<FlashPortPin>,
     /// Document, table and page of everything above that names none
     pub doc: String,
+}
+
+/// The part a pin takes in a restart of a processor and everything around it
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum RestartPin {
+    /// The power-on reset input of a processor, which resets nothing else on the board
+    ProcessorReset,
+    /// An output of a processor's watchdog
+    WatchdogOutput,
+    /// A reset input of a power manager, which can switch the supplies it makes off and on again
+    PowerCycleInput,
+}
+
+/// A line of a flash controller's port beside its data and select lines
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct FlashPortPin {
+    /// The port, as the datasheet names it: its lines have the same name here
+    pub port: String,
+    pub line: FlashPortLine,
+}
+
+/// What a pin of a flash controller's port does
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum FlashPortLine {
+    Clock,
+    /// Takes the data strobe of the flash memory, or the clock that comes back over the board
+    Strobe,
+    /// Gives the clock that goes back to the strobe pin over the board
+    LoopbackClock,
 }
 
 /// Where the capacitor of a reset input goes that takes none straight on the pin
@@ -1401,6 +1442,9 @@ pub struct PartData {
     /// Whether the supplies of the part may come up in any order
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub any_supply_order: Option<Behaviour>,
+    /// Whether the boot ROM brings a flash memory back from continuous read and quad command modes before it reads it
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub boot_ends_continuous_read: Option<Behaviour>,
 }
 
 /// The transformer or coupled inductor of a switching converter
