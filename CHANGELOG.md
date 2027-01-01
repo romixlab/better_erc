@@ -27,6 +27,7 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 - Switching regulators are checked against their rated current, and converters on a rail count in its load (RATE-6).
 - Supply voltage checks subtract the drop of a bead, MOSFET or load switch at the stated current (RATE-11).
 - Relay coil voltages are compared with pick-up and maximum, a driver array's total current with its limit (RATE-18).
+- Two unshielded inductors side by side, and ones near audio inputs, are reported (PAS-32).
 
 ### Fixed
 
