@@ -1,5 +1,6 @@
 //! `LAY-41` Fast track along the edge of its plane
 
+use super::lay_28::slow_usb;
 use crate::meta::*;
 use crate::text::and_list;
 use crate::{Ctx, Finding};
@@ -130,7 +131,7 @@ impl Check for Lay41 {
     /// For each fast net the ways from one of its pads to the others, and the plane beside them. The pieces that have
     /// the edge of that plane closer beside them than `distance` are added up. A net counts when they are longer
     /// than `length` together. One finding for the lines of a bus or a pair at the edge of one plane, or for a net of
-    /// its own.
+    /// its own. A USB pair known to be slow is left out.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let Some(board) = cx.copper() else {
             return Vec::new();
@@ -142,8 +143,9 @@ impl Check for Lay41 {
         };
         let allowed = nm("length");
         let fast = cx.fast_nets();
+        let slow = slow_usb(cx);
         let mut found: BTreeMap<(Bundle<'_>, (LayerRole, &str)), Vec<Found>> = BTreeMap::new();
-        for net in fast.iter().map(|f| f.net) {
+        for net in fast.iter().map(|f| f.net).filter(|net| !slow.contains(net)) {
             let own = match pieces(board, net, &look) {
                 Ok(pieces) => Found { net, pieces },
                 Err(unfilled) => {

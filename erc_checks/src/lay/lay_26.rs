@@ -1,5 +1,6 @@
 //! `LAY-26` Fast signal crosses a gap in its reference plane
 
+use super::lay_28::slow_usb;
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::access::is_zero_ohm;
@@ -203,7 +204,7 @@ impl Check for Lay26 {
     /// For each fast net the ways from one of its pads to the others, and the nearest plane beside each stretch of
     /// them. A place where that plane stops and begins again is a crossing, unless the plane goes on close beside the
     /// track, the plane on the other side of the track covers the place, or a part joins the two sides close by. One
-    /// finding for a net, or for the two lines of a pair, at its widest gap.
+    /// finding for a net, or for the two lines of a pair, at its widest gap. A USB pair known to be slow is left out.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let Some(board) = cx.copper() else {
             return Vec::new();
@@ -215,8 +216,9 @@ impl Check for Lay26 {
             bridge: nm("bridge"),
         };
         let fast = cx.fast_nets();
+        let slow = slow_usb(cx);
         let mut found: BTreeMap<NetId, Vec<Found>> = BTreeMap::new();
-        for net in fast.iter().map(|f| f.net) {
+        for net in fast.iter().map(|f| f.net).filter(|net| !slow.contains(net)) {
             let pads = board.pads_of(net);
             let Some((first, others)) = pads.split_first() else {
                 continue;

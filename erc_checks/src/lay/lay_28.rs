@@ -301,6 +301,30 @@ pub(super) fn usb_rate(cx: &Ctx, nets: &BTreeSet<NetId>, ends: &[PartId]) -> Opt
     rates?.into_iter().reduce(f64::min)
 }
 
+/// The nets of the USB 2.0 pairs that are known to run slower than high speed, on both sides of the parts in series:
+/// their edges take 4 ns and more, so the planes beside them matter little. A pair of unknown rate is none of them.
+pub(super) fn slow_usb(cx: &Ctx) -> BTreeSet<NetId> {
+    let fast = cx.fast_nets();
+    let nets: Vec<[NetId; 2]> = fast
+        .pairs
+        .iter()
+        .map(|p| [p.positive, p.negative])
+        .collect();
+    let is_usb = |net: &NetId| fast.pair_of(*net).is_some_and(|p| p.link == Link::Usb2);
+    let mut out = BTreeSet::new();
+    for lines in pairs(cx.conduction(), &nets) {
+        let own: BTreeSet<NetId> = lines.iter().flat_map(|l| &l.nets).copied().collect();
+        if !own.iter().any(is_usb) {
+            continue;
+        }
+        let ends = ends(cx, &[&lines[0], &lines[1]]);
+        if usb_rate(cx, &own, &ends).is_some_and(|rate| rate < HIGH_SPEED) {
+            out.extend(own);
+        }
+    }
+    out
+}
+
 /// A pair of lines between two parts
 struct Pair<'a> {
     link: Link,
@@ -821,8 +845,11 @@ inventory::submit!(Registered(&Lay28));
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::lay::{lay_26::Lay26, lay_27::Lay27, lay_41::Lay41};
     use crate::project_file::ProjectFile;
     use crate::testing::{report_with, with_project};
+    use erc_model::layout::{Covers, LayerSet, Layout, Track, Via, ViaCover, Zone, ZoneFill};
+    use erc_model::pt_mm;
 
     /// nm in a thousandth of an inch, the unit of the layout guides
     const MIL: f64 = 25_400.0;
@@ -971,6 +998,119 @@ mod tests {
         assert!(finding.message.contains("TP1"), "{}", finding.message);
         let related: Vec<String> = finding.related.iter().map(|s| s.to_string()).collect();
         assert!(related.contains(&"part TP1".to_owned()), "{related:?}");
+    }
+
+    /// A fill of a net on the layer of this name over rectangles, each by two corners
+    fn poured(layout: &Layout, net: &str, layer: &str, over: &[[(f64, f64); 2]]) -> Zone {
+        let on = layout.copper();
+        let on = on.into_iter().find(|l| *l.name == *layer);
+        let on = on.expect("the board has the layer");
+        let corners = |[a, b]: &[(f64, f64); 2]| {
+            [(a.0, a.1), (b.0, a.1), (b.0, b.1), (a.0, b.1)].map(|(x, y)| pt_mm(x, y))
+        };
+        Zone {
+            name: None,
+            net_name: Some(net.to_owned()),
+            layers: vec![LayerSet::new(layer, Covers::One(on.role))],
+            outline: corners(&[(108.0, 120.0), (164.0, 148.0)]).to_vec(),
+            priority: 0,
+            connect_pads: String::new(),
+            clearance: None,
+            min_thickness: None,
+            thermal_gap: None,
+            thermal_bridge_width: None,
+            keepout: Vec::new(),
+            filled: true,
+            fills: over
+                .iter()
+                .map(|two| ZoneFill::new(on.clone(), &corners(two)).expect("the corners fit"))
+                .collect(),
+        }
+    }
+
+    /// Which of the USB pairs HOST, SLOW and AUX a check names, as findings or candidates, where the project file
+    /// states a speed of 12 Mbit/s for SLOW and where it states none
+    fn usb_pairs(check: &'static dyn Check, change: impl Fn(&mut Layout)) -> [Vec<&'static str>; 2] {
+        let mut design = crate::testing::design(SHEET);
+        let layout = design.boards[0].layout.as_mut();
+        change(layout.expect("the sheet has a board"));
+        [with_project(SHEET), crate::RunOptions::default()].map(|mut opts| {
+            // The planes of the pairs are 2.5 mm apart
+            let set = opts.config.set_text("LAY-41.opening", "2");
+            set.expect("the check has the setting");
+            let report = crate::run_with(&[check], &design, &opts).expect("the check runs");
+            let all = report.findings.iter().chain(&report.candidates);
+            let names: String = all.map(|f| f.fingerprint_names().to_owned()).collect();
+            let pairs = ["USB_HOST", "USB_SLOW", "USB_AUX"];
+            pairs.into_iter().filter(|p| names.contains(p)).collect()
+        })
+    }
+
+    // Each pair along the edge of a ground plane that is slotted below it, then one line of each to the other side over
+    // 3.3 V: the pair at full speed is left out, and only where its rate is known
+    #[test]
+    fn a_pair_at_full_speed_needs_no_plane() {
+        let wanted = [
+            vec!["USB_HOST", "USB_AUX"],
+            vec!["USB_HOST", "USB_SLOW", "USB_AUX"],
+        ];
+        let rows = [(120.0, 127.5), (130.0, 135.5), (138.0, 143.5)];
+        let slotted = |layout: &mut Layout| {
+            let over = rows.map(|(top, bottom)| {
+                [(108.0, 139.0), (141.0, 164.0)].map(|(a, b)| [(a, top), (b, bottom)])
+            });
+            let ground = poured(layout, "/GND", "In1.Cu", over.as_flattened());
+            layout.zones.push(ground);
+        };
+        assert_eq!(usb_pairs(&Lay26, slotted), wanted, "LAY-26");
+        assert_eq!(usb_pairs(&Lay41, slotted), wanted, "LAY-41");
+
+        let changed = |layout: &mut Layout| {
+            let layers = layout.copper();
+            let (top, bottom) = (layers[0].clone(), layers[layers.len() - 1].clone());
+            let holes = [120.0, 145.0];
+            for (net, y) in [
+                ("/USB_HOST_DP", 126.0),
+                ("/USB_SLOW_DP", 134.0),
+                ("/USB_AUX_DP", 142.0),
+            ] {
+                let is_whole = |t: &Track| {
+                    t.net_name.as_deref() == Some(net) && t.start.y == t.end.y
+                };
+                let at = layout.tracks.iter().position(is_whole);
+                let whole = layout.tracks.remove(at.expect("the line has a track"));
+                for (layer, from, to) in [
+                    (&top, 112.0, holes[0]),
+                    (&bottom, holes[0], holes[1]),
+                    (&top, holes[1], 160.0),
+                ] {
+                    layout.tracks.push(Track {
+                        layer: layer.clone(),
+                        start: pt_mm(from, y),
+                        end: pt_mm(to, y),
+                        ..whole.clone()
+                    });
+                }
+                for x in holes {
+                    layout.vias.push(Via {
+                        at: pt_mm(x, y),
+                        size: 600_000,
+                        drill: 300_000,
+                        layers: vec![top.clone(), bottom.clone()],
+                        kind: "through".to_owned(),
+                        net_name: Some(net.to_owned()),
+                        cover: ViaCover::default(),
+                    });
+                }
+            }
+            let over = [(108.0, 119.0), (121.0, 144.0), (146.0, 164.0)]
+                .map(|(a, b)| [(a, 120.0), (b, 148.0)]);
+            for (net, layer) in [("/GND", "In1.Cu"), ("/+3V3", "In2.Cu")] {
+                let plane = poured(layout, net, layer, &over);
+                layout.zones.push(plane);
+            }
+        };
+        assert_eq!(usb_pairs(&Lay27, changed), wanted, "LAY-27");
     }
 
     // The defaults are the limits that the analysis knows with their documents
