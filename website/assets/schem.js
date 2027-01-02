@@ -52,14 +52,17 @@ class Sch{
     tb(o.t,1);tb(o.b,0);this.g(ref,x,y,0,s,'ic '+(o.c||''));
     if(o.in){this.t(x+w/2,y+h/2+(o.iy||0),ref,'ref','middle',ref);if(val)this.t(x+w/2,y+h/2+12+(o.iy||0),val,'val','middle',ref)}
     else if(!o.quiet)this.tag(ref,val,x+(o.lx??0),y+(o.ly??-14),o.a);return this}
-  gnd(x,y,n){return this.raw(`<g class="gnd" transform="translate(${x} ${y})"><path d="M0 0V6M-9 6H9M-5.500 10H5.500M-2 14H2"/>${n?`<text class="val" y="26" text-anchor="middle">${esc(n)}</text>`:''}</g>`)}
-  pwr(x,y,n,net){return this.raw(`<g class="pwr" data-net="${net||n}" transform="translate(${x} ${y})"><path d="M0 0V-7M-4.500-7L0-14L4.500-7Z"/><text y="-19" text-anchor="middle">${esc(n)}</text></g>`)}
+  /* ground and power at the end of a wire or a pin (x, y): first one grid of wire down or up, then the symbol. g: that
+     length, 0 where the figure draws the wire itself */
+  gnd(x,y,n,g=10){if(g)this.wire(`M${x} ${y}v${g}`);return this.raw(`<g class="gnd" transform="translate(${x} ${y+g})"><path d="M0 0V6M-9 6H9M-5.500 10H5.500M-2 14H2"/>${n?`<text class="val" y="26" text-anchor="middle">${esc(n)}</text>`:''}</g>`)}
+  pwr(x,y,n,g=10){if(g)this.wire(`M${x} ${y}v${-g}`);return this.raw(`<g class="pwr" data-net="${n}" transform="translate(${x} ${y-g})"><path d="M0 0V-7M-4.500-7L0-14L4.500-7Z"/><text y="-19" text-anchor="middle">${esc(n)}</text></g>`)}
   w_(d,net,c=''){return this.raw(`<path class="wire ${c}" ${net?`data-net="${net}"`:''} d="${d}"/>`)}
   wire(d,net,c){return this.w_(d,net,c)}
   dot(...p){for(let i=0;i<p.length;i+=2)this.raw(`<circle class="dot" cx="${p[i]}" cy="${p[i+1]}" r="2.800"/>`);return this}
   lab(x,y,n,a='start'){return this.raw(`<text class="lab" x="${x}" y="${y-3}" text-anchor="${a}">${esc(n)}</text>`)}
   nc(x,y){return this.raw(`<path class="nc" d="M${x-4} ${y-4}l8 8m0-8l-8 8"/>`)}
-  port(x,y,n,a='start'){const s=a==='start'?1:-1;return this.raw(`<g class="port" transform="translate(${x} ${y})"><path d="M0 0l${6*s}-6H${s*(n.length*6.4+14)}V6H${6*s}Z"/><text x="${9*s}" y="3.500" text-anchor="${a}">${esc(n)}</text></g>`)}
+  /* a signal that comes in from another sheet: the flag ends at (x, y) and points right, into the circuit */
+  input(x,y,n){return this.raw(`<g class="port" transform="translate(${x} ${y})"><path d="M0 0l-6-6H${-(n.length*6.4+14)}V6H-6Z"/><text x="-9" y="3.500" text-anchor="end">${esc(n)}</text></g>`)}
   svg(a=''){return `<svg class="sch" viewBox="${this.o.x||0} ${this.o.y||0} ${this.w} ${this.h}" ${a}>${this.a.join('')}</svg>`}
 }
 window.Sch=Sch;

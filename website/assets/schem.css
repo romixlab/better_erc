@@ -1,6 +1,6 @@
 /* Look of the drawn circuits. base.css sets the --s-* colours: parts in ink, because red marks a fault. */
 .sch{display:block;width:100%;height:auto;font-family:"IBM Plex Sans",system-ui,sans-serif;overflow:visible}
-.sch path,.sch circle,.sch rect{fill:none;stroke-width:1.300;stroke-linecap:round;stroke-linejoin:round}
+.sch path,.sch circle,.sch ellipse,.sch rect{fill:none;stroke-width:1.300;stroke-linecap:round;stroke-linejoin:round}
 .sch .hit{fill:transparent;stroke:none}
 .sch .pin{stroke:var(--s-pin)}
 .sch .part{stroke:var(--s-part)}.sch .part.b{stroke-width:2.200}

@@ -10,7 +10,7 @@ function draw(st,say){
   if(st.cc==='none')s.nc(380,100).nc(380,126);
   else if(st.cc==='one'){s.wire('M380 100H430V156M380 126H430').dot(430,126).R('R1',v,430,186,0).gnd(430,216)}
   else{const end=st.cc==='up'?(x,y)=>s.pwr(x,y,''):0;
-    if(end){s.wire('M380 100H440V112M380 126H400V232H500V172').R('R1',v,440,142,0).R('R2',v,500,142,0);s.wire('M440 172V190H470V74','').dot(470,74).wire('M500 112V74').dot(500,74)}
+    if(end){s.wire('M380 100H440V112M380 126H410V232H500V172').R('R1',v,440,142,0).R('R2',v,500,142,0);s.wire('M440 172V190H480V74','').dot(480,74).wire('M500 112V74').dot(500,74)}
     else s.wire('M380 100H500V156M380 126H430V156').R('R2',v,430,186,0).R('R1',v,500,186,0).gnd(430,216).gnd(500,216)}
   s.raw(`<text class="big ${on?'g':'no'}" x="20" y="285" style="font-size:34px">${on?'5 V arrives':half?'Off with a marked cable':'The charger stays off'}</text>`);
   return s.svg(`role="img" aria-label="${on?'The charger turns its supply on':half?'With a marked cable, the charger stays off':'The charger stays off'}"`);

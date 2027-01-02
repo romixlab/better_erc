@@ -28,7 +28,7 @@ function draw(st,say){
     s.t(620,354,'R1, R2, R3: 47k','val','middle');nm(84,5,'+5V_USB',P);nm(280,120,'+3V3',P);nm(740,133,'+3V3_A',a);nm(812,63,'+3V3_C',c);nm(408,203,'A_EN',ea);nm(520,224,'C_EN',ec);
   }else{
     net(s,'M170 36V60H180',P);net(s,'M170 436V480H180',P);net(s,'M60 84V100',P);net(s,'M130 140H158V80H180',ea);
-    s.pwr(170,36,'+5V').pwr(170,436,'+5V').pwr(60,84,'+3V3');net(s,'M130 160H145V500H180',ec);
+    s.pwr(170,36,'+5V',0).pwr(170,436,'+5V',0).pwr(60,84,'+3V3',0);net(s,'M130 160H145V500H180',ec);
     [200,220,240].forEach(y=>net(s,`M130 ${y}H210`,a==='back'?a:''));
     if(a==='back'){net(s,'M340 200H355V400H340',a);s.raw('<path class="net back" d="M355 200V60H300"/>')}else{net(s,'M300 60H355V200H340',a);net(s,'M355 200V400H340',a)}
     [300,320,340].forEach(y=>{net(s,`M130 ${y}H150M200 ${y}H210`,c==='thin'?c:'');s.raw(`<path class="pin" d="M150 ${y}H160M190 ${y}H200"/><rect class="body" x="160" y="${y-5}" width="30" height="10"/>`)});

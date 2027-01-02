@@ -16,40 +16,41 @@ let fresh=null,F=demo.at(st);
 const right=c=>st[c]===demo.by[c].good;
 const of=(k,all=F)=>all.filter(f=>M[k].checks.includes(f.check)&&f.severity!=='suggestion'),fixed=k=>!of(k).length;
 const pop=k=>fresh===k?'new':'';
-function stamp(s,k,x,y,r,left){
+/* The mark of a found mistake: an ellipse, and the check's number beside it or at `at` */
+function stamp(s,k,x,y,rx,ry=rx,at){
   if(!found.has(k)||fixed(k))return;
-  const c=of(k)[0].check,X=left?x-r-c.length*7-11:x+r*.55,Y=left?y+4:y-r+3;
-  s.raw(`<g class="stamp"><circle pathLength="100" cx="${x}" cy="${y}" r="${r}"/><rect x="${X}" y="${Y-12}" width="${c.length*7+8}" height="16"/><text x="${X+4}" y="${Y}">${c}</text></g>`);
+  const c=of(k)[0].check,[X,Y]=at==='left'?[x-rx-c.length*7-11,y+4]:at||[x+rx*.55,y-ry+3];
+  s.raw(`<g class="stamp"><ellipse pathLength="100" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/><rect x="${X}" y="${Y-12}" width="${c.length*7+8}" height="16"/><text x="${X+4}" y="${Y}">${c}</text></g>`);
 }
 /* The six pictures, each of a part of the checked sheet */
 const T={
- usb:['USB-C socket',['rd'],()=>{const s=new Sch(320,210,{gap:12});s.IC('J1','USB-C',30,36,90,140,{r:['VBUS|A4','CC1|A5','CC2|B5','','GND|A1'],dy:25});
-   s.wire('M140 56H172').F('F1','',202,56,90,{gap:12}).pwr(240,56,'VBUS').wire('M232 56H240').wire('M140 156V164').gnd(140,164);
+ usb:['USB-C socket',['rd'],()=>{const s=new Sch(320,218,{gap:12});s.IC('J1','USB-C',30,36,90,140,{r:['VBUS|A4','CC1|A5','CC2|B5','','GND|A1'],dy:25});
+   s.wire('M140 56H172').F('F1','',202,56,90,{gap:12}).pwr(240,56,'VBUS').wire('M232 56H240').gnd(140,156);
    if(right('rd')){s.wire('M140 81H265V90').wire('M140 106H200V111');s.R('R2','5.1k',200,141,0,{c:pop('rd')});s.R('R1','5.1k',265,120,0,{c:pop('rd')});s.gnd(200,171).gnd(265,150)}else{s.nc(140,81).nc(140,106)}
-   stamp(s,'rd',142,97,25);return s}],
- ldo:['3.3 V supply',['cap','en'],()=>{const s=new Sch(320,210);s.pwr(30,50,'VBUS');s.wire('M30 50H150');s.dot(85,50);
-   if(right('cap'))s.CP('C1','4.7u',85,80,0,{c:pop('cap'),lx:-10,ly:62});else s.CP('C1','4.7u',85,80,180,{lx:-10,ly:62});s.gnd(85,110);
+   stamp(s,'rd',143,94,11,24,[158,98]);return s}],
+ ldo:['3.3 V supply',['cap','en'],()=>{const s=new Sch(320,218);s.pwr(30,50,'VBUS');s.wire('M30 50H150');s.dot(85,50);
+   if(right('cap'))s.CP('C1','4.7u',85,80,0,{c:pop('cap'),lx:-10,ly:70});else s.CP('C1','4.7u',85,80,180,{lx:-10,ly:70});s.gnd(85,110);
    s.IC('U1','AP2112K-3.3',170,30,76,76,{l:['IN|1','','EN|3'],r:['OUT|4'],b:[['GND',38,'2']]});s.gnd(208,126);s.wire('M266 50H300').pwr(300,50,'+3V3');
    if(right('en'))s.wire('M150 90H135V50','',pop('en')).dot(135,50);else s.wire('M150 90H135V165H285V50').dot(285,50);
-   stamp(s,'cap',85,80,25,1);stamp(s,'en',143,90,17);return s}],
- bus:['I2C bus',['pu'],()=>{const s=new Sch(320,210,{gap:12}),v=demo.option('pu',st.pu).label.replace(' kΩ','k').replace(' Ω','');
+   stamp(s,'cap',85,80,25,25,'left');stamp(s,'en',143,90,17,17,[141,121]);return s}],
+ bus:['I2C bus',['pu'],()=>{const s=new Sch(320,218,{gap:12}),v=demo.option('pu',st.pu).label.replace(' kΩ','k').replace(' Ω','');
    s.IC('U2','STM32F030F4',30,70,92,100,{r:['PA9|17','PA10|18'],y0:38,dy:30,b:[['VSS',46,'15']],t:[['VDD',70,'16']],lx:-4,ly:-14});s.gnd(76,190);s.pwr(100,50,'+3V3');
    s.raw('<g class="sym" data-ref="SCL"><rect class="hit" x="150" y="94" width="160" height="58"/></g>');
    s.wire('M142 108H305','SCL').wire('M142 138H305','SDA').lab(305,108,'SCL','end').lab(305,138,'SDA','end');
    if(st.pu!=='none'){s.R('R3',v,180,72,0,{c:pop('pu')});s.R('R4',v,235,72,0,{c:pop('pu')});s.wire('M180 102V108').wire('M235 102V138').dot(180,108,235,138).pwr(180,42,'+3V3').pwr(235,42,'+3V3')}
-   stamp(s,'pu',208,st.pu==='none'?123:76,st.pu==='none'?26:45);return s}],
- exp:['Port expanders',['addr'],()=>{const s=new Sch(320,210),high=right('addr');s.wire('M15 34H215').wire('M15 56H265').lab(15,34,'SCL').lab(15,56,'SDA');
+   st.pu==='none'?stamp(s,'pu',208,123,26):stamp(s,'pu',218,72,58,34,[258,42]);return s}],
+ exp:['Port expanders',['addr'],()=>{const s=new Sch(320,218),high=right('addr');s.wire('M15 34H215').wire('M15 56H265').lab(15,34,'SCL').lab(15,56,'SDA');
    [['U3',60],['U4',195]].forEach(([r,x],i)=>{s.IC(r,'TCA6408A',x,92,90,70,{t:[['SCL',20,'14'],['SDA',70,'15']],b:[['ADDR',45,'2']],in:1,iy:-8});s.t(x+45,92+52,i&&high?'0x21':'0x20','lab','middle');s.wire(`M${x+20} 72V34`).wire(`M${x+70} 72V56`)});
-   s.dot(80,34,130,56);s.gnd(105,182);if(high)s.wire('M240 182H305V160','',pop('addr')).pwr(305,160,'+3V3');else s.gnd(240,182);
-   stamp(s,'addr',240,177,18,1);return s}],
- pump:['Pump relay',['fly','gate'],()=>{const s=new Sch(320,210,{gap:12});s.port(8,140,'RUN');s.wire('M41 140H140');
-   s.Q('Q1','2N7002',170,140,'n');s.gnd(180,170);s.coil('K1','G5V-1',180,70,0,{lx:24,ly:26});s.wire('M180 100V110').pwr(180,34,'VBUS');s.wire('M180 34V40');
+   s.dot(80,34,130,56);s.gnd(105,182);if(high)s.wire('M240 182H305','',pop('addr')).pwr(305,182,'+3V3');else s.gnd(240,182);
+   stamp(s,'addr',240,187,22,22,'left');return s}],
+ pump:['Pump relay',['fly','gate'],()=>{const s=new Sch(320,218,{gap:12});s.input(44,130,'RUN');s.wire('M44 130H140');
+   s.Q('Q1','2N7002',170,130,'n');s.gnd(180,160);s.coil('K1','G5V-1',180,70,0,{lx:24,ly:26});s.pwr(180,40,'VBUS');
    s.raw('<path class="nc" stroke-dasharray="4 4" d="M196 70H252"/>');s.wire('M262 30V52L251 86').wire('M262 84V110').raw('<circle class="part" cx="262" cy="86" r="2.5"/><circle class="part" cx="262" cy="52" r="2.5"/>');s.lab(268,40,'PUMP_A').lab(268,112,'PUMP_B');
    if(right('fly')){s.D('D1','1N4148',115,70,180,{c:pop('fly'),a:'end',gap:14});s.wire('M115 40H180M115 100H180').dot(180,40,180,100)}
-   if(right('gate')){s.R('R5','100k',90,170,0,{c:pop('gate')});s.dot(90,140).gnd(90,196)}
-   stamp(s,'fly',180,70,25);stamp(s,'gate',148,140,19);return s}],
- led:['Status light',['led'],()=>{const s=new Sch(320,210,{gap:12}),r=right('led');s.IC('U2','STM32F030F4',30,50,92,70,{r:['PA1|7'],y0:35});s.wire(r?'M142 85H150M210 85H250V95':'M142 85H250V95');
-   if(r)s.R('R6','1k',180,85,90,{c:pop('led'),gap:14});s.LED('D2','red',250,125,0,{gap:31});s.gnd(250,155);stamp(s,'led',250,125,26,1);return s}]};
+   if(right('gate')){s.R('R5','100k',90,160,0,{c:pop('gate')});s.dot(90,130).gnd(90,190)}
+   stamp(s,'fly',180,70,25);stamp(s,'gate',148,130,19,19,[90,162]);return s}],
+ led:['Status light',['led'],()=>{const s=new Sch(320,218,{gap:12}),r=right('led');s.IC('U2','STM32F030F4',30,50,92,70,{r:['PA1|7'],y0:35});s.wire(r?'M142 85H150M210 85H250V95':'M142 85H250V95');
+   if(r)s.R('R6','1k',180,85,90,{c:pop('led'),gap:14});s.LED('D2','red',250,125,0,{gap:31});s.gnd(250,155);stamp(s,'led',250,125,26,26,'left');return s}]};
 const B=$('#board');B.innerHTML=Object.keys(T).map(t=>`<div class="tile" data-t="${t}"></div>`).join('');
 function tile(t){
   const e=B.querySelector(`[data-t=${t}]`),[name,own,draw]=T[t],act=document.activeElement,keep=e.contains(act)&&act.dataset.ref,done=own.every(k=>fixed(k)&&found.has(k));

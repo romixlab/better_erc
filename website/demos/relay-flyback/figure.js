@@ -7,8 +7,8 @@ const WAVE={
   right:[`M${X} ${y(0)}H${X+50}L${X+54} ${y(12.7)}H${X+150}L${X+158} ${y(12)}H${X+260}`,'0.7 V above the supply']};
 function draw(st,say){
   const bad=say.length?'no':'',[d,note]=WAVE[st.d],s=new Sch(580,310,{gap:12});
-  s.pwr(150,40,'+12V').coil('K1','G5V-1',150,80,0,{lx:24,ly:0}).wire('M150 40V50').wire('M150 110V140');
-  s.Q('Q1','2N7002',140,170,'n').gnd(150,200).port(40,170,'DRIVE').wire('M93 170H110');
+  s.pwr(150,50,'+12V').coil('K1','G5V-1',150,80,0,{lx:24,ly:0}).wire('M150 110V140');
+  s.Q('Q1','2N7002',140,170,'n').gnd(150,200).input(88,170,'DRIVE').wire('M88 170H110');
   if(st.d==='right'){s.D('D1','1N4148',90,80,180,{a:'end',gap:14}).wire('M90 50H150M90 110H150').dot(150,50,150,110)}
   if(st.d==='rc'){s.raw('<path class="pin" d="M90 46V54M90 76V84"/><rect class="body" x="85" y="54" width="10" height="22"/><path class="part b" d="M80 90H100M80 96H100"/><path class="pin" d="M90 84V90M90 96V110"/>').wire('M90 46H150M90 110H150').dot(150,46,150,110).t(76,68,'100','val','end').t(76,97,'100n','val','end')}
   if(st.d==='none')s.raw(`<circle class="mark no" cx="150" cy="125" r="8"/>`);
