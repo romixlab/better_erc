@@ -2,10 +2,11 @@
 //! switch or part changes what the checker says. Everything a page shows of better_erc comes from here: the catalogue
 //! with its counts, and the findings of each setting of a demo, recorded by running the checker as a library.
 //!
-//! The sources are in `website/`: pages and demos. [`pages::build`] writes the site beside the pages of the book.
+//! The sources are in `website/`: pages and demos. [`pages::build`] writes the site around the book.
 
 pub mod atlas;
 pub mod demo;
+pub mod moved;
 pub mod pages;
 pub mod preview;
 pub mod record;

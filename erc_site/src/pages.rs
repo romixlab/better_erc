@@ -1,4 +1,4 @@
-//! The pages of the site, filled from `website/` and written beside the pages of the book.
+//! The pages of the site, filled from `website/` and written around the book.
 //!
 //! A page is HTML with slots in double braces:
 //!
@@ -19,6 +19,7 @@
 
 use crate::atlas::{Atlas, Status};
 use crate::demo::Demo;
+use crate::moved::{self, BOOK};
 use crate::record::{Recording, Said};
 use crate::{Error, VERSION, files_below, read, write};
 use std::collections::{BTreeMap, BTreeSet};
@@ -53,15 +54,11 @@ struct Page<'s> {
 /// Writes the site into `out`, where the book is built already, and says what it did
 ///
 /// # Errors
-/// A source does not read, the checker disagrees with a demo, a page of the book would be overwritten, or a page of
-/// the book is missing.
+/// A source does not read, the checker disagrees with a demo, or a page of the book is missing.
 pub fn build(repo: &Path, out: &Path) -> Result<String, Error> {
     let start = Instant::now();
     let site = Site::read(repo)?;
-    // Before the recording, which takes longest
-    for address in site.addresses() {
-        free(out, &Path::new(&address).join("index.html"))?;
-    }
+    let book = moved::addresses(&repo.join("docs"))?;
     let wrong = site.disagreements()?;
     if !wrong.is_empty() {
         return Err(Error::demo("website/demos", wrong.join("\n")));
@@ -69,18 +66,16 @@ pub fn build(repo: &Path, out: &Path) -> Result<String, Error> {
     let mut pages = site.pages()?;
     pages.extend(site.scripts()?);
     let recorded = start.elapsed();
-    for path in pages.keys() {
-        free(out, path)?;
-    }
     for (path, text) in &pages {
         write(&out.join(path), text)?;
     }
     copy_assets(&repo.join("website/assets"), &out.join(ASSETS))?;
     sitemap(out, &site.addresses())?;
-    missing_pages(&repo.join("docs"), out)?;
+    not_found(out)?;
+    let moved = moved::write_redirects(&book, &site.addresses(), out)?;
     let settings: usize = site.recordings.iter().map(Recording::len).sum();
     Ok(format!(
-        "{} files of the site written, {} demos with {settings} settings recorded in {:.1} s",
+        "{} files of the site and {moved} redirects written, {} demos with {settings} settings recorded in {:.1} s",
         pages.len(),
         site.recordings.len(),
         recorded.as_secs_f32()
@@ -98,45 +93,16 @@ fn copy_assets(assets: &Path, to: &Path) -> Result<(), Error> {
     Ok(())
 }
 
-/// Refuses an address that the book has
-fn free(out: &Path, path: &Path) -> Result<(), Error> {
-    if out.join(path).exists() {
-        return Err(Error::demo(
-            path.display(),
-            "the book has a page at this address",
-        ));
-    }
-    Ok(())
-}
-
-/// The book's pages keep their addresses: each Markdown file of `docs` has its page
-fn missing_pages(docs: &Path, out: &Path) -> Result<(), Error> {
-    for file in files_below(docs)? {
-        let path = file.strip_prefix(docs).expect("it is below the folder");
-        if path.extension().is_none_or(|e| e != "md") {
-            continue;
-        }
-        let page = match path.file_stem() {
-            Some(stem) if stem == "index" => path.with_file_name("index.html"),
-            _ => path.with_extension("").join("index.html"),
-        };
-        if !out.join(&page).is_file() {
-            return Err(Error::demo(
-                page.display(),
-                "this page of the book is missing",
-            ));
-        }
-    }
+/// A server asks for `404.html` in the root only; the addresses in the book's own are whole paths
+fn not_found(out: &Path) -> Result<(), Error> {
+    let (from, to) = (out.join(BOOK).join("404.html"), out.join("404.html"));
+    std::fs::copy(&from, &to).map_err(|e| Error::io(&from, e))?;
     Ok(())
 }
 
 /// The links of the header; the book has the same in `docs-overrides/partials/header.html`
 fn nav(address: &str, root: &str) -> String {
-    let links = [
-        ("atlas/", "Atlas"),
-        ("try/", "Try a check"),
-        ("book/", "Book"),
-    ];
+    let links = [("atlas/", "Atlas"), ("try/", "Try a check"), (BOOK, "Book")];
     let mut out = String::new();
     for (to, name) in links {
         let here = if address.starts_with(to) {
@@ -149,22 +115,19 @@ fn nav(address: &str, root: &str) -> String {
     out + "<a href=\"https://github.com/romixlab/better_erc\">Source</a>"
 }
 
-/// Adds the pages to the sitemap of the book, when it has one
+/// Moves the sitemap of the book to the root, with the pages of the site added
 fn sitemap(out: &Path, addresses: &[String]) -> Result<(), Error> {
     const END: &str = "</urlset>";
-    let path = out.join("sitemap.xml");
-    if !path.is_file() {
-        return Ok(());
-    }
-    let text = read(&path)?;
+    let text = read(&out.join(BOOK).join("sitemap.xml"))?;
     let mut urls = String::new();
     for a in addresses {
-        let loc = format!("<loc>https://berc.vhrd.tech/{a}</loc>");
-        if !text.contains(&loc) {
-            writeln!(urls, "<url>{loc}</url>").expect("a String takes all");
-        }
+        writeln!(urls, "<url><loc>https://berc.vhrd.tech/{a}</loc></url>")
+            .expect("a String takes all");
     }
-    write(&path, &text.replace(END, &format!("{urls}{END}")))
+    write(
+        &out.join("sitemap.xml"),
+        &text.replace(END, &format!("{urls}{END}")),
+    )
 }
 
 impl Site {
@@ -326,7 +289,7 @@ impl Site {
         let entry = self.atlas.catalogue.entry(id);
         let e = entry.ok_or_else(|| self.wrong(page, format!("no check {id}")))?;
         let root = self.slot("root", page, 0)?;
-        Ok(format!("{root}checks/{}/{}/", e.page, e.anchor))
+        Ok(format!("{root}{BOOK}checks/{}/{}/", e.page, e.anchor))
     }
 
     /// The slots that only a page with a demo has

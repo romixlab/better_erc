@@ -2,6 +2,7 @@
 
 use erc_site::atlas::Atlas;
 use erc_site::demo::Demo;
+use erc_site::moved;
 use erc_site::pages::Site;
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
@@ -62,7 +63,7 @@ fn the_pictures_from_the_book_are_there() {
     let pictures = ["index", "atlas"].map(|page| {
         let page = website().join("pages").join(format!("{page}.html"));
         let html = std::fs::read_to_string(page).unwrap();
-        let sources = html.split("src=\"{{root}}assets/").skip(1);
+        let sources = html.split("src=\"{{root}}book/assets/").skip(1);
         sources
             .map(|s| s.split('"').next().unwrap().to_owned())
             .collect::<Vec<_>>()
@@ -87,7 +88,7 @@ fn the_book_has_the_links_of_the_site() {
             "{{ config.repo_url }}",
             "https://github.com/romixlab/better_erc",
         )
-        .replace("{{ '", "")
+        .replace("{{ '../", "")
         .replace("' | url }}", "");
     assert_eq!(links(&nav), links(&book));
     assert_eq!(links(&nav).len(), 4);
@@ -109,4 +110,44 @@ fn links(html: &str) -> Vec<(String, String)> {
             (to.to_owned(), words.to_owned())
         })
         .collect()
+}
+
+/// The addresses that the book had in the root of the site until 0.39.0. berc and other sites link to them, so none of
+/// them may go.
+#[test]
+fn every_old_address_of_the_book_leads_to_its_page() {
+    let old = include_str!("book-0.39.0.txt");
+    let book = moved::addresses(&website().join("../docs")).unwrap();
+    let missing: Vec<&str> = old
+        .lines()
+        .filter(|a| !book.iter().any(|b| b == a))
+        .collect();
+    assert!(missing.is_empty(), "no page in the book: {missing:?}");
+
+    let out = tempfile::tempdir().unwrap();
+    let page = |address: &str| out.path().join(address).join("index.html");
+    for address in &book {
+        let page = page(&format!("book/{address}"));
+        std::fs::create_dir_all(page.parent().unwrap()).unwrap();
+        std::fs::write(page, "<title>Its title</title>").unwrap();
+    }
+    let site = Site::read(&website().join("..")).unwrap().addresses();
+    moved::write_redirects(&book, &site, out.path()).unwrap();
+    for address in old.lines().filter(|a| !a.is_empty()) {
+        let html = std::fs::read_to_string(page(address)).unwrap();
+        let up = "../".repeat(address.matches('/').count());
+        assert!(html.contains(&format!("<a href=\"{up}book/{address}\">")));
+        assert!(html.contains("location.hash"), "{address} drops the anchor");
+        assert!(html.contains("<title>Its title</title>"));
+    }
+    assert!(!page("").exists(), "the front page is not the book's");
+}
+
+/// The redirects are beside the book only where Zensical puts it
+#[test]
+fn the_book_is_built_where_the_site_expects_it() {
+    let config = std::fs::read_to_string(website().join("../zensical.toml")).unwrap();
+    let folder = moved::BOOK.trim_end_matches('/');
+    assert!(config.contains(&format!("site_dir = \"site/{folder}\"")));
+    assert!(config.contains(&format!("site_url = \"https://berc.vhrd.tech/{folder}/\"")));
 }

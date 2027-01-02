@@ -7,10 +7,10 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 const USAGE: &str = "\
-Writes the website of better_erc (website/) beside the pages of the book.
+Writes the website of better_erc (website/) around the book.
 
 Usage:
-  erc_site build SITE            write the site into SITE, the folder that Zensical built the book into
+  erc_site build SITE            write the site into SITE, the folder with the book that Zensical built in SITE/book
   erc_site preview SITE OUT      copy a built site to OUT so that it opens from files, without a server
   erc_site sheet DEMO [C=O]... OUT   write the sheet and the project file of a setting of a demo into OUT,
                                  to open them in KiCad or run `berc check` on them

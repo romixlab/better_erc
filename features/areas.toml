@@ -3,7 +3,7 @@
 title = "better_erc features and roadmap"
 intro = """
 What the better_erc code does and what is planned: one line per feature, its file under features/ holds the rest.
-[CHANGELOG.md](CHANGELOG.md) records what changed and when, the [docs](docs/book.md) explain each feature in full.
+[CHANGELOG.md](CHANGELOG.md) records what changed and when, the [docs](docs/index.md) explain each feature in full.
 
 The checks themselves (what to catch, with severity) are specified in the check catalogue,
 [docs/checks.md](docs/checks.md). A check has a feature file, under its catalogue ID, once it has code; the drawing

@@ -1,7 +1,7 @@
 /* Runs in the head, so that a page never shows the wrong theme first. The choice is kept where the book keeps its own,
    so that the site and the book always agree: index 0 follows the system, 1 is light, 2 is dark. */
 (function(){
-const root=document.documentElement,key=new URL('..',document.currentScript.src).pathname+'.__palette',THEMES=[null,'light','dark'];
+const root=document.documentElement,key=new URL('..',document.currentScript.src).pathname+'book/.__palette',THEMES=[null,'light','dark'];
 try{const t=THEMES[JSON.parse(localStorage.getItem(key))?.index];if(t)root.dataset.theme=t}catch(e){}
 function keep(t){
   const color={media:`(prefers-color-scheme: ${t})`,scheme:t==='dark'?'slate':'default',primary:'custom',accent:'custom'};

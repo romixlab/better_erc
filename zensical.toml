@@ -1,7 +1,9 @@
-# The better_erc book: `just docs` serves it, `just docs-build` builds it strict into site/.
+# The better_erc book: `just docs` serves it, `just docs-build` builds it strict into site/book/.
 [project]
 site_name = "better_erc"
-site_url = "https://berc.vhrd.tech/"
+site_url = "https://berc.vhrd.tech/book/"
+# The website has the root, and redirects at the addresses the book had there (erc_site)
+site_dir = "site/book"
 site_description = "Design checks for electronics, from digital to RF, that know what an I2C bus, a pull-up or a power rail is"
 site_author = "Roman Isaikin"
 copyright = "Copyright &copy; 2026 Roman Isaikin, MIT or Apache-2.0"
@@ -11,7 +13,7 @@ edit_uri = "edit/main/docs/"
 
 nav = [
     { "Introduction" = [
-        "book.md",
+        "index.md",
         { "What better_erc does" = "features.md" },
         { "Installation" = "install.md" },
     ] },

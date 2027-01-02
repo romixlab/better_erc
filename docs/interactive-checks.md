@@ -113,7 +113,7 @@ Controls that a `said` slot does not name are at their `good` option. Use the sl
 
 ## Building and checking
 
-`just docs-build` builds the book and then writes the website beside it, in `site/`. `just site-preview OUT` copies the result so that it opens from files, without a server.
+`just docs-build` builds the book in `site/book/` and writes the website around it, in `site/`. Until version 0.39.0 the book was in the root of the site, so the build also writes a small page at each of those addresses that leads to the new one and keeps the anchor. `just site-preview OUT` copies the result so that it opens from files, without a server.
 
 ```sh
 cargo nextest run -p erc_site

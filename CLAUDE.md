@@ -23,7 +23,7 @@ just check             # berc check on the test schematics against test_schemati
 just netlists          # export test_schematics/sources to netlists and SVGs (cached by content hash)
 just book              # the book's check pages and checks nav from erc_book (committed; just lint checks them)
 just skills-text       # the agent skills from the code and the book (committed; just lint checks them)
-just docs              # serve the book (Zensical through uv); just docs-build builds it strict into site/
+just docs              # serve the book (Zensical through uv); just docs-build builds it into site/book/, the website around it
 just logo              # export assets/logo/logo.typ to SVG and PNG (typst, ImageMagick, Montserrat)
 just netlist-fixtures  # re-export the per-KiCad-version netlist fixtures with kicad-cli 8, 9, 10 (podman)
 just kicad-fixtures    # re-export erc_kicad's differential-test fixtures with kicad-cli 8, 9, 10 (podman)

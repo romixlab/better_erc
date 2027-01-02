@@ -10,7 +10,7 @@ A *link* tells better_erc which connectors plug into each other. It then reads b
 
 ## Link the two demo boards
 
-In the [demo](https://berc.vhrd.tech/start/#get-the-demo-boards), the connector J3 of the sensor node goes to the connector J1 of the display board. Alone, the display board gets an error:
+In the [demo](https://berc.vhrd.tech/book/start/#get-the-demo-boards), the connector J3 of the sensor node goes to the connector J1 of the display board. Alone, the display board gets an error:
 
 ```console
 $ berc check display_board --only I2C-1
@@ -51,7 +51,7 @@ I2C - I2C
 
 The missing pull-ups are no longer reported, because the bus has those of the sensor node. But a new error appears that neither board has alone: the light sensor U4 and the current monitor `display/U2` answer at the same address. The pin A1 of the monitor is at 3.3 V; at ground, the monitor has the address 0x40, and the finding goes away.
 
-In the app, the [Boards page](https://berc.vhrd.tech/app/boards/#link-two-open-projects) writes such a link for you.
+In the app, the [Boards page](https://berc.vhrd.tech/book/app/boards/#link-two-open-projects) writes such a link for you.
 
 ## How the pins meet
 
@@ -80,7 +80,7 @@ flowchart LR
     a5 --- b5
 ```
 
-Not every pair of connectors does that. Two boards mounted face to face reverse the order, a flat cable can reverse it too, and a USB-C plug fits both ways. [Pair the pins](https://berc.vhrd.tech/part-internals/#pair-the-pins) and the sections after it have a setting for each. `CONN-13`, `CONN-14`, and `CONN-21` report a link where a supply meets ground, or where SDA meets SCL.
+Not every pair of connectors does that. Two boards mounted face to face reverse the order, a flat cable can reverse it too, and a USB-C plug fits both ways. [Pair the pins](https://berc.vhrd.tech/book/part-internals/#pair-the-pins) and the sections after it have a setting for each. `CONN-13`, `CONN-14`, and `CONN-21` report a link where a supply meets ground, or where SDA meets SCL.
 
 ## Say where the other board is
 
@@ -106,13 +106,13 @@ better_erc joins the boards into one board for the electrical checks. Two rules 
 
 Electrical checks, such as the rail, decoupling, I2C and short checks, run once on the joined boards. Drawing, library, BOM and naming checks run on each board on its own, because each board has its own sheets and its own BOM. Each finding names the board it belongs to, or the host board when its items lie on several boards.
 
-A linked board's sheets belong to another project, so an editor of the host project cannot mark them. A finding that names items of a linked board also points at the host part the board is linked through: the connector whose `Internals` names it, or the needle part for a board placed on needles ([below](https://berc.vhrd.tech/linked-boards/#boards-on-a-test-fixture)). The KiCad fork puts the finding's marker on that part, and its message names the linked board's items as `sensor/U1`. With several connectors or needles, the finding points at those on its nets, else at the first.
+A linked board's sheets belong to another project, so an editor of the host project cannot mark them. A finding that names items of a linked board also points at the host part the board is linked through: the connector whose `Internals` names it, or the needle part for a board placed on needles ([below](https://berc.vhrd.tech/book/linked-boards/#boards-on-a-test-fixture)). The KiCad fork puts the finding's marker on that part, and its message names the linked board's items as `sensor/U1`. With several connectors or needles, the finding points at those on its nets, else at the first.
 
 The two connectors of a link are a join between boards, not an edge of the system. Power and protection checks do not treat their pins as places where power or signals enter: the supply of the sensor board comes from the host's regulator, not from its header.
 
 ## What the linked board's own file says
 
-A linked board brings the files that lie beside it. better_erc reads its [project file](https://berc.vhrd.tech/project-file/), its part files, and its `parts.lock.toml`, as a check of that board by itself does. What the file states about nets, parts, connectors, and pins holds on that board, and so do its settings and the checks it turns off. A voltage that the sensor board states for its `+3V3` therefore also holds on the joined net `+3V3 = sensor/+3V3`.
+A linked board brings the files that lie beside it. better_erc reads its [project file](https://berc.vhrd.tech/book/project-file/), its part files, and its `parts.lock.toml`, as a check of that board by itself does. What the file states about nets, parts, connectors, and pins holds on that board, and so do its settings and the checks it turns off. A voltage that the sensor board states for its `+3V3` therefore also holds on the joined net `+3V3 = sensor/+3V3`.
 
 The host's file goes first. When both files state the same fact about a joined net or a linked part, the host's value holds. To state a fact about a linked part or net in the host's file, use its name on the joined boards:
 
@@ -139,7 +139,7 @@ The findings of a linked board by itself do not fail the run, are not new agains
 
 ## Check the product without a board
 
-A board that plugs in can also be unplugged. The [states of the product](https://berc.vhrd.tech/project-file/#states-of-the-product) say so, and the checks then run with the display board and without it:
+A board that plugs in can also be unplugged. The [states of the product](https://berc.vhrd.tech/book/project-file/#states-of-the-product) say so, and the checks then run with the display board and without it:
 
 ```toml
 [states.no_display]
@@ -194,11 +194,11 @@ internals = "dut@A:J401"
 internals = "dut@A:J501"
 ```
 
-Detach one adapter in a [state](https://berc.vhrd.tech/project-file/#states-of-the-product), and the device stays on the other; with both detached it is gone too. A finding on the device points at the host part it is reached through.
+Detach one adapter in a [state](https://berc.vhrd.tech/book/project-file/#states-of-the-product), and the device stays on the other; with both detached it is gone too. A finding on the device points at the host part it is reached through.
 
 ## Boards on a test fixture
 
-The needles of a test fixture touch a board at positions, not through a connector. [Place a board on a fixture's needles](https://berc.vhrd.tech/part-internals/#place-a-board-on-a-fixtures-needles) describes that link.
+The needles of a test fixture touch a board at positions, not through a connector. [Place a board on a fixture's needles](https://berc.vhrd.tech/book/part-internals/#place-a-board-on-a-fixtures-needles) describes that link.
 
 <!-- berc:from-end -->
 
@@ -231,8 +231,8 @@ Each pin of an entry has a role: what the fan, the probe, the module or the mate
 | `supply_in` | takes power (a fan's +12 V) | not a power source |
 | `supply_out` | gives power it does not regulate itself (a battery's +) | power from outside the board, pin type power output |
 | `supply` | power whose direction the pinout does not fix (USB VBUS on a receptacle) | power from outside the board |
-| `regulator_out` | the output of a regulator on the module | a regulator output ([RAIL-18](https://berc.vhrd.tech/checks/rail/rail-18/)), pin type power output |
-| `input`, `output`, `open_collector`, `bidirectional` | a logic pin | the pin type of the same name ([LOGIC-7](https://berc.vhrd.tech/checks/logic/logic-7/) sees an open-collector tach) |
+| `regulator_out` | the output of a regulator on the module | a regulator output ([RAIL-18](https://berc.vhrd.tech/book/checks/rail/rail-18/)), pin type power output |
+| `input`, `output`, `open_collector`, `bidirectional` | a logic pin | the pin type of the same name ([LOGIC-7](https://berc.vhrd.tech/book/checks/logic/logic-7/) sees an open-collector tach) |
 | `passive`, `shield` | no drive of its own | |
 | `nc` | not connected on the thing | pin type no-connect |
 
@@ -242,13 +242,13 @@ A pin can say more:
 |---|---|
 | `signal` | the pinout's name for the pin (`TACH`, `3V3`) |
 | `volts` | the nominal voltage of a power pin |
-| `load = "inductive"` | the pin carries the current of a motor or coil: [DRV-14](https://berc.vhrd.tech/checks/drv/drv-14/) wants a freewheel path when a transistor switches it, and treats the part's other pins (a fan's PWM input) as no load |
+| `load = "inductive"` | the pin carries the current of a motor or coil: [DRV-14](https://berc.vhrd.tech/book/checks/drv/drv-14/) wants a freewheel path when a transistor switches it, and treats the part's other pins (a fan's PWM input) as no load |
 | `pull = "up"` or `"down"` | the thing pulls the pin itself, as a 4-wire fan pulls its PWM input up: LOGIC-7 counts it as the pull-up |
 | `net` | the net on the thing's own copper: pins with the same name in one entry are joined |
 
 ## Set roles in the project file
 
-`[parts.REF]` in the [project file](https://berc.vhrd.tech/project-file/), keyed by the part's reference, names internals for a part without the field, and sets pin roles over the entry's. A pin is a role name alone or a table with the keys above.
+`[parts.REF]` in the [project file](https://berc.vhrd.tech/book/project-file/), keyed by the part's reference, names internals for a part without the field, and sets pin roles over the entry's. A pin is a role name alone or a table with the keys above.
 
 ```toml
 [parts.J5]
@@ -290,7 +290,7 @@ A part then names it like a built-in: `Internals = sensor-board:J1`. A name a bu
 
 ## Link a board of your own
 
-When the module or the second board is your own design, its schematic already says everything a pinout would. Instead of describing its pins by role, link the board: an `[internals.NAME]` entry with a path instead of pins. [Linked boards](https://berc.vhrd.tech/linked-boards/) shows how, and what the checks do with it. The sections below are the reference for how the pins of two connectors pair.
+When the module or the second board is your own design, its schematic already says everything a pinout would. Instead of describing its pins by role, link the board: an `[internals.NAME]` entry with a path instead of pins. [Linked boards](https://berc.vhrd.tech/book/linked-boards/) shows how, and what the checks do with it. The sections below are the reference for how the pins of two connectors pair.
 
 ### Pair the pins
 

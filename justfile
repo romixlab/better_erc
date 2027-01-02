@@ -190,7 +190,7 @@ book-outputs:
 docs: book docs-assets
     uv run zensical serve
 
-# Build the book strict into site/, and the website beside it (erc_site)
+# Build the book strict into site/book/, and the website around it, with redirects at the old addresses of the book (erc_site)
 docs-build: book docs-assets
     uv run zensical build --clean --strict
     cargo run -q -p erc_site -- build site

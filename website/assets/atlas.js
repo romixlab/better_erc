@@ -3,7 +3,7 @@
 const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s),esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const STATUS=['planned','in progress','done'],FIRST='I2C-1',DWELL=90;
 const C=CATALOGUE.checks.map(([id,severity,status,title,what,finding,fix,demo])=>({id,cat:id.split('-')[0],severity,status,title,what,finding,fix,demo})),by=Object.fromEntries(C.map(c=>[c.id,c]));
-const root='../',file=location.protocol==='file:'?'index.html':'',page=id=>`${root}checks/${id.split('-')[0].toLowerCase()}/${id.toLowerCase()}/${file}`;
+const root='../',file=location.protocol==='file:'?'index.html':'',page=id=>`${root}book/checks/${id.split('-')[0].toLowerCase()}/${id.toLowerCase()}/${file}`;
 
 const plates={};for(const id in SPECIMENS)if(by[id])(plates[by[id].cat]??=[]).push(id);
 const draw=id=>{const p=SPECIMENS[id],s=p.d();s.raw(`<circle class="ring" pathLength="100" cx="${p.m[0]}" cy="${p.m[1]}" r="${p.m[2]}"/>`);return s.svg('aria-hidden="true"')};
@@ -13,7 +13,7 @@ const cell=(c,i)=>`<button type="button" class="c ${c.severity} s${c.status}" da
 all('.zone').forEach(z=>{z.innerHTML=(z.matches('.n')?[...'12345678']:[...'ABCDEFGHJKLMNPRT']).map(s=>`<span>${s}</span>`).join('')});
 $('#atlas').innerHTML=CATALOGUE.cats.map(([id,name])=>{
   const own=C.filter(c=>c.cat===id);if(!own.length)return '';
-  return `<section class="grp" aria-label="${esc(name)}"><header><h2>${id}</h2><a href="${root}checks/${id.toLowerCase()}/${file}">${esc(name)}</a></header>${(plates[id]||[]).map(plate).join('')}<div class="cells" role="group" aria-label="${esc(name)}">${own.map(cell).join('')}</div></section>`}).join('');
+  return `<section class="grp" aria-label="${esc(name)}"><header><h2>${id}</h2><a href="${root}book/checks/${id.toLowerCase()}/${file}">${esc(name)}</a></header>${(plates[id]||[]).map(plate).join('')}<div class="cells" role="group" aria-label="${esc(name)}">${own.map(cell).join('')}</div></section>`}).join('');
 
 /* The panel. A click or Enter keeps a check, so that the pointer can go to the links without changing it. */
 const P=$('#panel'),pin=$('#pin');let shown,kept=false,wait;

@@ -67,7 +67,7 @@ Each `[[part]]` table is an entry. Only `name` is always required, and no two en
 - `"memory"`: `flash`, `EEPROM`, `SRAM`, `DRAM`, `FRAM`
 - `"transceiver"`: `CAN`, `LIN`, `RS-485`, `RS-232`, `USB`, `Ethernet PHY`
 
-A transistor has its polarity in front: `"N-channel MOSFET"`, `"P-channel MOSFET"`, `"NPN BJT"` or `"PNP BJT"`. Leave the class out for a part with one of each. [LIB-11](https://berc.vhrd.tech/checks/lib/lib-11/) compares it with the symbol.
+A transistor has its polarity in front: `"N-channel MOSFET"`, `"P-channel MOSFET"`, `"NPN BJT"` or `"PNP BJT"`. Leave the class out for a part with one of each. [LIB-11](https://berc.vhrd.tech/book/checks/lib/lib-11/) compares it with the symbol.
 
 All values are in SI base units: volts, amperes, farads, ohms, hertz, seconds, metres. Ratings of P-channel MOSFETs are magnitudes, without a sign.
 
@@ -101,7 +101,7 @@ Each `[[part.pin]]` table describes one pin, or several pins with the same limit
 | `offset_low` | The raised low that an I2C bus buffer drives on the pin, the typical value at the bus's sink current. Only for a side with a static voltage offset, which does not take such a low from another buffer. |
 | `lvds_input` | The pin is one line of an LVDS receiver's input. `pair` is the name of the other line's pin, and `termination` is a figure with the resistor that the datasheet asks for between the two. Leave out `termination` if the part has it inside. Each pair gets a `[[part.pin]]` table of its own, for its non-inverting line. |
 | `polarity_swap` | `true` if a setting of the part exchanges the pin with the other line of its differential pair |
-| `strap` | The pin is read at reset to configure the part, see [Strap pins](https://berc.vhrd.tech/part-database/#strap-pins) |
+| `strap` | The pin is read at reset to configure the part, see [Strap pins](https://berc.vhrd.tech/book/part-database/#strap-pins) |
 | `dead_battery_rd` | `true` for a Type-C CC pin that shows Rd to the port while the part has no supply, as port protectors with dead battery support do |
 | `held_until_powered` | `true` for a reset input that the datasheet wants held until every supply of the part is valid. Leave it out where the datasheet allows a resistor and a capacitor on the reset. |
 | `reset_hold` | How long a reset input has to stay low after the supplies are valid: `{ seconds = 25e-3, released_at = 1.9, doc = "..." }`. `released_at` is the highest voltage at which the rising input ends the reset |
@@ -159,7 +159,7 @@ When several pins set `rmii`, the part is in RMII mode if each of them is at its
 
 <!-- berc:from section part-database.md#variants -->
 
-A variant holds the figures that differ for some part numbers of the family, such as the output voltage that the suffix selects. Its figures replace those of the entry. A variant may also hold the `pads` of its package, which replace the whole table of the entry. A part whose circuit has parameters gives their values in `values`. A variant may state [`light_load_skips`](https://berc.vhrd.tech/part-database/#light-load) for its part numbers. A part that matches a variant also belongs to the entry, so an entry may consist of variants only.
+A variant holds the figures that differ for some part numbers of the family, such as the output voltage that the suffix selects. Its figures replace those of the entry. A variant may also hold the `pads` of its package, which replace the whole table of the entry. A part whose circuit has parameters gives their values in `values`. A variant may state [`light_load_skips`](https://berc.vhrd.tech/book/part-database/#light-load) for its part numbers. A part that matches a variant also belongs to the entry, so an entry may consist of variants only.
 
 <!-- berc:from-end -->
 

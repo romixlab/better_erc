@@ -2,7 +2,7 @@
 
 <!-- berc:from page place-fields.md -->
 
-A symbol's fields (its reference, value and ratings) end up on top of wires and other parts after every rotation and move. `berc place-fields` finds the fields that overlap something or crowd a neighbour and moves them into a tidy column beside their body. Run it before a review, or whenever [DRAW-9](https://berc.vhrd.tech/checks/draw/draw-9/) or [DRAW-34](https://berc.vhrd.tech/checks/draw/draw-34/) fire on fields.
+A symbol's fields (its reference, value and ratings) end up on top of wires and other parts after every rotation and move. `berc place-fields` finds the fields that overlap something or crowd a neighbour and moves them into a tidy column beside their body. Run it before a review, or whenever [DRAW-9](https://berc.vhrd.tech/book/checks/draw/draw-9/) or [DRAW-34](https://berc.vhrd.tech/book/checks/draw/draw-34/) fire on fields.
 
 ## A first run
 
@@ -32,7 +32,7 @@ One run evens out the field columns of a sheet. A second run finds nothing to do
 
 ## How a layout is chosen
 
-For each symbol whose fields overlap text, a body, a wire or the sheet edge, or stand closer than the [clearance margins](https://berc.vhrd.tech/drawing-guide/#clearance-margins), `berc place-fields` tries these in order and takes the first that clears them:
+For each symbol whose fields overlap text, a body, a wire or the sheet edge, or stand closer than the [clearance margins](https://berc.vhrd.tech/book/drawing-guide/#clearance-margins), `berc place-fields` tries these in order and takes the first that clears them:
 
 1. **Hide ratings at a power symbol.** When only hideable rating fields touch a power symbol, those fields are hidden and the column stays where it is. Closeness alone is no reason to move a column that fits.
 2. **A column.** Reference, then Value, then the other fields as they stood, justified toward the body, on the first side where the column hits nothing and no wire runs through it. The column may slide along the side by up to 5 mm, or move out by up to 2.5 mm.
@@ -65,7 +65,7 @@ Everything else (wires, labels, power symbols, notes, sheets) keeps its own marg
 
 ## Settings reference
 
-The style of every layout comes from the `drawing.fields` settings, given with `--set NAME=VALUE` or in the [project file](https://berc.vhrd.tech/project-file/):
+The style of every layout comes from the `drawing.fields` settings, given with `--set NAME=VALUE` or in the [project file](https://berc.vhrd.tech/book/project-file/):
 
 | Setting | Default | Meaning |
 |---|---|---|

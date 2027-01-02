@@ -2,7 +2,7 @@
 
 <!-- berc:from page arrange.md -->
 
-A sheet drawn in a hurry often joins its parts by labels: each IC sits where there was room, and a pair of labels carries every net between them. `berc arrange` reads a sheet as blocks and the nets between them, and proposes a placement of the blocks in which more of those nets are wires and buses. It writes nothing into the design. Its proposal is what [DRAW-39](https://berc.vhrd.tech/checks/draw/draw-39/) and [DRAW-58](https://berc.vhrd.tech/checks/draw/draw-58/) report from.
+A sheet drawn in a hurry often joins its parts by labels: each IC sits where there was room, and a pair of labels carries every net between them. `berc arrange` reads a sheet as blocks and the nets between them, and proposes a placement of the blocks in which more of those nets are wires and buses. It writes nothing into the design. Its proposal is what [DRAW-39](https://berc.vhrd.tech/book/checks/draw/draw-39/) and [DRAW-58](https://berc.vhrd.tech/book/checks/draw/draw-58/) report from.
 
 ## A first run
 
@@ -39,7 +39,7 @@ The preview of its proposal (`--svg`) puts J1 and J2 in the column next to U1 an
 | `--sheet NAME` | Arranges only this sheet, by its name in the parent sheet or its file |
 | `--format json` | Prints the whole arrangement: the blocks with their boxes, the nets with their pins, the buses, and the proposal with each routed wire |
 | `--svg FILE` | Writes a preview of the proposal to redraw from; with more than one sheet, one file per sheet beside `FILE` |
-| `--set NAME=VALUE` | Sets one of the [settings](https://berc.vhrd.tech/arrange/#settings) for this run |
+| `--set NAME=VALUE` | Sets one of the [settings](https://berc.vhrd.tech/book/arrange/#settings) for this run |
 
 The preview shows the page with its frame and title block, and each block with the name of the net or bus at each pin. Each wire and bus carries its name on its line. Each join left to a label gets a short wire with the label's name at the pin.
 

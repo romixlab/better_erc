@@ -27,7 +27,7 @@ use std::path::{Path, PathBuf};
 
 const BLOCK: &str = "<!-- berc:from ";
 const BLOCK_END: &str = "<!-- berc:from-end -->";
-const BOOK: &str = "https://berc.vhrd.tech/";
+const BOOK: &str = "https://berc.vhrd.tech/book/";
 const REPOSITORY: &str = "https://github.com/romixlab/better_erc/blob/main/";
 
 /// The areas of `features/` whose finished features an agent can use through berc

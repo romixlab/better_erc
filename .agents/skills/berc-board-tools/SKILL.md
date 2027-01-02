@@ -277,7 +277,7 @@ berc textconv [OPTIONS] <FILE>
     git config --global diff.kicad.textconv "berc textconv"
     ```
 
-2. Tell git which files to convert, in each repository with KiCad files or [circuit files](https://berc.vhrd.tech/circuit-format/). Commit this as `.gitattributes`, or put it in `.git/info/attributes` for yourself only:
+2. Tell git which files to convert, in each repository with KiCad files or [circuit files](https://berc.vhrd.tech/book/circuit-format/). Commit this as `.gitattributes`, or put it in `.git/info/attributes` for yourself only:
 
     ```gitattributes
     *.kicad_sch diff=kicad
@@ -286,7 +286,7 @@ berc textconv [OPTIONS] <FILE>
     *.circuit   diff=kicad
     ```
 
-The stored files do not change: only what git shows you does. [Installation](https://berc.vhrd.tech/install/) covers installing `berc`.
+The stored files do not change: only what git shows you does. [Installation](https://berc.vhrd.tech/book/install/) covers installing `berc`.
 
 <!-- berc:from-end -->
 

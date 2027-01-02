@@ -40,7 +40,7 @@ The recipes, by what they are for:
 | `netlists` | exports the test schematics to netlists and to light and dark SVG pictures with kicad-cli, cached by content hash |
 | `book` | writes the check pages and the checks' nav of the book from the catalogue and a run of every test schematic |
 | `skills-text` | writes the agent skills alone, which takes a second |
-| `docs`, `docs-build` | serves the book at `http://localhost:8000`, or builds it strict into `site/` with the [website](https://berc.vhrd.tech/interactive-checks/) beside it |
+| `docs`, `docs-build` | serves the book at `http://localhost:8000`, or builds it strict into `site/book/` with the [website](https://berc.vhrd.tech/book/interactive-checks/) around it in `site/` |
 | `site-preview OUT` | copies the built site to a folder, where it opens without a server |
 | `kicad-fixtures`, `netlist-fixtures` | exports the KiCad test fixtures again with kicad-cli 8, 9 and 10 from KiCad's container images (podman) |
 | `install`, `deploy` | builds and installs `berc` and the two apps on this PC; `deploy` first pulls main |
@@ -57,16 +57,16 @@ The core is a chain of crates, each building on the one before: the model, the r
 
 | Crate | What it is |
 |---|---|
-| `erc_model` | the [board model](https://berc.vhrd.tech/model/): parts, pins, nets, sheets, variants and layout, every fact with its source; values; the canonical dump; net and placement comparisons |
+| `erc_model` | the [board model](https://berc.vhrd.tech/book/model/): parts, pins, nets, sheets, variants and layout, every fact with its source; values; the canonical dump; net and placement comparisons |
 | `erc_kicad` | the KiCad 8, 9 and 10 reader: schematics with KiCad's connectivity rules, project file, board, netlist |
-| `erc_import` | the [importer registry](https://berc.vhrd.tech/importers/) with Altium, OrCAD, pick-and-place and Smart PDF importers |
+| `erc_import` | the [importer registry](https://berc.vhrd.tech/book/importers/) with Altium, OrCAD, pick-and-place and Smart PDF importers |
 | `erc_analysis` | analyses over the model: part classes, values, rails and grounds, I2C buses, pin names, pulls |
-| `erc_checks` | the [check engine](https://berc.vhrd.tech/engine/), one file per check, the embedded catalogue, the reports |
-| `erc_calc` | the [calculations](https://berc.vhrd.tech/calculations/): one file per calculation, each gives the figures of the circuits it finds |
-| `erc_parts` | the [parts snapshot](https://berc.vhrd.tech/parts/) the checks read, and the part sources a refresh asks; the [part database](https://berc.vhrd.tech/part-database/) |
-| `erc_step` | the STEP reader behind the 3D model checks of [footprint review](https://berc.vhrd.tech/footprint-review/) |
+| `erc_checks` | the [check engine](https://berc.vhrd.tech/book/engine/), one file per check, the embedded catalogue, the reports |
+| `erc_calc` | the [calculations](https://berc.vhrd.tech/book/calculations/): one file per calculation, each gives the figures of the circuits it finds |
+| `erc_parts` | the [parts snapshot](https://berc.vhrd.tech/book/parts/) the checks read, and the part sources a refresh asks; the [part database](https://berc.vhrd.tech/book/part-database/) |
+| `erc_step` | the STEP reader behind the 3D model checks of [footprint review](https://berc.vhrd.tech/book/footprint-review/) |
 | `erc_diagram` | the block diagram as a picture, for the Blocks page of the app |
-| `erc_levels` | the [signal-level database](https://berc.vhrd.tech/signal-levels/) |
+| `erc_levels` | the [signal-level database](https://berc.vhrd.tech/book/signal-levels/) |
 | `better_erc` | the library: all of the above, plus diff, footprint review, probe access and field placement |
 | `berc` | the command line tool |
 | `better_erc_app` | the egui desktop app, binary `better_erc` |
@@ -76,8 +76,8 @@ The core is a chain of crates, each building on the one before: the model, the r
 | `paint_list` | a drawing as data: shapes, texts and placed fragments, and the index to find them; it knows nothing of electronics |
 | `paint_vello` | draws a `paint_list` with Vello, on the GPU or on the CPU |
 | `paint_canvas` | the egui widget that shows a `paint_list`, with pan, zoom and fit |
-| `erc_book` | writes the book's check pages, and the [agent skills](https://berc.vhrd.tech/development/#agent-skills) |
-| `erc_site` | writes the website beside the book: the front page, the atlas and the [interactive checks](https://berc.vhrd.tech/interactive-checks/) |
+| `erc_book` | writes the book's check pages, and the [agent skills](https://berc.vhrd.tech/book/development/#agent-skills) |
+| `erc_site` | writes the website around the book: the front page, the atlas and the [interactive checks](https://berc.vhrd.tech/book/interactive-checks/) |
 | `erc_fake_mx3` | a fake mx3 backend for the tests of the mx3 part source |
 | `erc_cases`, `generate_netlists` | the test schematics as test cases, and their export (in `test_schematics/`) |
 
@@ -91,7 +91,7 @@ The dependency chain is `erc_model`, then `erc_kicad`, then `erc_import`, `erc_a
 
 A check is one Rust file with its catalogue entry, its page and its test schematic. The steps:
 
-1. **Catalogue line and page.** Add the check's line to [checks.md](https://berc.vhrd.tech/checks/), with the next free number of its category. The title names the fault in at most 60 characters, which a test checks, and is also the heading of the page; everything else goes on the page. Write its page `docs/checks/<category>/<id>.md` by copying a sibling page: keep its `<!-- berc:... -->` marker lines, which `just book` fills, and write the `**Looks at.**` paragraph, which the not-run hint quotes.
+1. **Catalogue line and page.** Add the check's line to [checks.md](https://berc.vhrd.tech/book/checks/), with the next free number of its category. The title names the fault in at most 60 characters, which a test checks, and is also the heading of the page; everything else goes on the page. Write its page `docs/checks/<category>/<id>.md` by copying a sibling page: keep its `<!-- berc:... -->` marker lines, which `just book` fills, and write the `**Looks at.**` paragraph, which the not-run hint quotes.
 2. **The code.** Write `erc_checks/src/<category>/<id>.rs` (`i2c/i2c_10.rs`) and add the module to the category's `mod.rs`. The file holds a `static META: CheckMeta`, an `impl Check` and a registration; see the example below.
 3. **Missing analyses.** A missing analysis goes into `erc_analysis` with its test, a lazy accessor on `Ctx` and, when it is new data, a `Need` with its availability. A missing accessor of the model goes into `erc_model` with its test.
 4. **Test schematic.** Draw `test_schematics/sources/<id>_<slug>.kicad_sch` with the failing and the correct case. Run the spec test with `BLESS=1` to write its `.expect.toml`, and add a `[[not_run]]` block by hand only where the page says the check must not run without a need.
@@ -175,7 +175,7 @@ mod tests {
 }
 ```
 
-The `CheckMeta` must match the catalogue line: the catalogue test fails when the id, category, severity or tier differ. `needs` decides when the check runs, and `params` declares its [thresholds](https://berc.vhrd.tech/engine/#thresholds-and-settings). The unit test runs the check on its test schematic and compares fingerprints. A check that judges values also names its [inputs](https://berc.vhrd.tech/engine/#input-hashes-keeping-waivers-honest).
+The `CheckMeta` must match the catalogue line: the catalogue test fails when the id, category, severity or tier differ. `needs` decides when the check runs, and `params` declares its [thresholds](https://berc.vhrd.tech/book/engine/#thresholds-and-settings). The unit test runs the check on its test schematic and compares fingerprints. A check that judges values also names its [inputs](https://berc.vhrd.tech/book/engine/#input-hashes-keeping-waivers-honest).
 
 <!-- berc:from-end -->
 
