@@ -8,6 +8,8 @@
 
 **Data it needs:** graph, part classes, values, rail voltages, pin roles, part data. **Folds in:** [`RAIL-3`](rail-3.md).
 
+**Try it:** [Two resistors set the supply](https://berc.vhrd.tech/try/output-voltage/), a page where you change a part and watch the finding.
+
 <!-- berc:facts-end -->
 
 **Looks at.** The output of each regulator with a feedback divider, computed from the reference voltage in the [part data](../../part-database.md) and the resistors, against the voltage the project file states for the rail or, without one, the voltage in its name. Rails behind a ferrite, a fuse, a net tie, a filter inductor or a 0 Ω resistor are compared too.

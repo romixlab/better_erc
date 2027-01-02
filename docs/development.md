@@ -30,7 +30,8 @@ The recipes, by what they are for:
 | `netlists` | exports the test schematics to netlists and to light and dark SVG pictures with kicad-cli, cached by content hash |
 | `book` | writes the check pages and the checks' nav of the book from the catalogue and a run of every test schematic |
 | `skills-text` | writes the agent skills alone, which takes a second |
-| `docs`, `docs-build` | serves the book at `http://localhost:8000`, or builds it strict into `site/` |
+| `docs`, `docs-build` | serves the book at `http://localhost:8000`, or builds it strict into `site/book/` with the [website](interactive-checks.md) around it in `site/` |
+| `site-preview OUT` | copies the built site to a folder, where it opens without a server |
 | `kicad-fixtures`, `netlist-fixtures` | exports the KiCad test fixtures again with kicad-cli 8, 9 and 10 from KiCad's container images (podman) |
 | `install`, `deploy` | builds and installs `berc` and the two apps on this PC; `deploy` first pulls main |
 
@@ -62,6 +63,7 @@ The core is a chain of crates, each building on the one before: the model, the r
 | `paint_vello` | draws a `paint_list` with Vello, on the GPU or on the CPU |
 | `paint_canvas` | the egui widget that shows a `paint_list`, with pan, zoom and fit |
 | `erc_book` | writes the book's check pages, and the [agent skills](#agent-skills) |
+| `erc_site` | writes the website around the book: the front page, the atlas and the [interactive checks](interactive-checks.md) |
 | `erc_fake_mx3` | a fake mx3 backend for the tests of the mx3 part source |
 | `erc_cases`, `generate_netlists` | the test schematics as test cases, and their export (in `test_schematics/`) |
 

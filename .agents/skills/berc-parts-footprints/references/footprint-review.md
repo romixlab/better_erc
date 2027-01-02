@@ -4,11 +4,11 @@
 
 A footprint that was checked once against its datasheet should not need checking again on the next board, unless it changed. `berc fp` keeps that record: a footprint review says that one footprint, identified by its review hash, fits the parts of one datasheet. Use it before a board goes to layout or to the assembler, to see which footprints nobody has compared with a datasheet yet.
 
-This page covers the `berc fp` commands. The comparison itself, the footprint drawn over the datasheet's land pattern, happens in the app: see [Reviewing footprints in berc-footprints](https://berc.vhrd.tech/footprint-review-app/). [Footprint review in detail](https://berc.vhrd.tech/footprint-review-reference/) has what a review covers, where it is kept, and every status and exit code.
+This page covers the `berc fp` commands. The comparison itself, the footprint drawn over the datasheet's land pattern, happens in the app: see [Reviewing footprints in berc-footprints](https://berc.vhrd.tech/book/footprint-review-app/). [Footprint review in detail](https://berc.vhrd.tech/book/footprint-review-reference/) has what a review covers, where it is kept, and every status and exit code.
 
 ## A first review, step by step
 
-The examples below run on a small KiCad project with one board, its schematic and a part source `parts.toml`. The part source is where reviews are recorded; [Where reviews are kept](https://berc.vhrd.tech/footprint-review-reference/#where-reviews-are-kept) explains it.
+The examples below run on a small KiCad project with one board, its schematic and a part source `parts.toml`. The part source is where reviews are recorded; [Where reviews are kept](https://berc.vhrd.tech/book/footprint-review-reference/#where-reviews-are-kept) explains it.
 
 ### 1. See what needs a review
 
@@ -103,7 +103,7 @@ berc fp accept --hash fp1:0123456789abcdef --footprint-id Resistor_SMD:R_0402 --
 
 ### Saying where the review was made
 
-`--doc NO@REV` gives the datasheet's document number and revision, `--pdf b3:HEX` the PDF by the document library's content hash, and `--page N` the page with the land pattern (1-based). `--by NAME` names the reviewer (default: the login name) and `--note TEXT` keeps a note. The date is today's. [The review record](https://berc.vhrd.tech/footprint-review-reference/#the-review-record) lists the fields a review stores.
+`--doc NO@REV` gives the datasheet's document number and revision, `--pdf b3:HEX` the PDF by the document library's content hash, and `--page N` the page with the land pattern (1-based). `--by NAME` names the reviewer (default: the login name) and `--note TEXT` keeps a note. The date is today's. [The review record](https://berc.vhrd.tech/book/footprint-review-reference/#the-review-record) lists the fields a review stores.
 
 ### Fixing the symbol's Footprint field at the same time
 
@@ -179,7 +179,7 @@ Model files are found as KiCad finds them: `${VAR}` from the environment, KiCad'
 
 Coordinates are KiCad's 3D frame of the footprint in millimetres: x right, y up (the footprint editor's y negated), z up from the board surface.
 
-The problems it finds are catalogue checks, each with its page: [LIB-22](https://berc.vhrd.tech/checks/lib/lib-22/) model missing or unreadable, [LIB-23](https://berc.vhrd.tech/checks/lib/lib-23/) out of the courtyard, [LIB-24](https://berc.vhrd.tech/checks/lib/lib-24/) a pad without a lead, [LIB-25](https://berc.vhrd.tech/checks/lib/lib-25/) scaled, [LIB-26](https://berc.vhrd.tech/checks/lib/lib-26/) not in millimetres, [LIB-27](https://berc.vhrd.tech/checks/lib/lib-27/) turned by an angle that is not a multiple of 90°, and [LIB-28](https://berc.vhrd.tech/checks/lib/lib-28/) no model.
+The problems it finds are catalogue checks, each with its page: [LIB-22](https://berc.vhrd.tech/book/checks/lib/lib-22/) model missing or unreadable, [LIB-23](https://berc.vhrd.tech/book/checks/lib/lib-23/) out of the courtyard, [LIB-24](https://berc.vhrd.tech/book/checks/lib/lib-24/) a pad without a lead, [LIB-25](https://berc.vhrd.tech/book/checks/lib/lib-25/) scaled, [LIB-26](https://berc.vhrd.tech/book/checks/lib/lib-26/) not in millimetres, [LIB-27](https://berc.vhrd.tech/book/checks/lib/lib-27/) turned by an angle that is not a multiple of 90°, and [LIB-28](https://berc.vhrd.tech/book/checks/lib/lib-28/) no model.
 
 <!-- berc:from-end -->
 
@@ -187,7 +187,7 @@ The problems it finds are catalogue checks, each with its page: [LIB-22](https:/
 
 <!-- berc:from page footprint-review-reference.md -->
 
-This page is the reference for [footprint review](https://berc.vhrd.tech/footprint-review/): what a review hash and a review cover, where reviews are kept, what `berc fp check` reports, and the exit codes.
+This page is the reference for [footprint review](https://berc.vhrd.tech/book/footprint-review/): what a review hash and a review cover, where reviews are kept, what `berc fp check` reports, and the exit codes.
 
 ## What a review hash covers
 
@@ -225,9 +225,9 @@ The review signs the library footprint. A board copy that differs from its libra
 Reviews live in a part source. Nothing is stored on the symbols or in the footprint files.
 
 - `--from FILE` names a part source file in the shape of `parts.lock.toml`; `berc fp accept` adds the review to its `[[review]]` list.
-- Without `--from`, a berc built with the `mx3` feature uses the mx3 part store, found as [Part facts](https://berc.vhrd.tech/parts/#where-part-data-comes-from) describes.
+- Without `--from`, a berc built with the `mx3` feature uses the mx3 part store, found as [Part facts](https://berc.vhrd.tech/book/parts/#where-part-data-comes-from) describes.
 
-The checks never ask the part source directly. `berc parts refresh` copies the reviews into the project's parts snapshot, `parts.lock.toml`, which is committed with the board. For each library footprint hash and each MPN placed with it, the snapshot holds the reviews that cover the pair, so `berc fp check` runs offline and gives the same answer on every PC. [Part facts](https://berc.vhrd.tech/parts/) describes the snapshot itself.
+The checks never ask the part source directly. `berc parts refresh` copies the reviews into the project's parts snapshot, `parts.lock.toml`, which is committed with the board. For each library footprint hash and each MPN placed with it, the snapshot holds the reviews that cover the pair, so `berc fp check` runs offline and gives the same answer on every PC. [Part facts](https://berc.vhrd.tech/book/parts/) describes the snapshot itself.
 
 A review is never edited or deleted. A wrong one is retracted, and a retracted review covers nothing. The snapshot's git diff after a refresh shows each new or retracted review.
 
@@ -235,7 +235,7 @@ A review is never edited or deleted. A wrong one is retracted, and a retracted r
 
 Each board footprint is checked as the library footprint it names. berc finds the library file through `--footprints` and the project's and global `fp-lib-table`; for a footprint without a library nickname it uses the symbol's `Footprint` field. Each MPN of the part (`Mpn1`, `MPN_2` and so on, in every variant the part is fitted in) makes one pair with that footprint's hash.
 
-A footprint whose library file is not found is checked as placed on the board, including its local edits, and its line says `reviewed as placed`. [Statuses of berc fp check](https://berc.vhrd.tech/footprint-review-reference/#statuses-of-berc-fp-check) lists every status.
+A footprint whose library file is not found is checked as placed on the board, including its local edits, and its line says `reviewed as placed`. [Statuses of berc fp check](https://berc.vhrd.tech/book/footprint-review-reference/#statuses-of-berc-fp-check) lists every status.
 
 ### A board copy that differs from its library
 
@@ -245,7 +245,7 @@ The board setup's own mask and paste margins apply to every footprint alike, so 
 
 ### A footprint placed under another name
 
-A board footprint placed under a different `Lib:Name` than its symbol's `Footprint` field is reported too, with both names. This usually means a library migration left half done, or a board edited by hand without updating the schematic. `berc fp accept --footprint` can set the symbol's field to the placed name ([Recording a review](https://berc.vhrd.tech/footprint-review/#recording-a-review)).
+A board footprint placed under a different `Lib:Name` than its symbol's `Footprint` field is reported too, with both names. This usually means a library migration left half done, or a board edited by hand without updating the schematic. `berc fp accept --footprint` can set the symbol's field to the placed name ([Recording a review](https://berc.vhrd.tech/book/footprint-review/#recording-a-review)).
 
 ### Libraries on a PC without KiCad's tables
 

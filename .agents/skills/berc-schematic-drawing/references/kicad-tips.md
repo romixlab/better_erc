@@ -2,7 +2,7 @@
 
 <!-- berc:from page kicad-tips.md -->
 
-The [drawing guide](https://berc.vhrd.tech/drawing-guide/) says how a sheet should look. This page lists the KiCad commands and settings that get it there quickly, and what other tools automate. Command names and default hotkeys are those of KiCad 10.0, taken from its source; 9.0 has the same except where marked.
+The [drawing guide](https://berc.vhrd.tech/book/drawing-guide/) says how a sheet should look. This page lists the KiCad commands and settings that get it there quickly, and what other tools automate. Command names and default hotkeys are those of KiCad 10.0, taken from its source; 9.0 has the same except where marked.
 
 ## Commands for the drawing rules
 
@@ -43,7 +43,7 @@ Projects that share one KiCad library repository keep the drawing conventions in
 - **The drawing sheet.** Reference the library's drawing sheet (for example `${KICAD_USER_TEMPLATE_DIR}/vhrd_a3.kicad_wks`) instead of copying it. Paper is stored per sheet file, so one project may mix sizes, such as an index on A2 and the rest on A3; a sheet whose frame and title block follow the page serves both.
 - **Title block fields.** Such a sheet reads the title and date, and the comments as fixed roles: comment 1 as Drawn, 2 as Checked, 4 as Status. Project text variables (a product name, a board number, a build stamp) fill the rest. KiCad does not expand a variable inside another, so a stamp made from `git describe` is passed at plot time (`-D NAME=value`).
 - **Power symbols.** One power library holds the ground symbol and the supply symbols, each with its colour set in the library, and a KiCad 10 local power symbol for per-sheet rails.
-- **Colour themes.** A light and a dark theme (`vhrd.json` and `vhrd_dark.json` for VHRD projects) set the wire and pin colours that the drawing guide's [colour set](https://berc.vhrd.tech/drawing-guide/#a-colour-set-that-passes) uses. `berc check --theme` takes them for [DRAW-42](https://berc.vhrd.tech/checks/draw/draw-42/).
+- **Colour themes.** A light and a dark theme (`vhrd.json` and `vhrd_dark.json` for VHRD projects) set the wire and pin colours that the drawing guide's [colour set](https://berc.vhrd.tech/book/drawing-guide/#a-colour-set-that-passes) uses. `berc check --theme` takes them for [DRAW-42](https://berc.vhrd.tech/book/checks/draw/draw-42/).
 
 ## What other tools automate
 

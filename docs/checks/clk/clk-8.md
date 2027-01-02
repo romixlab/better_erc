@@ -8,6 +8,8 @@
 
 **Data it needs:** graph, part classes, values, rails.
 
+**Try it:** [A clock that runs a little off](https://berc.vhrd.tech/try/crystal-load/), a page where you change a part and watch the finding.
+
 <!-- berc:facts-end -->
 
 **Looks at.** The load capacitance CL a crystal states (a field `CL` or `Load Capacitance`, the part database, or one capacitance such as `10pF` in its value or description), the capacitors from both of its nets to ground, and a stray capacitance (`stray_capacitance`, 3 pF unless the project sets it).

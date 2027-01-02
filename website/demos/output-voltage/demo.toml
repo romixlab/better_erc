@@ -1,0 +1,98 @@
+title = "Two resistors set the supply"
+summary = "Change the divider at the feedback pin of a converter, and see which voltage the rail gets."
+checks = ["RAIL-2"]
+
+[[control]]
+id = "top"
+label = "Upper resistor, R1"
+kind = "range"
+start = "31.6k"
+good = "45.3k"
+
+[[control.option]]
+id = "10k"
+label = "10 kΩ"
+finds = ["RAIL-2"]
+sheet = { value = { R1 = "10k" } }
+
+[[control.option]]
+id = "22k"
+label = "22 kΩ"
+finds = ["RAIL-2"]
+sheet = { value = { R1 = "22k" } }
+
+[[control.option]]
+id = "31.6k"
+label = "31.6 kΩ"
+finds = ["RAIL-2"]
+sheet = { value = { R1 = "31.6k" } }
+
+[[control.option]]
+id = "39k"
+label = "39 kΩ"
+finds = ["RAIL-2"]
+sheet = { value = { R1 = "39k" } }
+
+[[control.option]]
+id = "45.3k"
+label = "45.3 kΩ"
+
+[[control.option]]
+id = "47k"
+label = "47 kΩ"
+sheet = { value = { R1 = "47k" } }
+
+[[control.option]]
+id = "56k"
+label = "56 kΩ"
+finds = ["RAIL-2"]
+sheet = { value = { R1 = "56k" } }
+
+[[control.option]]
+id = "73.2k"
+label = "73.2 kΩ"
+finds = ["RAIL-2"]
+sheet = { value = { R1 = "73.2k" } }
+
+[[control.option]]
+id = "100k"
+label = "100 kΩ"
+finds = ["RAIL-2"]
+sheet = { value = { R1 = "100k" } }
+
+[[control]]
+id = "bot"
+label = "Lower resistor, R2"
+kind = "choice"
+start = "10k"
+good = "10k"
+
+[[control.option]]
+id = "4.7k"
+label = "4.7 kΩ"
+finds = ["RAIL-2"]
+sheet = { value = { R2 = "4.7k" } }
+
+[[control.option]]
+id = "10k"
+label = "10 kΩ"
+
+[[control.option]]
+id = "22k"
+label = "22 kΩ"
+finds = ["RAIL-2"]
+sheet = { value = { R2 = "22k" } }
+
+[[control.option]]
+id = "45.3k"
+label = "45.3 kΩ"
+finds = ["RAIL-2"]
+sheet = { value = { R2 = "45.3k" } }
+
+[[expect]]
+at = { top = "10k", bot = "45.3k" }
+finds = ["RAIL-2"]
+
+[[expect]]
+at = { top = "100k", bot = "22k" }
+finds = []

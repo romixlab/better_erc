@@ -46,7 +46,7 @@ Part source: --from FILE. Without it, a berc built with the cargo feature mx3 as
 
 <!-- berc:from section parts.md#keeping-the-snapshot-current -->
 
-An MPN on the board that the snapshot lacks is a finding, [BOM-20](https://berc.vhrd.tech/checks/bom/bom-20/), until the next refresh. A new part cannot reach the BOM unchecked:
+An MPN on the board that the snapshot lacks is a finding, [BOM-20](https://berc.vhrd.tech/book/checks/bom/bom-20/), until the next refresh. A new part cannot reach the BOM unchecked:
 
 ```console
 $ berc check . --only BOM-20
@@ -65,7 +65,7 @@ $ berc parts refresh --check --from parts.toml
 ./parts.lock.toml: 6 MPNs (1 not found), 6 footprint pairs (3 covered) from file parts.toml: out of date (not written)
 ```
 
-The project file can put the snapshot elsewhere, inside the project directory: `[parts] lock = "data/parts.lock.toml"` (see [the project file](https://berc.vhrd.tech/project-file/)).
+The project file can put the snapshot elsewhere, inside the project directory: `[parts] lock = "data/parts.lock.toml"` (see [the project file](https://berc.vhrd.tech/book/project-file/)).
 
 <!-- berc:from-end -->
 

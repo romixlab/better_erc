@@ -25,7 +25,7 @@ The analyses in `erc_analysis` have test schematics in `test_schematics/analyses
 
 ### Signal levels
 
-The data is `erc_levels/data/signal_levels.toml`. Each number is read from its document, with the PDF page in `loc`. `verified = true` is only for values read there. The [signal levels](https://berc.vhrd.tech/signal-levels/) page has the format.
+The data is `erc_levels/data/signal_levels.toml`. Each number is read from its document, with the PDF page in `loc`. `verified = true` is only for values read there. The [signal levels](https://berc.vhrd.tech/book/signal-levels/) page has the format.
 
 ```sh
 cargo run -p erc_levels --example validate

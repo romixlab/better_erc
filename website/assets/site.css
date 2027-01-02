@@ -1,0 +1,42 @@
+/* The front page and the interactive check pages, over base.css: buttons, and the playable figure. */
+:root{--live:var(--can);--leak:var(--power);--off:#a3a3a3}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--off:#5e5e5e}}:root[data-theme=dark]{--off:#5e5e5e}
+.hero{display:grid;grid-template-columns:minmax(0,2.7fr) minmax(0,1fr);gap:1rem 3rem;align-items:end;padding-block:clamp(2rem,4.2vw,3.4rem) clamp(1.4rem,2.4vw,2rem)}
+.hero p{margin:0 0 .5rem;max-width:30rem;color:var(--mut);font-size:1.08rem}.hero p b{color:var(--ink);font-weight:600}
+.btn{font:600 .95rem/1.1 "IBM Plex Sans",sans-serif;border:1px solid var(--ink);border-radius:3px;background:var(--ink);color:var(--bg);padding:.75rem 1.05rem;cursor:pointer;white-space:nowrap}.btn:hover{background:color-mix(in srgb,var(--ink) 84%,var(--bg))}.btn.o{background:var(--raise);color:var(--ink);border-color:var(--line)}.btn.o:hover{border-color:var(--ink)}.btn:active{translate:0 1px}
+.sch path,.sch rect,.sch circle{stroke-width:1.5}.sch .part.b{stroke-width:2.4}
+.new{animation:pop .45s cubic-bezier(.2,.8,.2,1) both;transform-box:fill-box;transform-origin:center}@keyframes pop{from{opacity:0;scale:.3}}
+
+/* The playable figure: what it draws, the controls beside it, and the words of better_erc under both */
+.play:has(.fig:empty){min-height:100vh}
+/* What stands at the figure and below it is shown once the script has drawn the figure, so that it never moves */
+@media (scripting:enabled){.brk:has(.fig:empty),.brk:has(.fig:empty)~*,.drawing:has(.fig:empty)~*{visibility:hidden}}
+.play{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(18rem,1fr);border:1px solid var(--line);background:var(--bg)}
+.fig{border-right:1px solid var(--line);padding:1.4rem clamp(.8rem,2vw,1.8rem);min-width:0;display:grid;align-content:center}
+.fig svg{display:block;width:100%;height:auto;max-height:54vh;font:600 15px "IBM Plex Sans",sans-serif;overflow:visible}.fig text{fill:var(--ink)}.fig text.m{fill:var(--mut);font-weight:400}.fig text.g{fill:var(--ok)}.fig text.no{fill:var(--red)}
+.fig .ax{fill:none;stroke:var(--mut);stroke-width:1.5}.fig .th{fill:none;stroke:var(--mut);stroke-width:1.2;stroke-dasharray:2 6}.fig .win{fill:var(--okbg)}.fig .win.no{fill:var(--redbg)}
+.fig .edge{fill:none;stroke:var(--ink);stroke-width:3.5;stroke-linejoin:round}.fig .gh{fill:none;stroke:var(--mut);stroke-width:1;opacity:.4}
+.fig .mark{fill:var(--bg);stroke:var(--ok);stroke-width:4}.fig .mark.no{stroke:var(--red)}.fig .lim{fill:none;stroke:var(--ok);stroke-width:2.5}.fig .lim.no{stroke:var(--red)}
+.fig .big{font-size:54px;font-weight:600;letter-spacing:-.03em}
+.ctl{padding:1.4rem clamp(1rem,2vw,1.8rem);display:flex;flex-direction:column;gap:1.3rem;justify-content:center}
+.ctl label,.ctl legend{font-weight:600;padding:0}.ctl output{display:block;font:500 clamp(2rem,3.3vw,2.9rem)/1.15 "IBM Plex Mono",monospace;letter-spacing:-.05em;white-space:nowrap}
+/* A slider is a track with a via on it */
+input[type=range]{width:100%;margin:.3rem 0 0;height:2.75rem;appearance:none;background:linear-gradient(var(--mut),var(--mut)) center/100% 2px no-repeat;cursor:grab}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:1.6rem;height:1.6rem;background:var(--bg);border:.38rem solid var(--ink);border-radius:50%}input[type=range]::-moz-range-thumb{box-sizing:border-box;width:1.6rem;height:1.6rem;background:var(--bg);border:.38rem solid var(--ink);border-radius:50%}
+.ctl fieldset{border:0;padding:0;margin:0;min-width:0}.opts{display:flex;flex-wrap:wrap;margin-top:.45rem;padding:0 1px 1px 0}.opts button,.pu button{flex:1 0 auto;font:500 .86rem/1.1 "IBM Plex Mono",monospace;min-height:2.75rem;padding:.6rem;border:1px solid var(--line);margin:0 -1px -1px 0;background:var(--raise);color:var(--ink);cursor:pointer}.opts button:hover,.pu button:hover{background:var(--soft)}.opts button[aria-pressed=true],.pu button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sw{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:.8rem;font-weight:600;min-height:2.75rem}.sw:focus-visible{outline:2px solid var(--info);outline-offset:3px}
+.sw i{flex:none;width:3.4rem;height:1.8rem;border:1px solid var(--mut);border-radius:3px;position:relative;background:var(--raise)}.sw i::after{content:"";position:absolute;inset:.2rem auto .2rem .2rem;width:1.35rem;border-radius:2px;background:var(--off);transition:left .15s}.sw[aria-checked=true] i::after{left:calc(100% - 1.55rem);background:var(--live)}
+.sw small{display:block;font-weight:400;font-size:.95rem;color:var(--mut)}
+.words{grid-column:1/-1;background:var(--raise);border-top:1px solid var(--line);padding:1rem clamp(1rem,2vw,1.8rem);line-height:1.42}.words p{margin:0}.words p+p{margin-top:.6rem}
+/* The tag of a finding: the check's number behind a cross for an error, a triangle for a warning */
+.tag,.words b,.rows b{font:500 .82rem/1.3 "IBM Plex Mono",monospace;white-space:nowrap}.words b{display:inline-block;padding:.12rem .45rem;border-radius:2px;margin-right:.55rem;background:var(--c);color:var(--bg);--c:var(--info)}
+.words .error b{--c:var(--red)}.words .warning b{--c:var(--w)}.words .fine b{--c:var(--ok)}.error>b::before{content:"× "}.warning>b::before{content:"! "}
+.words small{display:block;font-size:.95rem;margin-top:.15rem;color:var(--mut)}
+.wide{grid-template-columns:minmax(0,1fr)}.wide .fig{border-right:0;border-bottom:1px solid var(--line)}.wide .ctl{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:1rem 3rem}
+/* Power states */
+.net{fill:none;stroke-width:2!important;color:var(--live);stroke:var(--off)!important}.net.on{stroke:var(--live)!important;stroke-width:2.6!important}.net.back{stroke:var(--leak)!important;color:var(--leak);stroke-width:3.2!important}.net.thin{stroke:var(--leak)!important;color:var(--leak)}
+.q{fill:none;stroke:var(--bg);stroke-width:2.8!important;stroke-dasharray:1 15;animation:q 1s linear infinite}.q.back{stroke-width:3.4!important}.q.thin{animation-duration:3.5s}@keyframes q{to{stroke-dashoffset:-16}}
+.fig .nm{font:500 12px "IBM Plex Mono",monospace;fill:var(--mut)}.fig .nm.on{fill:var(--live)}.fig .nm.back,.fig .nm.thin{fill:var(--leak)}
+.dead .body{stroke:var(--off);stroke-dasharray:4 4}.held .body{stroke:var(--leak);stroke-width:2.6}.live .body{stroke:var(--live)}.sch .diode.back path{stroke:var(--leak)}.sch .diode.back .tri{fill:var(--leak)}
+@media (max-width:760px){.hero,.play{grid-template-columns:minmax(0,1fr)}pre{font-size:.8rem}.play{margin-inline:-1rem;border-inline:0}
+.fig{border-right:0;padding:.9rem .7rem}.fig svg{max-height:none}.words{order:1;font-size:.96rem;padding-inline:1rem}.ctl{order:2;gap:1rem;border-top:1px solid var(--line)}.wide .words{order:3}.wide .ctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}.wide .sw{flex-direction:column;align-items:flex-start;gap:.35rem}.wide .fig{border-bottom:0}.wide .words p+p small:last-child{display:none}}

@@ -1,0 +1,18 @@
+<div>
+<h2>Too weak: the edge comes late</h2>
+<p>A device on an I2C bus can only pull the line low. A resistor to the supply brings it back up. The resistor and the capacitance of the line form a filter, so the line rises along a curve. The I2C standard limits this rise, measured between 30&nbsp;% and 70&nbsp;% of the supply: 1000&nbsp;ns at 100&nbsp;kHz, 300&nbsp;ns at 400&nbsp;kHz, and 120&nbsp;ns at 1&nbsp;MHz. Past the limit, a receiver can sample a bit that is only half high. The usual symptom is a transfer that fails now and then, with no obvious cause.</p>
+<h2>Too strong: the low is not low</h2>
+<p>A standard device must sink only 3&nbsp;mA while it holds the line at 0.4&nbsp;V or less. From 3.3&nbsp;V that allows a pull-up of 967&nbsp;Ω and no less. With 470&nbsp;Ω, a device that just meets the standard no longer reaches a valid low. By default, better_erc reports any pull-up outside 2.2&nbsp;kΩ to 10&nbsp;kΩ, and the project file can move both ends.</p>
+<h2>Sometimes no resistor is right</h2>
+<p>Set 390&nbsp;pF and 400&nbsp;kHz. The edge needs a resistor below 907&nbsp;Ω, and the devices need one above 967&nbsp;Ω. The finding then stops proposing a value. It suggests {{said I2C-8 r=2.2k c=390 s=400k: a slower bus}} or a buffer that splits the capacitance.</p>
+</div>
+<div class="side">
+<h2>Ask for it on your own board</h2>
+<pre tabindex="0" aria-label="Commands"><b>berc check hw/board --only I2C</b></pre>
+<p>The project file states the speed of the bus:</p>
+<pre tabindex="0" aria-label="Project file">[i2c]
+bus_speed = "400k"</pre>
+<p>better_erc counts 10&nbsp;pF for each pin on a line, and the traces when the board file is there. To match a measured line, raise <code>pin_capacitance</code>, as the buttons above do.</p>
+<h2>Read more</h2>
+<p><a href="{{book I2C-8}}">I2C-8</a>, <a href="{{book I2C-9}}">I2C-9</a>, and <a href="{{book I2C-1}}">I2C-1</a> in the book. Sources: UM10204 tables 10 and 11 and section 7.1, and TI SLVA689 section 2.</p>
+</div>

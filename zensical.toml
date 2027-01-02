@@ -1,7 +1,9 @@
-# The better_erc book: `just docs` serves it, `just docs-build` builds it strict into site/.
+# The better_erc book: `just docs` serves it, `just docs-build` builds it strict into site/book/.
 [project]
 site_name = "better_erc"
-site_url = "https://berc.vhrd.tech/"
+site_url = "https://berc.vhrd.tech/book/"
+# The website has the root, and redirects at the addresses the book had there (erc_site)
+site_dir = "site/book"
 site_description = "Design checks for electronics, from digital to RF, that know what an I2C bus, a pull-up or a power rail is"
 site_author = "Roman Isaikin"
 copyright = "Copyright &copy; 2026 Roman Isaikin, MIT or Apache-2.0"
@@ -892,6 +894,7 @@ nav = [
     # berc:checks-nav-end
     { "Inside better_erc" = [
         { "Developing better_erc" = "development.md" },
+        { "Adding an interactive check" = "interactive-checks.md" },
         { "The check engine" = "engine.md" },
         { "The board model" = "model.md" },
         { "The importers" = "importers.md" },
@@ -902,11 +905,12 @@ nav = [
     ] },
 ]
 
-# The look: the logo (assets/logo, copied into docs/assets/logo by `just docs-assets`), its signal cyan as the
-# accent (docs/stylesheets/brand.css), apple-touch and ICO links in docs-overrides/main.html.
+# The look: the logo (assets/logo) and the fonts (website/assets/fonts), copied into docs/assets by `just
+# docs-assets`; the colours and the header of the site (docs/stylesheets/brand.css, docs-overrides/partials/header.html);
+# apple-touch and ICO links in docs-overrides/main.html.
 # vz-code.css, the code colours, and vz-stamp-age.js, the footer stamp's age from the reader's clock: written by `just
 # docs-assets` (vz assets, vz stamp), not in git
-extra_css = ["stylesheets/brand.css", "stylesheets/vz-code.css"]
+extra_css = ["assets/fonts/fonts.css", "stylesheets/brand.css", "stylesheets/vz-code.css"]
 extra_javascript = ["javascripts/vz-stamp-age.js"]
 
 # Zensical's default extensions, written out because a [project.markdown_extensions] table replaces them all; one
@@ -940,7 +944,9 @@ tilde = {}
 [project.theme]
 custom_dir = "docs-overrides"
 favicon = "assets/logo/icon-small.svg"
-logo = "assets/logo/mark-light.svg"
+logo = "assets/logo/better_erc-light.svg"
+# No fonts from Google: the book has its own (assets/fonts)
+font = false
 language = "en"
 features = [
     "content.code.copy",

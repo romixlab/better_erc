@@ -48,7 +48,7 @@ berc check hw/board --fail-on warning
 
 When stdout is not a terminal (an agent, a CI log), a text report with open findings ends with a short note: every finding is work to fix, warnings, suggestions and the drawing checks (`DRAW`, `WIRE`, `NAME`) included; waive only what is right as it is, and never pass by a baseline, a raised threshold or a check turned off. JSON, SARIF and Markdown carry no note.
 
-A waived finding never fails the run; see [Waivers](https://berc.vhrd.tech/waivers/). The exit codes:
+A waived finding never fails the run; see [Waivers](https://berc.vhrd.tech/book/waivers/). The exit codes:
 
 | Code | Meaning |
 |---|---|
@@ -99,9 +99,9 @@ The exit code is then 3. `--require` takes need names, repeated or comma-separat
 | `rails`, `rail-voltages` | which nets are rails and grounds, and their voltages |
 | `layout`, `drawing`, `geometry`, `colour-theme` | the board file, the schematic's labels and flags, its drawn geometry, a colour theme |
 | `ecad-project` | the KiCad project file: rule severities and exclusions |
-| `kicad-report` | a JSON report of KiCad's own ERC or DRC ([WIRE-19](https://berc.vhrd.tech/checks/wire/wire-19/)) |
-| `parts-lock`, `part-db` | the [parts snapshot](https://berc.vhrd.tech/parts/), a part database |
-| `libraries` | the KiCad libraries and 3D model files of the PC, read with `libraries.read = "yes"` ([shared settings](https://berc.vhrd.tech/project-file/#shared-settings)) |
+| `kicad-report` | a JSON report of KiCad's own ERC or DRC ([WIRE-19](https://berc.vhrd.tech/book/checks/wire/wire-19/)) |
+| `parts-lock`, `part-db` | the [parts snapshot](https://berc.vhrd.tech/book/parts/), a part database |
+| `libraries` | the KiCad libraries and 3D model files of the PC, read with `libraries.read = "yes"` ([shared settings](https://berc.vhrd.tech/book/project-file/#shared-settings)) |
 | `multi-board` | boards joined through connectors |
 | `project:KEY` | a project setting a check needs, such as `project:drawing.notes` |
 
@@ -118,7 +118,7 @@ The exit code is then 3. `--require` takes need names, repeated or comma-separat
 
 In SARIF, each catalogue check is one rule, and each finding is a result located at the schematic file and the line of its symbol, or at the file alone where no line is known. Severities map as error to `error`, warning to `warning` and suggestion to `note`.
 
-Text and Markdown show findings of one check that say the same as one block or table row, with every finding named in it, and a finding that [follows from another](https://berc.vhrd.tech/first/report/#when-one-mistake-causes-several-findings) under its cause. JSON and SARIF list every finding by itself, since scripts, baselines and code scanning read them. There a consequence carries `folded_into`, the check, fingerprint and id of its cause, and a finding raised by a consequence carries `own_severity`, what its own check gave it. The counts in `summary` leave the consequences out; `folded` says how many there are.
+Text and Markdown show findings of one check that say the same as one block or table row, with every finding named in it, and a finding that [follows from another](https://berc.vhrd.tech/book/first/report/#when-one-mistake-causes-several-findings) under its cause. JSON and SARIF list every finding by itself, since scripts, baselines and code scanning read them. There a consequence carries `folded_into`, the check, fingerprint and id of its cause, and a finding raised by a consequence carries `own_severity`, what its own check gave it. The counts in `summary` leave the consequences out; `folded` says how many there are.
 
 The exit code judges every finding by its own severity, under a cause or not, and a baseline compares every finding.
 
@@ -145,7 +145,7 @@ $ berc check sensor_node --only PIN-3 --format md
 
 ## Settings for one run
 
-The [project file](https://berc.vhrd.tech/project-file/) holds a board's settings, committed beside it. For a single run, `--set` gives a setting over its default and over the file:
+The [project file](https://berc.vhrd.tech/book/project-file/) holds a board's settings, committed beside it. For a single run, `--set` gives a setting over its default and over the file:
 
 ```sh
 berc check hw/board --set I2C-9.min_pull_up=1000 --set drawing.notes=../doc/notes.md
@@ -171,12 +171,12 @@ berc check [PROJECT] [--board FILE] [--variant V] [--only CAT,ID] [--format text
 | `--fail-on` | the severity that fails the run: `error` (default), `warning` or `suggestion` |
 | `--require NEED` | data that must be there on every board, else exit code 3 |
 | `--set NAME=VALUE` | a setting over its default and over the project file, repeatable |
-| `--theme FILE` | a KiCad colour theme ([DRAW-42](https://berc.vhrd.tech/checks/draw/draw-42/) judges colours on it), repeatable |
-| `--state S` | only what holds in this [state of the product](https://berc.vhrd.tech/project-file/#states-of-the-product), by its name or by the switches changed in it, repeatable |
+| `--theme FILE` | a KiCad colour theme ([DRAW-42](https://berc.vhrd.tech/book/checks/draw/draw-42/) judges colours on it), repeatable |
+| `--state S` | only what holds in this [state of the product](https://berc.vhrd.tech/book/project-file/#states-of-the-product), by its name or by the switches changed in it, repeatable |
 | `--units` | positions and lengths in messages in `mm` (default), `mil` or `in`; over the project file's `[report] units` |
 | `--no-related` | leave out the parts and nets a message names besides its subjects (the `related:` line); JSON always has them |
 | `--no-merge` | show every finding in full in text and Markdown; by default the findings of one check that say the same are one block |
-| `--linked` | list what the linked boards have [by themselves](https://berc.vhrd.tech/linked-boards/#findings-a-linked-board-has-by-itself) too, not only its count per board; JSON always has it |
+| `--linked` | list what the linked boards have [by themselves](https://berc.vhrd.tech/book/linked-boards/#findings-a-linked-board-has-by-itself) too, not only its count per board; JSON always has it |
 
 In the better_erc repository, `just check` runs `berc check` on the test schematics against the committed `test_schematics/berc-baseline.json`, since they have findings on purpose, and `just check-baseline` rewrites it.
 

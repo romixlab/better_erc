@@ -8,6 +8,8 @@
 
 **Data it needs:** graph, part classes, values, rails, rail voltages, signal following, part data. **Folds in:** [`RATE-7`](rate-7.md).
 
+**Try it:** [How bright is too bright?](https://berc.vhrd.tech/try/led-resistor/), a page where you change a part and watch the finding.
+
 <!-- berc:facts-end -->
 
 **Looks at.** The voltages of the rails at both ends of an LED's path, the resistors in the path, and the LED's forward voltage and maximum forward current from the part database.

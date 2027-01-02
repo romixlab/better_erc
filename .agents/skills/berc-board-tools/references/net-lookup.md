@@ -8,7 +8,7 @@ Both commands read the design the way `berc check` reads it, and they run no che
 
 ## Asking about a net
 
-Give the command a name and the design. The design is a directory with one design in it, or a design file, and defaults to the current directory. This is the feedback net of the converter on the [demo board](https://berc.vhrd.tech/start/#get-the-demo-boards):
+Give the command a name and the design. The design is a directory with one design in it, or a design file, and defaults to the current directory. This is the feedback net of the converter on the [demo board](https://berc.vhrd.tech/book/start/#get-the-demo-boards):
 
 ```console
 $ berc net FB_BUCK sensor_node
@@ -140,7 +140,7 @@ pins (8)
 
 After the arrow come the other ends of the pin's net: `REF.PIN` for ICs, connectors, and other parts, and only the reference for passives and test points. For a rail or a ground, the arrow shows only its kind, because the list would be long; `berc net` shows it.
 
-A pin whose function the [project file states](https://berc.vhrd.tech/project-file/#say-what-a-pin-does) shows that function after its name, and a list below the pins gives the key that states it.
+A pin whose function the [project file states](https://berc.vhrd.tech/book/project-file/#say-what-a-pin-does) shows that function after its name, and a list below the pins gives the key that states it.
 
 For a part with many pins, `--pins` picks some by number, name, alternate function, or net. A pattern with `*` or `?` is a glob, such as `PA*`. Any other pattern matches a pin number exactly or a part of the other texts, such as `usart`. Case does not matter.
 

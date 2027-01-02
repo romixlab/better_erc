@@ -2,7 +2,7 @@
 
 <!-- berc:from page engine.md -->
 
-The check engine, the crate `erc_checks`, runs the checks of the [catalogue](https://berc.vhrd.tech/checks/) on a design read into the [board model](https://berc.vhrd.tech/model/) and returns one report. This page is for anyone who calls better_erc from Rust or writes a check: it explains what a run does, what a finding holds, how the report is rendered and how a check states the data it needs.
+The check engine, the crate `erc_checks`, runs the checks of the [catalogue](https://berc.vhrd.tech/book/checks/) on a design read into the [board model](https://berc.vhrd.tech/book/model/) and returns one report. This page is for anyone who calls better_erc from Rust or writes a check: it explains what a run does, what a finding holds, how the report is rendered and how a check states the data it needs.
 
 ## Running the checks from Rust
 
@@ -22,7 +22,7 @@ This is what `berc check hw/board` does. The `berc` command line tool is a thin 
 
 `Project::check_with(opts, keep)` also hands the analyses of the run (`engine::Analysed`: each board's context, and that of the linked boards as one) to `keep`, for a program that shows them beside the findings. `engine::analyse` gives them without a run.
 
-`Project::open` takes a design file, or a directory with one design in it. In a directory it takes the `.kicad_pro` when there is exactly one, else the one file an importer is surest about; several equally likely files are an error that names them. It also reads the [project file](https://berc.vhrd.tech/project-file/) and the [parts snapshot](https://berc.vhrd.tech/parts/) beside the design.
+`Project::open` takes a design file, or a directory with one design in it. In a directory it takes the `.kicad_pro` when there is exactly one, else the one file an importer is surest about; several equally likely files are an error that names them. It also reads the [project file](https://berc.vhrd.tech/book/project-file/) and the [parts snapshot](https://berc.vhrd.tech/book/parts/) beside the design.
 
 `Project::open_files(main, others, opts, progress)` opens a design whose files were picked one by one, as the app's Altium and OrCAD pickers do; its `OpenOptions` are those of `Project::open_with`, so a `BoardSource` keeps its import too. `Project::variants()` lists the design's variants.
 
@@ -65,7 +65,7 @@ A run that cannot start returns a `CheckError` instead, which is exit code 2. It
 
 The engine runs board by board, in seven steps:
 
-1. **Availability.** For every [need](https://berc.vhrd.tech/engine/#needs-the-data-a-check-requires) of the checks, the engine works out what this board has: available, partial (known for some parts, with how many), or missing, with the reason.
+1. **Availability.** For every [need](https://berc.vhrd.tech/book/engine/#needs-the-data-a-check-requires) of the checks, the engine works out what this board has: available, partial (known for some parts, with how many), or missing, with the reason.
 2. **Checks.** Every check whose needs are all there runs, in parallel, on one shared context, `Ctx`. The context builds each analysis the first time a check asks for it and keeps it, so a check pays only for what it uses and nothing is computed twice.
 3. **Not run.** A check with a missing need is reported as `NotRun { check, need, hint }`. The hint says why the data is missing and what would provide it, followed by the "Looks at" text of the check's page.
 4. **Overlaps.** A check that overlaps another (the catalogue's `≈`) supersedes that check's finding on the same subjects. The other finding is dropped and named in `also`, shown as `(also RAIL-1)`. A finding on a group also folds in the overlapping check's findings on its members, when it lists their subjects with `covers`: `LOGIC-2` reports two controllers once and covers `SHORT-7` on each line between them. It never covers a finding more severe than itself. What it covers is not part of its fingerprint.
@@ -95,7 +95,7 @@ Every check reports the same `Finding` type. The fields a caller reads most are 
 | `severity` | `error`, `warning`, `suggestion` or `info`: the catalogue's, or the project's override; raised to that of its worst consequence |
 | `own_severity` | what its own check gave it, when a consequence raised it |
 | `folded_into` | the check, fingerprint and id of the finding that names its cause, or of the one of the same check that stands for its sheet |
-| `confidence` | `certain`, `estimate` or `candidate` (see [How certain a finding is](https://berc.vhrd.tech/engine/#how-certain-a-finding-is)) |
+| `confidence` | `certain`, `estimate` or `candidate` (see [How certain a finding is](https://berc.vhrd.tech/book/engine/#how-certain-a-finding-is)) |
 | `board`, `subjects` | the board, and the nets, parts, pins, sheets, labels or pads it is about, each with its id and name (`net /SDA`, `part R3`) |
 | `related` | what else the message names, such as the pull-downs beside a bus's pull-ups |
 | `message`, `fix` | what is wrong on this design, and how to fix it |
@@ -158,7 +158,7 @@ A `Need` is the contract between a check and the design. A check declares its ne
 | `ColourTheme` (`colour-theme`) | a KiCad colour theme was given (`--theme`) |
 | `EcadProject` (`ecad-project`) | a KiCad project file was read with the schematics |
 | `KicadReport` (`kicad-report`) | a JSON report of KiCad's own ERC or DRC was read beside the design, or made by `kicad-cli` when `WIRE-19.run` is `yes` |
-| `PartsLock` (`parts-lock`) | a [parts snapshot](https://berc.vhrd.tech/parts/) is beside the project |
+| `PartsLock` (`parts-lock`) | a [parts snapshot](https://berc.vhrd.tech/book/parts/) is beside the project |
 | `Libraries` (`libraries`) | the setting `libraries.read` is `yes` and the design is a KiCad one; not for a board linked to the project |
 | `MultiBoard` (`multi-board`) | the design joins boards through connectors |
 | `Project(key)` (`project:KEY`) | the run sets the setting `key`; for a path setting such as `drawing.notes`, its files were read |
@@ -187,7 +187,7 @@ A path setting (unit `paths`, such as `drawing.notes`) names files relative to t
 
 ## Input hashes: keeping waivers honest
 
-A [waiver](https://berc.vhrd.tech/waivers/) matches a finding by its fingerprint, which changes only when the subjects change. A check that judges values (a rating against a working voltage, part data against a requirement) therefore also names each input of its verdict, so that a waiver goes stale when an input changes:
+A [waiver](https://berc.vhrd.tech/book/waivers/) matches a finding by its fingerprint, which changes only when the subjects change. A check that judges values (a rating against a working voltage, part data against a requirement) therefore also names each input of its verdict, so that a waiver goes stale when an input changes:
 
 ```rust
 cx.finding(&META)
@@ -218,7 +218,7 @@ The catalogue is the source of truth for ids, severities and tiers. The test `er
 
 ## Which checks are implemented
 
-`berc checks list` shows every catalogue check with its state. `berc checks list --status planned` lists the checks without code, and `berc checks list --project hw/board --status ran` the ones that ran on a design. Each check's page under [Checks](https://berc.vhrd.tech/checks/) shows its test schematics and what better_erc reports on them. How to add a check is in [Developing better_erc](https://berc.vhrd.tech/development/#adding-a-check).
+`berc checks list` shows every catalogue check with its state. `berc checks list --status planned` lists the checks without code, and `berc checks list --project hw/board --status ran` the ones that ran on a design. Each check's page under [Checks](https://berc.vhrd.tech/book/checks/) shows its test schematics and what better_erc reports on them. How to add a check is in [Developing better_erc](https://berc.vhrd.tech/book/development/#adding-a-check).
 
 ## The analyses a check builds on
 
@@ -233,12 +233,12 @@ The analyses a check author reaches for most:
 | `cx.values()` | each part's value in the unit its class gives, with tolerance, ratings, dielectric and E-series | `Values` |
 | `cx.power()` | rails with their voltages and sources, grounds, ground groups joined at DC, switching nodes | `Rails` |
 | `cx.feeds()` | the source pins of each net, and the parts that carry power between nets | `Rails` |
-| `cx.power_states()` | which rails can be off while others are on, and why ([below](https://berc.vhrd.tech/engine/#how-states-are-found)) | `PowerStates` |
-| `cx.passive_roles()` | what each resistor, capacitor, inductor and ferrite bead is for, with the pins it serves ([below](https://berc.vhrd.tech/engine/#how-passive-roles-are-found)) | `PassiveRoles` |
-| `cx.passive_tech()` | what each resistor, capacitor, inductor and ferrite bead is made of, and its ratings, each with its source ([below](https://berc.vhrd.tech/engine/#how-a-passives-technology-is-found)) | `PassiveTech` |
+| `cx.power_states()` | which rails can be off while others are on, and why ([below](https://berc.vhrd.tech/book/engine/#how-states-are-found)) | `PowerStates` |
+| `cx.passive_roles()` | what each resistor, capacitor, inductor and ferrite bead is for, with the pins it serves ([below](https://berc.vhrd.tech/book/engine/#how-passive-roles-are-found)) | `PassiveRoles` |
+| `cx.passive_tech()` | what each resistor, capacitor, inductor and ferrite bead is made of, and its ratings, each with its source ([below](https://berc.vhrd.tech/book/engine/#how-a-passives-technology-is-found)) | `PassiveTech` |
 | `cx.i2c()` | the I2C buses: pull-up pairs, devices, ties, translators, segments | `Graph`, `PartClasses` |
-| `cx.copper()` | the copper of the board: the way between two pads with its length, branches, planes beside a track ([the copper of a board](https://berc.vhrd.tech/model/#the-copper-of-a-board)) | `Layout`, `Board(Copper)` |
-| `cx.fast_nets()` | clocks, differential pairs and bus groups, each with why it is fast and what its interface allows ([fast nets](https://berc.vhrd.tech/model/#fast-nets)) | `Graph`, `PartClasses`, `Values` |
+| `cx.copper()` | the copper of the board: the way between two pads with its length, branches, planes beside a track ([the copper of a board](https://berc.vhrd.tech/book/model/#the-copper-of-a-board)) | `Layout`, `Board(Copper)` |
+| `cx.fast_nets()` | clocks, differential pairs and bus groups, each with why it is fast and what its interface allows ([fast nets](https://berc.vhrd.tech/book/model/#fast-nets)) | `Graph`, `PartClasses`, `Values` |
 | `cx.drawing()` | every label with its scope, sheet pins matched with hierarchical labels, no-connect flags | `Drawing` |
 | `cx.scenes()` | each sheet as drawn: every item with its box, and the wires, pins and labels that touch | `Geometry` |
 
@@ -254,7 +254,7 @@ Other analyses are plain functions over the board or the view:
 - `pin_name`: the debug, bus and control functions a pin name states.
 - `names`: active-low markers, differential pair halves, numbered families, GPIO numbers.
 
-The observable analyses have test schematics of their own in `test_schematics/analyses` (see [Developing better_erc](https://berc.vhrd.tech/development/#the-test-schematics)).
+The observable analyses have test schematics of their own in `test_schematics/analyses` (see [Developing better_erc](https://berc.vhrd.tech/book/development/#the-test-schematics)).
 
 ### How part classes are decided
 
@@ -294,7 +294,7 @@ Power enters at the sources: connectors and batteries. A connector is no source 
 
 A rail with several feeds, such as two diodes or a power multiplexer, is on while one of them brings power. A MOSFET whose body diode points along the current is always on, so a reverse-polarity transistor is no switch.
 
-The states are `All on`, `Off`, with every source absent, and those of the [project file](https://berc.vhrd.tech/project-file/#states-of-the-product). `state(..)` works out any other set of switches. `unpowered(state, ..)` lists the parts without supply in a state.
+The states are `All on`, `Off`, with every source absent, and those of the [project file](https://berc.vhrd.tech/book/project-file/#states-of-the-product). `state(..)` works out any other set of switches. `unpowered(state, ..)` lists the parts without supply in a state.
 
 Where a state has a linked board detached, the boards that are left are analysed again as a system of their own, with the connectors to that board open. The checks run on them, since a pull-up or a terminator can leave with its board, and a finding that the whole system has too is not repeated. Checks of the drawing, of test access and of debug access (categories WIRE, TEST and DBG) do not: a net that ends at the open connector is no fault of the schematic. DBG-21 and DBG-22 do run, since a pull on a debug input can leave with its board. In a state that has a board off, the findings on that board alone do not hold.
 
@@ -320,7 +320,7 @@ A role that follows from a pin's function, a converter, a value or a net is deri
 
 ### How a passive's technology is found
 
-`cx.passive_tech()` gives each fitted passive a `Passive` with every statement about it: the parameter, the value, the source and, for a statement about one order code, its MPN field. The sources and their order are in [What an order code says](https://berc.vhrd.tech/part-series/#which-source-counts).
+`cx.passive_tech()` gives each fitted passive a `Passive` with every statement about it: the parameter, the value, the source and, for a statement about one order code, its MPN field. The sources and their order are in [What an order code says](https://berc.vhrd.tech/book/part-series/#which-source-counts).
 
 | Call | Answer |
 |---|---|

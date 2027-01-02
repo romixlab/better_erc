@@ -2145,6 +2145,7 @@ dependencies = [
  "clap",
  "erc_cases",
  "erc_checks",
+ "erc_site",
 ]
 
 [[package]]
@@ -2294,6 +2295,19 @@ version = "0.39.0"
 dependencies = [
  "egui",
  "ve_spacemouse",
+]
+
+[[package]]
+name = "erc_site"
+version = "0.39.0"
+dependencies = [
+ "erc_checks",
+ "erc_kicad",
+ "erc_model",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "toml",
 ]
 
 [[package]]

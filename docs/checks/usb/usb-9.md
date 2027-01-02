@@ -8,6 +8,8 @@
 
 **Data it needs:** graph, part classes, values.
 
+**Try it:** [Two resistors ask for power](https://berc.vhrd.tech/try/usb-c-resistors/), a page where you change a part and watch the finding.
+
 <!-- berc:facts-end -->
 
 **Looks at.** CC pins of the receptacle.

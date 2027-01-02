@@ -36,7 +36,8 @@ jobs:
       - uses: taiki-e/install-action@v2
         with:
           tool: just
-      # the check pages written again from the test schematics, the logo files, then the site: a warning fails
+      # the check pages written again from the test schematics, the logo files, the book, then the website around it with
+      # every setting of its demos checked: a warning or a wrong demo fails
       - run: just docs-build
       - uses: actions/upload-pages-artifact@v5
         with:

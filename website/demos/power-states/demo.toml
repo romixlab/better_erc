@@ -1,0 +1,56 @@
+title = "A rail that is off and still has power"
+summary = "Switch off a rail and watch current find another way in, through the pins of the part on it."
+checks = ["BKF-1", "LEAK-2"]
+
+[project.nets."/USB_IN"]
+voltage = 5.0
+
+[[control]]
+id = "usb"
+label = "USB cable"
+kind = "switch"
+start = "on"
+good = "on"
+
+[[control.option]]
+id = "on"
+label = "plugged in"
+
+[[control.option]]
+id = "off"
+label = "pulled out"
+state = ["source:J1"]
+
+[[control]]
+id = "a"
+label = "+3V3_A"
+kind = "switch"
+start = "on"
+good = "on"
+
+[[control.option]]
+id = "on"
+label = "on"
+
+[[control.option]]
+id = "off"
+label = "off"
+state = ["supply:+3V3_A"]
+finds = ["BKF-1"]
+
+[[control]]
+id = "c"
+label = "+3V3_C"
+kind = "switch"
+start = "on"
+good = "on"
+
+[[control.option]]
+id = "on"
+label = "on"
+
+[[control.option]]
+id = "off"
+label = "off"
+state = ["supply:+3V3_C"]
+finds = ["LEAK-2"]

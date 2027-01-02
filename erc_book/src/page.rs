@@ -8,6 +8,7 @@ use erc_checks::catalogue::{Category, Entry, catalogue};
 use erc_checks::ctx::shared_prefix;
 use erc_checks::meta::{COLOUR, PATHS, Param, TEXT};
 use erc_checks::{Finding, meta};
+use erc_site::demo::Demo;
 use std::collections::BTreeSet;
 use std::fmt::Write;
 
@@ -75,6 +76,19 @@ pub fn facts(entry: &Entry, sources: &Sources) -> String {
         out.push('\n');
     }
     out
+}
+
+/// The link to the page of the website where a changed part changes the finding, for a check that has one. The site is
+/// built beside the book, so the link names the whole address.
+pub fn try_it(entry: &Entry, demos: &[Demo]) -> String {
+    let own = |d: &&Demo| d.address.is_none() && d.checks.contains(&entry.id);
+    demos.iter().find(own).map_or(String::new(), |d| {
+        format!(
+            "\n**Try it:** [{}](https://berc.vhrd.tech/{}), a page where you change a part and watch the finding.\n",
+            d.title,
+            d.address()
+        )
+    })
 }
 
 /// The link from a page of `from_page`'s category to the page of check `id`
@@ -306,5 +320,18 @@ mod tests {
     fn links_across_categories() {
         assert_eq!(link("i2c", "I2C-3"), "i2c-3.md");
         assert_eq!(link("i2c", "RAIL-1"), "../rail/rail-1.md");
+    }
+
+    #[test]
+    fn a_check_with_a_page_to_try_links_to_it() {
+        let website = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../website");
+        let demos = Demo::all(&website).unwrap();
+        let of = |id: &str| {
+            let entry = erc_checks::catalogue::catalogue().entry(id).unwrap();
+            try_it(entry, &demos)
+        };
+        assert!(of("I2C-8").contains("(https://berc.vhrd.tech/try/i2c-pull-up/)"));
+        // On the front page alone, which is no page about this check
+        assert_eq!(of("SEQ-2"), "");
     }
 }

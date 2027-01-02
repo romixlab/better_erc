@@ -1,0 +1,14 @@
+# The finding that the atlas shows for a check, where the first one on its page in the book is not the one that its small
+# circuit in assets/specimens.js draws: a text that the finding has. The build stops when no finding has it.
+RAIL-2 = "sets U1 to 732.45 mV"
+DRV-9 = "/K1_RESET"
+BAT-4 = "BT1 (CR2032) is a primary cell and takes current"
+WIRE-7 = "J1.1 (Pin_1) has a no-connect flag"
+IO-16 = "/LEVEL_B"
+MUX-8 = "U1.15 (PA1/ADC1_IN1)"
+CLK-10 = "crystal Y3"
+I2C-5 = "U1 (INA226) and U2 (INA226)"
+SER-1 = "U1.13 (PA2)"
+RF-5 = "U10.7 (B)"
+USB-9 = "J1: J1.A5"
+NAME-10 = "/FLASH_CS"

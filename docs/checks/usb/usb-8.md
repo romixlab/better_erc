@@ -8,6 +8,8 @@
 
 **Data it needs:** graph, part classes, values, rails.
 
+**Try it:** [Two resistors ask for power](https://berc.vhrd.tech/try/usb-c-resistors/), a page where you change a part and watch the finding.
+
 <!-- berc:facts-end -->
 
 **Looks at.** The power circuit around VBUS of each Type-C connector (regulators, load switches, transistors and diodes) and the pull resistors on its CC lines.

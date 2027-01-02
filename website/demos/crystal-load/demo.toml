@@ -1,0 +1,65 @@
+title = "A clock that runs a little off"
+summary = "Change the two capacitors of a crystal and see which pair gives the load that it was made for."
+checks = ["CLK-8"]
+
+[[control]]
+id = "c"
+label = "Capacitors C1 and C2"
+kind = "range"
+start = "22p"
+good = "10p"
+
+[[control.option]]
+id = "4.7p"
+label = "4.7 pF"
+finds = ["CLK-8"]
+sheet = { value = { C1 = "4.7p", C2 = "4.7p" } }
+
+[[control.option]]
+id = "6.8p"
+label = "6.8 pF"
+sheet = { value = { C1 = "6.8p", C2 = "6.8p" } }
+
+[[control.option]]
+id = "8.2p"
+label = "8.2 pF"
+sheet = { value = { C1 = "8.2p", C2 = "8.2p" } }
+
+[[control.option]]
+id = "10p"
+label = "10 pF"
+
+[[control.option]]
+id = "12p"
+label = "12 pF"
+sheet = { value = { C1 = "12p", C2 = "12p" } }
+
+[[control.option]]
+id = "15p"
+label = "15 pF"
+finds = ["CLK-8"]
+sheet = { value = { C1 = "15p", C2 = "15p" } }
+
+[[control.option]]
+id = "18p"
+label = "18 pF"
+finds = ["CLK-8"]
+sheet = { value = { C1 = "18p", C2 = "18p" } }
+
+[[control.option]]
+id = "22p"
+label = "22 pF"
+finds = ["CLK-8"]
+sheet = { value = { C1 = "22p", C2 = "22p" } }
+
+[[control.option]]
+id = "27p"
+label = "27 pF"
+finds = ["CLK-8"]
+sheet = { value = { C1 = "27p", C2 = "27p" } }
+
+[[control.option]]
+id = "33p"
+label = "33 pF"
+finds = ["CLK-8"]
+sheet = { value = { C1 = "33p", C2 = "33p" } }

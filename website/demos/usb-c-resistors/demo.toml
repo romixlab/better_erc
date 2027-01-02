@@ -1,0 +1,85 @@
+title = "Two resistors ask for power"
+summary = "A USB-C charger stays off until it sees the right resistor at each CC pin."
+checks = ["USB-1", "USB-8", "USB-9"]
+
+[project.nets.VBUS]
+voltage = 5.0
+
+[[control]]
+id = "cc"
+label = "At the CC pins"
+kind = "choice"
+start = "none"
+good = "two"
+
+[[control.option]]
+id = "none"
+label = "nothing"
+finds = ["USB-1"]
+sheet = { remove = [
+  "R1",
+  "R2",
+], net = [
+  { at = [
+    78.74,
+    86.36,
+  ], to = "" },
+  { at = [
+    78.74,
+    88.9,
+  ], to = "" },
+] }
+
+[[control.option]]
+id = "one"
+label = "one resistor for both"
+finds = ["USB-9"]
+sheet = { remove = ["R2"], net = [{ at = [78.74, 88.9], to = "CC1" }] }
+
+[[control.option]]
+id = "up"
+label = "two, to VBUS"
+finds = ["USB-8"]
+sheet = { net = [
+  { at = [
+    109.22,
+    116.84,
+  ], to = "VBUS" },
+  { at = [
+    129.54,
+    116.84,
+  ], to = "VBUS" },
+] }
+
+[[control.option]]
+id = "two"
+label = "two, to ground"
+
+[[control]]
+id = "r"
+label = "Value"
+kind = "choice"
+start = "5.1k"
+good = "5.1k"
+
+[[control.option]]
+id = "1k"
+label = "1 kΩ"
+finds = ["USB-1"]
+sheet = { value = { R1 = "1k", R2 = "1k" } }
+
+[[control.option]]
+id = "5.1k"
+label = "5.1 kΩ"
+
+[[control.option]]
+id = "10k"
+label = "10 kΩ"
+finds = ["USB-1"]
+sheet = { value = { R1 = "10k", R2 = "10k" } }
+
+[[control.option]]
+id = "56k"
+label = "56 kΩ"
+finds = ["USB-1"]
+sheet = { value = { R1 = "56k", R2 = "56k" } }

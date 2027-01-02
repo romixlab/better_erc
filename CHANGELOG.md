@@ -10,6 +10,16 @@ never touch the version; the landing turns `[Unreleased]` into the new version's
 grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
+### Added
+
+- berc.vhrd.tech opens with a board that has eight mistakes to find (TOOL-33).
+- The website has an atlas: every check on one page with circuits, findings and a search (TOOL-34).
+- Nine pages of the website change a part and show what better_erc says; the check pages link to them (TOOL-35).
+
+### Changed
+
+- The book is at berc.vhrd.tech/book; every old address leads to its new one and keeps the anchor (TOOL-33).
+- The book has the header, colours and fonts of the website, and loads no fonts from another server (TOOL-33).
 
 ## [0.39.0] - 2027-01-02
 

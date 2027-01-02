@@ -1,0 +1,9 @@
+/* The interactive check pages under the figure, and the list of them */
+main>.drawing{padding-block:0}.drawing .tb{margin:10px -10px -10px auto;width:fit-content;max-width:calc(100% + 10px);border-width:1px 0 0 1px}.tb a{text-decoration-color:var(--line)}
+.read{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:2rem 4rem;padding-block:clamp(2.5rem,4.5vw,4rem)}.read h2{font-size:clamp(1.4rem,2vw,1.75rem);margin:0 0 .5rem}.read p{margin:0 0 1rem;max-width:42rem}.read h2:not(:first-child){margin-top:2.2rem}
+.side pre{margin:.5rem 0 1.4rem}.side h2{font-size:1.2rem}.side h2:not(:first-child){margin-top:1.4rem}
+.ends{border-top:1px solid var(--hair);padding-block:1.5rem 2.5rem;color:var(--mut)}.ends p{margin:0 0 .6rem;max-width:60rem}.ends .more{font-weight:600;color:var(--ink)}
+.all{padding-bottom:4rem}.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--bg);border:1px solid var(--line);border-width:1px 0 0 1px}.cards li{border:1px solid var(--line);border-width:0 1px 1px 0}
+.cards a{display:flex;flex-direction:column;gap:.6rem;height:100%;padding:1.4rem 1.5rem 1.5rem;text-decoration:none;color:var(--mut)}.cards a:hover{background:var(--raise)}.cards b{font:500 1.4rem/1.2 "IBM Plex Serif",serif;letter-spacing:-.015em;color:var(--ink);text-wrap:balance}.cards a:hover b{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px}.cards small{font:500 .78rem "IBM Plex Mono",monospace;margin-top:auto;color:var(--mut)}
+@media (max-width:1000px){.cards{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.read,.cards{grid-template-columns:minmax(0,1fr)}.drawing .brk{padding-inline:0}.drawing .tb{margin-inline:0;width:auto;max-width:none;border-right-width:1px}}

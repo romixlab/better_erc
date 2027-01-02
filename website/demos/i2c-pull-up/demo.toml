@@ -1,0 +1,146 @@
+title = "One resistor, two ways to get it wrong"
+summary = "Turn the pull-up of an I2C bus and watch its edge get late, or its low get too high."
+checks = ["I2C-8", "I2C-9", "I2C-1"]
+
+[[control]]
+id = "r"
+label = "Pull-up resistor"
+kind = "range"
+start = "47k"
+good = "4.7k"
+
+[[control.option]]
+id = "none"
+label = "none"
+finds = ["I2C-1"]
+sheet = { remove = ["R1", "R2"] }
+
+[[control.option]]
+id = "470"
+label = "470 Ω"
+finds = ["I2C-9"]
+sheet = { value = { R1 = "470", R2 = "470" } }
+
+[[control.option]]
+id = "680"
+label = "680 Ω"
+finds = ["I2C-9"]
+sheet = { value = { R1 = "680", R2 = "680" } }
+
+[[control.option]]
+id = "1k"
+label = "1 kΩ"
+finds = ["I2C-9"]
+sheet = { value = { R1 = "1k", R2 = "1k" } }
+
+[[control.option]]
+id = "1.5k"
+label = "1.5 kΩ"
+finds = ["I2C-9"]
+sheet = { value = { R1 = "1.5k", R2 = "1.5k" } }
+
+[[control.option]]
+id = "2.2k"
+label = "2.2 kΩ"
+sheet = { value = { R1 = "2.2k", R2 = "2.2k" } }
+
+[[control.option]]
+id = "3.3k"
+label = "3.3 kΩ"
+sheet = { value = { R1 = "3.3k", R2 = "3.3k" } }
+
+[[control.option]]
+id = "4.7k"
+label = "4.7 kΩ"
+
+[[control.option]]
+id = "6.8k"
+label = "6.8 kΩ"
+sheet = { value = { R1 = "6.8k", R2 = "6.8k" } }
+
+[[control.option]]
+id = "10k"
+label = "10 kΩ"
+sheet = { value = { R1 = "10k", R2 = "10k" } }
+
+[[control.option]]
+id = "15k"
+label = "15 kΩ"
+finds = ["I2C-9"]
+sheet = { value = { R1 = "15k", R2 = "15k" } }
+
+[[control.option]]
+id = "22k"
+label = "22 kΩ"
+finds = ["I2C-9"]
+sheet = { value = { R1 = "22k", R2 = "22k" } }
+
+[[control.option]]
+id = "33k"
+label = "33 kΩ"
+finds = ["I2C-9"]
+sheet = { value = { R1 = "33k", R2 = "33k" } }
+
+[[control.option]]
+id = "47k"
+label = "47 kΩ"
+finds = ["I2C-8"]
+sheet = { value = { R1 = "47k", R2 = "47k" } }
+
+[[control]]
+id = "c"
+label = "Capacitance of each line"
+kind = "choice"
+start = "30"
+good = "30"
+
+[[control.option]]
+id = "30"
+label = "30 pF"
+project = { i2c = { pin_capacitance = 10 } }
+
+[[control.option]]
+id = "90"
+label = "90 pF"
+project = { i2c = { pin_capacitance = 30 } }
+
+[[control.option]]
+id = "180"
+label = "180 pF"
+project = { i2c = { pin_capacitance = 60 } }
+
+[[control.option]]
+id = "390"
+label = "390 pF"
+finds = ["I2C-8"]
+project = { i2c = { pin_capacitance = 130 } }
+
+[[control]]
+id = "s"
+label = "Bus speed"
+kind = "choice"
+start = "100k"
+good = "100k"
+
+[[control.option]]
+id = "100k"
+label = "100 kHz"
+project = { i2c = { bus_speed = "100k" } }
+
+[[control.option]]
+id = "400k"
+label = "400 kHz"
+project = { i2c = { bus_speed = "400k" } }
+
+[[control.option]]
+id = "1M"
+label = "1 MHz"
+project = { i2c = { bus_speed = "1M" } }
+
+[[expect]]
+at = { r = "2.2k", c = "390", s = "400k" }
+finds = ["I2C-8"]
+
+[[expect]]
+at = { r = "4.7k", c = "180", s = "400k" }
+finds = ["I2C-8"]

@@ -1073,6 +1073,9 @@ Status: ✅ done · 🧪 testing · 🚧 in progress · 🐛 has known bugs · �
 - ✅ [TOOL-30 Agent skills from one source](features/tool/TOOL-30-generated-agent-skills.md): The agent skills in `.agents/skills`, written from the command definitions, the checks and the book ([docs/development.md](docs/development.md)).
 - 🚧 [TOOL-31 Block diagram on the command line](features/tool/TOOL-31-berc-blocks.md): `berc blocks`: the block diagram of a design as text or JSON, the same as on the Blocks page of the app.
 - ✅ [TOOL-32 berc circuit part](features/tool/TOOL-32-berc-circuit-part.md): `berc circuit part` prints the circuit inside a part, and lists the parts that have one.
+- ✅ [TOOL-33 Website beside the book](features/tool/TOOL-33-website.md): The front page of berc.vhrd.tech, a board with eight mistakes to find, written by `erc_site` around the book ([docs/interactive-checks.md](docs/interactive-checks.md)).
+- ✅ [TOOL-34 Atlas of checks](features/tool/TOOL-34-atlas-of-checks.md): Every check of the catalogue on one page of the website, with small circuits, a search and a panel of fixed size ([docs/interactive-checks.md](docs/interactive-checks.md)).
+- ✅ [TOOL-35 Interactive check pages](features/tool/TOOL-35-interactive-checks.md): Pages of the website where a changed value, switch or part changes the finding, recorded from the checker ([docs/interactive-checks.md](docs/interactive-checks.md)).
 
 ## Code generation (`GEN`)
 

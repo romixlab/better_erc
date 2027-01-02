@@ -1,0 +1,116 @@
+title = "What a regulator can take"
+summary = "Raise and lower the input of a 3.3 V regulator, between too little and too much."
+checks = ["RATE-12", "RAIL-9"]
+
+[[control]]
+id = "v"
+label = "Input voltage"
+kind = "range"
+start = "12"
+good = "5"
+
+[[control.option]]
+id = "3.3"
+label = "3.3 V"
+finds = ["RAIL-9"]
+project = { nets = { "/VIN" = { voltage = 3.3 } } }
+
+[[control.option]]
+id = "3.4"
+label = "3.4 V"
+project = { nets = { "/VIN" = { voltage = 3.4 } } }
+
+[[control.option]]
+id = "3.5"
+label = "3.5 V"
+project = { nets = { "/VIN" = { voltage = 3.5 } } }
+
+[[control.option]]
+id = "3.6"
+label = "3.6 V"
+project = { nets = { "/VIN" = { voltage = 3.6 } } }
+
+[[control.option]]
+id = "4"
+label = "4 V"
+project = { nets = { "/VIN" = { voltage = 4.0 } } }
+
+[[control.option]]
+id = "4.5"
+label = "4.5 V"
+project = { nets = { "/VIN" = { voltage = 4.5 } } }
+
+[[control.option]]
+id = "5"
+label = "5 V"
+project = { nets = { "/VIN" = { voltage = 5.0 } } }
+
+[[control.option]]
+id = "5.5"
+label = "5.5 V"
+project = { nets = { "/VIN" = { voltage = 5.5 } } }
+
+[[control.option]]
+id = "6"
+label = "6 V"
+finds = ["RATE-12"]
+project = { nets = { "/VIN" = { voltage = 6.0 } } }
+
+[[control.option]]
+id = "7"
+label = "7 V"
+finds = ["RATE-12"]
+project = { nets = { "/VIN" = { voltage = 7.0 } } }
+
+[[control.option]]
+id = "9"
+label = "9 V"
+finds = ["RATE-12"]
+project = { nets = { "/VIN" = { voltage = 9.0 } } }
+
+[[control.option]]
+id = "12"
+label = "12 V"
+finds = ["RATE-12"]
+project = { nets = { "/VIN" = { voltage = 12.0 } } }
+
+[[control.option]]
+id = "24"
+label = "24 V"
+finds = ["RATE-12"]
+project = { nets = { "/VIN" = { voltage = 24.0 } } }
+
+[[control]]
+id = "i"
+label = "Load current"
+kind = "choice"
+start = "50"
+good = "50"
+
+[[control.option]]
+id = "10"
+label = "10 mA"
+project = { nets = { "+3V3" = { current = 0.01 } } }
+
+[[control.option]]
+id = "50"
+label = "50 mA"
+project = { nets = { "+3V3" = { current = 0.05 } } }
+
+[[control.option]]
+id = "150"
+label = "150 mA"
+project = { nets = { "+3V3" = { current = 0.15 } } }
+
+[[control.option]]
+id = "300"
+label = "300 mA"
+project = { nets = { "+3V3" = { current = 0.3 } } }
+
+[[expect]]
+at = { v = "3.4", i = "10" }
+finds = []
+
+[[expect]]
+at = { v = "3.4", i = "300" }
+finds = ["RAIL-9"]

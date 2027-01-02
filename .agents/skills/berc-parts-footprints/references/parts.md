@@ -4,7 +4,7 @@
 
 Some checks need to know what a part really is: the voltage rating of the capacitor an MPN orders, the case of a resistor, whether a footprint was reviewed for it. better_erc reads those facts from one file committed beside the project, the parts snapshot `parts.lock.toml`, much as Cargo reads `Cargo.lock`. A check run never asks a server, so CI runs offline and gives the same result on every PC.
 
-You need the snapshot as soon as a board's parts carry MPN fields and you want the rating checks, the BOM checks against MPNs, or [footprint review](https://berc.vhrd.tech/footprint-review/). Without it those checks report themselves as not run.
+You need the snapshot as soon as a board's parts carry MPN fields and you want the rating checks, the BOM checks against MPNs, or [footprint review](https://berc.vhrd.tech/book/footprint-review/). Without it those checks report themselves as not run.
 
 ```mermaid
 flowchart LR
@@ -47,7 +47,7 @@ The file is sorted, with one line per fact. So its git diff after a refresh show
 
 ## Keeping the snapshot current
 
-An MPN on the board that the snapshot lacks is a finding, [BOM-20](https://berc.vhrd.tech/checks/bom/bom-20/), until the next refresh. A new part cannot reach the BOM unchecked:
+An MPN on the board that the snapshot lacks is a finding, [BOM-20](https://berc.vhrd.tech/book/checks/bom/bom-20/), until the next refresh. A new part cannot reach the BOM unchecked:
 
 ```console
 $ berc check . --only BOM-20
@@ -66,7 +66,7 @@ $ berc parts refresh --check --from parts.toml
 ./parts.lock.toml: 6 MPNs (1 not found), 6 footprint pairs (3 covered) from file parts.toml: out of date (not written)
 ```
 
-The project file can put the snapshot elsewhere, inside the project directory: `[parts] lock = "data/parts.lock.toml"` (see [the project file](https://berc.vhrd.tech/project-file/)).
+The project file can put the snapshot elsewhere, inside the project directory: `[parts] lock = "data/parts.lock.toml"` (see [the project file](https://berc.vhrd.tech/book/project-file/)).
 
 ## Where part data comes from
 
@@ -77,7 +77,7 @@ Without `--from`, a berc built with the `mx3` cargo feature asks the mx3 part st
 - the URL from `MX3_URL`, else `[share] mx3_url` in tpm's `config.toml` (`TPM_ROOT`, else `~/git/tpm`), else `http://localhost:3000`;
 - the token from `MX3_TOKEN`, else `~/.config/mx3/token` (written by `mx3 token set`).
 
-The token is sent only in the request header and is never printed. A default build has no network code; [Installation](https://berc.vhrd.tech/install/) shows how to build with the feature.
+The token is sent only in the request header and is never printed. A default build has no network code; [Installation](https://berc.vhrd.tech/book/install/) shows how to build with the feature.
 
 ## Writing display fields from the snapshot
 
@@ -94,7 +94,7 @@ C4 Voltage: left alone, Mpn1 CL05A104KA5NNNC has no rated_voltage
 Dry run: 0 fields set, 1 added, 4 removed in 1 files; 1 left alone; --write edits the files.
 ```
 
-Run `berc parts refresh` first, since the fields follow the snapshot. Close the schematic in KiCad, then run again with `--write` to edit the `.kicad_sch` files in place; every other byte stays. While KiCad has one of the sheets or their root schematic open, no file is written. A run after `--write` finds nothing to do, and the [BOM-12](https://berc.vhrd.tech/checks/bom/bom-12/) findings on these fields are gone.
+Run `berc parts refresh` first, since the fields follow the snapshot. Close the schematic in KiCad, then run again with `--write` to edit the `.kicad_sch` files in place; every other byte stays. While KiCad has one of the sheets or their root schematic open, no file is written. A run after `--write` finds nothing to do, and the [BOM-12](https://berc.vhrd.tech/book/checks/bom/bom-12/) findings on these fields are gone.
 
 ### What each field states
 
@@ -108,7 +108,7 @@ Run `berc parts refresh` first, since the fields follow the snapshot. Close the 
 
 A field equal to the board default is removed from the part. The defaults are the text variables `DEFAULT_C_PACKAGE`, `DEFAULT_C_VOLTAGE`, `DEFAULT_C_DIELECTRIC`, `DEFAULT_R_PACKAGE` and `DEFAULT_R_POWER`, which a drawing sheet can show once for the whole board.
 
-A part without the field whose value is off the default gets one, shown and placed as [`berc place-fields`](https://berc.vhrd.tech/place-fields/) places fields; `--set` takes its `drawing.fields.*` settings. Only these four fields change, and nothing else is removed.
+A part without the field whose value is off the default gets one, shown and placed as [`berc place-fields`](https://berc.vhrd.tech/book/place-fields/) places fields; `--set` takes its `drawing.fields.*` settings. Only these four fields change, and nothing else is removed.
 
 ### When a field is left alone
 
@@ -139,7 +139,7 @@ So `63mW` states 62.5 mW (1/16 W, 0.8 % apart), while `62mW` and `0.1W` do not. 
 | Command | What it takes | Options |
 |---|---|---|
 | `berc parts refresh [PROJECT]` | a directory with one design, or a design file; default `.` | `--from FILE`, `--symbols DIR`, `--footprints DIR`, `--check`, `--format text` or `json` |
-| `berc parts list [PROJECT]...` | directories with one design each, or design files; default `.` | `--variant V`, `--jobs N`, `--format text` or `json`; see [Listing every part](https://berc.vhrd.tech/net-lookup/#listing-every-part) |
+| `berc parts list [PROJECT]...` | directories with one design each, or design files; default `.` | `--variant V`, `--jobs N`, `--format text` or `json`; see [Listing every part](https://berc.vhrd.tech/book/net-lookup/#listing-every-part) |
 | `berc fields sync [PROJECT]` | a directory with one `.kicad_pro`, or the `.kicad_pro`; default `.` | `--write`, `--set NAME=VALUE` |
 
 ### Exit codes

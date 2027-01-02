@@ -10,6 +10,8 @@
 
 **Data it needs:** graph, part classes, values, rail voltages, pin roles, power states, signal following. **Folds in:** [`LEAK-2`](../leak/leak-2.md).
 
+**Try it:** [A rail that is off and still has power](https://berc.vhrd.tech/try/power-states/), a page where you change a part and watch the finding.
+
 <!-- berc:facts-end -->
 
 **Looks at.** Which rails can be off while others are on (`NET-8`), the outputs and inputs on each signal line with the resistors between them, and what the part data says of a pin without supply.

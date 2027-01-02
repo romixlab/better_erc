@@ -8,7 +8,7 @@ A **calculation** covers one kind of circuit, such as voltage dividers. Each cir
 
 ## Calculations on the command line
 
-`berc calc` shows the figures of a design. The design is the current directory unless you name one. This is the divider on the [demo board](https://berc.vhrd.tech/start/#get-the-demo-boards) that sets the 3.3 V:
+`berc calc` shows the figures of a design. The design is the current directory unless you name one. This is the divider on the [demo board](https://berc.vhrd.tech/book/start/#get-the-demo-boards) that sets the 3.3 V:
 
 ```console
 $ berc calc sensor_node --only divider
@@ -44,7 +44,7 @@ These options choose what you see:
 | `--part R12` | shows only the circuits with this part |
 | `--net FB_BUCK` | shows only the circuits with this net |
 | `--all` | shows the entries without a known figure too, instead of only their number and what they lack |
-| `--state NAME` | gives the figures in a [state of the product](https://berc.vhrd.tech/project-file/#states-of-the-product); takes switches such as `source:J1` too, repeat it for more |
+| `--state NAME` | gives the figures in a [state of the product](https://berc.vhrd.tech/book/project-file/#states-of-the-product); takes switches such as `source:J1` too, repeat it for more |
 | `--variant NAME` | counts the parts that this variant fits |
 | `--set KEY=VALUE` | gives an input to the one calculation in `--only` |
 | `--format text`, `json`, or `md` | selects text for the terminal, JSON for a program, or Markdown for a design document |
@@ -65,7 +65,7 @@ A click on the title of a calculation shows its inputs. Type a value and press E
 
 The first number is the nominal value: every part has exactly the value that is written on it. The two numbers after it are the lowest and the highest values when every part is somewhere within its tolerance. A figure without them has no tolerance.
 
-Each entry ends with the values it rests on. A resistance usually comes from the schematic, and a tolerance comes from a field of the symbol, the order code, or the [part facts](https://berc.vhrd.tech/parts/). When no source states the tolerance of a resistor, better_erc assumes 5 % and says so. State the tolerance in the schematic to get narrower ends.
+Each entry ends with the values it rests on. A resistance usually comes from the schematic, and a tolerance comes from a field of the symbol, the order code, or the [part facts](https://berc.vhrd.tech/book/parts/). When no source states the tolerance of a resistor, better_erc assumes 5 % and says so. State the tolerance in the schematic to get narrower ends.
 
 A figure that better_erc cannot work out is `unknown`, and the reason stands beside it. The reason names the missing value and where you can state it. An unknown figure is never shown as zero.
 
@@ -84,7 +84,7 @@ The JSON output always has every entry. Its field `has_known` is `false` for an 
 
 ## Which circuits it knows
 
-better_erc has calculations for voltage dividers, filters, op-amps, current shunts, Zener diodes across dividers, revision resistors, DC-DC converters, decoupling, rails that fall, consumption, the resistance between nets, passive parts, and logic truth tables. [Calculations by circuit](https://berc.vhrd.tech/calculations-reference/) explains the figures of each and the inputs it takes.
+better_erc has calculations for voltage dividers, filters, op-amps, current shunts, Zener diodes across dividers, revision resistors, DC-DC converters, decoupling, rails that fall, consumption, the resistance between nets, passive parts, and logic truth tables. [Calculations by circuit](https://berc.vhrd.tech/book/calculations-reference/) explains the figures of each and the inputs it takes.
 
 <!-- berc:from-end -->
 
@@ -92,7 +92,7 @@ better_erc has calculations for voltage dividers, filters, op-amps, current shun
 
 <!-- berc:from page calculations-reference.md -->
 
-This page lists the circuits that better_erc calculates, the figures it gives for each, and what they mean. [Calculations](https://berc.vhrd.tech/calculations/) explains how to get them on the command line and in the app, and how to read a figure with its tolerance.
+This page lists the circuits that better_erc calculates, the figures it gives for each, and what they mean. [Calculations](https://berc.vhrd.tech/book/calculations/) explains how to get them on the command line and in the app, and how to read a figure with its tolerance.
 
 ## Voltage dividers
 
@@ -317,7 +317,7 @@ A decoupling capacitor sits between a supply net (a **rail**) and its ground. It
 | Share left | the capacitance at the rail voltage as a share of the values added up |
 | Rail voltage | the DC voltage across the capacitors |
 
-A **bias curve** shows how much capacitance is left at each voltage. better_erc takes it from the [part data](https://berc.vhrd.tech/part-database/). When a capacitor has several order codes, the one that keeps the least counts.
+A **bias curve** shows how much capacitance is left at each voltage. better_erc takes it from the [part data](https://berc.vhrd.tech/book/part-database/). When a capacitor has several order codes, the one that keeps the least counts.
 
 A ceramic capacitor without a curve is assumed to lose 50 % at its rated voltage, and less in proportion below it. This is an estimate, and a large value in a small case can lose much more. State the rated voltage in a `Voltage` field: without it, the loss of a ceramic capacitor of 1 µF or more is unknown. Class 1 ceramic (C0G), film, and electrolytic capacitors keep their value.
 
@@ -418,7 +418,7 @@ berc calc --only passive --set part=C12
 | Share of the allowed power | the peak power against the maker's curve for a single pulse: above 100 % the pulse can damage the resistor |
 | Power | the heat in the resistor of a snubber |
 
-State the ambient temperature and the product life in the [project file](https://berc.vhrd.tech/project-file/). Without an ambient temperature, better_erc assumes -5 °C to 55 °C and says so. The design does not tell the ripple current of a capacitor, so the life counts none until you give it: `--set ripple=0.8`. The true life is shorter. The other inputs are `ambient`, `volts`, `hours` (the hours in a year that the product is on) and `frequency` (of the converter at a snubber).
+State the ambient temperature and the product life in the [project file](https://berc.vhrd.tech/book/project-file/). Without an ambient temperature, better_erc assumes -5 °C to 55 °C and says so. The design does not tell the ripple current of a capacitor, so the life counts none until you give it: `--set ripple=0.8`. The true life is shorter. The other inputs are `ambient`, `volts`, `hours` (the hours in a year that the product is on) and `frequency` (of the converter at a snubber).
 
 The rated life, leakage limits, temperature coefficients and pulse curves come from the order code or a part file. A part without them has unknown figures.
 

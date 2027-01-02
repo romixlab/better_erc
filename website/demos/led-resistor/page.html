@@ -1,0 +1,15 @@
+<div>
+<h2>An LED does not limit its own current</h2>
+<p>The current through an LED rises steeply with its voltage. On a supply with no resistor, only the resistance of the source and of the LED itself sets the current, and no datasheet states either of them. The resistor takes the voltage that the LED does not, and this voltage over the resistance is the current.</p>
+<h2>The resistor from another board</h2>
+<p>An LED circuit is often copied from a board with another supply. With 220&nbsp;Ω on 3.3&nbsp;V, this LED gets about 6&nbsp;mA. On 12&nbsp;V the same resistor lets about 45&nbsp;mA through, above the 30&nbsp;mA that this LED takes. better_erc then reports that it {{said RATE-10 r=220 v=12: carries about 45.5 mA}}.</p>
+<h2>Right for the LED, too bright for a person</h2>
+<p>Modern LEDs give at 1 to 2&nbsp;mA what old ones gave at 20&nbsp;mA. This one is well inside its rating at 10&nbsp;mA, and it still glares in a dim room. The check holds the brightness from the part data against a limit of 100&nbsp;mcd, which is a chosen value and can be changed.</p>
+</div>
+<div class="side">
+<h2>Ask for it on your own board</h2>
+<pre tabindex="0" aria-label="Commands"><b>berc check hw/board --only DRV-17,RATE</b></pre>
+<p>DRV-17 needs only the schematic. The two checks of the current need the part number of the LED, because the forward voltage, the rating, and the brightness come from the part data.</p>
+<h2>Read more</h2>
+<p><a href="{{book DRV-17}}">DRV-17</a>, <a href="{{book RATE-10}}">RATE-10</a>, and <a href="{{book RATE-7}}">RATE-7</a> in the book.</p>
+</div>

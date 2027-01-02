@@ -38,7 +38,7 @@ A KiCad fork links better_erc into the schematic editor through `better_erc_cxx`
 
 ## Documentation
 
-The book at [berc.vhrd.tech](https://berc.vhrd.tech), built from [`docs/`](docs/index.md), has a page per check with its test schematic, the [project file](docs/project-file.md), [checks in CI](docs/ci.md), the [drawing guide](docs/drawing-guide.md), [footprint review](docs/footprint-review.md) and [readable git diffs](docs/git-diffs.md). `just docs` serves it locally. [FEATURES.md](FEATURES.md) tracks what is done and planned; [CHANGELOG.md](CHANGELOG.md) what changed.
+The book at [berc.vhrd.tech/book](https://berc.vhrd.tech/book/), built from [`docs/`](docs/index.md), has a page per check with its test schematic, the [project file](docs/project-file.md), [checks in CI](docs/ci.md), the [drawing guide](docs/drawing-guide.md), [footprint review](docs/footprint-review.md) and [readable git diffs](docs/git-diffs.md). `just docs` serves it locally. [FEATURES.md](FEATURES.md) tracks what is done and planned; [CHANGELOG.md](CHANGELOG.md) what changed.
 
 ## Licence
 

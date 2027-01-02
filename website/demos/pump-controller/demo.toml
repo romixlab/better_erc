@@ -1,0 +1,179 @@
+title = "Find the eight mistakes"
+summary = "A pump controller with eight mistakes in it. Find them, or let better_erc do it."
+address = ""
+whole_report = true
+checks = [
+  "USB-1",
+  "DEC-12",
+  "SEQ-2",
+  "I2C-1",
+  "I2C-8",
+  "I2C-9",
+  "I2C-5",
+  "DRV-9",
+  "IO-11",
+  "DRV-17",
+]
+
+[project.nets.VBUS]
+voltage = 5.0
+
+[[control]]
+id = "rd"
+label = "Resistors at the CC pins"
+kind = "switch"
+start = "none"
+good = "fitted"
+
+[[control.option]]
+id = "none"
+label = "none"
+finds = ["USB-1"]
+sheet = { remove = [
+  "R1",
+  "R2",
+], net = [
+  { at = [
+    63.5,
+    68.58,
+  ], to = "" },
+  { at = [
+    63.5,
+    71.12,
+  ], to = "" },
+] }
+
+[[control.option]]
+id = "fitted"
+label = "5.1 kΩ"
+
+[[control]]
+id = "cap"
+label = "Direction of C1"
+kind = "switch"
+start = "reversed"
+good = "right"
+
+[[control.option]]
+id = "reversed"
+label = "reversed"
+finds = ["DEC-12"]
+sheet = { turn = ["C1"] }
+
+[[control.option]]
+id = "right"
+label = "right"
+
+[[control]]
+id = "en"
+label = "Enable of U1"
+kind = "switch"
+start = "output"
+good = "input"
+
+[[control.option]]
+id = "output"
+label = "on the output"
+finds = ["SEQ-2"]
+sheet = { net = [{ at = [147.32, 68.58], to = "+3V3" }] }
+
+[[control.option]]
+id = "input"
+label = "on the input"
+
+[[control]]
+id = "addr"
+label = "Address pin of U4"
+kind = "switch"
+start = "low"
+good = "high"
+
+[[control.option]]
+id = "low"
+label = "low"
+finds = ["I2C-5"]
+sheet = { net = [{ at = [302.26, 149.86], to = "GND" }] }
+
+[[control.option]]
+id = "high"
+label = "high"
+
+[[control]]
+id = "gate"
+label = "Pull-down at the gate of Q1"
+kind = "switch"
+start = "none"
+good = "fitted"
+
+[[control.option]]
+id = "none"
+label = "none"
+finds = ["IO-11"]
+sheet = { remove = ["R5"] }
+
+[[control.option]]
+id = "fitted"
+label = "100 kΩ"
+
+[[control]]
+id = "fly"
+label = "Diode across the coil of K1"
+kind = "switch"
+start = "none"
+good = "fitted"
+
+[[control.option]]
+id = "none"
+label = "none"
+finds = ["DRV-9"]
+sheet = { remove = ["D1"] }
+
+[[control.option]]
+id = "fitted"
+label = "1N4148"
+
+[[control]]
+id = "led"
+label = "Resistor of D2"
+kind = "switch"
+start = "none"
+good = "fitted"
+
+[[control.option]]
+id = "none"
+label = "none"
+finds = ["DRV-17"]
+sheet = { remove = ["R6"], net = [{ at = [309.88, 226.06], to = "LED" }] }
+
+[[control.option]]
+id = "fitted"
+label = "1 kΩ"
+
+[[control]]
+id = "pu"
+label = "Pull-ups"
+kind = "choice"
+start = "none"
+good = "4.7k"
+
+[[control.option]]
+id = "none"
+label = "none"
+finds = ["I2C-1"]
+sheet = { remove = ["R3", "R4"] }
+
+[[control.option]]
+id = "470"
+label = "470 Ω"
+finds = ["I2C-9"]
+sheet = { value = { R3 = "470", R4 = "470" }, mpn = { R3 = "RC0603FR-07470RL", R4 = "RC0603FR-07470RL" } }
+
+[[control.option]]
+id = "4.7k"
+label = "4.7 kΩ"
+
+[[control.option]]
+id = "47k"
+label = "47 kΩ"
+finds = ["I2C-8"]
+sheet = { value = { R3 = "47k", R4 = "47k" }, mpn = { R3 = "RC0603FR-0747KL", R4 = "RC0603FR-0747KL" } }

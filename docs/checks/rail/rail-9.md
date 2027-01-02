@@ -8,6 +8,8 @@
 
 **Data it needs:** graph, part classes, rail voltages, pin roles, part data.
 
+**Try it:** [What a regulator can take](https://berc.vhrd.tech/try/regulator-input/), a page where you change a part and watch the finding.
+
 <!-- berc:facts-end -->
 
 **Looks at.** The lowest input voltage of each linear regulator, its output voltage, and the dropout in the [part data](../../part-database.md) at the load current. The lowest input is the low end of the range in the project file, of the computed output of the regulator in front, or the voltage in the name; behind a diode, its forward voltage is taken off. A voltage that only the net's name states does not hold where nothing but diodes feeds the net: a `+5V` behind a diode from VBUS is at VBUS less the forward voltage. A diode from the regulator's own output back to its input is no feed. A VBUS net without a voltage counts as `usb_c_vbus_min` when only Type-C connectors feed it, and as `usb_vbus_min` otherwise.

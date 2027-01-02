@@ -176,7 +176,7 @@ The first line says what was read: 4 sheets with 29 parts and 45 nets. Then come
 
 This one is a real mistake, and KiCad's own electrical rules check does not see it, because every pin is connected to something allowed. Two resistors tell the converter U2 which voltage to make. With the values in the schematic it makes 3.9 V on a net that is called `+3V3`, and the board would damage its microcontroller at the first power-up.
 
-Go on with [the report](https://berc.vhrd.tech/first/report/), which explains what each line of a finding means, or go straight to [the answers](https://berc.vhrd.tech/first/answer/) and correct it.
+Go on with [the report](https://berc.vhrd.tech/book/first/report/), which explains what each line of a finding means, or go straight to [the answers](https://berc.vhrd.tech/book/first/answer/) and correct it.
 
 <!-- berc:from-end -->
 
@@ -209,7 +209,7 @@ A finding has these parts, from top to bottom:
 - **Subjects.** The nets, parts, and pins that it is about, with their names from KiCad. Others that the message names follow as `related`.
 - **Facts.** The values that the verdict rests on, and where each comes from: a sheet, a datasheet with its page, a default of the check, or a calculation. If a finding looks wrong, look here first.
 - **Fix.** How such a mistake is usually corrected.
-- **Input.** A short code for all the values above. A [waiver](https://berc.vhrd.tech/waivers/#when-a-waiver-stops-applying) keeps it, so that it ends when one of them changes.
+- **Input.** A short code for all the values above. A [waiver](https://berc.vhrd.tech/book/waivers/#when-a-waiver-stops-applying) keeps it, so that it ends when one of them changes.
 
 <!-- berc:from-end -->
 
@@ -225,7 +225,7 @@ $ berc check sensor_node
 
 Findings shown under their cause are not in the counts: `under their cause` says how many there are. A drawing fault that a sheet has at several places is one finding with the places below it, and `repeated on a sheet` counts the others. `planned` counts the checks of the catalogue that are not written yet.
 
-The exit code of `berc check` is 1 when any finding is an error by itself, and 0 otherwise. [Checks in CI](https://berc.vhrd.tech/ci/) shows how to change that limit.
+The exit code of `berc check` is 1 when any finding is an error by itself, and 0 otherwise. [Checks in CI](https://berc.vhrd.tech/book/ci/) shows how to change that limit.
 
 <!-- berc:from-end -->
 
@@ -359,21 +359,21 @@ A `candidate` is not a rule. It comes from a judgement check and is a list for a
 | Table | What it holds |
 |---|---|
 | `[nets]` | the voltage, current, kind, speed, sleep level, impedance, source resistance, trickle charge, braking energy, and load of a net |
-| `[states]` | the [states of the product](https://berc.vhrd.tech/project-file/#states-of-the-product), such as sleep or without the display board, that the checks run in |
-| `[blocks]` | the [blocks of the block diagram](https://berc.vhrd.tech/project-file/#name-the-blocks-of-the-diagram) |
-| `[intent]` | [what kind of board it is](https://berc.vhrd.tech/project-file/#say-what-kind-of-board-it-is), and what the design is for: its ambient temperature, environment, isolation voltage, field updates, timekeeping, sound, debouncing, and life |
+| `[states]` | the [states of the product](https://berc.vhrd.tech/book/project-file/#states-of-the-product), such as sleep or without the display board, that the checks run in |
+| `[blocks]` | the [blocks of the block diagram](https://berc.vhrd.tech/book/project-file/#name-the-blocks-of-the-diagram) |
+| `[intent]` | [what kind of board it is](https://berc.vhrd.tech/book/project-file/#say-what-kind-of-board-it-is), and what the design is for: its ambient temperature, environment, isolation voltage, field updates, timekeeping, sound, debouncing, and life |
 | `[connectors]` | what a connector meets: its cable, hot plugging, ratings, self-test, and battery polarity |
 | `[derating]` | how far below its rating a part must work |
 | `[checks]` | checks to skip, severities and thresholds |
 | `[drawing]`, `[grounds]`, `[i2c]`, `[libraries]` | settings shared by several checks and tools |
 | `[report]` | the units messages are written in |
-| `[parts]` | where the parts snapshot lives; pin roles of a part, see [Part internals](https://berc.vhrd.tech/part-internals/); the [RGMII delay](https://berc.vhrd.tech/project-file/#say-who-delays-the-rgmii-clocks) of an Ethernet PHY; the [functions of its pins](https://berc.vhrd.tech/project-file/#say-what-a-pin-does), and [what holds their lines](https://berc.vhrd.tech/project-file/#say-what-holds-a-line-from-inside-a-part) |
-| `[functions]` | what the [pins of an IC](https://berc.vhrd.tech/project-file/#say-what-a-pin-does) do, by part number |
-| `[internals]` | connector pinouts and modules of your own, see [Part internals](https://berc.vhrd.tech/part-internals/), and boards linked to this one, see [Linked boards](https://berc.vhrd.tech/linked-boards/) |
-| `[bends]`, `[stiffeners]` | where a [flex board bends](https://berc.vhrd.tech/project-file/#say-where-a-flex-board-bends), and where something stiffens it |
-| `[[waiver]]` | findings accepted on this design, see [Waivers](https://berc.vhrd.tech/waivers/) |
+| `[parts]` | where the parts snapshot lives; pin roles of a part, see [Part internals](https://berc.vhrd.tech/book/part-internals/); the [RGMII delay](https://berc.vhrd.tech/book/project-file/#say-who-delays-the-rgmii-clocks) of an Ethernet PHY; the [functions of its pins](https://berc.vhrd.tech/book/project-file/#say-what-a-pin-does), and [what holds their lines](https://berc.vhrd.tech/book/project-file/#say-what-holds-a-line-from-inside-a-part) |
+| `[functions]` | what the [pins of an IC](https://berc.vhrd.tech/book/project-file/#say-what-a-pin-does) do, by part number |
+| `[internals]` | connector pinouts and modules of your own, see [Part internals](https://berc.vhrd.tech/book/part-internals/), and boards linked to this one, see [Linked boards](https://berc.vhrd.tech/book/linked-boards/) |
+| `[bends]`, `[stiffeners]` | where a [flex board bends](https://berc.vhrd.tech/book/project-file/#say-where-a-flex-board-bends), and where something stiffens it |
+| `[[waiver]]` | findings accepted on this design, see [Waivers](https://berc.vhrd.tech/book/waivers/) |
 
-Datasheet facts of your own parts go in separate files, see [Part files of the project](https://berc.vhrd.tech/project-file/#part-files-of-the-project).
+Datasheet facts of your own parts go in separate files, see [Part files of the project](https://berc.vhrd.tech/book/project-file/#part-files-of-the-project).
 
 The sections below take them one at a time.
 

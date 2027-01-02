@@ -10,6 +10,8 @@
 
 **Data it needs:** graph, part classes, values, rails, rail voltages, signal following, part data.
 
+**Try it:** [How bright is too bright?](https://berc.vhrd.tech/try/led-resistor/), a page where you change a part and watch the finding.
+
 <!-- berc:facts-end -->
 
 **Looks at.** The voltages at both ends of an LED's path, or the IC pin that drives it, the resistors in the path, and the LED's forward voltage and luminous intensity from the part database.

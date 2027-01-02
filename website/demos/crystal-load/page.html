@@ -1,0 +1,15 @@
+<div>
+<h2>A crystal is cut for a load</h2>
+<p>A quartz crystal runs at its exact frequency only with one capacitance across it. The datasheet calls this the load capacitance, CL. This crystal is made for 8&nbsp;pF. With less it runs fast, and with more it runs slow. With far too much the oscillator may not start, often only when the board is cold.</p>
+<h2>The value on the capacitor is not CL</h2>
+<p>For the crystal, the two capacitors are in series, so a pair of 10&nbsp;pF counts as 5&nbsp;pF. The board and the pins add about 3&nbsp;pF. Together this is 8&nbsp;pF. A common mistake is to take the CL from the datasheet, or the 22&nbsp;pF from an old design, and fit that value twice. With 22&nbsp;pF on each side, the crystal sees {{said CLK-8 c=22p: 14 pF}}.</p>
+<h2>An estimate that says so</h2>
+<p>better_erc cannot measure the stray capacitance of your board. It uses 3&nbsp;pF unless the project file states another value, and it marks the finding as an estimate. It reports a load that is off by more than a quarter of CL and by more than 2&nbsp;pF.</p>
+</div>
+<div class="side">
+<h2>Ask for it on your own board</h2>
+<pre tabindex="0" aria-label="Commands"><b>berc check hw/board --only CLK-8</b></pre>
+<p>The CL comes from a field of the symbol, such as <code>Load Capacitance</code>, or from the part data. Here it is the part data of the ECS-240-8-33-AGN-TR3.</p>
+<h2>Read more</h2>
+<p><a href="{{book CLK-8}}">CLK-8</a> in the book. Source: ST AN2867 sections 3.3 and 4.2.</p>
+</div>

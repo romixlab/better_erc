@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head>
+<title>{{title}} · better_erc</title>
+<meta name="description" content="{{summary}}">
+{{include head}}
+<link rel="stylesheet" href="{{root}}web/site.css"><link rel="stylesheet" href="{{root}}web/read.css">
+</head><body>
+<a class="skip" href="#play">Skip to the figure</a>
+{{include top}}
+<div class="hero"><h1>{{title}}</h1><p>{{summary}}</p></div>
+<main>
+<section class="drawing" aria-label="The figure"><div class="brk"><div class="play" id="play" role="group" aria-label="The circuit and its controls" data-demo="{{name}}" data-address><div class="fig"></div><div class="ctl"></div><div class="words"><noscript><p>This figure needs JavaScript. The pages of the checks in the book work without it.</p></noscript></div></div>
+<dl class="tb"><div><dt>Circuit</dt><dd>{{name}}</dd></div><div><dt>Checks</dt><dd>{{ids}}</dd></div><div><dt>Settings checked</dt><dd>{{settings}}</dd></div><div><dt>Checked with</dt><dd>better_erc {{version}}</dd></div></dl></div>
+<p class="cap"><b>Fig. 1</b> The circuit, its controls, and the answer</p></section>
+<section class="read">
+{{content}}
+</section>
+<section class="ends"><p>The words under the figure are the recorded answers of better_erc {{version}} for all {{settings}} settings. The page computes and draws the picture itself.</p><p class="more"><a href="{{root}}try/">More checks to try</a></p></section>
+</main>
+{{include foot}}
+<script src="{{root}}web/schem.js"></script><script src="{{root}}web/site.js"></script><script src="{{root}}web/try.js"></script><script src="{{root}}web/demos/{{name}}/demo.js"></script><script src="{{root}}web/demos/{{name}}/figure.js"></script>
+</body></html>

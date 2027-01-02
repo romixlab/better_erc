@@ -16,6 +16,7 @@ mod status;
 use erc_cases::{Case, cases, sources};
 use erc_checks::catalogue::{Catalogue, Entry, catalogue};
 use erc_checks::{Finding, Report};
+use erc_site::demo::Demo;
 use status::Sources;
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write;
@@ -102,6 +103,7 @@ fn pages(
     let path = docs.join("checks.md");
     let marked = status::mark_lines(&read(&path)?, &sources);
     let section = status::section(&Catalogue::parse(&marked), &sources);
+    let demos = Demo::all(&root.join("website")).map_err(|e| e.to_string())?;
     files.insert(path.clone(), fill(&path, &marked, "status", &section)?);
     for entry in &cat.entries {
         let path = docs
@@ -110,7 +112,8 @@ fn pages(
             .join(format!("{}.md", entry.anchor));
         let text = read(&path)?;
         let shown = shown(&pictures, entry, &runs);
-        let text = fill(&path, &text, "facts", &page::facts(entry, &sources))?;
+        let facts = page::facts(entry, &sources) + &page::try_it(entry, &demos);
+        let text = fill(&path, &text, "facts", &facts)?;
         let text = fill(&path, &text, "generated", &page::generated(entry, &shown))?;
         files.insert(path, text);
     }

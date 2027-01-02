@@ -1,0 +1,19 @@
+<div>
+<h2>Too much: the limit is easy to forget</h2>
+<p>A small linear regulator such as the TLV702 works up to 5.5&nbsp;V, and above 6&nbsp;V it can be damaged. It often sits on the one rail whose voltage is least certain: an adapter, a battery, or a cable. A regulator that fails can pass its input on to every part behind it.</p>
+<h2>Too little: a regulator that only follows</h2>
+<p>A linear regulator needs some voltage between its input and its output. This is its dropout, and it grows with the load. Set the input to 3.4&nbsp;V and raise the load to 300&nbsp;mA. better_erc then reports that the input {{said RAIL-9 v=3.4 i=300: leaves 100 mV for its dropout of 375 mV at 300 mA}}. In that state the output falls with the input, and the noise of the input passes through.</p>
+<h2>In between: heat</h2>
+<p>A linear regulator turns the difference between its input and its output into heat. The figure shows how much. An input that both checks allow can still be a poor choice at a high load.</p>
+</div>
+<div class="side">
+<h2>Ask for it on your own board</h2>
+<pre tabindex="0" aria-label="Commands"><b>berc check hw/board --only RATE-12,RAIL-9</b></pre>
+<p>The project file states what the schematic does not:</p>
+<pre tabindex="0" aria-label="Project file">[nets.VIN]
+voltage = { min = 4.5, max = 12 }
+[nets."+3V3"]
+current = 0.15</pre>
+<h2>Read more</h2>
+<p><a href="{{book RATE-12}}">RATE-12</a> and <a href="{{book RAIL-9}}">RAIL-9</a> in the book. Source: the TLV702 datasheet, sections 6.1 and 6.5.</p>
+</div>

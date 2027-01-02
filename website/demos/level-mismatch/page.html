@@ -1,0 +1,15 @@
+<div>
+<h2>The input has a limit of its own</h2>
+<p>The input of the SN74AC595 may go 0.5&nbsp;V above its own supply and no further. On 3.3&nbsp;V that is 3.8&nbsp;V. Inside the chip, a diode leads from the pin to the supply. An output at 5&nbsp;V makes this diode conduct, and the current flows into the 3.3&nbsp;V rail.</p>
+<h2>A small resistor is not enough</h2>
+<p>With 1&nbsp;kΩ in series about 1&nbsp;mA still flows through the diode, all the time that the line is high. better_erc keeps its finding. With 22&nbsp;kΩ the current is about twenty times smaller, and the finding goes.</p>
+<h2>Right for one supply, wrong for the other</h2>
+<p>Choose the divider, then set the driver to 3.3&nbsp;V. The pin is now safe and no longer works: it gets {{said LVL-2 way=divider v=3.3: at most 2.2 V, below the 2.31 V that reads as high}}. This happens when a board moves to a lower supply and the divider stays.</p>
+</div>
+<div class="side">
+<h2>Ask for it on your own board</h2>
+<pre tabindex="0" aria-label="Commands"><b>berc check hw/board --only LVL</b></pre>
+<p>The limits come from the part data. Without a figure for a pin, the check says nothing about that pin.</p>
+<h2>Read more</h2>
+<p><a href="{{book LVL-10}}">LVL-10</a> and <a href="{{book LVL-2}}">LVL-2</a> in the book. Sources: ST AN4899 sections 5.2.2 and 6.3, and TI SCEA035A section 5.</p>
+</div>

@@ -24,21 +24,21 @@ With this, the checks that compare ratings or levels against a rail voltage can 
 | Table | What it holds |
 |---|---|
 | `[nets]` | the voltage, current, kind, speed, sleep level, impedance, source resistance, trickle charge, braking energy, and load of a net |
-| `[states]` | the [states of the product](https://berc.vhrd.tech/project-file/#states-of-the-product), such as sleep or without the display board, that the checks run in |
-| `[blocks]` | the [blocks of the block diagram](https://berc.vhrd.tech/project-file/#name-the-blocks-of-the-diagram) |
-| `[intent]` | [what kind of board it is](https://berc.vhrd.tech/project-file/#say-what-kind-of-board-it-is), and what the design is for: its ambient temperature, environment, isolation voltage, field updates, timekeeping, sound, debouncing, and life |
+| `[states]` | the [states of the product](https://berc.vhrd.tech/book/project-file/#states-of-the-product), such as sleep or without the display board, that the checks run in |
+| `[blocks]` | the [blocks of the block diagram](https://berc.vhrd.tech/book/project-file/#name-the-blocks-of-the-diagram) |
+| `[intent]` | [what kind of board it is](https://berc.vhrd.tech/book/project-file/#say-what-kind-of-board-it-is), and what the design is for: its ambient temperature, environment, isolation voltage, field updates, timekeeping, sound, debouncing, and life |
 | `[connectors]` | what a connector meets: its cable, hot plugging, ratings, self-test, and battery polarity |
 | `[derating]` | how far below its rating a part must work |
 | `[checks]` | checks to skip, severities and thresholds |
 | `[drawing]`, `[grounds]`, `[i2c]`, `[libraries]` | settings shared by several checks and tools |
 | `[report]` | the units messages are written in |
-| `[parts]` | where the parts snapshot lives; pin roles of a part, see [Part internals](https://berc.vhrd.tech/part-internals/); the [RGMII delay](https://berc.vhrd.tech/project-file/#say-who-delays-the-rgmii-clocks) of an Ethernet PHY; the [functions of its pins](https://berc.vhrd.tech/project-file/#say-what-a-pin-does), and [what holds their lines](https://berc.vhrd.tech/project-file/#say-what-holds-a-line-from-inside-a-part) |
-| `[functions]` | what the [pins of an IC](https://berc.vhrd.tech/project-file/#say-what-a-pin-does) do, by part number |
-| `[internals]` | connector pinouts and modules of your own, see [Part internals](https://berc.vhrd.tech/part-internals/), and boards linked to this one, see [Linked boards](https://berc.vhrd.tech/linked-boards/) |
-| `[bends]`, `[stiffeners]` | where a [flex board bends](https://berc.vhrd.tech/project-file/#say-where-a-flex-board-bends), and where something stiffens it |
-| `[[waiver]]` | findings accepted on this design, see [Waivers](https://berc.vhrd.tech/waivers/) |
+| `[parts]` | where the parts snapshot lives; pin roles of a part, see [Part internals](https://berc.vhrd.tech/book/part-internals/); the [RGMII delay](https://berc.vhrd.tech/book/project-file/#say-who-delays-the-rgmii-clocks) of an Ethernet PHY; the [functions of its pins](https://berc.vhrd.tech/book/project-file/#say-what-a-pin-does), and [what holds their lines](https://berc.vhrd.tech/book/project-file/#say-what-holds-a-line-from-inside-a-part) |
+| `[functions]` | what the [pins of an IC](https://berc.vhrd.tech/book/project-file/#say-what-a-pin-does) do, by part number |
+| `[internals]` | connector pinouts and modules of your own, see [Part internals](https://berc.vhrd.tech/book/part-internals/), and boards linked to this one, see [Linked boards](https://berc.vhrd.tech/book/linked-boards/) |
+| `[bends]`, `[stiffeners]` | where a [flex board bends](https://berc.vhrd.tech/book/project-file/#say-where-a-flex-board-bends), and where something stiffens it |
+| `[[waiver]]` | findings accepted on this design, see [Waivers](https://berc.vhrd.tech/book/waivers/) |
 
-Datasheet facts of your own parts go in separate files, see [Part files of the project](https://berc.vhrd.tech/project-file/#part-files-of-the-project).
+Datasheet facts of your own parts go in separate files, see [Part files of the project](https://berc.vhrd.tech/book/project-file/#part-files-of-the-project).
 
 The sections below take them one at a time.
 
@@ -87,10 +87,10 @@ impedance = "90 Ω"
 | `impedance` | the controlled impedance of the trace: a number in ohms, or a text such as `"50 Ω"`. For a line of a differential pair, the impedance of the pair |
 | `trickle_charge` | `true` on the net of a battery that another supply charges on purpose with no charger, such as through a diode and a resistor |
 | `braking_energy` | the energy that a motor or a coil gives back into this supply when it stops: a number in joules, or a text such as `"2.5 J"` |
-| `load` | what takes its current from this net: `resistive`, `inductive`, `motor`, or `lamp` (a filament). [DRV-25](https://berc.vhrd.tech/checks/drv/drv-25/) chooses the rating of a relay contact by it |
+| `load` | what takes its current from this net: `resistive`, `inductive`, `motor`, or `lamp` (a filament). [DRV-25](https://berc.vhrd.tech/book/checks/drv/drv-25/) chooses the rating of a relay contact by it |
 | `source_resistance` | the resistance of what feeds the net, such as a battery with its contacts or a supply with its cable, there and back: a number in ohms, or a text such as `"150 mΩ"` |
 | `bidirectional` | `true` when the current through the net flows both ways, as on a battery that the board charges; `false` when it flows one way only, whatever the circuit allows |
-| `rise_time` | how long the edges of the signal take at its driver: a number in seconds, or a text such as `"1.5 ns"`. [LAY-43](https://berc.vhrd.tech/checks/lay/lay-43/), [LAY-44](https://berc.vhrd.tech/checks/lay/lay-44/), and [LAY-45](https://berc.vhrd.tech/checks/lay/lay-45/) compare the length of the track with it |
+| `rise_time` | how long the edges of the signal take at its driver: a number in seconds, or a text such as `"1.5 ns"`. [LAY-43](https://berc.vhrd.tech/book/checks/lay/lay-43/), [LAY-44](https://berc.vhrd.tech/book/checks/lay/lay-44/), and [LAY-45](https://berc.vhrd.tech/book/checks/lay/lay-45/) compare the length of the track with it |
 
 A net of the kind `battery`, `usb`, or `external` counts as a rail even without a voltage, unless its name reads as a ground. A current, a speed, a rise time, a sleep level, an impedance, a trickle charge, a direction of the current, a source resistance, a braking energy, a load, or the kind `analog` does not make a net a rail.
 
@@ -144,7 +144,7 @@ mounting = "smd_tht_connectors"
 | `host_board` | `true` when another board supplies, drives, and protects this one, else `false` | `true`: missing protection, reset parts, and drivers are one severity lower at the connectors to the host |
 | `power` | every source the board can have, as a list: `battery`, `solar`, `mains` (also through an adapter), `usb`, `external` (another supply that is always there), or `host` | the current the leakage checks accept |
 | `leakage` | `very_low` or `normal` | the current the leakage checks accept, whatever `power` says. With `very_low` on a board with a `battery`, a missing LED on a rail is one severity lower |
-| `mounting` | `smd`, `smd_tht_connectors` (surface mount parts, with through-hole connectors), or `tht` | the mix of mounting types is one severity lower in [BOM-3](https://berc.vhrd.tech/checks/bom/bom-3/). A part mounted another way than stated is a finding |
+| `mounting` | `smd`, `smd_tht_connectors` (surface mount parts, with through-hole connectors), or `tht` | the mix of mounting types is one severity lower in [BOM-3](https://berc.vhrd.tech/book/checks/bom/bom-3/). A part mounted another way than stated is a finding |
 
 No key has a default, and a key that is not set changes nothing. The page of each check that follows a fact says which one, what it does, and why.
 
@@ -200,7 +200,7 @@ rgmii_delay = "phy"
 rgmii_delay = { tx = "mac", rx = "phy" }
 ```
 
-`tx` is the direction from the MAC to the PHY (`GTX_CLK`), `rx` the one from the PHY to the MAC (`RX_CLK`). Each is `mac`, `phy`, or `trace`; one word alone stands for both directions. On Linux, `phy-mode = "rgmii-id"` in the devicetree asks the PHY for both delays, `"rgmii-txid"` and `"rgmii-rxid"` for one. [ETH-2](https://berc.vhrd.tech/checks/eth/eth-2/) compares the answer with the straps of the PHY.
+`tx` is the direction from the MAC to the PHY (`GTX_CLK`), `rx` the one from the PHY to the MAC (`RX_CLK`). Each is `mac`, `phy`, or `trace`; one word alone stands for both directions. On Linux, `phy-mode = "rgmii-id"` in the devicetree asks the PHY for both delays, `"rgmii-txid"` and `"rgmii-rxid"` for one. [ETH-2](https://berc.vhrd.tech/book/checks/eth/eth-2/) compares the answer with the straps of the PHY.
 
 ## Say what holds a line from inside a part
 
@@ -212,16 +212,16 @@ PA0 = "pull_up"
 DDR_CKE = "low"
 ```
 
-The key is the number or the name of the pin, as for [the functions of pins](https://berc.vhrd.tech/project-file/#say-what-a-pin-does).
+The key is the number or the name of the pin, as for [the functions of pins](https://berc.vhrd.tech/book/project-file/#say-what-a-pin-does).
 
 | Value | Meaning |
 |---|---|
 | `pull_up`, `pull_down` | firmware turns on the pull inside the part before it reads the pin; nothing holds the line until then |
 | `low`, `high` | the part holds the line at this level from power-up on, before any firmware runs |
 
-[MEM-3](https://berc.vhrd.tech/checks/mem/mem-3/) takes a stated pull for the pull that a card-detect or write-protect switch needs. [MEM-10](https://berc.vhrd.tech/checks/mem/mem-10/) takes `low` for the pull-down on the reset or clock enable of a DRAM.
+[MEM-3](https://berc.vhrd.tech/book/checks/mem/mem-3/) takes a stated pull for the pull that a card-detect or write-protect switch needs. [MEM-10](https://berc.vhrd.tech/book/checks/mem/mem-10/) takes `low` for the pull-down on the reset or clock enable of a DRAM.
 
-For a card socket, state the level at its detect contact that firmware takes as a card. [MEM-5](https://berc.vhrd.tech/checks/mem/mem-5/) compares it with the switch of the socket:
+For a card socket, state the level at its detect contact that firmware takes as a card. [MEM-5](https://berc.vhrd.tech/book/checks/mem/mem-5/) compares it with the switch of the socket:
 
 ```toml
 [parts.J3]
@@ -303,7 +303,7 @@ A finding about such a pin shows the function with the file and the key that sta
 
 ## Say where a flex board bends
 
-A board file draws a flexible board flat and does not say where it will be bent. Each bend gets a table under `[bends]` with a name of your choice, and each stiffener one under `[stiffeners]`. [LAY-40](https://berc.vhrd.tech/checks/lay/lay-40/) then looks at what lies in the bends:
+A board file draws a flexible board flat and does not say where it will be bent. Each bend gets a table under `[bends]` with a name of your choice, and each stiffener one under `[stiffeners]`. [LAY-40](https://berc.vhrd.tech/book/checks/lay/lay-40/) then looks at what lies in the bends:
 
 ```toml
 [bends.hinge]
@@ -408,18 +408,18 @@ The settings you are most likely to set:
 
 | Setting | What it does |
 |---|---|
-| `drawing.notes` | the board's notes files, relative to the project directory, separated by commas; [DRAW-50](https://berc.vhrd.tech/checks/draw/draw-50/) checks each `See N13` on a sheet against them |
-| `drawing.font` | the font a text that names none is measured in ([text extents](https://berc.vhrd.tech/checks/draw/#text-extents)) |
-| `drawing.fields.hide_defaults` | `in_the_way` (default) or `always`: when [`berc place-fields`](https://berc.vhrd.tech/place-fields/) hides a rating at its default |
-| `drawing.fields.rating_rounding_max` | the most, in percent, that a rounded `Voltage` or `Power` text may differ from the rating it states ([BOM-12](https://berc.vhrd.tech/checks/bom/bom-12/)); default 1 |
-| `drawing.note.colour.KIND` | a note kind's box colour for [DRAW-32](https://berc.vhrd.tech/checks/draw/draw-32/), over a legend box on a sheet; kinds are `todo`, `information`, `caution`, `debug`, `critical`, `layout`, `cost` and `ref` |
-| `grounds.enclosure` | `none` (default), `metal_ground` or `metal_chassis`: what [GND-7](https://berc.vhrd.tech/checks/gnd/gnd-7/) expects connector shells and mounting holes to bond to |
-| `i2c.bus_speed` | `100k` (default), `400k` or `1M`: the rise time and capacitance limits [I2C-8](https://berc.vhrd.tech/checks/i2c/i2c-8/) and [I2C-21](https://berc.vhrd.tech/checks/i2c/i2c-21/) hold the buses to |
+| `drawing.notes` | the board's notes files, relative to the project directory, separated by commas; [DRAW-50](https://berc.vhrd.tech/book/checks/draw/draw-50/) checks each `See N13` on a sheet against them |
+| `drawing.font` | the font a text that names none is measured in ([text extents](https://berc.vhrd.tech/book/checks/draw/#text-extents)) |
+| `drawing.fields.hide_defaults` | `in_the_way` (default) or `always`: when [`berc place-fields`](https://berc.vhrd.tech/book/place-fields/) hides a rating at its default |
+| `drawing.fields.rating_rounding_max` | the most, in percent, that a rounded `Voltage` or `Power` text may differ from the rating it states ([BOM-12](https://berc.vhrd.tech/book/checks/bom/bom-12/)); default 1 |
+| `drawing.note.colour.KIND` | a note kind's box colour for [DRAW-32](https://berc.vhrd.tech/book/checks/draw/draw-32/), over a legend box on a sheet; kinds are `todo`, `information`, `caution`, `debug`, `critical`, `layout`, `cost` and `ref` |
+| `grounds.enclosure` | `none` (default), `metal_ground` or `metal_chassis`: what [GND-7](https://berc.vhrd.tech/book/checks/gnd/gnd-7/) expects connector shells and mounting holes to bond to |
+| `i2c.bus_speed` | `100k` (default), `400k` or `1M`: the rise time and capacitance limits [I2C-8](https://berc.vhrd.tech/book/checks/i2c/i2c-8/) and [I2C-21](https://berc.vhrd.tech/book/checks/i2c/i2c-21/) hold the buses to |
 | `i2c.cable_capacitance` | capacitance in pF of the cable, and of what is behind it, on a bus that reaches a connector; default 0 |
-| `libraries.allowed` | the libraries that symbols and footprints may come from, by nickname, separated by commas, `*` at the end for any ending ([LIB-21](https://berc.vhrd.tech/checks/lib/lib-21/)) |
-| `libraries.read` | `no` (default) or `yes`: read the KiCad libraries and 3D model files installed on the PC, for [LIB-17](https://berc.vhrd.tech/checks/lib/lib-17/), [LIB-22](https://berc.vhrd.tech/checks/lib/lib-22/), [LIB-23](https://berc.vhrd.tech/checks/lib/lib-23/), [LIB-24](https://berc.vhrd.tech/checks/lib/lib-24/) and [LIB-26](https://berc.vhrd.tech/checks/lib/lib-26/). What they find depends on what is installed, and the models of a large board take up to a minute to read |
+| `libraries.allowed` | the libraries that symbols and footprints may come from, by nickname, separated by commas, `*` at the end for any ending ([LIB-21](https://berc.vhrd.tech/book/checks/lib/lib-21/)) |
+| `libraries.read` | `no` (default) or `yes`: read the KiCad libraries and 3D model files installed on the PC, for [LIB-17](https://berc.vhrd.tech/book/checks/lib/lib-17/), [LIB-22](https://berc.vhrd.tech/book/checks/lib/lib-22/), [LIB-23](https://berc.vhrd.tech/book/checks/lib/lib-23/), [LIB-24](https://berc.vhrd.tech/book/checks/lib/lib-24/) and [LIB-26](https://berc.vhrd.tech/book/checks/lib/lib-26/). What they find depends on what is installed, and the models of a large board take up to a minute to read |
 
-The [DRAW checks overview](https://berc.vhrd.tech/checks/draw/) lists every `drawing.*` setting with its default, the [I2C checks overview](https://berc.vhrd.tech/checks/i2c/#shared-settings) every `i2c.*` one. `--set NAME=VALUE` on the command line wins over the file here too.
+The [DRAW checks overview](https://berc.vhrd.tech/book/checks/draw/) lists every `drawing.*` setting with its default, the [I2C checks overview](https://berc.vhrd.tech/book/checks/i2c/#shared-settings) every `i2c.*` one. `--set NAME=VALUE` on the command line wins over the file here too.
 
 ## States of the product
 
@@ -435,7 +435,7 @@ A **state** is a set of **switches** that are not in their usual position. There
 
 better_erc finds the switches in the schematic. What goes off together is one switch: a load switch with the regulators behind it that have no enable of their own, or two regulators with one enable signal. A regulator with an enable of its own is a switch of its own. It is also off when the supply before it is.
 
-The checks run in the **listed** states, and in no other combination. Every project has two of them without a line in its file: **Off**, with every source absent, and **All on**. List the others that your product is used in. [SEQ-10](https://berc.vhrd.tech/checks/seq/seq-10/) names the switches that no listed state changes yet.
+The checks run in the **listed** states, and in no other combination. Every project has two of them without a line in its file: **Off**, with every source absent, and **All on**. List the others that your product is used in. [SEQ-10](https://berc.vhrd.tech/book/checks/seq/seq-10/) names the switches that no listed state changes yet.
 
 Each state is a table with its name:
 
@@ -502,7 +502,7 @@ The panel of the Blocks page writes these entries. Select a block or parts, then
 
 ### Blocks of a linked board
 
-A [linked board](https://berc.vhrd.tech/linked-boards/) brings the blocks of its own project file along. In the diagram, the board's name comes before theirs: `Power` of the board `sensor` is `sensor/Power`.
+A [linked board](https://berc.vhrd.tech/book/linked-boards/) brings the blocks of its own project file along. In the diagram, the board's name comes before theirs: `Power` of the board `sensor` is `sensor/Power`.
 
 The project file of the product can name what is on a linked board the same way:
 
@@ -530,7 +530,7 @@ Messages write positions and lengths in millimetres. To match an editor set to m
 units = "mil"
 ```
 
-The [parts snapshot](https://berc.vhrd.tech/parts/) is `parts.lock.toml` in the project directory. To keep it elsewhere, give its path relative to the project directory. A path outside the directory is refused.
+The [parts snapshot](https://berc.vhrd.tech/book/parts/) is `parts.lock.toml` in the project directory. To keep it elsewhere, give its path relative to the project directory. A path outside the directory is refused.
 
 ```toml
 [parts]
@@ -552,7 +552,7 @@ parts/
 
 ## Pin roles of connectors and modules
 
-A part's symbol field `Internals` names the connector pinout or the module it is; `[parts.REF]` sets pin roles by reference, and `[internals.NAME]` defines a pinout of your own. For a connector linked to another board, `[parts.REF]` also says how the pins pair: `map`, `mate` for a connector that mates more than one way, or `cable` for a flat cable. [Part internals](https://berc.vhrd.tech/part-internals/) describes them.
+A part's symbol field `Internals` names the connector pinout or the module it is; `[parts.REF]` sets pin roles by reference, and `[internals.NAME]` defines a pinout of your own. For a connector linked to another board, `[parts.REF]` also says how the pins pair: `map`, `mate` for a connector that mates more than one way, or `cable` for a flat cable. [Part internals](https://berc.vhrd.tech/book/part-internals/) describes them.
 
 ```toml
 [parts.J5]

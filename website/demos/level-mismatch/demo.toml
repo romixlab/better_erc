@@ -1,0 +1,61 @@
+title = "5 V into a 3.3 V pin"
+summary = "Join two parts with different supplies and see which ways protect the input."
+checks = ["LVL-10", "LVL-2"]
+
+[[control]]
+id = "way"
+label = "Between the two parts"
+kind = "choice"
+start = "wire"
+good = "divider"
+
+[[control.option]]
+id = "wire"
+label = "a wire"
+finds = ["LVL-10"]
+sheet = { bridge = ["R1"], remove = ["R2"] }
+
+[[control.option]]
+id = "1k"
+label = "1 kΩ in series"
+finds = ["LVL-10"]
+sheet = { value = { R1 = "1k" }, remove = ["R2"] }
+
+[[control.option]]
+id = "22k"
+label = "22 kΩ in series"
+sheet = { value = { R1 = "22k" }, remove = ["R2"] }
+
+[[control.option]]
+id = "divider"
+label = "a divider"
+
+[[control]]
+id = "v"
+label = "Supply of the driver"
+kind = "choice"
+start = "5"
+good = "5"
+
+[[control.option]]
+id = "3.3"
+label = "3.3 V"
+finds = ["LVL-2"]
+sheet = { net = [
+  { at = [
+    88.9,
+    96.52,
+  ], to = "+3V3" },
+  { at = [
+    114.3,
+    71.12,
+  ], to = "+3V3" },
+] }
+
+[[control.option]]
+id = "5"
+label = "5 V"
+
+[[expect]]
+at = { way = "wire", v = "3.3" }
+finds = []
