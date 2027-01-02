@@ -10,6 +10,7 @@ never touch the version; the landing turns `[Unreleased]` into the new version's
 grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
+
 ### Added
 
 - berc.vhrd.tech opens with a board that has eight mistakes to find (TOOL-33).
