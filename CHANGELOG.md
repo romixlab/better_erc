@@ -11,6 +11,8 @@ grouped by month; it was backfilled on 6 Oct 2026 from the git history.
 
 ## [Unreleased]
 
+## [0.40.0] - 2027-01-02
+
 ### Added
 
 - berc.vhrd.tech opens with a board that has eight mistakes to find (TOOL-33).
