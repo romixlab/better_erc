@@ -3,6 +3,7 @@
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::package::{Mount, NotSoldered, PadMount, PegPad, attribute_mount};
+use erc_model::layout::BoardData;
 use erc_model::{PartId, Provenance, natural_cmp};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -14,7 +15,12 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Warning,
     tier: Tier::Easy,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::Layout],
+    needs: &[
+        Need::Graph,
+        Need::Layout,
+        Need::Board(BoardData::Library),
+        Need::Board(BoardData::Pads),
+    ],
     overlaps: &["BOM-3"],
     params: &[],
 };

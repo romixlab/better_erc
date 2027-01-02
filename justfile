@@ -159,6 +159,13 @@ kicad-fixtures:
     {{ kicad }}:10.0 kicad-cli sch export netlist -o alias_pro.kicad10.net alias_pro.kicad_sch
     {{ kicad }}:10.0 kicad-cli sch export netlist -o bus_pass.kicad10.net bus_pass.kicad_sch
 
+# A test board in the exchange formats, for erc_import/tests/exchange.rs: CI has no kicad-cli, so they are committed.
+
+# Export the exchange fixtures again with kicad-cli 10
+exchange-fixtures:
+    kicad-cli pcb export ipc2581 --compress --precision 6 -o erc_import/tests/fixtures/exchange/split_planes.ipc2581.zip test_schematics/sources/lay-26_split_planes.kicad_pcb
+    kicad-cli pcb export odb --precision 6 -o erc_import/tests/fixtures/exchange/split_planes.odb.zip test_schematics/sources/lay-26_split_planes.kicad_pcb
+
 # The book's check pages (docs/checks/<category>/) and the checks' nav in zensical.toml (pictures: just netlists), from the catalogue, the checks' metadata and a run of every test schematic (erc_book)
 book:
     cargo run -q -p erc_book -- docs

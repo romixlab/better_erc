@@ -8,7 +8,7 @@
 
 **Missing:** every part without a chip case size.
 
-**Data it needs:** graph, part classes, layout.
+**Data it needs:** graph, part classes, layout, board pads.
 
 <!-- berc:facts-end -->
 

@@ -5,6 +5,7 @@ status: wip
 summary: Silk over pads, text too small, bottom text not mirrored.
 code:
   - erc_checks/src/lay/lay_23.rs
+  - erc_checks/src/lay/lay_23/legend.rs
 ---
 
-Missing: silk on vias, text line width, text whose anchor is off the pad.
+Missing: silk text on vias, text whose anchor is off the pad: both need the extents of a text.

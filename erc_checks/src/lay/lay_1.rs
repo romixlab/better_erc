@@ -1,28 +1,33 @@
 //! `LAY-1` Schematic and layout do not match
 
+use super::lay_1_listed::{other_quantities, placement};
 use crate::meta::*;
 use crate::text::{designators, first_of};
 use crate::{Ctx, Finding};
-use erc_model::layout::{Footprint, Layout, Pad, PadId};
-use erc_model::placecmp::is_board_file;
+use erc_model::layout::{BoardData, Footprint, LayerKind, Layout, Pad, PadId};
 use erc_model::{Board, NetId, NetKind, PartId, PinId, Provenance, Subject, View, natural_cmp};
 use std::collections::{BTreeMap, BTreeSet};
 
 pub struct Lay1;
 
-static META: CheckMeta = CheckMeta {
+pub(super) static META: CheckMeta = CheckMeta {
     id: "LAY-1",
     category: "LAY",
     severity: Severity::Error,
     tier: Tier::Mid,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::Layout],
+    needs: &[
+        Need::Graph,
+        Need::Schematic,
+        Need::Layout,
+        Need::Board(BoardData::Positions),
+    ],
     overlaps: &[],
     params: &[],
 };
 
 /// How many pins, footprints or nets a message names before it counts the rest
-const NAMED_MAX: usize = 12;
+pub(super) const NAMED_MAX: usize = 12;
 
 /// How KiCad starts the name of a pin that is connected to nothing
 const UNCONNECTED: &str = "unconnected-(";
@@ -53,9 +58,7 @@ type Moved<'b> = BTreeMap<(Option<NetId>, Option<&'b str>), Vec<PinId>>;
 
 /// A numbered pad of copper
 fn electrical(pad: &Pad) -> bool {
-    !pad.number.is_empty()
-        && pad.kind != "np_thru_hole"
-        && pad.layers.iter().any(|l| l.ends_with(".Cu"))
+    !pad.number.is_empty() && pad.kind != "np_thru_hole" && pad.has(LayerKind::Copper)
 }
 
 /// Each pin of the placed parts with the net of its pad. Pins that repeat a number on several nets and pins
@@ -281,7 +284,8 @@ fn net_findings(cx: &Ctx, layout: &Layout, taps: &[Tap<'_>]) -> Vec<Finding> {
             own != *name && !unnamed(own) && !unnamed(name)
         })
         .collect();
-    if !renamed.is_empty() {
+    // An exchange file may hold names that its tool wrote in another way
+    if !renamed.is_empty() && layout.states.has(BoardData::Library) {
         let names: Vec<String> = renamed
             .iter()
             .map(|(net, name)| format!("{} is {name}", b.net(*net).name))
@@ -557,8 +561,15 @@ fn extra(cx: &Ctx, layout: &Layout) -> Option<Finding> {
     }
     found.sort_by(|a, b| natural_cmp(a.0, b.0));
     let names: Vec<&str> = found.iter().map(|(name, _)| *name).collect();
+    // An exchange file does not say which footprints are meant for the board only
+    let severity = if layout.states.has(BoardData::Library) {
+        Severity::Error
+    } else {
+        Severity::Warning
+    };
     let finding = cx
         .finding(&META)
+        .severity(severity)
         .message(format!(
             "on the board, not in the schematic: {}",
             first_of(&names, NAMED_MAX)
@@ -584,11 +595,12 @@ impl Check for Lay1 {
     }
 
     /// The board file against the schematic: parts on one side only, pads on another net than their pins, nets with
-    /// an old name, values and DNP flags that differ, parts placed twice. A position file, and a board with no part
-    /// of the schematic yet, is not looked at; a board without a net on any pad has no nets to compare.
+    /// an old name, values and DNP flags that differ, parts placed twice. A board with no part of the schematic yet is not
+    /// looked at; a board without a net on any pad has no nets to compare. A file of another tool states no flags and
+    /// writes names and values in its own way, so less of it is compared; of a placement file only the parts are.
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
         let b = cx.board();
-        let Some(layout) = b.layout.as_ref().filter(|l| is_board_file(l)) else {
+        let Some(layout) = b.layout.as_ref() else {
             return Vec::new();
         };
         let components: BTreeSet<PartId> = cx.components().collect();
@@ -601,15 +613,24 @@ impl Check for Lay1 {
         if placed.is_empty() {
             return Vec::new();
         }
+        if !layout.states.has(BoardData::Pads) {
+            let mut out = placement(cx, layout, &placed);
+            out.extend(copies(cx, layout, &placed));
+            return out;
+        }
         let mut out: Vec<Finding> = missing(cx, layout, &placed).into_iter().collect();
         out.extend(extra(cx, layout));
         let taps = taps(b, layout, &placed);
         if taps.iter().any(|t| t.pad_net.is_some()) {
             out.extend(net_findings(cx, layout, &taps));
         }
-        out.extend(value_findings(cx, layout, &placed));
-        out.extend(fitted_findings(cx, layout, &placed));
-        out.extend(old_dnp(cx, layout, &placed));
+        if layout.states.has(BoardData::Library) {
+            out.extend(value_findings(cx, layout, &placed));
+            out.extend(fitted_findings(cx, layout, &placed));
+            out.extend(old_dnp(cx, layout, &placed));
+        } else {
+            out.extend(other_quantities(cx, layout, &placed));
+        }
         out.extend(copies(cx, layout, &placed));
         out
     }

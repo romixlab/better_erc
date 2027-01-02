@@ -8,7 +8,7 @@
 
 **Missing:** libraries of linked boards.
 
-**Data it needs:** graph, layout, libraries.
+**Data it needs:** graph, layout, board library, libraries.
 
 <!-- berc:facts-end -->
 
@@ -67,6 +67,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             input in1:7d8135a7929f791d
 ```
 
-LIB-22 also fires on the test schematics of other checks: `lib-24_bare_pad`.
+LIB-22 also fires on the test schematics of other checks: `lay-46_holes_and_leads`, `lib-24_bare_pad`.
 
 <!-- berc:generated-end -->

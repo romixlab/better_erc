@@ -1,13 +1,15 @@
 //! `LAY-15` Mounting hole without a ground or isolation decision
 
-use super::copper::{Pour, pads, poured, tracks, vias};
 use super::lay_6_marks::{fab_box, is_under, polyline};
-use super::{NM_PER_MM, SIDES, prefix, side_name};
+use super::{NM_PER_MM, side_name};
 use crate::meta::*;
-use crate::text::first_of;
+use crate::text::{and_list, first_of};
 use crate::{Ctx, Finding};
 use draw_check::Segment;
-use erc_model::layout::{Footprint, FootprintId, Layout, Pad, PadId, Pt, Side, Via};
+use erc_analysis::board::copper::{Pour, pads, poured, tracks, vias};
+use erc_model::layout::{
+    BoardData, Footprint, FootprintId, LayerKind, LayerRole, Layout, Pad, PadId, Pt, Side, Via,
+};
 use erc_model::{NetId, NetKind, PartClass, PartId, PinId, Provenance, Subject};
 use std::collections::BTreeSet;
 
@@ -19,7 +21,15 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Warning,
     tier: Tier::Hard,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::PartClasses, Need::Rails, Need::Layout],
+    needs: &[
+        Need::Graph,
+        Need::PartClasses,
+        Need::Rails,
+        Need::Layout,
+        Need::Board(BoardData::Pads),
+        Need::Board(BoardData::Nets),
+        Need::Board(BoardData::Drills),
+    ],
     overlaps: &[],
     params: &[Param {
         name: "fastener",
@@ -182,10 +192,9 @@ fn body_reaches(f: &Footprint, at: Pt, radius: f64) -> bool {
     if fab_box(f).is_none_or(|body| is_under(f, body, at)) {
         return false;
     }
-    let fab = format!("{}.Fab", prefix(f.side));
     f.graphics
         .iter()
-        .filter(|s| s.layer == fab)
+        .filter(|s| s.layer.is(LayerKind::Fab, f.side))
         .flat_map(|s| {
             let line = polyline(&s.geom);
             let sides: Vec<Segment> = line.windows(2).map(|p| Segment::new(p[0], p[1])).collect();
@@ -233,15 +242,15 @@ fn under(cx: &Ctx, layout: &Layout, pours: &[Pour], hole: &Hole, radius: f64) ->
             !ground
         }
     };
-    for side in SIDES {
-        let layer = format!("{}.Cu", prefix(side));
+    for side in Side::BOTH {
+        let layer = LayerRole::on(LayerKind::Copper, side);
         let mut say = |what: &str, net: Option<&str>| {
             let of = net.map_or_else(String::new, |n| format!(" of {n}"));
             out.said
                 .insert(format!("{what}{of} on the {}", side_name(side)));
             out.nets.extend(net.and_then(|n| b.net_by_name(n)));
         };
-        for t in tracks(layout, &layer, &at, radius) {
+        for t in tracks(layout, layer, &at, radius) {
             let net = t.net_name.as_deref();
             if foreign(net) {
                 say("a track", net);
@@ -249,8 +258,8 @@ fn under(cx: &Ctx, layout: &Layout, pours: &[Pour], hole: &Hole, radius: f64) ->
         }
         // A via on both outer layers counts once
         let named = |v: &&Via| {
-            v.layers.contains(&layer)
-                && (side == Side::Front || !v.layers.iter().any(|l| l == "F.Cu"))
+            let ends_on = |s| v.layers.iter().any(|l| l.is(LayerKind::Copper, s));
+            ends_on(side) && (side == Side::Front || !ends_on(Side::Front))
         };
         for v in vias(layout, &at, radius).filter(named) {
             let net = v.net_name.as_deref();
@@ -258,7 +267,7 @@ fn under(cx: &Ctx, layout: &Layout, pours: &[Pour], hole: &Hole, radius: f64) ->
                 say("a via", net);
             }
         }
-        for pour in poured(layout, pours, &layer, &at, radius) {
+        for pour in poured(layout, pours, layer, &at, radius) {
             let net = pour.zone.net_name.as_deref();
             // The fill has kept its distance itself
             let clear =
@@ -267,7 +276,7 @@ fn under(cx: &Ctx, layout: &Layout, pours: &[Pour], hole: &Hole, radius: f64) ->
                 say("the zone", net);
             }
         }
-        for p in pads(layout, hole.id, &layer, &at, radius) {
+        for p in pads(layout, hole.id, layer, &at, radius) {
             let net = p.net_name.as_deref();
             if !foreign(net) {
                 continue;
@@ -374,6 +383,19 @@ impl Check for Lay15 {
         if holes.is_empty() {
             return Vec::new();
         }
+        let under_screws = [BoardData::Copper, BoardData::Fills, BoardData::Fab];
+        let unstated: Vec<&str> = under_screws
+            .into_iter()
+            .filter(|d| !layout.states.has(*d))
+            .map(BoardData::what)
+            .collect();
+        if !unstated.is_empty() {
+            cx.note(format!(
+                "LAY-15: {} does not state {}, so what of it lies under the screws is not looked at",
+                layout.file,
+                and_list(&unstated)
+            ));
+        }
         holes
             .iter()
             .filter_map(|h| judge(cx, layout, cx.pours(), h))
@@ -447,7 +469,7 @@ mod tests {
             rotation: 0.0,
             size: pt_mm(mm, mm),
             drill: Some(pt_mm(mm, mm)),
-            layers: vec!["*.Cu".into()],
+            layers: erc_model::layer::kicad::layer_sets(&["*.Cu"]),
             net_name: None,
             net: None,
             property: None,

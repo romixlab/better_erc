@@ -1,0 +1,1426 @@
+board lay-29_bus_lengths
+fp J1 gfx F.CrtYd width 0.05 rect 159.15,192.6 170.5,199
+fp J1 lib Fixture:IC_Bus value CAMERA side front at 160,193.6 rot 0 path /1a290000-0000-4000-8000-000000000012 mount smd
+fp J1 text F.Fab CAMERA at 160,190.6 size 1 stroke 0.15
+fp J1 text F.SilkS J1 at 160,190.6 size 1 stroke 0.15
+fp J2 gfx F.CrtYd width 0.05 rect 100.5,235.6 105,237.6
+fp J2 lib Fixture:Header_1x02 value PWR side front at 101.5,236.6 rot 0 path /1a290000-0000-4000-8000-000000000015 mount through_hole
+fp J2 text F.Fab PWR at 101.5,233.6 size 1 stroke 0.15
+fp J2 text F.SilkS J2 at 101.5,233.6 size 1 stroke 0.15
+fp U1 gfx F.CrtYd width 0.05 rect 100.5,105 112.85,118.1
+fp U1 lib Fixture:IC_Bus value MCU_RGMII side front at 112,106 rot 0 path /1a290000-0000-4000-8000-000000000002 mount smd
+fp U1 text F.Fab MCU_RGMII at 112,103 size 1 stroke 0.15
+fp U1 text F.SilkS U1 at 112,103 size 1 stroke 0.15
+fp U2 gfx F.CrtYd width 0.05 rect 159.15,105 170.5,118.1
+fp U2 lib Fixture:IC_Bus value RGMII_PHY side front at 160,106 rot 0 path /1a290000-0000-4000-8000-000000000003 mount smd
+fp U2 text F.Fab RGMII_PHY at 160,103 size 1 stroke 0.15
+fp U2 text F.SilkS U2 at 160,103 size 1 stroke 0.15
+fp U3 gfx F.CrtYd width 0.05 rect 100.5,126.6 112.85,134.1
+fp U3 lib Fixture:IC_Bus value MCU_RMII side front at 112,127.6 rot 0 path /1a290000-0000-4000-8000-000000000004 mount smd
+fp U3 text F.Fab MCU_RMII at 112,124.6 size 1 stroke 0.15
+fp U3 text F.SilkS U3 at 112,124.6 size 1 stroke 0.15
+fp U4 gfx F.CrtYd width 0.05 rect 159.15,126.6 170.5,134.1
+fp U4 lib Fixture:IC_Bus value RMII_PHY side front at 160,127.6 rot 0 path /1a290000-0000-4000-8000-000000000005 mount smd
+fp U4 text F.Fab RMII_PHY at 160,124.6 size 1 stroke 0.15
+fp U4 text F.SilkS U4 at 160,124.6 size 1 stroke 0.15
+fp U5 gfx F.CrtYd width 0.05 rect 100.5,147.6 112.85,154.1
+fp U5 lib Fixture:IC_Bus value MCU_QSPI side front at 112,148.6 rot 0 path /1a290000-0000-4000-8000-000000000007 mount smd
+fp U5 text F.Fab MCU_QSPI at 112,145.6 size 1 stroke 0.15
+fp U5 text F.SilkS U5 at 112,145.6 size 1 stroke 0.15
+fp U6 gfx F.CrtYd width 0.05 rect 159.15,147.6 170.5,154.1
+fp U6 lib Fixture:IC_Bus value QSPI_FLASH side front at 160,148.6 rot 0 path /1a290000-0000-4000-8000-000000000008 mount smd
+fp U6 text F.Fab QSPI_FLASH at 160,145.6 size 1 stroke 0.15
+fp U6 text F.SilkS U6 at 160,145.6 size 1 stroke 0.15
+fp U7 gfx F.CrtYd width 0.05 rect 100.5,170.6 112.85,186
+fp U7 lib Fixture:IC_Bus value SOC_DDR side front at 112,171.6 rot 0 path /1a290000-0000-4000-8000-000000000009 mount smd
+fp U7 text F.Fab SOC_DDR at 112,168.6 size 1 stroke 0.15
+fp U7 text F.SilkS U7 at 112,168.6 size 1 stroke 0.15
+fp U8 gfx F.CrtYd width 0.05 rect 159.15,170.6 170.5,186
+fp U8 lib Fixture:IC_Bus value DDR3_SDRAM_x8 side front at 160,171.6 rot 0 path /1a290000-0000-4000-8000-000000000010 mount smd
+fp U8 text F.Fab DDR3_SDRAM_x8 at 160,168.6 size 1 stroke 0.15
+fp U8 text F.SilkS U8 at 160,168.6 size 1 stroke 0.15
+fp U9 gfx F.CrtYd width 0.05 rect 100.5,192.6 112.85,199
+fp U9 lib Fixture:IC_Bus value SOC_CSI side front at 112,193.6 rot 0 path /1a290000-0000-4000-8000-000000000011 mount smd
+fp U9 text F.Fab SOC_CSI at 112,190.6 size 1 stroke 0.15
+fp U9 text F.SilkS U9 at 112,190.6 size 1 stroke 0.15
+fp U10 gfx F.CrtYd width 0.05 rect 100.5,211.6 112.85,225
+fp U10 lib Fixture:IC_Bus value SOC_SDRAM side front at 112,212.6 rot 0 path /1a290000-0000-4000-8000-000000000013 mount smd
+fp U10 text F.Fab SOC_SDRAM at 112,209.6 size 1 stroke 0.15
+fp U10 text F.SilkS U10 at 112,209.6 size 1 stroke 0.15
+fp U11 gfx F.CrtYd width 0.05 rect 159.15,211.6 170.5,225
+fp U11 lib Fixture:IC_Bus value SDRAM_x8 side front at 160,212.6 rot 0 path /1a290000-0000-4000-8000-000000000014 mount smd
+fp U11 text F.Fab SDRAM_x8 at 160,209.6 size 1 stroke 0.15
+fp U11 text F.SilkS U11 at 160,209.6 size 1 stroke 0.15
+fp X1 gfx F.CrtYd width 0.05 rect 149.15,137.6 170.5,142.6
+fp X1 lib Fixture:Oscillator_4Pin value ASE-50.000MHZ side front at 150,138.6 rot 0 path /1a290000-0000-4000-8000-000000000006 mount smd
+fp X1 text F.Fab ASE-50.000MHZ at 150,135.6 size 1 stroke 0.15
+fp X1 text F.SilkS X1 at 150,135.6 size 1 stroke 0.15
+gfx Edge.Cuts width 0.1 rect 98,91 173,240.6
+label / local +3V3 at 55.88,45.72 net /+3V3
+label / local +3V3 at 55.88,104.14 net /+3V3
+label / local +3V3 at 55.88,142.24 net /+3V3
+label / local +3V3 at 55.88,182.88 net /+3V3
+label / local +3V3 at 55.88,251.46 net /+3V3
+label / local +3V3 at 198.12,45.72 net /+3V3
+label / local +3V3 at 198.12,104.14 net /+3V3
+label / local +3V3 at 198.12,142.24 net /+3V3
+label / local +3V3 at 198.12,182.88 net /+3V3
+label / local +3V3 at 198.12,251.46 net /+3V3
+label / local +3V3 at 251.46,187.96 net /+3V3
+label / local +3V3 at 284.48,109.22 net /+3V3
+label / local +3V3 at 284.48,111.76 net /+3V3
+label / local +3V3 at 284.48,147.32 net /+3V3
+label / local +3V3 at 378.46,187.96 net /+3V3
+label / local CSI_CLK_N at 96.52,254 net /CSI_CLK_N
+label / local CSI_CLK_N at 157.48,254 net /CSI_CLK_N
+label / local CSI_CLK_P at 96.52,251.46 net /CSI_CLK_P
+label / local CSI_CLK_P at 157.48,251.46 net /CSI_CLK_P
+label / local CSI_D0_N at 96.52,259.08 net /CSI_D0_N
+label / local CSI_D0_N at 157.48,259.08 net /CSI_D0_N
+label / local CSI_D0_P at 96.52,256.54 net /CSI_D0_P
+label / local CSI_D0_P at 157.48,256.54 net /CSI_D0_P
+label / local GND at 55.88,48.26 net /GND
+label / local GND at 55.88,106.68 net /GND
+label / local GND at 55.88,144.78 net /GND
+label / local GND at 55.88,185.42 net /GND
+label / local GND at 55.88,254 net /GND
+label / local GND at 198.12,48.26 net /GND
+label / local GND at 198.12,106.68 net /GND
+label / local GND at 198.12,144.78 net /GND
+label / local GND at 198.12,185.42 net /GND
+label / local GND at 198.12,254 net /GND
+label / local GND at 251.46,190.5 net /GND
+label / local GND at 284.48,114.3 net /GND
+label / local GND at 284.48,149.86 net /GND
+label / local GND at 378.46,190.5 net /GND
+label / local M_A0 at 96.52,182.88 net /M_A0
+label / local M_A0 at 157.48,182.88 net /M_A0
+label / local M_A1 at 96.52,185.42 net /M_A1
+label / local M_A1 at 157.48,185.42 net /M_A1
+label / local M_A2 at 96.52,187.96 net /M_A2
+label / local M_A2 at 157.48,187.96 net /M_A2
+label / local M_CK_N at 96.52,193.04 net /M_CK_N
+label / local M_CK_N at 157.48,193.04 net /M_CK_N
+label / local M_CK_P at 96.52,190.5 net /M_CK_P
+label / local M_CK_P at 157.48,190.5 net /M_CK_P
+label / local M_DM at 96.52,210.82 net /M_DM
+label / local M_DM at 157.48,210.82 net /M_DM
+label / local M_DQ0 at 96.52,195.58 net /M_DQ0
+label / local M_DQ0 at 157.48,195.58 net /M_DQ0
+label / local M_DQ1 at 96.52,198.12 net /M_DQ1
+label / local M_DQ1 at 157.48,198.12 net /M_DQ1
+label / local M_DQ2 at 96.52,200.66 net /M_DQ2
+label / local M_DQ2 at 157.48,200.66 net /M_DQ2
+label / local M_DQ3 at 96.52,203.2 net /M_DQ3
+label / local M_DQ3 at 157.48,203.2 net /M_DQ3
+label / local M_DQ4 at 96.52,213.36 net /M_DQ4
+label / local M_DQ4 at 157.48,213.36 net /M_DQ4
+label / local M_DQ5 at 96.52,215.9 net /M_DQ5
+label / local M_DQ5 at 157.48,215.9 net /M_DQ5
+label / local M_DQ6 at 96.52,218.44 net /M_DQ6
+label / local M_DQ6 at 157.48,218.44 net /M_DQ6
+label / local M_DQ7 at 96.52,220.98 net /M_DQ7
+label / local M_DQ7 at 157.48,220.98 net /M_DQ7
+label / local M_DQS_N at 96.52,208.28 net /M_DQS_N
+label / local M_DQS_N at 157.48,208.28 net /M_DQS_N
+label / local M_DQS_P at 96.52,205.74 net /M_DQS_P
+label / local M_DQS_P at 157.48,205.74 net /M_DQS_P
+label / local QSPI_IO0 at 96.52,147.32 net /QSPI_IO0
+label / local QSPI_IO0 at 157.48,147.32 net /QSPI_IO0
+label / local QSPI_IO1 at 96.52,149.86 net /QSPI_IO1
+label / local QSPI_IO1 at 157.48,149.86 net /QSPI_IO1
+label / local QSPI_IO2 at 96.52,152.4 net /QSPI_IO2
+label / local QSPI_IO2 at 157.48,152.4 net /QSPI_IO2
+label / local QSPI_IO3 at 96.52,154.94 net /QSPI_IO3
+label / local QSPI_IO3 at 157.48,154.94 net /QSPI_IO3
+label / local QSPI_NCS at 96.52,144.78 net /QSPI_NCS
+label / local QSPI_NCS at 157.48,144.78 net /QSPI_NCS
+label / local QSPI_SCK at 96.52,142.24 net /QSPI_SCK
+label / local QSPI_SCK at 157.48,142.24 net /QSPI_SCK
+label / local RGMII_RXD0 at 96.52,66.04 net /RGMII_RXD0
+label / local RGMII_RXD0 at 157.48,66.04 net /RGMII_RXD0
+label / local RGMII_RXD1 at 96.52,68.58 net /RGMII_RXD1
+label / local RGMII_RXD1 at 157.48,68.58 net /RGMII_RXD1
+label / local RGMII_RXD2 at 96.52,71.12 net /RGMII_RXD2
+label / local RGMII_RXD2 at 157.48,71.12 net /RGMII_RXD2
+label / local RGMII_RXD3 at 96.52,73.66 net /RGMII_RXD3
+label / local RGMII_RXD3 at 157.48,73.66 net /RGMII_RXD3
+label / local RGMII_RX_CLK at 96.52,60.96 net /RGMII_RX_CLK
+label / local RGMII_RX_CLK at 157.48,60.96 net /RGMII_RX_CLK
+label / local RGMII_RX_CTL at 96.52,63.5 net /RGMII_RX_CTL
+label / local RGMII_RX_CTL at 157.48,63.5 net /RGMII_RX_CTL
+label / local RGMII_TXD0 at 96.52,53.34 net /RGMII_TXD0
+label / local RGMII_TXD0 at 157.48,53.34 net /RGMII_TXD0
+label / local RGMII_TXD1 at 96.52,50.8 net /RGMII_TXD1
+label / local RGMII_TXD1 at 157.48,50.8 net /RGMII_TXD1
+label / local RGMII_TXD2 at 96.52,48.26 net /RGMII_TXD2
+label / local RGMII_TXD2 at 157.48,48.26 net /RGMII_TXD2
+label / local RGMII_TXD3 at 96.52,45.72 net /RGMII_TXD3
+label / local RGMII_TXD3 at 157.48,45.72 net /RGMII_TXD3
+label / local RGMII_TX_CLK at 96.52,58.42 net /RGMII_TX_CLK
+label / local RGMII_TX_CLK at 157.48,58.42 net /RGMII_TX_CLK
+label / local RGMII_TX_CTL at 96.52,55.88 net /RGMII_TX_CTL
+label / local RGMII_TX_CTL at 157.48,55.88 net /RGMII_TX_CTL
+label / local RMII_CRS_DV at 96.52,116.84 net /RMII_CRS_DV
+label / local RMII_CRS_DV at 157.48,116.84 net /RMII_CRS_DV
+label / local RMII_REF_CLK at 96.52,119.38 net /RMII_REF_CLK
+label / local RMII_REF_CLK at 157.48,119.38 net /RMII_REF_CLK
+label / local RMII_REF_CLK at 325.12,109.22 net /RMII_REF_CLK
+label / local RMII_RXD0 at 96.52,111.76 net /RMII_RXD0
+label / local RMII_RXD0 at 157.48,111.76 net /RMII_RXD0
+label / local RMII_RXD1 at 96.52,114.3 net /RMII_RXD1
+label / local RMII_RXD1 at 157.48,114.3 net /RMII_RXD1
+label / local RMII_TXD0 at 96.52,104.14 net /RMII_TXD0
+label / local RMII_TXD0 at 157.48,104.14 net /RMII_TXD0
+label / local RMII_TXD1 at 96.52,106.68 net /RMII_TXD1
+label / local RMII_TXD1 at 157.48,106.68 net /RMII_TXD1
+label / local RMII_TX_EN at 96.52,109.22 net /RMII_TX_EN
+label / local RMII_TX_EN at 157.48,109.22 net /RMII_TX_EN
+label / local SDRAM_A0 at 292.1,187.96 net /SDRAM_A0
+label / local SDRAM_A0 at 337.82,187.96 net /SDRAM_A0
+label / local SDRAM_A1 at 292.1,190.5 net /SDRAM_A1
+label / local SDRAM_A1 at 337.82,190.5 net /SDRAM_A1
+label / local SDRAM_A2 at 292.1,193.04 net /SDRAM_A2
+label / local SDRAM_A2 at 337.82,193.04 net /SDRAM_A2
+label / local SDRAM_CLK at 292.1,218.44 net /SDRAM_CLK
+label / local SDRAM_CLK at 337.82,218.44 net /SDRAM_CLK
+label / local SDRAM_DQ0 at 292.1,195.58 net /SDRAM_DQ0
+label / local SDRAM_DQ0 at 337.82,195.58 net /SDRAM_DQ0
+label / local SDRAM_DQ1 at 292.1,198.12 net /SDRAM_DQ1
+label / local SDRAM_DQ1 at 337.82,198.12 net /SDRAM_DQ1
+label / local SDRAM_DQ2 at 292.1,200.66 net /SDRAM_DQ2
+label / local SDRAM_DQ2 at 337.82,200.66 net /SDRAM_DQ2
+label / local SDRAM_DQ3 at 292.1,203.2 net /SDRAM_DQ3
+label / local SDRAM_DQ3 at 337.82,203.2 net /SDRAM_DQ3
+label / local SDRAM_DQ4 at 292.1,205.74 net /SDRAM_DQ4
+label / local SDRAM_DQ4 at 337.82,205.74 net /SDRAM_DQ4
+label / local SDRAM_DQ5 at 292.1,208.28 net /SDRAM_DQ5
+label / local SDRAM_DQ5 at 337.82,208.28 net /SDRAM_DQ5
+label / local SDRAM_DQ6 at 292.1,210.82 net /SDRAM_DQ6
+label / local SDRAM_DQ6 at 337.82,210.82 net /SDRAM_DQ6
+label / local SDRAM_DQ7 at 292.1,213.36 net /SDRAM_DQ7
+label / local SDRAM_DQ7 at 337.82,213.36 net /SDRAM_DQ7
+label / local SDRAM_DQM at 292.1,215.9 net /SDRAM_DQM
+label / local SDRAM_DQM at 337.82,215.9 net /SDRAM_DQM
+layer 0 F.Cu signal
+layer 1 In1.Cu signal
+layer 2 In2.Cu signal
+layer 31 B.Cu signal
+layer 34 B.Paste user
+layer 35 F.Paste user
+layer 37 F.SilkS user user F.Silkscreen
+layer 38 B.Mask user
+layer 39 F.Mask user
+layer 44 Edge.Cuts user
+layer 47 F.CrtYd user user F.Courtyard
+layer 49 F.Fab user
+layout file lay-29_bus_lengths.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,stackup,drills,library,texts,part-silk
+net /+3V3 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /+3V3 kind named
+net /CSI_CLK_N class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /CSI_CLK_N kind named
+net /CSI_CLK_P class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /CSI_CLK_P kind named
+net /CSI_D0_N class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /CSI_D0_N kind named
+net /CSI_D0_P class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /CSI_D0_P kind named
+net /GND class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /GND kind named
+net /M_A0 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /M_A0 kind named
+net /M_A1 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /M_A1 kind named
+net /M_A2 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /M_A2 kind named
+net /M_CK_N class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /M_CK_N kind named
+net /M_CK_P class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /M_CK_P kind named
+net /M_DM class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /M_DM kind named
+net /M_DQ0 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /M_DQ0 kind named
+net /M_DQ1 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /M_DQ1 kind named
+net /M_DQ2 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /M_DQ2 kind named
+net /M_DQ3 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /M_DQ3 kind named
+net /M_DQ4 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /M_DQ4 kind named
+net /M_DQ5 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /M_DQ5 kind named
+net /M_DQ6 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /M_DQ6 kind named
+net /M_DQ7 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /M_DQ7 kind named
+net /M_DQS_N class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /M_DQS_N kind named
+net /M_DQS_P class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /M_DQS_P kind named
+net /QSPI_IO0 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /QSPI_IO0 kind named
+net /QSPI_IO1 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /QSPI_IO1 kind named
+net /QSPI_IO2 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /QSPI_IO2 kind named
+net /QSPI_IO3 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /QSPI_IO3 kind named
+net /QSPI_NCS class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /QSPI_NCS kind named
+net /QSPI_SCK class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /QSPI_SCK kind named
+net /RGMII_RXD0 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /RGMII_RXD0 kind named
+net /RGMII_RXD1 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /RGMII_RXD1 kind named
+net /RGMII_RXD2 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /RGMII_RXD2 kind named
+net /RGMII_RXD3 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /RGMII_RXD3 kind named
+net /RGMII_RX_CLK class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /RGMII_RX_CLK kind named
+net /RGMII_RX_CTL class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /RGMII_RX_CTL kind named
+net /RGMII_TXD0 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /RGMII_TXD0 kind named
+net /RGMII_TXD1 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /RGMII_TXD1 kind named
+net /RGMII_TXD2 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /RGMII_TXD2 kind named
+net /RGMII_TXD3 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /RGMII_TXD3 kind named
+net /RGMII_TX_CLK class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /RGMII_TX_CLK kind named
+net /RGMII_TX_CTL class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /RGMII_TX_CTL kind named
+net /RMII_CRS_DV class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /RMII_CRS_DV kind named
+net /RMII_REF_CLK class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /RMII_REF_CLK kind named
+net /RMII_RXD0 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /RMII_RXD0 kind named
+net /RMII_RXD1 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /RMII_RXD1 kind named
+net /RMII_TXD0 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /RMII_TXD0 kind named
+net /RMII_TXD1 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /RMII_TXD1 kind named
+net /RMII_TX_EN class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /RMII_TX_EN kind named
+net /SDRAM_A0 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /SDRAM_A0 kind named
+net /SDRAM_A1 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /SDRAM_A1 kind named
+net /SDRAM_A2 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /SDRAM_A2 kind named
+net /SDRAM_CLK class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /SDRAM_CLK kind named
+net /SDRAM_DQ0 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /SDRAM_DQ0 kind named
+net /SDRAM_DQ1 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /SDRAM_DQ1 kind named
+net /SDRAM_DQ2 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /SDRAM_DQ2 kind named
+net /SDRAM_DQ3 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /SDRAM_DQ3 kind named
+net /SDRAM_DQ4 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /SDRAM_DQ4 kind named
+net /SDRAM_DQ5 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /SDRAM_DQ5 kind named
+net /SDRAM_DQ6 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /SDRAM_DQ6 kind named
+net /SDRAM_DQ7 class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /SDRAM_DQ7 kind named
+net /SDRAM_DQM class = Default @ sch lay-29_bus_lengths.kicad_sch note "effective net class"
+net /SDRAM_DQM kind named
+pad J1 1 kind smd shape rect at 160,193.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /CSI_CLK_P
+pad J1 2 kind smd shape rect at 160,194.1 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /CSI_CLK_N
+pad J1 3 kind smd shape rect at 160,198.1 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /CSI_D0_P
+pad J1 4 kind smd shape rect at 160,198.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /CSI_D0_N
+pad J1 90 kind thru_hole shape circle at 169.5,193.6 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /+3V3
+pad J1 91 kind thru_hole shape circle at 166,193.6 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /GND
+pad J2 1 kind thru_hole shape circle at 101.5,236.6 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /+3V3
+pad J2 2 kind thru_hole shape circle at 104,236.6 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /GND
+pad U1 1 kind smd shape rect at 112,106 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RGMII_TXD3
+pad U1 2 kind smd shape rect at 112,107 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RGMII_TXD2
+pad U1 3 kind smd shape rect at 112,108 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RGMII_TXD1
+pad U1 4 kind smd shape rect at 112,109 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RGMII_TXD0
+pad U1 5 kind smd shape rect at 112,110 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RGMII_TX_CTL
+pad U1 6 kind smd shape rect at 112,111 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RGMII_TX_CLK
+pad U1 7 kind smd shape rect at 112,112.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RGMII_RX_CLK
+pad U1 8 kind smd shape rect at 112,113.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RGMII_RX_CTL
+pad U1 9 kind smd shape rect at 112,114.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RGMII_RXD0
+pad U1 10 kind smd shape rect at 112,115.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RGMII_RXD1
+pad U1 11 kind smd shape rect at 112,116.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RGMII_RXD2
+pad U1 12 kind smd shape rect at 112,117.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RGMII_RXD3
+pad U1 90 kind thru_hole shape circle at 101.5,106 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /+3V3
+pad U1 91 kind thru_hole shape circle at 104,106 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /GND
+pad U2 1 kind smd shape rect at 160,106 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RGMII_TXD3
+pad U2 2 kind smd shape rect at 160,107 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RGMII_TXD2
+pad U2 3 kind smd shape rect at 160,108 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RGMII_TXD1
+pad U2 4 kind smd shape rect at 160,109 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RGMII_TXD0
+pad U2 5 kind smd shape rect at 160,110 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RGMII_TX_CTL
+pad U2 6 kind smd shape rect at 160,111 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RGMII_TX_CLK
+pad U2 7 kind smd shape rect at 160,112.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RGMII_RX_CLK
+pad U2 8 kind smd shape rect at 160,113.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RGMII_RX_CTL
+pad U2 9 kind smd shape rect at 160,114.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RGMII_RXD0
+pad U2 10 kind smd shape rect at 160,115.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RGMII_RXD1
+pad U2 11 kind smd shape rect at 160,116.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RGMII_RXD2
+pad U2 12 kind smd shape rect at 160,117.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RGMII_RXD3
+pad U2 90 kind thru_hole shape circle at 169.5,106 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /+3V3
+pad U2 91 kind thru_hole shape circle at 166,106 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /GND
+pad U3 1 kind smd shape rect at 112,127.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RMII_TXD0
+pad U3 2 kind smd shape rect at 112,128.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RMII_TXD1
+pad U3 3 kind smd shape rect at 112,129.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RMII_TX_EN
+pad U3 4 kind smd shape rect at 112,130.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RMII_RXD0
+pad U3 5 kind smd shape rect at 112,131.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RMII_RXD1
+pad U3 6 kind smd shape rect at 112,132.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RMII_CRS_DV
+pad U3 7 kind smd shape rect at 112,133.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RMII_REF_CLK
+pad U3 90 kind thru_hole shape circle at 101.5,127.6 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /+3V3
+pad U3 91 kind thru_hole shape circle at 104,127.6 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /GND
+pad U4 1 kind smd shape rect at 160,127.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RMII_TXD0
+pad U4 2 kind smd shape rect at 160,128.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RMII_TXD1
+pad U4 3 kind smd shape rect at 160,129.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RMII_TX_EN
+pad U4 4 kind smd shape rect at 160,130.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RMII_RXD0
+pad U4 5 kind smd shape rect at 160,131.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RMII_RXD1
+pad U4 6 kind smd shape rect at 160,132.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RMII_CRS_DV
+pad U4 7 kind smd shape rect at 160,133.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RMII_REF_CLK
+pad U4 90 kind thru_hole shape circle at 169.5,127.6 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /+3V3
+pad U4 91 kind thru_hole shape circle at 166,127.6 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /GND
+pad U5 1 kind smd shape rect at 112,148.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /QSPI_SCK
+pad U5 2 kind smd shape rect at 112,149.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /QSPI_NCS
+pad U5 3 kind smd shape rect at 112,150.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /QSPI_IO0
+pad U5 4 kind smd shape rect at 112,151.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /QSPI_IO1
+pad U5 5 kind smd shape rect at 112,152.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /QSPI_IO2
+pad U5 6 kind smd shape rect at 112,153.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /QSPI_IO3
+pad U5 90 kind thru_hole shape circle at 101.5,148.6 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /+3V3
+pad U5 91 kind thru_hole shape circle at 104,148.6 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /GND
+pad U6 1 kind smd shape rect at 160,148.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /QSPI_SCK
+pad U6 2 kind smd shape rect at 160,149.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /QSPI_NCS
+pad U6 3 kind smd shape rect at 160,150.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /QSPI_IO0
+pad U6 4 kind smd shape rect at 160,151.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /QSPI_IO1
+pad U6 5 kind smd shape rect at 160,152.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /QSPI_IO2
+pad U6 6 kind smd shape rect at 160,153.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /QSPI_IO3
+pad U6 90 kind thru_hole shape circle at 169.5,148.6 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /+3V3
+pad U6 91 kind thru_hole shape circle at 166,148.6 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /GND
+pad U7 1 kind smd shape rect at 112,171.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /M_A0
+pad U7 2 kind smd shape rect at 112,172.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /M_A1
+pad U7 3 kind smd shape rect at 112,173.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /M_A2
+pad U7 4 kind smd shape rect at 112,174.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /M_CK_P
+pad U7 5 kind smd shape rect at 112,175.1 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /M_CK_N
+pad U7 6 kind smd shape rect at 112,176.1 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /M_DQ0
+pad U7 7 kind smd shape rect at 112,177.1 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /M_DQ1
+pad U7 8 kind smd shape rect at 112,178.1 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /M_DQ2
+pad U7 9 kind smd shape rect at 112,179.1 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /M_DQ3
+pad U7 10 kind smd shape rect at 112,180.1 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /M_DQS_P
+pad U7 11 kind smd shape rect at 112,180.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /M_DQS_N
+pad U7 12 kind smd shape rect at 112,181.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /M_DM
+pad U7 13 kind smd shape rect at 112,182.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /M_DQ4
+pad U7 14 kind smd shape rect at 112,183.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /M_DQ5
+pad U7 15 kind smd shape rect at 112,184.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /M_DQ6
+pad U7 16 kind smd shape rect at 112,185.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /M_DQ7
+pad U7 90 kind thru_hole shape circle at 101.5,171.6 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /+3V3
+pad U7 91 kind thru_hole shape circle at 104,171.6 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /GND
+pad U8 1 kind smd shape rect at 160,171.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /M_A0
+pad U8 2 kind smd shape rect at 160,172.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /M_A1
+pad U8 3 kind smd shape rect at 160,173.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /M_A2
+pad U8 4 kind smd shape rect at 160,174.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /M_CK_P
+pad U8 5 kind smd shape rect at 160,175.1 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /M_CK_N
+pad U8 6 kind smd shape rect at 160,176.1 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /M_DQ0
+pad U8 7 kind smd shape rect at 160,177.1 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /M_DQ1
+pad U8 8 kind smd shape rect at 160,178.1 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /M_DQ2
+pad U8 9 kind smd shape rect at 160,179.1 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /M_DQ3
+pad U8 10 kind smd shape rect at 160,180.1 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /M_DQS_P
+pad U8 11 kind smd shape rect at 160,180.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /M_DQS_N
+pad U8 12 kind smd shape rect at 160,181.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /M_DM
+pad U8 13 kind smd shape rect at 160,182.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /M_DQ4
+pad U8 14 kind smd shape rect at 160,183.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /M_DQ5
+pad U8 15 kind smd shape rect at 160,184.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /M_DQ6
+pad U8 16 kind smd shape rect at 160,185.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /M_DQ7
+pad U8 90 kind thru_hole shape circle at 169.5,171.6 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /+3V3
+pad U8 91 kind thru_hole shape circle at 166,171.6 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /GND
+pad U9 1 kind smd shape rect at 112,193.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /CSI_CLK_P
+pad U9 2 kind smd shape rect at 112,194.1 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /CSI_CLK_N
+pad U9 3 kind smd shape rect at 112,198.1 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /CSI_D0_P
+pad U9 4 kind smd shape rect at 112,198.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /CSI_D0_N
+pad U9 90 kind thru_hole shape circle at 101.5,193.6 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /+3V3
+pad U9 91 kind thru_hole shape circle at 104,193.6 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /GND
+pad U10 1 kind smd shape rect at 112,212.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /SDRAM_A0
+pad U10 2 kind smd shape rect at 112,213.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /SDRAM_A1
+pad U10 3 kind smd shape rect at 112,214.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /SDRAM_A2
+pad U10 4 kind smd shape rect at 112,215.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /SDRAM_DQ0
+pad U10 5 kind smd shape rect at 112,216.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /SDRAM_DQ1
+pad U10 6 kind smd shape rect at 112,217.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /SDRAM_DQ2
+pad U10 7 kind smd shape rect at 112,218.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /SDRAM_DQ3
+pad U10 8 kind smd shape rect at 112,219.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /SDRAM_DQ4
+pad U10 9 kind smd shape rect at 112,220.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /SDRAM_DQ5
+pad U10 10 kind smd shape rect at 112,221.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /SDRAM_DQ6
+pad U10 11 kind smd shape rect at 112,222.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /SDRAM_DQ7
+pad U10 12 kind smd shape rect at 112,223.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /SDRAM_DQM
+pad U10 13 kind smd shape rect at 112,224.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /SDRAM_CLK
+pad U10 90 kind thru_hole shape circle at 101.5,212.6 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /+3V3
+pad U10 91 kind thru_hole shape circle at 104,212.6 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /GND
+pad U11 1 kind smd shape rect at 160,212.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /SDRAM_A0
+pad U11 2 kind smd shape rect at 160,213.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /SDRAM_A1
+pad U11 3 kind smd shape rect at 160,214.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /SDRAM_A2
+pad U11 4 kind smd shape rect at 160,215.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /SDRAM_DQ0
+pad U11 5 kind smd shape rect at 160,216.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /SDRAM_DQ1
+pad U11 6 kind smd shape rect at 160,217.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /SDRAM_DQ2
+pad U11 7 kind smd shape rect at 160,218.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /SDRAM_DQ3
+pad U11 8 kind smd shape rect at 160,219.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /SDRAM_DQ4
+pad U11 9 kind smd shape rect at 160,220.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /SDRAM_DQ5
+pad U11 10 kind smd shape rect at 160,221.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /SDRAM_DQ6
+pad U11 11 kind smd shape rect at 160,222.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /SDRAM_DQ7
+pad U11 12 kind smd shape rect at 160,223.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /SDRAM_DQM
+pad U11 13 kind smd shape rect at 160,224.6 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /SDRAM_CLK
+pad U11 90 kind thru_hole shape circle at 169.5,212.6 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /+3V3
+pad U11 91 kind thru_hole shape circle at 166,212.6 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /GND
+pad X1 1 kind thru_hole shape circle at 169.5,141.6 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /+3V3
+pad X1 2 kind thru_hole shape circle at 166,138.6 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /GND
+pad X1 3 kind smd shape rect at 150,138.6 rot 0 size 1.2,0.5 layers F.Cu,F.Paste,F.Mask net /RMII_REF_CLK
+pad X1 4 kind thru_hole shape circle at 169.5,138.6 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /+3V3
+part J1 field Description = "Camera connector with MIPI CSI" @ sch lay-29_bus_lengths.kicad_sch
+part J1 field Footprint = Fixture:IC_Bus @ sch lay-29_bus_lengths.kicad_sch
+part J1 field Value = CAMERA @ sch lay-29_bus_lengths.kicad_sch
+part J1 flag dnp = no @ sch lay-29_bus_lengths.kicad_sch
+part J1 flag exclude_from_sim = no @ sch lay-29_bus_lengths.kicad_sch
+part J1 flag in_bom = yes @ sch lay-29_bus_lengths.kicad_sch
+part J1 flag on_board = yes @ sch lay-29_bus_lengths.kicad_sch
+part J1 lib Connector_Fixture:CAMERA sheet / symbol Connector_Fixture:CAMERA
+part J1 unit 1 sheet / uuid 1a290000-0000-4000-8000-000000000012 line 488 at 177.8,256.54 rot 0
+part J1 value = text CAMERA @ sch lay-29_bus_lengths.kicad_sch note "from the Value field"
+part J2 field Description = "Generic connector, single row, 01x02" @ sch lay-29_bus_lengths.kicad_sch
+part J2 field Footprint = Fixture:Header_1x02 @ sch lay-29_bus_lengths.kicad_sch
+part J2 field Value = PWR @ sch lay-29_bus_lengths.kicad_sch
+part J2 flag dnp = no @ sch lay-29_bus_lengths.kicad_sch
+part J2 flag exclude_from_sim = no @ sch lay-29_bus_lengths.kicad_sch
+part J2 flag in_bom = yes @ sch lay-29_bus_lengths.kicad_sch
+part J2 flag on_board = yes @ sch lay-29_bus_lengths.kicad_sch
+part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J2 unit 1 sheet / uuid 1a290000-0000-4000-8000-000000000015 line 542 at 304.8,149.86 rot 0
+part J2 value = text PWR @ sch lay-29_bus_lengths.kicad_sch note "from the Value field"
+part U1 field Description = "Arm Cortex-M7 MCU" @ sch lay-29_bus_lengths.kicad_sch
+part U1 field Footprint = Fixture:IC_Bus @ sch lay-29_bus_lengths.kicad_sch
+part U1 field Value = MCU_RGMII @ sch lay-29_bus_lengths.kicad_sch
+part U1 flag dnp = no @ sch lay-29_bus_lengths.kicad_sch
+part U1 flag exclude_from_sim = no @ sch lay-29_bus_lengths.kicad_sch
+part U1 flag in_bom = yes @ sch lay-29_bus_lengths.kicad_sch
+part U1 flag on_board = yes @ sch lay-29_bus_lengths.kicad_sch
+part U1 lib MCU_Fixture:MCU_RGMII sheet / symbol MCU_Fixture:MCU_RGMII
+part U1 unit 1 sheet / uuid 1a290000-0000-4000-8000-000000000002 line 320 at 76.2,60.96 rot 0
+part U1 value = text MCU_RGMII @ sch lay-29_bus_lengths.kicad_sch note "from the Value field"
+part U2 field Description = "Gigabit Ethernet PHY transceiver with RGMII" @ sch lay-29_bus_lengths.kicad_sch
+part U2 field Footprint = Fixture:IC_Bus @ sch lay-29_bus_lengths.kicad_sch
+part U2 field Value = RGMII_PHY @ sch lay-29_bus_lengths.kicad_sch
+part U2 flag dnp = no @ sch lay-29_bus_lengths.kicad_sch
+part U2 flag exclude_from_sim = no @ sch lay-29_bus_lengths.kicad_sch
+part U2 flag in_bom = yes @ sch lay-29_bus_lengths.kicad_sch
+part U2 flag on_board = yes @ sch lay-29_bus_lengths.kicad_sch
+part U2 lib Interface_Ethernet:RGMII_PHY sheet / symbol Interface_Ethernet:RGMII_PHY
+part U2 unit 1 sheet / uuid 1a290000-0000-4000-8000-000000000003 line 340 at 177.8,60.96 rot 0
+part U2 value = text RGMII_PHY @ sch lay-29_bus_lengths.kicad_sch note "from the Value field"
+part U3 field Description = "Arm Cortex-M7 MCU" @ sch lay-29_bus_lengths.kicad_sch
+part U3 field Footprint = Fixture:IC_Bus @ sch lay-29_bus_lengths.kicad_sch
+part U3 field Value = MCU_RMII @ sch lay-29_bus_lengths.kicad_sch
+part U3 flag dnp = no @ sch lay-29_bus_lengths.kicad_sch
+part U3 flag exclude_from_sim = no @ sch lay-29_bus_lengths.kicad_sch
+part U3 flag in_bom = yes @ sch lay-29_bus_lengths.kicad_sch
+part U3 flag on_board = yes @ sch lay-29_bus_lengths.kicad_sch
+part U3 lib MCU_Fixture:MCU_RMII sheet / symbol MCU_Fixture:MCU_RMII
+part U3 unit 1 sheet / uuid 1a290000-0000-4000-8000-000000000004 line 360 at 76.2,111.76 rot 0
+part U3 value = text MCU_RMII @ sch lay-29_bus_lengths.kicad_sch note "from the Value field"
+part U4 field Description = "Ethernet PHY transceiver with RMII" @ sch lay-29_bus_lengths.kicad_sch
+part U4 field Footprint = Fixture:IC_Bus @ sch lay-29_bus_lengths.kicad_sch
+part U4 field Value = RMII_PHY @ sch lay-29_bus_lengths.kicad_sch
+part U4 flag dnp = no @ sch lay-29_bus_lengths.kicad_sch
+part U4 flag exclude_from_sim = no @ sch lay-29_bus_lengths.kicad_sch
+part U4 flag in_bom = yes @ sch lay-29_bus_lengths.kicad_sch
+part U4 flag on_board = yes @ sch lay-29_bus_lengths.kicad_sch
+part U4 lib Interface_Ethernet:RMII_PHY sheet / symbol Interface_Ethernet:RMII_PHY
+part U4 unit 1 sheet / uuid 1a290000-0000-4000-8000-000000000005 line 375 at 177.8,111.76 rot 0
+part U4 value = text RMII_PHY @ sch lay-29_bus_lengths.kicad_sch note "from the Value field"
+part U5 field Description = "MCU with a QUADSPI" @ sch lay-29_bus_lengths.kicad_sch
+part U5 field Footprint = Fixture:IC_Bus @ sch lay-29_bus_lengths.kicad_sch
+part U5 field Value = MCU_QSPI @ sch lay-29_bus_lengths.kicad_sch
+part U5 flag dnp = no @ sch lay-29_bus_lengths.kicad_sch
+part U5 flag exclude_from_sim = no @ sch lay-29_bus_lengths.kicad_sch
+part U5 flag in_bom = yes @ sch lay-29_bus_lengths.kicad_sch
+part U5 flag on_board = yes @ sch lay-29_bus_lengths.kicad_sch
+part U5 lib MCU_Fixture:MCU_QSPI sheet / symbol MCU_Fixture:MCU_QSPI
+part U5 unit 1 sheet / uuid 1a290000-0000-4000-8000-000000000007 line 400 at 76.2,149.86 rot 0
+part U5 value = text MCU_QSPI @ sch lay-29_bus_lengths.kicad_sch note "from the Value field"
+part U6 field Description = "Serial NOR flash with four data lines" @ sch lay-29_bus_lengths.kicad_sch
+part U6 field Footprint = Fixture:IC_Bus @ sch lay-29_bus_lengths.kicad_sch
+part U6 field Value = QSPI_FLASH @ sch lay-29_bus_lengths.kicad_sch
+part U6 flag dnp = no @ sch lay-29_bus_lengths.kicad_sch
+part U6 flag exclude_from_sim = no @ sch lay-29_bus_lengths.kicad_sch
+part U6 flag in_bom = yes @ sch lay-29_bus_lengths.kicad_sch
+part U6 flag on_board = yes @ sch lay-29_bus_lengths.kicad_sch
+part U6 lib Memory_Flash:QSPI_FLASH sheet / symbol Memory_Flash:QSPI_FLASH
+part U6 unit 1 sheet / uuid 1a290000-0000-4000-8000-000000000008 line 414 at 177.8,149.86 rot 0
+part U6 value = text QSPI_FLASH @ sch lay-29_bus_lengths.kicad_sch note "from the Value field"
+part U7 field Description = "Arm Cortex-A7 application processor" @ sch lay-29_bus_lengths.kicad_sch
+part U7 field Footprint = Fixture:IC_Bus @ sch lay-29_bus_lengths.kicad_sch
+part U7 field Value = SOC_DDR @ sch lay-29_bus_lengths.kicad_sch
+part U7 flag dnp = no @ sch lay-29_bus_lengths.kicad_sch
+part U7 flag exclude_from_sim = no @ sch lay-29_bus_lengths.kicad_sch
+part U7 flag in_bom = yes @ sch lay-29_bus_lengths.kicad_sch
+part U7 flag on_board = yes @ sch lay-29_bus_lengths.kicad_sch
+part U7 lib MCU_Fixture:SOC_DDR sheet / symbol MCU_Fixture:SOC_DDR
+part U7 unit 1 sheet / uuid 1a290000-0000-4000-8000-000000000009 line 428 at 76.2,203.2 rot 0
+part U7 value = text SOC_DDR @ sch lay-29_bus_lengths.kicad_sch note "from the Value field"
+part U8 field Description = "DDR3 SDRAM memory" @ sch lay-29_bus_lengths.kicad_sch
+part U8 field Footprint = Fixture:IC_Bus @ sch lay-29_bus_lengths.kicad_sch
+part U8 field Value = DDR3_SDRAM_x8 @ sch lay-29_bus_lengths.kicad_sch
+part U8 flag dnp = no @ sch lay-29_bus_lengths.kicad_sch
+part U8 flag exclude_from_sim = no @ sch lay-29_bus_lengths.kicad_sch
+part U8 flag in_bom = yes @ sch lay-29_bus_lengths.kicad_sch
+part U8 flag on_board = yes @ sch lay-29_bus_lengths.kicad_sch
+part U8 lib Memory_RAM:DDR3_SDRAM_x8 sheet / symbol Memory_RAM:DDR3_SDRAM_x8
+part U8 unit 1 sheet / uuid 1a290000-0000-4000-8000-000000000010 line 452 at 177.8,203.2 rot 0
+part U8 value = text DDR3_SDRAM_x8 @ sch lay-29_bus_lengths.kicad_sch note "from the Value field"
+part U9 field Description = "Arm Cortex-A53 application processor" @ sch lay-29_bus_lengths.kicad_sch
+part U9 field Footprint = Fixture:IC_Bus @ sch lay-29_bus_lengths.kicad_sch
+part U9 field Value = SOC_CSI @ sch lay-29_bus_lengths.kicad_sch
+part U9 flag dnp = no @ sch lay-29_bus_lengths.kicad_sch
+part U9 flag exclude_from_sim = no @ sch lay-29_bus_lengths.kicad_sch
+part U9 flag in_bom = yes @ sch lay-29_bus_lengths.kicad_sch
+part U9 flag on_board = yes @ sch lay-29_bus_lengths.kicad_sch
+part U9 lib MCU_Fixture:SOC_CSI sheet / symbol MCU_Fixture:SOC_CSI
+part U9 unit 1 sheet / uuid 1a290000-0000-4000-8000-000000000011 line 476 at 76.2,256.54 rot 0
+part U9 value = text SOC_CSI @ sch lay-29_bus_lengths.kicad_sch note "from the Value field"
+part U10 field Description = "Arm Cortex-A7 application processor" @ sch lay-29_bus_lengths.kicad_sch
+part U10 field Footprint = Fixture:IC_Bus @ sch lay-29_bus_lengths.kicad_sch
+part U10 field Value = SOC_SDRAM @ sch lay-29_bus_lengths.kicad_sch
+part U10 flag dnp = no @ sch lay-29_bus_lengths.kicad_sch
+part U10 flag exclude_from_sim = no @ sch lay-29_bus_lengths.kicad_sch
+part U10 flag in_bom = yes @ sch lay-29_bus_lengths.kicad_sch
+part U10 flag on_board = yes @ sch lay-29_bus_lengths.kicad_sch
+part U10 lib MCU_Fixture:SOC_SDRAM sheet / symbol MCU_Fixture:SOC_SDRAM
+part U10 unit 1 sheet / uuid 1a290000-0000-4000-8000-000000000013 line 500 at 271.78,203.2 rot 0
+part U10 value = text SOC_SDRAM @ sch lay-29_bus_lengths.kicad_sch note "from the Value field"
+part U11 field Description = "SDRAM memory" @ sch lay-29_bus_lengths.kicad_sch
+part U11 field Footprint = Fixture:IC_Bus @ sch lay-29_bus_lengths.kicad_sch
+part U11 field Value = SDRAM_x8 @ sch lay-29_bus_lengths.kicad_sch
+part U11 flag dnp = no @ sch lay-29_bus_lengths.kicad_sch
+part U11 flag exclude_from_sim = no @ sch lay-29_bus_lengths.kicad_sch
+part U11 flag in_bom = yes @ sch lay-29_bus_lengths.kicad_sch
+part U11 flag on_board = yes @ sch lay-29_bus_lengths.kicad_sch
+part U11 lib Memory_RAM:SDRAM_x8 sheet / symbol Memory_RAM:SDRAM_x8
+part U11 unit 1 sheet / uuid 1a290000-0000-4000-8000-000000000014 line 521 at 358.14,203.2 rot 0
+part U11 value = text SDRAM_x8 @ sch lay-29_bus_lengths.kicad_sch note "from the Value field"
+part X1 field Description = "3.3V CMOS SMD crystal clock oscillator" @ sch lay-29_bus_lengths.kicad_sch
+part X1 field Footprint = Fixture:Oscillator_4Pin @ sch lay-29_bus_lengths.kicad_sch
+part X1 field Value = ASE-50.000MHZ @ sch lay-29_bus_lengths.kicad_sch
+part X1 flag dnp = no @ sch lay-29_bus_lengths.kicad_sch
+part X1 flag exclude_from_sim = no @ sch lay-29_bus_lengths.kicad_sch
+part X1 flag in_bom = yes @ sch lay-29_bus_lengths.kicad_sch
+part X1 flag on_board = yes @ sch lay-29_bus_lengths.kicad_sch
+part X1 lib Oscillator:ASE-xxxMHz sheet / symbol Oscillator:ASE-xxxMHz
+part X1 unit 1 sheet / uuid 1a290000-0000-4000-8000-000000000006 line 390 at 304.8,111.76 rot 0
+part X1 value = text ASE-50.000MHZ @ sch lay-29_bus_lengths.kicad_sch note "from the Value field"
+pcbnet /+3V3
+pcbnet /CSI_CLK_N
+pcbnet /CSI_CLK_P
+pcbnet /CSI_D0_N
+pcbnet /CSI_D0_P
+pcbnet /GND
+pcbnet /M_A0
+pcbnet /M_A1
+pcbnet /M_A2
+pcbnet /M_CK_N
+pcbnet /M_CK_P
+pcbnet /M_DM
+pcbnet /M_DQ0
+pcbnet /M_DQ1
+pcbnet /M_DQ2
+pcbnet /M_DQ3
+pcbnet /M_DQ4
+pcbnet /M_DQ5
+pcbnet /M_DQ6
+pcbnet /M_DQ7
+pcbnet /M_DQS_N
+pcbnet /M_DQS_P
+pcbnet /QSPI_IO0
+pcbnet /QSPI_IO1
+pcbnet /QSPI_IO2
+pcbnet /QSPI_IO3
+pcbnet /QSPI_NCS
+pcbnet /QSPI_SCK
+pcbnet /RGMII_RXD0
+pcbnet /RGMII_RXD1
+pcbnet /RGMII_RXD2
+pcbnet /RGMII_RXD3
+pcbnet /RGMII_RX_CLK
+pcbnet /RGMII_RX_CTL
+pcbnet /RGMII_TXD0
+pcbnet /RGMII_TXD1
+pcbnet /RGMII_TXD2
+pcbnet /RGMII_TXD3
+pcbnet /RGMII_TX_CLK
+pcbnet /RGMII_TX_CTL
+pcbnet /RMII_CRS_DV
+pcbnet /RMII_REF_CLK
+pcbnet /RMII_RXD0
+pcbnet /RMII_RXD1
+pcbnet /RMII_TXD0
+pcbnet /RMII_TXD1
+pcbnet /RMII_TX_EN
+pcbnet /SDRAM_A0
+pcbnet /SDRAM_A1
+pcbnet /SDRAM_A2
+pcbnet /SDRAM_CLK
+pcbnet /SDRAM_DQ0
+pcbnet /SDRAM_DQ1
+pcbnet /SDRAM_DQ2
+pcbnet /SDRAM_DQ3
+pcbnet /SDRAM_DQ4
+pcbnet /SDRAM_DQ5
+pcbnet /SDRAM_DQ6
+pcbnet /SDRAM_DQ7
+pcbnet /SDRAM_DQM
+pin J1 1 name CSI_CLK_P unit 1 net /CSI_CLK_P
+pin J1 1 type = passive @ sch lay-29_bus_lengths.kicad_sch
+pin J1 2 name CSI_CLK_N unit 1 net /CSI_CLK_N
+pin J1 2 type = passive @ sch lay-29_bus_lengths.kicad_sch
+pin J1 3 name CSI_D0_P unit 1 net /CSI_D0_P
+pin J1 3 type = passive @ sch lay-29_bus_lengths.kicad_sch
+pin J1 4 name CSI_D0_N unit 1 net /CSI_D0_N
+pin J1 4 type = passive @ sch lay-29_bus_lengths.kicad_sch
+pin J1 90 name VDD unit 1 net /+3V3
+pin J1 90 type = power_in @ sch lay-29_bus_lengths.kicad_sch
+pin J1 91 name GND unit 1 net /GND
+pin J1 91 type = power_in @ sch lay-29_bus_lengths.kicad_sch
+pin J2 1 name Pin_1 unit 1 net /+3V3
+pin J2 1 type = passive @ sch lay-29_bus_lengths.kicad_sch
+pin J2 2 name Pin_2 unit 1 net /GND
+pin J2 2 type = passive @ sch lay-29_bus_lengths.kicad_sch
+pin U1 1 name RGMII_TXD3 unit 1 net /RGMII_TXD3
+pin U1 1 type = output @ sch lay-29_bus_lengths.kicad_sch
+pin U1 2 name RGMII_TXD2 unit 1 net /RGMII_TXD2
+pin U1 2 type = output @ sch lay-29_bus_lengths.kicad_sch
+pin U1 3 name RGMII_TXD1 unit 1 net /RGMII_TXD1
+pin U1 3 type = output @ sch lay-29_bus_lengths.kicad_sch
+pin U1 4 name RGMII_TXD0 unit 1 net /RGMII_TXD0
+pin U1 4 type = output @ sch lay-29_bus_lengths.kicad_sch
+pin U1 5 name RGMII_TX_CTL unit 1 net /RGMII_TX_CTL
+pin U1 5 type = output @ sch lay-29_bus_lengths.kicad_sch
+pin U1 6 name RGMII_TX_CLK unit 1 net /RGMII_TX_CLK
+pin U1 6 type = output @ sch lay-29_bus_lengths.kicad_sch
+pin U1 7 name RGMII_RX_CLK unit 1 net /RGMII_RX_CLK
+pin U1 7 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U1 8 name RGMII_RX_CTL unit 1 net /RGMII_RX_CTL
+pin U1 8 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U1 9 name RGMII_RXD0 unit 1 net /RGMII_RXD0
+pin U1 9 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U1 10 name RGMII_RXD1 unit 1 net /RGMII_RXD1
+pin U1 10 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U1 11 name RGMII_RXD2 unit 1 net /RGMII_RXD2
+pin U1 11 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U1 12 name RGMII_RXD3 unit 1 net /RGMII_RXD3
+pin U1 12 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U1 90 name VDD unit 1 net /+3V3
+pin U1 90 type = power_in @ sch lay-29_bus_lengths.kicad_sch
+pin U1 91 name VSS unit 1 net /GND
+pin U1 91 type = power_in @ sch lay-29_bus_lengths.kicad_sch
+pin U2 1 name TXD3 unit 1 net /RGMII_TXD3
+pin U2 1 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U2 2 name TXD2 unit 1 net /RGMII_TXD2
+pin U2 2 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U2 3 name TXD1 unit 1 net /RGMII_TXD1
+pin U2 3 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U2 4 name TXD0 unit 1 net /RGMII_TXD0
+pin U2 4 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U2 5 name TX_CTL unit 1 net /RGMII_TX_CTL
+pin U2 5 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U2 6 name GTX_CLK unit 1 net /RGMII_TX_CLK
+pin U2 6 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U2 7 name RX_CLK unit 1 net /RGMII_RX_CLK
+pin U2 7 type = output @ sch lay-29_bus_lengths.kicad_sch
+pin U2 8 name RX_CTL unit 1 net /RGMII_RX_CTL
+pin U2 8 type = output @ sch lay-29_bus_lengths.kicad_sch
+pin U2 9 name RXD0 unit 1 net /RGMII_RXD0
+pin U2 9 type = output @ sch lay-29_bus_lengths.kicad_sch
+pin U2 10 name RXD1 unit 1 net /RGMII_RXD1
+pin U2 10 type = output @ sch lay-29_bus_lengths.kicad_sch
+pin U2 11 name RXD2 unit 1 net /RGMII_RXD2
+pin U2 11 type = output @ sch lay-29_bus_lengths.kicad_sch
+pin U2 12 name RXD3 unit 1 net /RGMII_RXD3
+pin U2 12 type = output @ sch lay-29_bus_lengths.kicad_sch
+pin U2 90 name VDD unit 1 net /+3V3
+pin U2 90 type = power_in @ sch lay-29_bus_lengths.kicad_sch
+pin U2 91 name GND unit 1 net /GND
+pin U2 91 type = power_in @ sch lay-29_bus_lengths.kicad_sch
+pin U3 1 name RMII_TXD0 unit 1 net /RMII_TXD0
+pin U3 1 type = output @ sch lay-29_bus_lengths.kicad_sch
+pin U3 2 name RMII_TXD1 unit 1 net /RMII_TXD1
+pin U3 2 type = output @ sch lay-29_bus_lengths.kicad_sch
+pin U3 3 name RMII_TX_EN unit 1 net /RMII_TX_EN
+pin U3 3 type = output @ sch lay-29_bus_lengths.kicad_sch
+pin U3 4 name RMII_RXD0 unit 1 net /RMII_RXD0
+pin U3 4 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U3 5 name RMII_RXD1 unit 1 net /RMII_RXD1
+pin U3 5 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U3 6 name RMII_CRS_DV unit 1 net /RMII_CRS_DV
+pin U3 6 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U3 7 name RMII_REF_CLK unit 1 net /RMII_REF_CLK
+pin U3 7 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U3 90 name VDD unit 1 net /+3V3
+pin U3 90 type = power_in @ sch lay-29_bus_lengths.kicad_sch
+pin U3 91 name VSS unit 1 net /GND
+pin U3 91 type = power_in @ sch lay-29_bus_lengths.kicad_sch
+pin U4 1 name TXD0 unit 1 net /RMII_TXD0
+pin U4 1 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U4 2 name TXD1 unit 1 net /RMII_TXD1
+pin U4 2 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U4 3 name TX_EN unit 1 net /RMII_TX_EN
+pin U4 3 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U4 4 name RXD0 unit 1 net /RMII_RXD0
+pin U4 4 type = output @ sch lay-29_bus_lengths.kicad_sch
+pin U4 5 name RXD1 unit 1 net /RMII_RXD1
+pin U4 5 type = output @ sch lay-29_bus_lengths.kicad_sch
+pin U4 6 name CRS_DV unit 1 net /RMII_CRS_DV
+pin U4 6 type = output @ sch lay-29_bus_lengths.kicad_sch
+pin U4 7 name REF_CLK unit 1 net /RMII_REF_CLK
+pin U4 7 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U4 90 name VDD unit 1 net /+3V3
+pin U4 90 type = power_in @ sch lay-29_bus_lengths.kicad_sch
+pin U4 91 name GND unit 1 net /GND
+pin U4 91 type = power_in @ sch lay-29_bus_lengths.kicad_sch
+pin U5 1 name QUADSPI_CLK unit 1 net /QSPI_SCK
+pin U5 1 type = output @ sch lay-29_bus_lengths.kicad_sch
+pin U5 2 name QUADSPI_NCS unit 1 net /QSPI_NCS
+pin U5 2 type = output @ sch lay-29_bus_lengths.kicad_sch
+pin U5 3 name QUADSPI_IO0 unit 1 net /QSPI_IO0
+pin U5 3 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U5 4 name QUADSPI_IO1 unit 1 net /QSPI_IO1
+pin U5 4 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U5 5 name QUADSPI_IO2 unit 1 net /QSPI_IO2
+pin U5 5 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U5 6 name QUADSPI_IO3 unit 1 net /QSPI_IO3
+pin U5 6 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U5 90 name VDD unit 1 net /+3V3
+pin U5 90 type = power_in @ sch lay-29_bus_lengths.kicad_sch
+pin U5 91 name VSS unit 1 net /GND
+pin U5 91 type = power_in @ sch lay-29_bus_lengths.kicad_sch
+pin U6 1 name CLK unit 1 net /QSPI_SCK
+pin U6 1 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U6 2 name ~{CS} unit 1 net /QSPI_NCS
+pin U6 2 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U6 3 name DI/IO0 unit 1 net /QSPI_IO0
+pin U6 3 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U6 4 name DO/IO1 unit 1 net /QSPI_IO1
+pin U6 4 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U6 5 name ~{WP}/IO2 unit 1 net /QSPI_IO2
+pin U6 5 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U6 6 name ~{HOLD}/IO3 unit 1 net /QSPI_IO3
+pin U6 6 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U6 90 name VDD unit 1 net /+3V3
+pin U6 90 type = power_in @ sch lay-29_bus_lengths.kicad_sch
+pin U6 91 name GND unit 1 net /GND
+pin U6 91 type = power_in @ sch lay-29_bus_lengths.kicad_sch
+pin U7 1 name DDR_A0 unit 1 net /M_A0
+pin U7 1 type = output @ sch lay-29_bus_lengths.kicad_sch
+pin U7 2 name DDR_A1 unit 1 net /M_A1
+pin U7 2 type = output @ sch lay-29_bus_lengths.kicad_sch
+pin U7 3 name DDR_A2 unit 1 net /M_A2
+pin U7 3 type = output @ sch lay-29_bus_lengths.kicad_sch
+pin U7 4 name DDR_CK_P unit 1 net /M_CK_P
+pin U7 4 type = output @ sch lay-29_bus_lengths.kicad_sch
+pin U7 5 name DDR_CK_N unit 1 net /M_CK_N
+pin U7 5 type = output @ sch lay-29_bus_lengths.kicad_sch
+pin U7 6 name DDR_DQ0 unit 1 net /M_DQ0
+pin U7 6 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U7 7 name DDR_DQ1 unit 1 net /M_DQ1
+pin U7 7 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U7 8 name DDR_DQ2 unit 1 net /M_DQ2
+pin U7 8 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U7 9 name DDR_DQ3 unit 1 net /M_DQ3
+pin U7 9 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U7 10 name DDR_DQS_P unit 1 net /M_DQS_P
+pin U7 10 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U7 11 name DDR_DQS_N unit 1 net /M_DQS_N
+pin U7 11 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U7 12 name DDR_DM unit 1 net /M_DM
+pin U7 12 type = output @ sch lay-29_bus_lengths.kicad_sch
+pin U7 13 name DDR_DQ4 unit 1 net /M_DQ4
+pin U7 13 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U7 14 name DDR_DQ5 unit 1 net /M_DQ5
+pin U7 14 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U7 15 name DDR_DQ6 unit 1 net /M_DQ6
+pin U7 15 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U7 16 name DDR_DQ7 unit 1 net /M_DQ7
+pin U7 16 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U7 90 name VDD unit 1 net /+3V3
+pin U7 90 type = power_in @ sch lay-29_bus_lengths.kicad_sch
+pin U7 91 name VSS unit 1 net /GND
+pin U7 91 type = power_in @ sch lay-29_bus_lengths.kicad_sch
+pin U8 1 name A0 unit 1 net /M_A0
+pin U8 1 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U8 2 name A1 unit 1 net /M_A1
+pin U8 2 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U8 3 name A2 unit 1 net /M_A2
+pin U8 3 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U8 4 name CK unit 1 net /M_CK_P
+pin U8 4 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U8 5 name ~{CK} unit 1 net /M_CK_N
+pin U8 5 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U8 6 name DQ0 unit 1 net /M_DQ0
+pin U8 6 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U8 7 name DQ1 unit 1 net /M_DQ1
+pin U8 7 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U8 8 name DQ2 unit 1 net /M_DQ2
+pin U8 8 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U8 9 name DQ3 unit 1 net /M_DQ3
+pin U8 9 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U8 10 name DQS unit 1 net /M_DQS_P
+pin U8 10 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U8 11 name ~{DQS} unit 1 net /M_DQS_N
+pin U8 11 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U8 12 name DM unit 1 net /M_DM
+pin U8 12 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U8 13 name DQ4 unit 1 net /M_DQ4
+pin U8 13 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U8 14 name DQ5 unit 1 net /M_DQ5
+pin U8 14 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U8 15 name DQ6 unit 1 net /M_DQ6
+pin U8 15 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U8 16 name DQ7 unit 1 net /M_DQ7
+pin U8 16 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U8 90 name VDD unit 1 net /+3V3
+pin U8 90 type = power_in @ sch lay-29_bus_lengths.kicad_sch
+pin U8 91 name GND unit 1 net /GND
+pin U8 91 type = power_in @ sch lay-29_bus_lengths.kicad_sch
+pin U9 1 name CSI_CLK_P unit 1 net /CSI_CLK_P
+pin U9 1 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U9 2 name CSI_CLK_N unit 1 net /CSI_CLK_N
+pin U9 2 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U9 3 name CSI_D0_P unit 1 net /CSI_D0_P
+pin U9 3 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U9 4 name CSI_D0_N unit 1 net /CSI_D0_N
+pin U9 4 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U9 90 name VDD unit 1 net /+3V3
+pin U9 90 type = power_in @ sch lay-29_bus_lengths.kicad_sch
+pin U9 91 name VSS unit 1 net /GND
+pin U9 91 type = power_in @ sch lay-29_bus_lengths.kicad_sch
+pin U10 1 name SDRAM_A0 unit 1 net /SDRAM_A0
+pin U10 1 type = output @ sch lay-29_bus_lengths.kicad_sch
+pin U10 2 name SDRAM_A1 unit 1 net /SDRAM_A1
+pin U10 2 type = output @ sch lay-29_bus_lengths.kicad_sch
+pin U10 3 name SDRAM_A2 unit 1 net /SDRAM_A2
+pin U10 3 type = output @ sch lay-29_bus_lengths.kicad_sch
+pin U10 4 name SDRAM_DQ0 unit 1 net /SDRAM_DQ0
+pin U10 4 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U10 5 name SDRAM_DQ1 unit 1 net /SDRAM_DQ1
+pin U10 5 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U10 6 name SDRAM_DQ2 unit 1 net /SDRAM_DQ2
+pin U10 6 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U10 7 name SDRAM_DQ3 unit 1 net /SDRAM_DQ3
+pin U10 7 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U10 8 name SDRAM_DQ4 unit 1 net /SDRAM_DQ4
+pin U10 8 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U10 9 name SDRAM_DQ5 unit 1 net /SDRAM_DQ5
+pin U10 9 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U10 10 name SDRAM_DQ6 unit 1 net /SDRAM_DQ6
+pin U10 10 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U10 11 name SDRAM_DQ7 unit 1 net /SDRAM_DQ7
+pin U10 11 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U10 12 name SDRAM_DQM unit 1 net /SDRAM_DQM
+pin U10 12 type = output @ sch lay-29_bus_lengths.kicad_sch
+pin U10 13 name SDRAM_CLK unit 1 net /SDRAM_CLK
+pin U10 13 type = output @ sch lay-29_bus_lengths.kicad_sch
+pin U10 90 name VDD unit 1 net /+3V3
+pin U10 90 type = power_in @ sch lay-29_bus_lengths.kicad_sch
+pin U10 91 name VSS unit 1 net /GND
+pin U10 91 type = power_in @ sch lay-29_bus_lengths.kicad_sch
+pin U11 1 name A0 unit 1 net /SDRAM_A0
+pin U11 1 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U11 2 name A1 unit 1 net /SDRAM_A1
+pin U11 2 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U11 3 name A2 unit 1 net /SDRAM_A2
+pin U11 3 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U11 4 name DQ0 unit 1 net /SDRAM_DQ0
+pin U11 4 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U11 5 name DQ1 unit 1 net /SDRAM_DQ1
+pin U11 5 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U11 6 name DQ2 unit 1 net /SDRAM_DQ2
+pin U11 6 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U11 7 name DQ3 unit 1 net /SDRAM_DQ3
+pin U11 7 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U11 8 name DQ4 unit 1 net /SDRAM_DQ4
+pin U11 8 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U11 9 name DQ5 unit 1 net /SDRAM_DQ5
+pin U11 9 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U11 10 name DQ6 unit 1 net /SDRAM_DQ6
+pin U11 10 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U11 11 name DQ7 unit 1 net /SDRAM_DQ7
+pin U11 11 type = bidirectional @ sch lay-29_bus_lengths.kicad_sch
+pin U11 12 name DQM unit 1 net /SDRAM_DQM
+pin U11 12 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U11 13 name CLK unit 1 net /SDRAM_CLK
+pin U11 13 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin U11 90 name VDD unit 1 net /+3V3
+pin U11 90 type = power_in @ sch lay-29_bus_lengths.kicad_sch
+pin U11 91 name GND unit 1 net /GND
+pin U11 91 type = power_in @ sch lay-29_bus_lengths.kicad_sch
+pin X1 1 name EN unit 1 net /+3V3
+pin X1 1 type = input @ sch lay-29_bus_lengths.kicad_sch
+pin X1 2 name GND unit 1 net /GND
+pin X1 2 type = power_in @ sch lay-29_bus_lengths.kicad_sch
+pin X1 3 name OUT unit 1 net /RMII_REF_CLK
+pin X1 3 type = output @ sch lay-29_bus_lengths.kicad_sch
+pin X1 4 name Vdd unit 1 net /+3V3
+pin X1 4 type = power_in @ sch lay-29_bus_lengths.kicad_sch
+setup pad_to_mask_clearance 0
+setup stackup.copper_finish ENIG
+setup stackup.dielectric_constraints no
+sheet / name "" file lay-29_bus_lengths.kicad_sch uuid /
+source file lay-29_bus_lengths.kicad_pcb
+source file lay-29_bus_lengths.kicad_sch
+source tool kicad
+source version 8.0
+stackup 0 F.Mask "Top Solder Mask" thickness 0.01
+stackup 1 F.Cu copper thickness 0.035
+stackup 2 "dielectric 1" prepreg thickness 0.2 material FR4 er 4.3
+stackup 3 In1.Cu copper thickness 0.035
+stackup 4 "dielectric 2" core thickness 1.04 material FR4 er 4.5
+stackup 5 In2.Cu copper thickness 0.035
+stackup 6 "dielectric 3" prepreg thickness 0.2 material FR4 er 4.3
+stackup 7 B.Cu copper thickness 0.035
+stackup 8 B.Mask "Bottom Solder Mask" thickness 0.01
+symbol Connector_Fixture:CAMERA description "Camera connector with MIPI CSI"
+symbol Connector_Fixture:CAMERA field Description "Camera connector with MIPI CSI"
+symbol Connector_Fixture:CAMERA field Reference J
+symbol Connector_Fixture:CAMERA field Value CAMERA
+symbol Connector_Fixture:CAMERA hash e882b9da0a7a6c21
+symbol Connector_Fixture:CAMERA pin 1 unit 1 body 1 name CSI_CLK_P type passive style line
+symbol Connector_Fixture:CAMERA pin 2 unit 1 body 1 name CSI_CLK_N type passive style line
+symbol Connector_Fixture:CAMERA pin 3 unit 1 body 1 name CSI_D0_P type passive style line
+symbol Connector_Fixture:CAMERA pin 4 unit 1 body 1 name CSI_D0_N type passive style line
+symbol Connector_Fixture:CAMERA pin 90 unit 1 body 1 name VDD type power_in style line
+symbol Connector_Fixture:CAMERA pin 91 unit 1 body 1 name GND type power_in style line
+symbol Connector_Fixture:CAMERA units 1
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row, 01x02"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row, 01x02"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash b4b76e35d6f6bb4f
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Interface_Ethernet:RGMII_PHY description "Gigabit Ethernet PHY transceiver with RGMII"
+symbol Interface_Ethernet:RGMII_PHY field Description "Gigabit Ethernet PHY transceiver with RGMII"
+symbol Interface_Ethernet:RGMII_PHY field Reference U
+symbol Interface_Ethernet:RGMII_PHY field Value RGMII_PHY
+symbol Interface_Ethernet:RGMII_PHY hash 01be403f3041ac4b
+symbol Interface_Ethernet:RGMII_PHY pin 1 unit 1 body 1 name TXD3 type input style line
+symbol Interface_Ethernet:RGMII_PHY pin 2 unit 1 body 1 name TXD2 type input style line
+symbol Interface_Ethernet:RGMII_PHY pin 3 unit 1 body 1 name TXD1 type input style line
+symbol Interface_Ethernet:RGMII_PHY pin 4 unit 1 body 1 name TXD0 type input style line
+symbol Interface_Ethernet:RGMII_PHY pin 5 unit 1 body 1 name TX_CTL type input style line
+symbol Interface_Ethernet:RGMII_PHY pin 6 unit 1 body 1 name GTX_CLK type input style line
+symbol Interface_Ethernet:RGMII_PHY pin 7 unit 1 body 1 name RX_CLK type output style line
+symbol Interface_Ethernet:RGMII_PHY pin 8 unit 1 body 1 name RX_CTL type output style line
+symbol Interface_Ethernet:RGMII_PHY pin 9 unit 1 body 1 name RXD0 type output style line
+symbol Interface_Ethernet:RGMII_PHY pin 10 unit 1 body 1 name RXD1 type output style line
+symbol Interface_Ethernet:RGMII_PHY pin 11 unit 1 body 1 name RXD2 type output style line
+symbol Interface_Ethernet:RGMII_PHY pin 12 unit 1 body 1 name RXD3 type output style line
+symbol Interface_Ethernet:RGMII_PHY pin 90 unit 1 body 1 name VDD type power_in style line
+symbol Interface_Ethernet:RGMII_PHY pin 91 unit 1 body 1 name GND type power_in style line
+symbol Interface_Ethernet:RGMII_PHY units 1
+symbol Interface_Ethernet:RMII_PHY description "Ethernet PHY transceiver with RMII"
+symbol Interface_Ethernet:RMII_PHY field Description "Ethernet PHY transceiver with RMII"
+symbol Interface_Ethernet:RMII_PHY field Reference U
+symbol Interface_Ethernet:RMII_PHY field Value RMII_PHY
+symbol Interface_Ethernet:RMII_PHY hash d65c97a7360d7e1a
+symbol Interface_Ethernet:RMII_PHY pin 1 unit 1 body 1 name TXD0 type input style line
+symbol Interface_Ethernet:RMII_PHY pin 2 unit 1 body 1 name TXD1 type input style line
+symbol Interface_Ethernet:RMII_PHY pin 3 unit 1 body 1 name TX_EN type input style line
+symbol Interface_Ethernet:RMII_PHY pin 4 unit 1 body 1 name RXD0 type output style line
+symbol Interface_Ethernet:RMII_PHY pin 5 unit 1 body 1 name RXD1 type output style line
+symbol Interface_Ethernet:RMII_PHY pin 6 unit 1 body 1 name CRS_DV type output style line
+symbol Interface_Ethernet:RMII_PHY pin 7 unit 1 body 1 name REF_CLK type input style line
+symbol Interface_Ethernet:RMII_PHY pin 90 unit 1 body 1 name VDD type power_in style line
+symbol Interface_Ethernet:RMII_PHY pin 91 unit 1 body 1 name GND type power_in style line
+symbol Interface_Ethernet:RMII_PHY units 1
+symbol MCU_Fixture:MCU_QSPI description "MCU with a QUADSPI"
+symbol MCU_Fixture:MCU_QSPI field Description "MCU with a QUADSPI"
+symbol MCU_Fixture:MCU_QSPI field Reference U
+symbol MCU_Fixture:MCU_QSPI field Value MCU_QSPI
+symbol MCU_Fixture:MCU_QSPI hash 43eb2f1a2e7fa059
+symbol MCU_Fixture:MCU_QSPI pin 1 unit 1 body 1 name QUADSPI_CLK type output style line
+symbol MCU_Fixture:MCU_QSPI pin 2 unit 1 body 1 name QUADSPI_NCS type output style line
+symbol MCU_Fixture:MCU_QSPI pin 3 unit 1 body 1 name QUADSPI_IO0 type bidirectional style line
+symbol MCU_Fixture:MCU_QSPI pin 4 unit 1 body 1 name QUADSPI_IO1 type bidirectional style line
+symbol MCU_Fixture:MCU_QSPI pin 5 unit 1 body 1 name QUADSPI_IO2 type bidirectional style line
+symbol MCU_Fixture:MCU_QSPI pin 6 unit 1 body 1 name QUADSPI_IO3 type bidirectional style line
+symbol MCU_Fixture:MCU_QSPI pin 90 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Fixture:MCU_QSPI pin 91 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:MCU_QSPI units 1
+symbol MCU_Fixture:MCU_RGMII description "Arm Cortex-M7 MCU"
+symbol MCU_Fixture:MCU_RGMII field Description "Arm Cortex-M7 MCU"
+symbol MCU_Fixture:MCU_RGMII field Reference U
+symbol MCU_Fixture:MCU_RGMII field Value MCU_RGMII
+symbol MCU_Fixture:MCU_RGMII hash ea748e935d668bc5
+symbol MCU_Fixture:MCU_RGMII pin 1 unit 1 body 1 name RGMII_TXD3 type output style line
+symbol MCU_Fixture:MCU_RGMII pin 2 unit 1 body 1 name RGMII_TXD2 type output style line
+symbol MCU_Fixture:MCU_RGMII pin 3 unit 1 body 1 name RGMII_TXD1 type output style line
+symbol MCU_Fixture:MCU_RGMII pin 4 unit 1 body 1 name RGMII_TXD0 type output style line
+symbol MCU_Fixture:MCU_RGMII pin 5 unit 1 body 1 name RGMII_TX_CTL type output style line
+symbol MCU_Fixture:MCU_RGMII pin 6 unit 1 body 1 name RGMII_TX_CLK type output style line
+symbol MCU_Fixture:MCU_RGMII pin 7 unit 1 body 1 name RGMII_RX_CLK type input style line
+symbol MCU_Fixture:MCU_RGMII pin 8 unit 1 body 1 name RGMII_RX_CTL type input style line
+symbol MCU_Fixture:MCU_RGMII pin 9 unit 1 body 1 name RGMII_RXD0 type input style line
+symbol MCU_Fixture:MCU_RGMII pin 10 unit 1 body 1 name RGMII_RXD1 type input style line
+symbol MCU_Fixture:MCU_RGMII pin 11 unit 1 body 1 name RGMII_RXD2 type input style line
+symbol MCU_Fixture:MCU_RGMII pin 12 unit 1 body 1 name RGMII_RXD3 type input style line
+symbol MCU_Fixture:MCU_RGMII pin 90 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Fixture:MCU_RGMII pin 91 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:MCU_RGMII units 1
+symbol MCU_Fixture:MCU_RMII description "Arm Cortex-M7 MCU"
+symbol MCU_Fixture:MCU_RMII field Description "Arm Cortex-M7 MCU"
+symbol MCU_Fixture:MCU_RMII field Reference U
+symbol MCU_Fixture:MCU_RMII field Value MCU_RMII
+symbol MCU_Fixture:MCU_RMII hash 199cd8516f7f6155
+symbol MCU_Fixture:MCU_RMII pin 1 unit 1 body 1 name RMII_TXD0 type output style line
+symbol MCU_Fixture:MCU_RMII pin 2 unit 1 body 1 name RMII_TXD1 type output style line
+symbol MCU_Fixture:MCU_RMII pin 3 unit 1 body 1 name RMII_TX_EN type output style line
+symbol MCU_Fixture:MCU_RMII pin 4 unit 1 body 1 name RMII_RXD0 type input style line
+symbol MCU_Fixture:MCU_RMII pin 5 unit 1 body 1 name RMII_RXD1 type input style line
+symbol MCU_Fixture:MCU_RMII pin 6 unit 1 body 1 name RMII_CRS_DV type input style line
+symbol MCU_Fixture:MCU_RMII pin 7 unit 1 body 1 name RMII_REF_CLK type input style line
+symbol MCU_Fixture:MCU_RMII pin 90 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Fixture:MCU_RMII pin 91 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:MCU_RMII units 1
+symbol MCU_Fixture:SOC_CSI description "Arm Cortex-A53 application processor"
+symbol MCU_Fixture:SOC_CSI field Description "Arm Cortex-A53 application processor"
+symbol MCU_Fixture:SOC_CSI field Reference U
+symbol MCU_Fixture:SOC_CSI field Value SOC_CSI
+symbol MCU_Fixture:SOC_CSI hash d58f7eb407af6ac6
+symbol MCU_Fixture:SOC_CSI pin 1 unit 1 body 1 name CSI_CLK_P type input style line
+symbol MCU_Fixture:SOC_CSI pin 2 unit 1 body 1 name CSI_CLK_N type input style line
+symbol MCU_Fixture:SOC_CSI pin 3 unit 1 body 1 name CSI_D0_P type input style line
+symbol MCU_Fixture:SOC_CSI pin 4 unit 1 body 1 name CSI_D0_N type input style line
+symbol MCU_Fixture:SOC_CSI pin 90 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Fixture:SOC_CSI pin 91 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:SOC_CSI units 1
+symbol MCU_Fixture:SOC_DDR description "Arm Cortex-A7 application processor"
+symbol MCU_Fixture:SOC_DDR field Description "Arm Cortex-A7 application processor"
+symbol MCU_Fixture:SOC_DDR field Reference U
+symbol MCU_Fixture:SOC_DDR field Value SOC_DDR
+symbol MCU_Fixture:SOC_DDR hash 72f85229d9214a9a
+symbol MCU_Fixture:SOC_DDR pin 1 unit 1 body 1 name DDR_A0 type output style line
+symbol MCU_Fixture:SOC_DDR pin 2 unit 1 body 1 name DDR_A1 type output style line
+symbol MCU_Fixture:SOC_DDR pin 3 unit 1 body 1 name DDR_A2 type output style line
+symbol MCU_Fixture:SOC_DDR pin 4 unit 1 body 1 name DDR_CK_P type output style line
+symbol MCU_Fixture:SOC_DDR pin 5 unit 1 body 1 name DDR_CK_N type output style line
+symbol MCU_Fixture:SOC_DDR pin 6 unit 1 body 1 name DDR_DQ0 type bidirectional style line
+symbol MCU_Fixture:SOC_DDR pin 7 unit 1 body 1 name DDR_DQ1 type bidirectional style line
+symbol MCU_Fixture:SOC_DDR pin 8 unit 1 body 1 name DDR_DQ2 type bidirectional style line
+symbol MCU_Fixture:SOC_DDR pin 9 unit 1 body 1 name DDR_DQ3 type bidirectional style line
+symbol MCU_Fixture:SOC_DDR pin 10 unit 1 body 1 name DDR_DQS_P type bidirectional style line
+symbol MCU_Fixture:SOC_DDR pin 11 unit 1 body 1 name DDR_DQS_N type bidirectional style line
+symbol MCU_Fixture:SOC_DDR pin 12 unit 1 body 1 name DDR_DM type output style line
+symbol MCU_Fixture:SOC_DDR pin 13 unit 1 body 1 name DDR_DQ4 type bidirectional style line
+symbol MCU_Fixture:SOC_DDR pin 14 unit 1 body 1 name DDR_DQ5 type bidirectional style line
+symbol MCU_Fixture:SOC_DDR pin 15 unit 1 body 1 name DDR_DQ6 type bidirectional style line
+symbol MCU_Fixture:SOC_DDR pin 16 unit 1 body 1 name DDR_DQ7 type bidirectional style line
+symbol MCU_Fixture:SOC_DDR pin 90 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Fixture:SOC_DDR pin 91 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:SOC_DDR units 1
+symbol MCU_Fixture:SOC_SDRAM description "Arm Cortex-A7 application processor"
+symbol MCU_Fixture:SOC_SDRAM field Description "Arm Cortex-A7 application processor"
+symbol MCU_Fixture:SOC_SDRAM field Reference U
+symbol MCU_Fixture:SOC_SDRAM field Value SOC_SDRAM
+symbol MCU_Fixture:SOC_SDRAM hash 4e24723ec2f562a7
+symbol MCU_Fixture:SOC_SDRAM pin 1 unit 1 body 1 name SDRAM_A0 type output style line
+symbol MCU_Fixture:SOC_SDRAM pin 2 unit 1 body 1 name SDRAM_A1 type output style line
+symbol MCU_Fixture:SOC_SDRAM pin 3 unit 1 body 1 name SDRAM_A2 type output style line
+symbol MCU_Fixture:SOC_SDRAM pin 4 unit 1 body 1 name SDRAM_DQ0 type bidirectional style line
+symbol MCU_Fixture:SOC_SDRAM pin 5 unit 1 body 1 name SDRAM_DQ1 type bidirectional style line
+symbol MCU_Fixture:SOC_SDRAM pin 6 unit 1 body 1 name SDRAM_DQ2 type bidirectional style line
+symbol MCU_Fixture:SOC_SDRAM pin 7 unit 1 body 1 name SDRAM_DQ3 type bidirectional style line
+symbol MCU_Fixture:SOC_SDRAM pin 8 unit 1 body 1 name SDRAM_DQ4 type bidirectional style line
+symbol MCU_Fixture:SOC_SDRAM pin 9 unit 1 body 1 name SDRAM_DQ5 type bidirectional style line
+symbol MCU_Fixture:SOC_SDRAM pin 10 unit 1 body 1 name SDRAM_DQ6 type bidirectional style line
+symbol MCU_Fixture:SOC_SDRAM pin 11 unit 1 body 1 name SDRAM_DQ7 type bidirectional style line
+symbol MCU_Fixture:SOC_SDRAM pin 12 unit 1 body 1 name SDRAM_DQM type output style line
+symbol MCU_Fixture:SOC_SDRAM pin 13 unit 1 body 1 name SDRAM_CLK type output style line
+symbol MCU_Fixture:SOC_SDRAM pin 90 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Fixture:SOC_SDRAM pin 91 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:SOC_SDRAM units 1
+symbol Memory_Flash:QSPI_FLASH description "Serial NOR flash with four data lines"
+symbol Memory_Flash:QSPI_FLASH field Description "Serial NOR flash with four data lines"
+symbol Memory_Flash:QSPI_FLASH field Reference U
+symbol Memory_Flash:QSPI_FLASH field Value QSPI_FLASH
+symbol Memory_Flash:QSPI_FLASH hash 87e203c38b9446a2
+symbol Memory_Flash:QSPI_FLASH pin 1 unit 1 body 1 name CLK type input style line
+symbol Memory_Flash:QSPI_FLASH pin 2 unit 1 body 1 name ~{CS} type input style line
+symbol Memory_Flash:QSPI_FLASH pin 3 unit 1 body 1 name DI/IO0 type bidirectional style line
+symbol Memory_Flash:QSPI_FLASH pin 4 unit 1 body 1 name DO/IO1 type bidirectional style line
+symbol Memory_Flash:QSPI_FLASH pin 5 unit 1 body 1 name ~{WP}/IO2 type bidirectional style line
+symbol Memory_Flash:QSPI_FLASH pin 6 unit 1 body 1 name ~{HOLD}/IO3 type bidirectional style line
+symbol Memory_Flash:QSPI_FLASH pin 90 unit 1 body 1 name VDD type power_in style line
+symbol Memory_Flash:QSPI_FLASH pin 91 unit 1 body 1 name GND type power_in style line
+symbol Memory_Flash:QSPI_FLASH units 1
+symbol Memory_RAM:DDR3_SDRAM_x8 description "DDR3 SDRAM memory"
+symbol Memory_RAM:DDR3_SDRAM_x8 field Description "DDR3 SDRAM memory"
+symbol Memory_RAM:DDR3_SDRAM_x8 field Reference U
+symbol Memory_RAM:DDR3_SDRAM_x8 field Value DDR3_SDRAM_x8
+symbol Memory_RAM:DDR3_SDRAM_x8 hash 346bd4a57c21de83
+symbol Memory_RAM:DDR3_SDRAM_x8 pin 1 unit 1 body 1 name A0 type input style line
+symbol Memory_RAM:DDR3_SDRAM_x8 pin 2 unit 1 body 1 name A1 type input style line
+symbol Memory_RAM:DDR3_SDRAM_x8 pin 3 unit 1 body 1 name A2 type input style line
+symbol Memory_RAM:DDR3_SDRAM_x8 pin 4 unit 1 body 1 name CK type input style line
+symbol Memory_RAM:DDR3_SDRAM_x8 pin 5 unit 1 body 1 name ~{CK} type input style line
+symbol Memory_RAM:DDR3_SDRAM_x8 pin 6 unit 1 body 1 name DQ0 type bidirectional style line
+symbol Memory_RAM:DDR3_SDRAM_x8 pin 7 unit 1 body 1 name DQ1 type bidirectional style line
+symbol Memory_RAM:DDR3_SDRAM_x8 pin 8 unit 1 body 1 name DQ2 type bidirectional style line
+symbol Memory_RAM:DDR3_SDRAM_x8 pin 9 unit 1 body 1 name DQ3 type bidirectional style line
+symbol Memory_RAM:DDR3_SDRAM_x8 pin 10 unit 1 body 1 name DQS type bidirectional style line
+symbol Memory_RAM:DDR3_SDRAM_x8 pin 11 unit 1 body 1 name ~{DQS} type bidirectional style line
+symbol Memory_RAM:DDR3_SDRAM_x8 pin 12 unit 1 body 1 name DM type input style line
+symbol Memory_RAM:DDR3_SDRAM_x8 pin 13 unit 1 body 1 name DQ4 type bidirectional style line
+symbol Memory_RAM:DDR3_SDRAM_x8 pin 14 unit 1 body 1 name DQ5 type bidirectional style line
+symbol Memory_RAM:DDR3_SDRAM_x8 pin 15 unit 1 body 1 name DQ6 type bidirectional style line
+symbol Memory_RAM:DDR3_SDRAM_x8 pin 16 unit 1 body 1 name DQ7 type bidirectional style line
+symbol Memory_RAM:DDR3_SDRAM_x8 pin 90 unit 1 body 1 name VDD type power_in style line
+symbol Memory_RAM:DDR3_SDRAM_x8 pin 91 unit 1 body 1 name GND type power_in style line
+symbol Memory_RAM:DDR3_SDRAM_x8 units 1
+symbol Memory_RAM:SDRAM_x8 description "SDRAM memory"
+symbol Memory_RAM:SDRAM_x8 field Description "SDRAM memory"
+symbol Memory_RAM:SDRAM_x8 field Reference U
+symbol Memory_RAM:SDRAM_x8 field Value SDRAM_x8
+symbol Memory_RAM:SDRAM_x8 hash c5ed82528240eae8
+symbol Memory_RAM:SDRAM_x8 pin 1 unit 1 body 1 name A0 type input style line
+symbol Memory_RAM:SDRAM_x8 pin 2 unit 1 body 1 name A1 type input style line
+symbol Memory_RAM:SDRAM_x8 pin 3 unit 1 body 1 name A2 type input style line
+symbol Memory_RAM:SDRAM_x8 pin 4 unit 1 body 1 name DQ0 type bidirectional style line
+symbol Memory_RAM:SDRAM_x8 pin 5 unit 1 body 1 name DQ1 type bidirectional style line
+symbol Memory_RAM:SDRAM_x8 pin 6 unit 1 body 1 name DQ2 type bidirectional style line
+symbol Memory_RAM:SDRAM_x8 pin 7 unit 1 body 1 name DQ3 type bidirectional style line
+symbol Memory_RAM:SDRAM_x8 pin 8 unit 1 body 1 name DQ4 type bidirectional style line
+symbol Memory_RAM:SDRAM_x8 pin 9 unit 1 body 1 name DQ5 type bidirectional style line
+symbol Memory_RAM:SDRAM_x8 pin 10 unit 1 body 1 name DQ6 type bidirectional style line
+symbol Memory_RAM:SDRAM_x8 pin 11 unit 1 body 1 name DQ7 type bidirectional style line
+symbol Memory_RAM:SDRAM_x8 pin 12 unit 1 body 1 name DQM type input style line
+symbol Memory_RAM:SDRAM_x8 pin 13 unit 1 body 1 name CLK type input style line
+symbol Memory_RAM:SDRAM_x8 pin 90 unit 1 body 1 name VDD type power_in style line
+symbol Memory_RAM:SDRAM_x8 pin 91 unit 1 body 1 name GND type power_in style line
+symbol Memory_RAM:SDRAM_x8 units 1
+symbol Oscillator:ASE-xxxMHz description "3.3V CMOS SMD crystal clock oscillator"
+symbol Oscillator:ASE-xxxMHz field Description "3.3V CMOS SMD crystal clock oscillator"
+symbol Oscillator:ASE-xxxMHz field Reference X
+symbol Oscillator:ASE-xxxMHz field Value ASE-xxxMHz
+symbol Oscillator:ASE-xxxMHz hash ad2740acc5886ad9
+symbol Oscillator:ASE-xxxMHz pin 1 unit 1 body 1 name EN type input style line
+symbol Oscillator:ASE-xxxMHz pin 2 unit 1 body 1 name GND type power_in style line
+symbol Oscillator:ASE-xxxMHz pin 3 unit 1 body 1 name OUT type output style line
+symbol Oscillator:ASE-xxxMHz pin 4 unit 1 body 1 name Vdd type power_in style line
+symbol Oscillator:ASE-xxxMHz units 1
+track B.Cu 101.5,94 101.5,236.6 width 0.5 net /+3V3
+track B.Cu 101.5,94 169.5,94 width 0.5 net /+3V3
+track B.Cu 104,96 104,236.6 width 0.5 net /GND
+track B.Cu 104,96 166,96 width 0.5 net /GND
+track B.Cu 166,96 166,212.6 width 0.5 net /GND
+track B.Cu 169.5,94 169.5,212.6 width 0.5 net /+3V3
+track F.Cu 112,106 118,106 width 0.2 net /RGMII_TXD3
+track F.Cu 112,107 160,107 width 0.2 net /RGMII_TXD2
+track F.Cu 112,108 160,108 width 0.2 net /RGMII_TXD1
+track F.Cu 112,109 160,109 width 0.2 net /RGMII_TXD0
+track F.Cu 112,110 160,110 width 0.2 net /RGMII_TX_CTL
+track F.Cu 112,111 160,111 width 0.2 net /RGMII_TX_CLK
+track F.Cu 112,112.6 118,112.6 width 0.2 net /RGMII_RX_CLK
+track F.Cu 112,113.6 160,113.6 width 0.2 net /RGMII_RX_CTL
+track F.Cu 112,114.6 160,114.6 width 0.2 net /RGMII_RXD0
+track F.Cu 112,115.6 160,115.6 width 0.2 net /RGMII_RXD1
+track F.Cu 112,116.6 160,116.6 width 0.2 net /RGMII_RXD2
+track F.Cu 112,117.6 118,117.6 width 0.2 net /RGMII_RXD3
+track F.Cu 112,127.6 160,127.6 width 0.2 net /RMII_TXD0
+track F.Cu 112,128.6 160,128.6 width 0.2 net /RMII_TXD1
+track F.Cu 112,129.6 160,129.6 width 0.2 net /RMII_TX_EN
+track F.Cu 112,130.6 160,130.6 width 0.2 net /RMII_RXD0
+track F.Cu 112,131.6 160,131.6 width 0.2 net /RMII_RXD1
+track F.Cu 112,132.6 160,132.6 width 0.2 net /RMII_CRS_DV
+track F.Cu 112,133.6 118,133.6 width 0.2 net /RMII_REF_CLK
+track F.Cu 112,148.6 160,148.6 width 0.2 net /QSPI_SCK
+track F.Cu 112,149.6 160,149.6 width 0.2 net /QSPI_NCS
+track F.Cu 112,150.6 160,150.6 width 0.2 net /QSPI_IO0
+track F.Cu 112,151.6 160,151.6 width 0.2 net /QSPI_IO1
+track F.Cu 112,152.6 160,152.6 width 0.2 net /QSPI_IO2
+track F.Cu 112,153.6 118,153.6 width 0.2 net /QSPI_IO3
+track F.Cu 112,171.6 118,171.6 width 0.2 net /M_A0
+track F.Cu 112,172.6 160,172.6 width 0.2 net /M_A1
+track F.Cu 112,173.6 160,173.6 width 0.2 net /M_A2
+track F.Cu 112,174.6 160,174.6 width 0.2 net /M_CK_P
+track F.Cu 112,175.1 160,175.1 width 0.2 net /M_CK_N
+track F.Cu 112,176.1 160,176.1 width 0.2 net /M_DQ0
+track F.Cu 112,177.1 160,177.1 width 0.2 net /M_DQ1
+track F.Cu 112,178.1 160,178.1 width 0.2 net /M_DQ2
+track F.Cu 112,179.1 160,179.1 width 0.2 net /M_DQ3
+track F.Cu 112,180.1 160,180.1 width 0.2 net /M_DQS_P
+track F.Cu 112,180.6 160,180.6 width 0.2 net /M_DQS_N
+track F.Cu 112,181.6 160,181.6 width 0.2 net /M_DM
+track F.Cu 112,182.6 160,182.6 width 0.2 net /M_DQ4
+track F.Cu 112,183.6 160,183.6 width 0.2 net /M_DQ5
+track F.Cu 112,184.6 160,184.6 width 0.2 net /M_DQ6
+track F.Cu 112,185.6 118,185.6 width 0.2 net /M_DQ7
+track F.Cu 112,193.6 160,193.6 width 0.2 net /CSI_CLK_P
+track F.Cu 112,194.1 160,194.1 width 0.2 net /CSI_CLK_N
+track F.Cu 112,198.1 130.5,198.1 width 0.2 net /CSI_D0_P
+track F.Cu 112,198.6 130,198.6 width 0.2 net /CSI_D0_N
+track F.Cu 112,212.6 160,212.6 width 0.2 net /SDRAM_A0
+track F.Cu 112,213.6 160,213.6 width 0.2 net /SDRAM_A1
+track F.Cu 112,214.6 160,214.6 width 0.2 net /SDRAM_A2
+track F.Cu 112,215.6 160,215.6 width 0.2 net /SDRAM_DQ0
+track F.Cu 112,216.6 160,216.6 width 0.2 net /SDRAM_DQ1
+track F.Cu 112,217.6 160,217.6 width 0.2 net /SDRAM_DQ2
+track F.Cu 112,218.6 160,218.6 width 0.2 net /SDRAM_DQ3
+track F.Cu 112,219.6 160,219.6 width 0.2 net /SDRAM_DQ4
+track F.Cu 112,220.6 160,220.6 width 0.2 net /SDRAM_DQ5
+track F.Cu 112,221.6 160,221.6 width 0.2 net /SDRAM_DQ6
+track F.Cu 112,222.6 160,222.6 width 0.2 net /SDRAM_DQ7
+track F.Cu 112,223.6 160,223.6 width 0.2 net /SDRAM_DQM
+track F.Cu 112,224.6 118,224.6 width 0.2 net /SDRAM_CLK
+track F.Cu 118,101 119.5,101 width 0.2 net /RGMII_TXD3
+track F.Cu 118,106 118,101 width 0.2 net /RGMII_TXD3
+track F.Cu 118,112.1 119.5,112.1 width 0.2 net /RGMII_RX_CLK
+track F.Cu 118,112.6 118,112.1 width 0.2 net /RGMII_RX_CLK
+track F.Cu 118,117.6 118,118.1 width 0.2 net /RGMII_RXD3
+track F.Cu 118,118.1 119.5,118.1 width 0.2 net /RGMII_RXD3
+track F.Cu 118,133.6 118,143.6 width 0.2 net /RMII_REF_CLK
+track F.Cu 118,143.6 120,143.6 width 0.2 net /RMII_REF_CLK
+track F.Cu 118,153.6 118,157.1 width 0.2 net /QSPI_IO3
+track F.Cu 118,157.1 119.5,157.1 width 0.2 net /QSPI_IO3
+track F.Cu 118,166.6 119.5,166.6 width 0.2 net /M_A0
+track F.Cu 118,171.6 118,166.6 width 0.2 net /M_A0
+track F.Cu 118,185.6 118,187.1 width 0.2 net /M_DQ7
+track F.Cu 118,187.1 119.5,187.1 width 0.2 net /M_DQ7
+track F.Cu 118,224.6 118,229.6 width 0.2 net /SDRAM_CLK
+track F.Cu 118,229.6 119.5,229.6 width 0.2 net /SDRAM_CLK
+track F.Cu 119.5,101 119.5,106 width 0.2 net /RGMII_TXD3
+track F.Cu 119.5,106 121,106 width 0.2 net /RGMII_TXD3
+track F.Cu 119.5,112.1 119.5,112.6 width 0.2 net /RGMII_RX_CLK
+track F.Cu 119.5,112.6 160,112.6 width 0.2 net /RGMII_RX_CLK
+track F.Cu 119.5,117.6 160,117.6 width 0.2 net /RGMII_RXD3
+track F.Cu 119.5,118.1 119.5,117.6 width 0.2 net /RGMII_RXD3
+track F.Cu 119.5,153.6 121,153.6 width 0.2 net /QSPI_IO3
+track F.Cu 119.5,157.1 119.5,153.6 width 0.2 net /QSPI_IO3
+track F.Cu 119.5,166.6 119.5,171.6 width 0.2 net /M_A0
+track F.Cu 119.5,171.6 121,171.6 width 0.2 net /M_A0
+track F.Cu 119.5,185.6 160,185.6 width 0.2 net /M_DQ7
+track F.Cu 119.5,187.1 119.5,185.6 width 0.2 net /M_DQ7
+track F.Cu 119.5,224.6 121,224.6 width 0.2 net /SDRAM_CLK
+track F.Cu 119.5,229.6 119.5,224.6 width 0.2 net /SDRAM_CLK
+track F.Cu 120,135.1 122,135.1 width 0.2 net /RMII_REF_CLK
+track F.Cu 120,143.6 120,135.1 width 0.2 net /RMII_REF_CLK
+track F.Cu 121,101 122.5,101 width 0.2 net /RGMII_TXD3
+track F.Cu 121,106 121,101 width 0.2 net /RGMII_TXD3
+track F.Cu 121,153.6 121,157.1 width 0.2 net /QSPI_IO3
+track F.Cu 121,157.1 122.5,157.1 width 0.2 net /QSPI_IO3
+track F.Cu 121,166.6 122.5,166.6 width 0.2 net /M_A0
+track F.Cu 121,171.6 121,166.6 width 0.2 net /M_A0
+track F.Cu 121,224.6 121,229.6 width 0.2 net /SDRAM_CLK
+track F.Cu 121,229.6 122.5,229.6 width 0.2 net /SDRAM_CLK
+track F.Cu 122,135.1 122,143.6 width 0.2 net /RMII_REF_CLK
+track F.Cu 122,143.6 124,143.6 width 0.2 net /RMII_REF_CLK
+track F.Cu 122.5,101 122.5,106 width 0.2 net /RGMII_TXD3
+track F.Cu 122.5,106 124,106 width 0.2 net /RGMII_TXD3
+track F.Cu 122.5,153.6 124,153.6 width 0.2 net /QSPI_IO3
+track F.Cu 122.5,157.1 122.5,153.6 width 0.2 net /QSPI_IO3
+track F.Cu 122.5,166.6 122.5,171.6 width 0.2 net /M_A0
+track F.Cu 122.5,171.6 160,171.6 width 0.2 net /M_A0
+track F.Cu 122.5,224.6 124,224.6 width 0.2 net /SDRAM_CLK
+track F.Cu 122.5,229.6 122.5,224.6 width 0.2 net /SDRAM_CLK
+track F.Cu 124,101 125.5,101 width 0.2 net /RGMII_TXD3
+track F.Cu 124,106 124,101 width 0.2 net /RGMII_TXD3
+track F.Cu 124,135.1 126,135.1 width 0.2 net /RMII_REF_CLK
+track F.Cu 124,143.6 124,135.1 width 0.2 net /RMII_REF_CLK
+track F.Cu 124,153.6 124,157.1 width 0.2 net /QSPI_IO3
+track F.Cu 124,157.1 125.5,157.1 width 0.2 net /QSPI_IO3
+track F.Cu 124,224.6 124,229.6 width 0.2 net /SDRAM_CLK
+track F.Cu 124,229.6 125.5,229.6 width 0.2 net /SDRAM_CLK
+track F.Cu 125.5,101 125.5,106 width 0.2 net /RGMII_TXD3
+track F.Cu 125.5,106 127,106 width 0.2 net /RGMII_TXD3
+track F.Cu 125.5,153.6 127,153.6 width 0.2 net /QSPI_IO3
+track F.Cu 125.5,157.1 125.5,153.6 width 0.2 net /QSPI_IO3
+track F.Cu 125.5,224.6 127,224.6 width 0.2 net /SDRAM_CLK
+track F.Cu 125.5,229.6 125.5,224.6 width 0.2 net /SDRAM_CLK
+track F.Cu 126,135.1 126,143.6 width 0.2 net /RMII_REF_CLK
+track F.Cu 126,143.6 128,143.6 width 0.2 net /RMII_REF_CLK
+track F.Cu 127,101 128.5,101 width 0.2 net /RGMII_TXD3
+track F.Cu 127,106 127,101 width 0.2 net /RGMII_TXD3
+track F.Cu 127,153.6 127,157.1 width 0.2 net /QSPI_IO3
+track F.Cu 127,157.1 128.5,157.1 width 0.2 net /QSPI_IO3
+track F.Cu 127,224.6 127,229.6 width 0.2 net /SDRAM_CLK
+track F.Cu 127,229.6 128.5,229.6 width 0.2 net /SDRAM_CLK
+track F.Cu 128,135.1 130,135.1 width 0.2 net /RMII_REF_CLK
+track F.Cu 128,143.6 128,135.1 width 0.2 net /RMII_REF_CLK
+track F.Cu 128.5,101 128.5,106 width 0.2 net /RGMII_TXD3
+track F.Cu 128.5,106 160,106 width 0.2 net /RGMII_TXD3
+track F.Cu 128.5,153.6 130,153.6 width 0.2 net /QSPI_IO3
+track F.Cu 128.5,157.1 128.5,153.6 width 0.2 net /QSPI_IO3
+track F.Cu 128.5,224.6 130,224.6 width 0.2 net /SDRAM_CLK
+track F.Cu 128.5,229.6 128.5,224.6 width 0.2 net /SDRAM_CLK
+track F.Cu 130,135.1 130,143.6 width 0.2 net /RMII_REF_CLK
+track F.Cu 130,143.6 132,143.6 width 0.2 net /RMII_REF_CLK
+track F.Cu 130,153.6 130,157.1 width 0.2 net /QSPI_IO3
+track F.Cu 130,157.1 131.5,157.1 width 0.2 net /QSPI_IO3
+track F.Cu 130,198.6 130,203.6 width 0.2 net /CSI_D0_N
+track F.Cu 130,203.6 142,203.6 width 0.2 net /CSI_D0_N
+track F.Cu 130,224.6 130,229.6 width 0.2 net /SDRAM_CLK
+track F.Cu 130,229.6 131.5,229.6 width 0.2 net /SDRAM_CLK
+track F.Cu 130.5,198.1 130.5,203.1 width 0.2 net /CSI_D0_P
+track F.Cu 130.5,203.1 141.5,203.1 width 0.2 net /CSI_D0_P
+track F.Cu 131.5,153.6 133,153.6 width 0.2 net /QSPI_IO3
+track F.Cu 131.5,157.1 131.5,153.6 width 0.2 net /QSPI_IO3
+track F.Cu 131.5,224.6 133,224.6 width 0.2 net /SDRAM_CLK
+track F.Cu 131.5,229.6 131.5,224.6 width 0.2 net /SDRAM_CLK
+track F.Cu 132,135.1 134,135.1 width 0.2 net /RMII_REF_CLK
+track F.Cu 132,143.6 132,135.1 width 0.2 net /RMII_REF_CLK
+track F.Cu 133,153.6 133,157.1 width 0.2 net /QSPI_IO3
+track F.Cu 133,157.1 134.5,157.1 width 0.2 net /QSPI_IO3
+track F.Cu 133,224.6 133,229.6 width 0.2 net /SDRAM_CLK
+track F.Cu 133,229.6 134.5,229.6 width 0.2 net /SDRAM_CLK
+track F.Cu 134,135.1 134,143.6 width 0.2 net /RMII_REF_CLK
+track F.Cu 134,143.6 136,143.6 width 0.2 net /RMII_REF_CLK
+track F.Cu 134.5,153.6 136,153.6 width 0.2 net /QSPI_IO3
+track F.Cu 134.5,157.1 134.5,153.6 width 0.2 net /QSPI_IO3
+track F.Cu 134.5,224.6 136,224.6 width 0.2 net /SDRAM_CLK
+track F.Cu 134.5,229.6 134.5,224.6 width 0.2 net /SDRAM_CLK
+track F.Cu 136,135.1 138,135.1 width 0.2 net /RMII_REF_CLK
+track F.Cu 136,143.6 136,135.1 width 0.2 net /RMII_REF_CLK
+track F.Cu 136,153.6 136,157.1 width 0.2 net /QSPI_IO3
+track F.Cu 136,157.1 137.5,157.1 width 0.2 net /QSPI_IO3
+track F.Cu 136,224.6 136,229.6 width 0.2 net /SDRAM_CLK
+track F.Cu 136,229.6 137.5,229.6 width 0.2 net /SDRAM_CLK
+track F.Cu 137.5,153.6 139,153.6 width 0.2 net /QSPI_IO3
+track F.Cu 137.5,157.1 137.5,153.6 width 0.2 net /QSPI_IO3
+track F.Cu 137.5,224.6 139,224.6 width 0.2 net /SDRAM_CLK
+track F.Cu 137.5,229.6 137.5,224.6 width 0.2 net /SDRAM_CLK
+track F.Cu 138,135.1 141,135.1 width 0.2 net /RMII_REF_CLK
+track F.Cu 139,153.6 139,157.1 width 0.2 net /QSPI_IO3
+track F.Cu 139,157.1 140.5,157.1 width 0.2 net /QSPI_IO3
+track F.Cu 139,224.6 139,229.6 width 0.2 net /SDRAM_CLK
+track F.Cu 139,229.6 140.5,229.6 width 0.2 net /SDRAM_CLK
+track F.Cu 140.5,153.6 160,153.6 width 0.2 net /QSPI_IO3
+track F.Cu 140.5,157.1 140.5,153.6 width 0.2 net /QSPI_IO3
+track F.Cu 140.5,224.6 142,224.6 width 0.2 net /SDRAM_CLK
+track F.Cu 140.5,229.6 140.5,224.6 width 0.2 net /SDRAM_CLK
+track F.Cu 141,133.6 160,133.6 width 0.2 net /RMII_REF_CLK
+track F.Cu 141,135.1 141,133.6 width 0.2 net /RMII_REF_CLK
+track F.Cu 141.5,198.1 160,198.1 width 0.2 net /CSI_D0_P
+track F.Cu 141.5,203.1 141.5,198.1 width 0.2 net /CSI_D0_P
+track F.Cu 142,198.6 160,198.6 width 0.2 net /CSI_D0_N
+track F.Cu 142,203.6 142,198.6 width 0.2 net /CSI_D0_N
+track F.Cu 142,224.6 142,229.6 width 0.2 net /SDRAM_CLK
+track F.Cu 142,229.6 143.5,229.6 width 0.2 net /SDRAM_CLK
+track F.Cu 143.5,224.6 145,224.6 width 0.2 net /SDRAM_CLK
+track F.Cu 143.5,229.6 143.5,224.6 width 0.2 net /SDRAM_CLK
+track F.Cu 145,224.6 145,229.6 width 0.2 net /SDRAM_CLK
+track F.Cu 145,229.6 146.5,229.6 width 0.2 net /SDRAM_CLK
+track F.Cu 146.5,224.6 160,224.6 width 0.2 net /SDRAM_CLK
+track F.Cu 146.5,229.6 146.5,224.6 width 0.2 net /SDRAM_CLK
+track F.Cu 150,138.6 150,133.6 width 0.2 net /RMII_REF_CLK

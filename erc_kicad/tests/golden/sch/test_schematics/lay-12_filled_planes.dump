@@ -1,25 +1,25 @@
 board lay-12_filled_planes
 fp C1 lib Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm value 100nF side front at 120,105 rot 0 mount through_hole
-fp C1 text F.Fab 100nF at 120,107.5 size 1
-fp C1 text F.SilkS C1 at 120,102.5 size 1
+fp C1 text F.Fab 100nF at 120,107.5 size 1 stroke 0.15
+fp C1 text F.SilkS C1 at 120,102.5 size 1 stroke 0.15
 fp H1 lib MountingHole:MountingHole_3.2mm_M3_Pad value M3 side front at 135,125 rot 0 exclude_from_pos_files exclude_from_bom
-fp H1 text F.Fab M3 at 135,127.5 size 1
-fp H1 text F.SilkS H1 at 135,122.5 size 1
+fp H1 text F.Fab M3 at 135,127.5 size 1 stroke 0.15
+fp H1 text F.SilkS H1 at 135,122.5 size 1 stroke 0.15
 fp J1 lib Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical value Conn_01x02 side front at 105,105 rot 0 mount through_hole
-fp J1 text F.Fab Conn_01x02 at 105,107.5 size 1
-fp J1 text F.SilkS J1 at 105,102.5 size 1
+fp J1 text F.Fab Conn_01x02 at 105,107.5 size 1 stroke 0.15
+fp J1 text F.SilkS J1 at 105,102.5 size 1 stroke 0.15
 fp J2 lib Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical value Conn_01x02 side front at 110,105 rot 0 mount through_hole
-fp J2 text F.Fab Conn_01x02 at 110,107.5 size 1
-fp J2 text F.SilkS J2 at 110,102.5 size 1
+fp J2 text F.Fab Conn_01x02 at 110,107.5 size 1 stroke 0.15
+fp J2 text F.SilkS J2 at 110,102.5 size 1 stroke 0.15
 fp J3 lib Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical value Conn_01x02 side front at 115,105 rot 0 mount through_hole zone-connect 2
-fp J3 text F.Fab Conn_01x02 at 115,107.5 size 1
-fp J3 text F.SilkS J3 at 115,102.5 size 1
+fp J3 text F.Fab Conn_01x02 at 115,107.5 size 1 stroke 0.15
+fp J3 text F.SilkS J3 at 115,102.5 size 1 stroke 0.15
 fp J4 lib Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical value Conn_01x02 side front at 155,105 rot 0 mount through_hole
-fp J4 text F.Fab Conn_01x02 at 155,107.5 size 1
-fp J4 text F.SilkS J4 at 155,102.5 size 1
+fp J4 text F.Fab Conn_01x02 at 155,107.5 size 1 stroke 0.15
+fp J4 text F.SilkS J4 at 155,102.5 size 1 stroke 0.15
 fp J5 lib Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical value Conn_01x02 side front at 125,115 rot 0 mount through_hole
-fp J5 text F.Fab Conn_01x02 at 125,117.5 size 1
-fp J5 text F.SilkS J5 at 125,112.5 size 1
+fp J5 text F.Fab Conn_01x02 at 125,117.5 size 1 stroke 0.15
+fp J5 text F.SilkS J5 at 125,112.5 size 1 stroke 0.15
 label / local AUX at 119.38,48.26 net /AUX
 label / local GND at 43.18,50.8 net /GND
 label / local GND at 68.58,50.8 net /GND
@@ -39,7 +39,7 @@ layer 37 F.SilkS user user F.Silkscreen
 layer 39 F.Mask user
 layer 44 Edge.Cuts user
 layer 49 F.Fab user
-layout file lay-12_filled_planes.kicad_pcb
+layout file lay-12_filled_planes.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 net /AUX class = Default @ sch lay-12_filled_planes.kicad_sch note "effective net class"
 net /AUX kind named
 net /GND class = Default @ sch lay-12_filled_planes.kicad_sch note "effective net class"

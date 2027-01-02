@@ -3,6 +3,7 @@
 use crate::conn::protect::joined;
 use crate::hs::is_choke;
 use crate::hs::pair_links::usb_half;
+use crate::hs::usb_names::named_rate;
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::graph::{net_pins, part_nets};
@@ -50,7 +51,7 @@ static META: CheckMeta = CheckMeta {
 struct Rate {
     bits_per_second: f64,
     source: Provenance,
-    /// The transceivers that state it; empty for the project file
+    /// The transceivers that state it; empty for the project file and for names
     parts: BTreeSet<PartId>,
 }
 
@@ -95,9 +96,8 @@ fn lines(cx: &Ctx, choke: PartId) -> BTreeSet<NetId> {
 }
 
 /// The highest bit rate the project states for a line of the choke; else that of a USB 2.0 port, the lowest of the
-/// transceivers on it. `None` when one of them does not state it.
+/// transceivers on it, else the one its names tell. `None` when none of them tells it.
 fn rate(cx: &Ctx, choke: PartId) -> Option<Rate> {
-    let b = cx.board();
     let lines = lines(cx, choke);
     let stated = lines
         .iter()
@@ -112,6 +112,20 @@ fn rate(cx: &Ctx, choke: PartId) -> Option<Rate> {
             parts: BTreeSet::new(),
         });
     }
+    of_transceivers(cx, &lines).or_else(|| {
+        Some(Rate {
+            bits_per_second: named_rate(cx, &lines)?,
+            source: Provenance::Derived {
+                rule: "a name on the line says USB full speed".into(),
+            },
+            parts: BTreeSet::new(),
+        })
+    })
+}
+
+/// The lowest bit rate of the USB 2.0 transceivers on these lines; `None` when one of them does not state it
+fn of_transceivers(cx: &Ctx, lines: &BTreeSet<NetId>) -> Option<Rate> {
+    let b = cx.board();
     let transceivers: BTreeSet<PartId> = lines
         .iter()
         .flat_map(|n| net_pins(b, *n))
@@ -186,5 +200,30 @@ mod tests {
         // 398 MHz)
         let found = crate::testing::fingerprints(&super::Pas36, "pas-36_choke_for_a_slow_bus");
         assert_eq!(found, ["PAS-36:part L1", "PAS-36:part L4"], "{found:?}");
+    }
+
+    // No part data and no project file state the rate of L4's pair. At 1 Ω the choke passes less than the 6 MHz of
+    // full speed.
+    #[test]
+    fn a_name_tells_the_rate() {
+        let bit_rate = |names: [&str; 2]| {
+            let mut design = crate::testing::design("pas-36_choke_for_a_slow_bus");
+            for net in &mut design.boards[0].nets {
+                match net.name.as_str() {
+                    "/D_P" => net.name = names[0].to_owned(),
+                    "/D_N" => net.name = names[1].to_owned(),
+                    _ => {}
+                }
+            }
+            let mut opts = crate::RunOptions::default();
+            let set = opts.config.set_text("PAS-36.pair_impedance", "1");
+            set.expect("the check has the setting");
+            let report = crate::run_with(&[&super::Pas36], &design, &opts).expect("it runs");
+            let mut all = report.findings.iter();
+            all.find(|f| f.fingerprint_names() == "PAS-36:part L4")
+                .map(|f| f.message.contains("12 Mbit/s"))
+        };
+        assert_eq!(bit_rate(["/USBFS_D_P", "/USBFS_D_N"]), Some(true));
+        assert_eq!(bit_rate(["/USBHS_D_P", "/USBHS_D_N"]), None);
     }
 }

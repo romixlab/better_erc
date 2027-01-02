@@ -5,6 +5,8 @@ status: wip
 summary: Decoupling capacitor far from its pin.
 code:
   - erc_checks/src/lay/lay_17.rs
+related:
+  - LAY-31
 ---
 
-Missing: routed length, the ground via, rails that `DEC-7` already reports.
+Missing: rails that `DEC-7` already reports.

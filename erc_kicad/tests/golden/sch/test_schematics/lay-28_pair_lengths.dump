@@ -1,0 +1,949 @@
+board lay-28_pair_lengths
+fp C1 gfx F.CrtYd width 0.05 rect 128.99,149.04 131.01,150.16
+fp C1 lib Capacitor_SMD:C_0402_1005Metric value 100n side front at 130,149.6 rot 0 path /1a280000-0000-4000-8000-000000000013 mount smd
+fp C1 text F.Fab 100n at 130,148.1 size 1 stroke 0.15
+fp C1 text F.SilkS C1 at 130,148.1 size 1 stroke 0.15
+fp C2 gfx F.CrtYd width 0.05 rect 134.99,150.34 137.01,151.46
+fp C2 lib Capacitor_SMD:C_0402_1005Metric value 100n side front at 136,150.9 rot 0 path /1a280000-0000-4000-8000-000000000014 mount smd
+fp C2 text F.Fab 100n at 136,152.4 size 1 stroke 0.15
+fp C2 text F.SilkS C2 at 136,152.4 size 1 stroke 0.15
+fp J1 gfx F.CrtYd width 0.05 rect 159.15,99 167,118.9
+fp J1 lib Fixture:Edge_Pairs_P0.5mm value HDMI side front at 160,100 rot 0 path /1a280000-0000-4000-8000-000000000003 mount smd
+fp J1 text F.Fab HDMI at 160,97 size 1 stroke 0.15
+fp J1 text F.SilkS J1 at 160,97 size 1 stroke 0.15
+fp J2 gfx F.CrtYd width 0.05 rect 159.15,125 170.5,127
+fp J2 lib Fixture:Edge_Pair_P0.5mm value USB_B_Micro side front at 160,126 rot 0 path /1a280000-0000-4000-8000-000000000005 mount smd
+fp J2 text F.Fab USB_B_Micro at 160,123 size 1 stroke 0.15
+fp J2 text F.SilkS J2 at 160,123 size 1 stroke 0.15
+fp J3 gfx F.CrtYd width 0.05 rect 159.15,133 170.5,135
+fp J3 lib Fixture:Edge_Pair_P0.5mm value USB_B_Micro side front at 160,134 rot 0 path /1a280000-0000-4000-8000-000000000007 mount smd
+fp J3 text F.Fab USB_B_Micro at 160,131 size 1 stroke 0.15
+fp J3 text F.SilkS J3 at 160,131 size 1 stroke 0.15
+fp J4 gfx F.CrtYd width 0.05 rect 159.15,141 170.5,143
+fp J4 lib Fixture:Edge_Pair_P0.5mm value USB_B_Micro side front at 160,142 rot 0 path /1a280000-0000-4000-8000-000000000009 mount smd
+fp J4 text F.Fab USB_B_Micro at 160,139 size 1 stroke 0.15
+fp J4 text F.SilkS J4 at 160,139 size 1 stroke 0.15
+fp J5 gfx F.CrtYd width 0.05 rect 159.15,149 167,156.9
+fp J5 lib Fixture:Edge_Pairs_P0.5mm value USB3 side front at 160,150 rot 0 path /1a280000-0000-4000-8000-000000000012 mount smd
+fp J5 text F.Fab USB3 at 160,147 size 1 stroke 0.15
+fp J5 text F.SilkS J5 at 160,147 size 1 stroke 0.15
+fp J6 gfx F.CrtYd width 0.05 rect 100.5,189 105,191
+fp J6 lib Fixture:Header_1x02 value PWR side front at 101.5,190 rot 0 path /1a280000-0000-4000-8000-000000000021 mount through_hole
+fp J6 text F.Fab PWR at 101.5,187 size 1 stroke 0.15
+fp J6 text F.SilkS J6 at 101.5,187 size 1 stroke 0.15
+fp J7 gfx F.CrtYd width 0.05 rect 159.15,165 167,174.9
+fp J7 lib Fixture:Edge_Pairs_P0.5mm value HDMI_2CH side front at 160,166 rot 0 path /1a280000-0000-4000-8000-000000000018 mount smd
+fp J7 text F.Fab HDMI_2CH at 160,163 size 1 stroke 0.15
+fp J7 text F.SilkS J7 at 160,163 size 1 stroke 0.15
+fp J8 gfx F.CrtYd width 0.05 rect 159,181 170.5,185.5
+fp J8 lib Fixture:Edge_Pair_THT value USB_B_Micro side front at 160,182 rot 0 path /1a280000-0000-4000-8000-000000000020 mount through_hole
+fp J8 text F.Fab USB_B_Micro at 160,179 size 1 stroke 0.15
+fp J8 text F.SilkS J8 at 160,179 size 1 stroke 0.15
+fp TP1 gfx F.CrtYd width 0.05 rect 149.25,140.25 150.75,141.75
+fp TP1 lib TestPoint:TestPoint_Pad_D1.0mm value TestPoint side front at 150,142 rot 0 path /1a280000-0000-4000-8000-000000000010 mount smd
+fp TP1 text F.Fab TestPoint at 150,139 size 1 stroke 0.15
+fp TP1 text F.SilkS TP1 at 150,139 size 1 stroke 0.15
+fp TP2 gfx F.CrtYd width 0.05 rect 149.25,124.25 150.75,125.75
+fp TP2 lib TestPoint:TestPoint_Pad_D1.0mm value TestPoint side front at 150,126 rot 0 path /1a280000-0000-4000-8000-000000000015 mount smd
+fp TP2 text F.Fab TestPoint at 150,123 size 1 stroke 0.15
+fp TP2 text F.SilkS TP2 at 150,123 size 1 stroke 0.15
+fp TP3 gfx F.CrtYd width 0.05 rect 149.25,126.75 150.75,128.25
+fp TP3 lib TestPoint:TestPoint_Pad_D1.0mm value TestPoint side front at 150,126.5 rot 0 path /1a280000-0000-4000-8000-000000000016 mount smd
+fp TP3 text F.Fab TestPoint at 150,129.5 size 1 stroke 0.15
+fp TP3 text F.SilkS TP3 at 150,129.5 size 1 stroke 0.15
+fp U1 gfx F.CrtYd width 0.05 rect 100.5,99 112.85,118.9
+fp U1 lib Fixture:IC_Pairs_P0.5mm value HDMI_TX side front at 112,100 rot 0 path /1a280000-0000-4000-8000-000000000002 mount smd
+fp U1 text F.Fab HDMI_TX at 112,97 size 1 stroke 0.15
+fp U1 text F.SilkS U1 at 112,97 size 1 stroke 0.15
+fp U2 gfx F.CrtYd width 0.05 rect 100.5,125 112.85,127
+fp U2 lib Fixture:IC_Pair_P0.5mm value TUSB1210BRHBR side front at 112,126 rot 0 path /1a280000-0000-4000-8000-000000000004 mount smd
+fp U2 text F.Fab TUSB1210BRHBR at 112,123 size 1 stroke 0.15
+fp U2 text F.SilkS U2 at 112,123 size 1 stroke 0.15
+fp U3 gfx F.CrtYd width 0.05 rect 100.5,133 112.85,135
+fp U3 lib Fixture:IC_Pair_P0.5mm value USB_PHY side front at 112,134 rot 0 path /1a280000-0000-4000-8000-000000000006 mount smd
+fp U3 text F.Fab USB_PHY at 112,131 size 1 stroke 0.15
+fp U3 text F.SilkS U3 at 112,131 size 1 stroke 0.15
+fp U4 gfx F.CrtYd width 0.05 rect 100.5,141 112.85,143
+fp U4 lib Fixture:IC_Pair_P0.5mm value USB_PHY side front at 112,142 rot 0 path /1a280000-0000-4000-8000-000000000008 mount smd
+fp U4 text F.Fab USB_PHY at 112,139 size 1 stroke 0.15
+fp U4 text F.SilkS U4 at 112,139 size 1 stroke 0.15
+fp U5 gfx F.CrtYd width 0.05 rect 100.5,149 112.85,156.9
+fp U5 lib Fixture:IC_Pairs_P0.5mm value USB3_CONTROLLER side front at 112,150 rot 0 path /1a280000-0000-4000-8000-000000000011 mount smd
+fp U5 text F.Fab USB3_CONTROLLER at 112,147 size 1 stroke 0.15
+fp U5 text F.SilkS U5 at 112,147 size 1 stroke 0.15
+fp U6 gfx F.CrtYd width 0.05 rect 100.5,165 112.85,174.9
+fp U6 lib Fixture:IC_Pairs_P0.5mm value HDMI_RETIMER side front at 112,166 rot 0 path /1a280000-0000-4000-8000-000000000017 mount smd
+fp U6 text F.Fab HDMI_RETIMER at 112,163 size 1 stroke 0.15
+fp U6 text F.SilkS U6 at 112,163 size 1 stroke 0.15
+fp U7 gfx F.CrtYd width 0.05 rect 100.5,181 113,185.5
+fp U7 lib Fixture:Module_THT value USB_PHY side front at 112,182 rot 0 path /1a280000-0000-4000-8000-000000000019 mount through_hole
+fp U7 text F.Fab USB_PHY at 112,179 size 1 stroke 0.15
+fp U7 text F.SilkS U7 at 112,179 size 1 stroke 0.15
+gfx Edge.Cuts width 0.1 rect 98,91 173,194
+label / local +3V3 at 55.88,40.64 net /+3V3
+label / local +3V3 at 55.88,96.52 net /+3V3
+label / local +3V3 at 55.88,119.38 net /+3V3
+label / local +3V3 at 55.88,142.24 net /+3V3
+label / local +3V3 at 55.88,167.64 net /+3V3
+label / local +3V3 at 55.88,198.12 net /+3V3
+label / local +3V3 at 55.88,226.06 net /+3V3
+label / local +3V3 at 157.48,200.66 net /+3V3
+label / local GND at 55.88,43.18 net /GND
+label / local GND at 55.88,99.06 net /GND
+label / local GND at 55.88,121.92 net /GND
+label / local GND at 55.88,144.78 net /GND
+label / local GND at 55.88,170.18 net /GND
+label / local GND at 55.88,200.66 net /GND
+label / local GND at 55.88,228.6 net /GND
+label / local GND at 157.48,203.2 net /GND
+label / local GND at 198.12,40.64 net /GND
+label / local GND at 198.12,96.52 net /GND
+label / local GND at 198.12,119.38 net /GND
+label / local GND at 198.12,142.24 net /GND
+label / local GND at 198.12,167.64 net /GND
+label / local GND at 198.12,223.52 net /GND
+label / local GND at 198.12,248.92 net /GND
+label / local RT_TMDS_D0_N at 96.52,200.66 net /RT_TMDS_D0_N
+label / local RT_TMDS_D0_N at 157.48,226.06 net /RT_TMDS_D0_N
+label / local RT_TMDS_D0_P at 96.52,198.12 net /RT_TMDS_D0_P
+label / local RT_TMDS_D0_P at 157.48,223.52 net /RT_TMDS_D0_P
+label / local RT_TMDS_D1_N at 96.52,205.74 net /RT_TMDS_D1_N
+label / local RT_TMDS_D1_N at 157.48,231.14 net /RT_TMDS_D1_N
+label / local RT_TMDS_D1_P at 96.52,203.2 net /RT_TMDS_D1_P
+label / local RT_TMDS_D1_P at 157.48,228.6 net /RT_TMDS_D1_P
+label / local SSRX_N at 96.52,175.26 net /SSRX_N
+label / local SSRX_N at 157.48,175.26 net /SSRX_N
+label / local SSRX_P at 96.52,172.72 net /SSRX_P
+label / local SSRX_P at 157.48,172.72 net /SSRX_P
+label / local SSTX_C_N at 96.52,170.18 net /SSTX_C_N
+label / local SSTX_C_N at 231.14,185.42 net /SSTX_C_N
+label / local SSTX_C_P at 96.52,167.64 net /SSTX_C_P
+label / local SSTX_C_P at 231.14,165.1 net /SSTX_C_P
+label / local SSTX_N at 157.48,170.18 net /SSTX_N
+label / local SSTX_N at 271.78,185.42 net /SSTX_N
+label / local SSTX_P at 157.48,167.64 net /SSTX_P
+label / local SSTX_P at 271.78,165.1 net /SSTX_P
+label / local TMDS_CLK_N at 96.52,43.18 net /TMDS_CLK_N
+label / local TMDS_CLK_N at 157.48,43.18 net /TMDS_CLK_N
+label / local TMDS_CLK_P at 96.52,40.64 net /TMDS_CLK_P
+label / local TMDS_CLK_P at 157.48,40.64 net /TMDS_CLK_P
+label / local TMDS_D0_N at 96.52,48.26 net /TMDS_D0_N
+label / local TMDS_D0_N at 157.48,48.26 net /TMDS_D0_N
+label / local TMDS_D0_P at 96.52,45.72 net /TMDS_D0_P
+label / local TMDS_D0_P at 157.48,45.72 net /TMDS_D0_P
+label / local TMDS_D1_N at 96.52,53.34 net /TMDS_D1_N
+label / local TMDS_D1_N at 157.48,53.34 net /TMDS_D1_N
+label / local TMDS_D1_P at 96.52,50.8 net /TMDS_D1_P
+label / local TMDS_D1_P at 157.48,50.8 net /TMDS_D1_P
+label / local TMDS_D2_N at 96.52,58.42 net /TMDS_D2_N
+label / local TMDS_D2_N at 157.48,58.42 net /TMDS_D2_N
+label / local TMDS_D2_P at 96.52,55.88 net /TMDS_D2_P
+label / local TMDS_D2_P at 157.48,55.88 net /TMDS_D2_P
+label / local USB_AUX_DM at 96.52,144.78 net /USB_AUX_DM
+label / local USB_AUX_DM at 157.48,144.78 net /USB_AUX_DM
+label / local USB_AUX_DP at 96.52,142.24 net /USB_AUX_DP
+label / local USB_AUX_DP at 157.48,142.24 net /USB_AUX_DP
+label / local USB_AUX_DP at 231.14,144.78 net /USB_AUX_DP
+label / local USB_HOST_DM at 96.52,99.06 net /USB_HOST_DM
+label / local USB_HOST_DM at 157.48,99.06 net /USB_HOST_DM
+label / local USB_HOST_DM at 231.14,104.14 net /USB_HOST_DM
+label / local USB_HOST_DP at 96.52,96.52 net /USB_HOST_DP
+label / local USB_HOST_DP at 157.48,96.52 net /USB_HOST_DP
+label / local USB_HOST_DP at 231.14,88.9 net /USB_HOST_DP
+label / local USB_LINK_DM at 96.52,228.6 net /USB_LINK_DM
+label / local USB_LINK_DM at 157.48,251.46 net /USB_LINK_DM
+label / local USB_LINK_DP at 96.52,226.06 net /USB_LINK_DP
+label / local USB_LINK_DP at 157.48,248.92 net /USB_LINK_DP
+label / local USB_SLOW_DM at 96.52,121.92 net /USB_SLOW_DM
+label / local USB_SLOW_DM at 157.48,121.92 net /USB_SLOW_DM
+label / local USB_SLOW_DP at 96.52,119.38 net /USB_SLOW_DP
+label / local USB_SLOW_DP at 157.48,119.38 net /USB_SLOW_DP
+label / local VBUS at 198.12,99.06 net /VBUS
+label / local VBUS at 198.12,121.92 net /VBUS
+label / local VBUS at 198.12,144.78 net /VBUS
+label / local VBUS at 198.12,251.46 net /VBUS
+layer 0 F.Cu signal
+layer 1 In1.Cu signal
+layer 2 In2.Cu signal
+layer 31 B.Cu signal
+layer 34 B.Paste user
+layer 35 F.Paste user
+layer 37 F.SilkS user user F.Silkscreen
+layer 38 B.Mask user
+layer 39 F.Mask user
+layer 44 Edge.Cuts user
+layer 47 F.CrtYd user user F.Courtyard
+layer 49 F.Fab user
+layout file lay-28_pair_lengths.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,stackup,drills,library,texts,part-silk
+net /+3V3 class = Default @ sch lay-28_pair_lengths.kicad_sch note "effective net class"
+net /+3V3 kind named
+net /GND class = Default @ sch lay-28_pair_lengths.kicad_sch note "effective net class"
+net /GND kind named
+net /RT_TMDS_D0_N class = Default @ sch lay-28_pair_lengths.kicad_sch note "effective net class"
+net /RT_TMDS_D0_N kind named
+net /RT_TMDS_D0_P class = Default @ sch lay-28_pair_lengths.kicad_sch note "effective net class"
+net /RT_TMDS_D0_P kind named
+net /RT_TMDS_D1_N class = Default @ sch lay-28_pair_lengths.kicad_sch note "effective net class"
+net /RT_TMDS_D1_N kind named
+net /RT_TMDS_D1_P class = Default @ sch lay-28_pair_lengths.kicad_sch note "effective net class"
+net /RT_TMDS_D1_P kind named
+net /SSRX_N class = Default @ sch lay-28_pair_lengths.kicad_sch note "effective net class"
+net /SSRX_N kind named
+net /SSRX_P class = Default @ sch lay-28_pair_lengths.kicad_sch note "effective net class"
+net /SSRX_P kind named
+net /SSTX_C_N class = Default @ sch lay-28_pair_lengths.kicad_sch note "effective net class"
+net /SSTX_C_N kind named
+net /SSTX_C_P class = Default @ sch lay-28_pair_lengths.kicad_sch note "effective net class"
+net /SSTX_C_P kind named
+net /SSTX_N class = Default @ sch lay-28_pair_lengths.kicad_sch note "effective net class"
+net /SSTX_N kind named
+net /SSTX_P class = Default @ sch lay-28_pair_lengths.kicad_sch note "effective net class"
+net /SSTX_P kind named
+net /TMDS_CLK_N class = Default @ sch lay-28_pair_lengths.kicad_sch note "effective net class"
+net /TMDS_CLK_N kind named
+net /TMDS_CLK_P class = Default @ sch lay-28_pair_lengths.kicad_sch note "effective net class"
+net /TMDS_CLK_P kind named
+net /TMDS_D0_N class = Default @ sch lay-28_pair_lengths.kicad_sch note "effective net class"
+net /TMDS_D0_N kind named
+net /TMDS_D0_P class = Default @ sch lay-28_pair_lengths.kicad_sch note "effective net class"
+net /TMDS_D0_P kind named
+net /TMDS_D1_N class = Default @ sch lay-28_pair_lengths.kicad_sch note "effective net class"
+net /TMDS_D1_N kind named
+net /TMDS_D1_P class = Default @ sch lay-28_pair_lengths.kicad_sch note "effective net class"
+net /TMDS_D1_P kind named
+net /TMDS_D2_N class = Default @ sch lay-28_pair_lengths.kicad_sch note "effective net class"
+net /TMDS_D2_N kind named
+net /TMDS_D2_P class = Default @ sch lay-28_pair_lengths.kicad_sch note "effective net class"
+net /TMDS_D2_P kind named
+net /USB_AUX_DM class = Default @ sch lay-28_pair_lengths.kicad_sch note "effective net class"
+net /USB_AUX_DM kind named
+net /USB_AUX_DP class = Default @ sch lay-28_pair_lengths.kicad_sch note "effective net class"
+net /USB_AUX_DP kind named
+net /USB_HOST_DM class = Default @ sch lay-28_pair_lengths.kicad_sch note "effective net class"
+net /USB_HOST_DM kind named
+net /USB_HOST_DP class = Default @ sch lay-28_pair_lengths.kicad_sch note "effective net class"
+net /USB_HOST_DP kind named
+net /USB_LINK_DM class = Default @ sch lay-28_pair_lengths.kicad_sch note "effective net class"
+net /USB_LINK_DM kind named
+net /USB_LINK_DP class = Default @ sch lay-28_pair_lengths.kicad_sch note "effective net class"
+net /USB_LINK_DP kind named
+net /USB_SLOW_DM class = Default @ sch lay-28_pair_lengths.kicad_sch note "effective net class"
+net /USB_SLOW_DM kind named
+net /USB_SLOW_DP class = Default @ sch lay-28_pair_lengths.kicad_sch note "effective net class"
+net /USB_SLOW_DP kind named
+net /VBUS class = Default @ sch lay-28_pair_lengths.kicad_sch note "effective net class"
+net /VBUS kind named
+pad C1 1 kind smd shape rect at 129.52,149.6 rot 0 size 0.56,0.62 layers F.Cu,F.Paste,F.Mask net /SSTX_C_P
+pad C1 2 kind smd shape rect at 130.48,149.6 rot 0 size 0.56,0.62 layers F.Cu,F.Paste,F.Mask net /SSTX_P
+pad C2 1 kind smd shape rect at 135.52,150.9 rot 0 size 0.56,0.62 layers F.Cu,F.Paste,F.Mask net /SSTX_C_N
+pad C2 2 kind smd shape rect at 136.48,150.9 rot 0 size 0.56,0.62 layers F.Cu,F.Paste,F.Mask net /SSTX_N
+pad J1 1 kind smd shape rect at 160,118 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /TMDS_D2_P
+pad J1 3 kind smd shape rect at 160,118.5 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /TMDS_D2_N
+pad J1 4 kind smd shape rect at 160,112 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /TMDS_D1_P
+pad J1 6 kind smd shape rect at 160,112.5 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /TMDS_D1_N
+pad J1 7 kind smd shape rect at 160,106 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /TMDS_D0_P
+pad J1 9 kind smd shape rect at 160,106.5 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /TMDS_D0_N
+pad J1 10 kind smd shape rect at 160,100 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /TMDS_CLK_P
+pad J1 12 kind smd shape rect at 160,100.5 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /TMDS_CLK_N
+pad J1 17 kind thru_hole shape circle at 166,100 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /GND
+pad J2 1 kind thru_hole shape circle at 169.5,126 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /VBUS
+pad J2 2 kind smd shape rect at 160,126.5 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /USB_HOST_DM
+pad J2 3 kind smd shape rect at 160,126 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /USB_HOST_DP
+pad J2 5 kind thru_hole shape circle at 166,126 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /GND
+pad J3 1 kind thru_hole shape circle at 169.5,134 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /VBUS
+pad J3 2 kind smd shape rect at 160,134.5 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /USB_SLOW_DM
+pad J3 3 kind smd shape rect at 160,134 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /USB_SLOW_DP
+pad J3 5 kind thru_hole shape circle at 166,134 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /GND
+pad J4 1 kind thru_hole shape circle at 169.5,142 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /VBUS
+pad J4 2 kind smd shape rect at 160,142.5 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /USB_AUX_DM
+pad J4 3 kind smd shape rect at 160,142 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /USB_AUX_DP
+pad J4 5 kind thru_hole shape circle at 166,142 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /GND
+pad J5 1 kind smd shape rect at 160,150 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /SSTX_P
+pad J5 2 kind smd shape rect at 160,150.5 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /SSTX_N
+pad J5 3 kind smd shape rect at 160,156 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /SSRX_P
+pad J5 4 kind smd shape rect at 160,156.5 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /SSRX_N
+pad J5 5 kind thru_hole shape circle at 166,150 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /GND
+pad J6 1 kind thru_hole shape circle at 101.5,190 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /+3V3
+pad J6 2 kind thru_hole shape circle at 104,190 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /GND
+pad J7 1 kind smd shape rect at 160,166 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /RT_TMDS_D0_P
+pad J7 2 kind smd shape rect at 160,166.5 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /RT_TMDS_D0_N
+pad J7 3 kind smd shape rect at 160,174 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /RT_TMDS_D1_P
+pad J7 4 kind smd shape rect at 160,174.5 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /RT_TMDS_D1_N
+pad J7 5 kind thru_hole shape circle at 166,166 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /GND
+pad J8 1 kind thru_hole shape circle at 169.5,182 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /VBUS
+pad J8 2 kind thru_hole shape circle at 160,184.5 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /USB_LINK_DM
+pad J8 3 kind thru_hole shape circle at 160,182 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /USB_LINK_DP
+pad J8 5 kind thru_hole shape circle at 166,182 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /GND
+pad TP1 1 kind smd shape rect at 150,141 rot 0 size 1,1 layers F.Cu,F.Paste,F.Mask net /USB_AUX_DP
+pad TP2 1 kind smd shape rect at 150,125 rot 0 size 1,1 layers F.Cu,F.Paste,F.Mask net /USB_HOST_DP
+pad TP3 1 kind smd shape rect at 150,127.5 rot 0 size 1,1 layers F.Cu,F.Paste,F.Mask net /USB_HOST_DM
+pad U1 1 kind smd shape rect at 112,100 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /TMDS_CLK_P
+pad U1 2 kind smd shape rect at 112,100.5 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /TMDS_CLK_N
+pad U1 3 kind smd shape rect at 112,106 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /TMDS_D0_P
+pad U1 4 kind smd shape rect at 112,106.5 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /TMDS_D0_N
+pad U1 5 kind smd shape rect at 112,112 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /TMDS_D1_P
+pad U1 6 kind smd shape rect at 112,112.5 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /TMDS_D1_N
+pad U1 7 kind smd shape rect at 112,118 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /TMDS_D2_P
+pad U1 8 kind smd shape rect at 112,118.5 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /TMDS_D2_N
+pad U1 20 kind thru_hole shape circle at 101.5,100 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /+3V3
+pad U1 21 kind thru_hole shape circle at 104,100 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /GND
+pad U2 18 kind smd shape rect at 112,126 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /USB_HOST_DP
+pad U2 19 kind smd shape rect at 112,126.5 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /USB_HOST_DM
+pad U2 20 kind thru_hole shape circle at 101.5,126 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /+3V3
+pad U2 21 kind thru_hole shape circle at 104,126 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /GND
+pad U3 1 kind smd shape rect at 112,134 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /USB_SLOW_DP
+pad U3 2 kind smd shape rect at 112,134.5 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /USB_SLOW_DM
+pad U3 20 kind thru_hole shape circle at 101.5,134 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /+3V3
+pad U3 21 kind thru_hole shape circle at 104,134 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /GND
+pad U4 1 kind smd shape rect at 112,142 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /USB_AUX_DP
+pad U4 2 kind smd shape rect at 112,142.5 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /USB_AUX_DM
+pad U4 20 kind thru_hole shape circle at 101.5,142 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /+3V3
+pad U4 21 kind thru_hole shape circle at 104,142 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /GND
+pad U5 1 kind smd shape rect at 112,150 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /SSTX_C_P
+pad U5 2 kind smd shape rect at 112,150.5 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /SSTX_C_N
+pad U5 3 kind smd shape rect at 112,156 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /SSRX_P die-length 3
+pad U5 4 kind smd shape rect at 112,156.5 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /SSRX_N
+pad U5 20 kind thru_hole shape circle at 101.5,150 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /+3V3
+pad U5 21 kind thru_hole shape circle at 104,150 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /GND
+pad U6 1 kind smd shape rect at 112,166 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /RT_TMDS_D0_P
+pad U6 2 kind smd shape rect at 112,166.5 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /RT_TMDS_D0_N
+pad U6 3 kind smd shape rect at 112,174 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /RT_TMDS_D1_P
+pad U6 4 kind smd shape rect at 112,174.5 rot 0 size 1.2,0.3 layers F.Cu,F.Paste,F.Mask net /RT_TMDS_D1_N
+pad U6 20 kind thru_hole shape circle at 101.5,166 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /+3V3
+pad U6 21 kind thru_hole shape circle at 104,166 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /GND
+pad U7 1 kind thru_hole shape circle at 112,182 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /USB_LINK_DP
+pad U7 2 kind thru_hole shape circle at 112,184.5 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /USB_LINK_DM
+pad U7 20 kind thru_hole shape circle at 101.5,182 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /+3V3
+pad U7 21 kind thru_hole shape circle at 104,182 rot 0 size 1.5,1.5 drill 0.8,0.8 layers *.Cu,*.Mask net /GND
+part C1 field Description = "Unpolarized capacitor" @ sch lay-28_pair_lengths.kicad_sch
+part C1 field Footprint = Capacitor_SMD:C_0402_1005Metric @ sch lay-28_pair_lengths.kicad_sch
+part C1 field Value = 100n @ sch lay-28_pair_lengths.kicad_sch
+part C1 flag dnp = no @ sch lay-28_pair_lengths.kicad_sch
+part C1 flag exclude_from_sim = no @ sch lay-28_pair_lengths.kicad_sch
+part C1 flag in_bom = yes @ sch lay-28_pair_lengths.kicad_sch
+part C1 flag on_board = yes @ sch lay-28_pair_lengths.kicad_sch
+part C1 lib Device:C sheet / symbol Device:C
+part C1 unit 1 sheet / uuid 1a280000-0000-4000-8000-000000000013 line 329 at 251.46,165.1 rot 0
+part C1 value = text 100n @ sch lay-28_pair_lengths.kicad_sch note "from the Value field"
+part C2 field Description = "Unpolarized capacitor" @ sch lay-28_pair_lengths.kicad_sch
+part C2 field Footprint = Capacitor_SMD:C_0402_1005Metric @ sch lay-28_pair_lengths.kicad_sch
+part C2 field Value = 100n @ sch lay-28_pair_lengths.kicad_sch
+part C2 flag dnp = no @ sch lay-28_pair_lengths.kicad_sch
+part C2 flag exclude_from_sim = no @ sch lay-28_pair_lengths.kicad_sch
+part C2 flag in_bom = yes @ sch lay-28_pair_lengths.kicad_sch
+part C2 flag on_board = yes @ sch lay-28_pair_lengths.kicad_sch
+part C2 lib Device:C sheet / symbol Device:C
+part C2 unit 1 sheet / uuid 1a280000-0000-4000-8000-000000000014 line 337 at 251.46,185.42 rot 0
+part C2 value = text 100n @ sch lay-28_pair_lengths.kicad_sch note "from the Value field"
+part J1 field Description = "HDMI type A connector" @ sch lay-28_pair_lengths.kicad_sch
+part J1 field Footprint = Fixture:Edge_Pairs_P0.5mm @ sch lay-28_pair_lengths.kicad_sch
+part J1 field Value = HDMI @ sch lay-28_pair_lengths.kicad_sch
+part J1 flag dnp = no @ sch lay-28_pair_lengths.kicad_sch
+part J1 flag exclude_from_sim = no @ sch lay-28_pair_lengths.kicad_sch
+part J1 flag in_bom = yes @ sch lay-28_pair_lengths.kicad_sch
+part J1 flag on_board = yes @ sch lay-28_pair_lengths.kicad_sch
+part J1 lib Connector:HDMI_A sheet / symbol Connector:HDMI_A
+part J1 unit 1 sheet / uuid 1a280000-0000-4000-8000-000000000003 line 224 at 177.8,50.8 rot 0
+part J1 value = text HDMI @ sch lay-28_pair_lengths.kicad_sch note "from the Value field"
+part J2 field Description = "USB Micro Type B connector" @ sch lay-28_pair_lengths.kicad_sch
+part J2 field Footprint = Fixture:Edge_Pair_P0.5mm @ sch lay-28_pair_lengths.kicad_sch
+part J2 field Value = USB_B_Micro @ sch lay-28_pair_lengths.kicad_sch
+part J2 flag dnp = no @ sch lay-28_pair_lengths.kicad_sch
+part J2 flag exclude_from_sim = no @ sch lay-28_pair_lengths.kicad_sch
+part J2 flag in_bom = yes @ sch lay-28_pair_lengths.kicad_sch
+part J2 flag on_board = yes @ sch lay-28_pair_lengths.kicad_sch
+part J2 lib Connector:USB_B_Micro sheet / symbol Connector:USB_B_Micro
+part J2 unit 1 sheet / uuid 1a280000-0000-4000-8000-000000000005 line 249 at 177.8,99.06 rot 0
+part J2 value = text USB_B_Micro @ sch lay-28_pair_lengths.kicad_sch note "from the Value field"
+part J3 field Description = "USB Micro Type B connector" @ sch lay-28_pair_lengths.kicad_sch
+part J3 field Footprint = Fixture:Edge_Pair_P0.5mm @ sch lay-28_pair_lengths.kicad_sch
+part J3 field Value = USB_B_Micro @ sch lay-28_pair_lengths.kicad_sch
+part J3 flag dnp = no @ sch lay-28_pair_lengths.kicad_sch
+part J3 flag exclude_from_sim = no @ sch lay-28_pair_lengths.kicad_sch
+part J3 flag in_bom = yes @ sch lay-28_pair_lengths.kicad_sch
+part J3 flag on_board = yes @ sch lay-28_pair_lengths.kicad_sch
+part J3 lib Connector:USB_B_Micro sheet / symbol Connector:USB_B_Micro
+part J3 unit 1 sheet / uuid 1a280000-0000-4000-8000-000000000007 line 269 at 177.8,121.92 rot 0
+part J3 value = text USB_B_Micro @ sch lay-28_pair_lengths.kicad_sch note "from the Value field"
+part J4 field Description = "USB Micro Type B connector" @ sch lay-28_pair_lengths.kicad_sch
+part J4 field Footprint = Fixture:Edge_Pair_P0.5mm @ sch lay-28_pair_lengths.kicad_sch
+part J4 field Value = USB_B_Micro @ sch lay-28_pair_lengths.kicad_sch
+part J4 flag dnp = no @ sch lay-28_pair_lengths.kicad_sch
+part J4 flag exclude_from_sim = no @ sch lay-28_pair_lengths.kicad_sch
+part J4 flag in_bom = yes @ sch lay-28_pair_lengths.kicad_sch
+part J4 flag on_board = yes @ sch lay-28_pair_lengths.kicad_sch
+part J4 lib Connector:USB_B_Micro sheet / symbol Connector:USB_B_Micro
+part J4 unit 1 sheet / uuid 1a280000-0000-4000-8000-000000000009 line 289 at 177.8,144.78 rot 0
+part J4 value = text USB_B_Micro @ sch lay-28_pair_lengths.kicad_sch note "from the Value field"
+part J5 field Description = "Generic connector, single row, 01x05" @ sch lay-28_pair_lengths.kicad_sch
+part J5 field Footprint = Fixture:Edge_Pairs_P0.5mm @ sch lay-28_pair_lengths.kicad_sch
+part J5 field Value = USB3 @ sch lay-28_pair_lengths.kicad_sch
+part J5 flag dnp = no @ sch lay-28_pair_lengths.kicad_sch
+part J5 flag exclude_from_sim = no @ sch lay-28_pair_lengths.kicad_sch
+part J5 flag in_bom = yes @ sch lay-28_pair_lengths.kicad_sch
+part J5 flag on_board = yes @ sch lay-28_pair_lengths.kicad_sch
+part J5 lib Connector_Generic:Conn_01x05 sheet / symbol Connector_Generic:Conn_01x05
+part J5 unit 1 sheet / uuid 1a280000-0000-4000-8000-000000000012 line 318 at 177.8,172.72 rot 0
+part J5 value = text USB3 @ sch lay-28_pair_lengths.kicad_sch note "from the Value field"
+part J6 field Description = "Generic connector, single row, 01x02" @ sch lay-28_pair_lengths.kicad_sch
+part J6 field Footprint = Fixture:Header_1x02 @ sch lay-28_pair_lengths.kicad_sch
+part J6 field Value = PWR @ sch lay-28_pair_lengths.kicad_sch
+part J6 flag dnp = no @ sch lay-28_pair_lengths.kicad_sch
+part J6 flag exclude_from_sim = no @ sch lay-28_pair_lengths.kicad_sch
+part J6 flag in_bom = yes @ sch lay-28_pair_lengths.kicad_sch
+part J6 flag on_board = yes @ sch lay-28_pair_lengths.kicad_sch
+part J6 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J6 unit 1 sheet / uuid 1a280000-0000-4000-8000-000000000021 line 402 at 177.8,203.2 rot 0
+part J6 value = text PWR @ sch lay-28_pair_lengths.kicad_sch note "from the Value field"
+part J7 field Description = "HDMI connector" @ sch lay-28_pair_lengths.kicad_sch
+part J7 field Footprint = Fixture:Edge_Pairs_P0.5mm @ sch lay-28_pair_lengths.kicad_sch
+part J7 field Value = HDMI_2CH @ sch lay-28_pair_lengths.kicad_sch
+part J7 flag dnp = no @ sch lay-28_pair_lengths.kicad_sch
+part J7 flag exclude_from_sim = no @ sch lay-28_pair_lengths.kicad_sch
+part J7 flag in_bom = yes @ sch lay-28_pair_lengths.kicad_sch
+part J7 flag on_board = yes @ sch lay-28_pair_lengths.kicad_sch
+part J7 lib Connector_Fixture:HDMI_2CH sheet / symbol Connector_Fixture:HDMI_2CH
+part J7 unit 1 sheet / uuid 1a280000-0000-4000-8000-000000000018 line 371 at 177.8,228.6 rot 0
+part J7 value = text HDMI_2CH @ sch lay-28_pair_lengths.kicad_sch note "from the Value field"
+part J8 field Description = "USB Micro Type B connector" @ sch lay-28_pair_lengths.kicad_sch
+part J8 field Footprint = Fixture:Edge_Pair_THT @ sch lay-28_pair_lengths.kicad_sch
+part J8 field Value = USB_B_Micro @ sch lay-28_pair_lengths.kicad_sch
+part J8 flag dnp = no @ sch lay-28_pair_lengths.kicad_sch
+part J8 flag exclude_from_sim = no @ sch lay-28_pair_lengths.kicad_sch
+part J8 flag in_bom = yes @ sch lay-28_pair_lengths.kicad_sch
+part J8 flag on_board = yes @ sch lay-28_pair_lengths.kicad_sch
+part J8 lib Connector:USB_B_Micro sheet / symbol Connector:USB_B_Micro
+part J8 unit 1 sheet / uuid 1a280000-0000-4000-8000-000000000020 line 392 at 177.8,251.46 rot 0
+part J8 value = text USB_B_Micro @ sch lay-28_pair_lengths.kicad_sch note "from the Value field"
+part TP1 field Description = "test point" @ sch lay-28_pair_lengths.kicad_sch
+part TP1 field Footprint = TestPoint:TestPoint_Pad_D1.0mm @ sch lay-28_pair_lengths.kicad_sch
+part TP1 field Value = TestPoint @ sch lay-28_pair_lengths.kicad_sch
+part TP1 flag dnp = no @ sch lay-28_pair_lengths.kicad_sch
+part TP1 flag exclude_from_sim = no @ sch lay-28_pair_lengths.kicad_sch
+part TP1 flag in_bom = yes @ sch lay-28_pair_lengths.kicad_sch
+part TP1 flag on_board = yes @ sch lay-28_pair_lengths.kicad_sch
+part TP1 lib Connector:TestPoint sheet / symbol Connector:TestPoint
+part TP1 unit 1 sheet / uuid 1a280000-0000-4000-8000-000000000010 line 299 at 251.46,144.78 rot 0
+part TP1 value = text TestPoint @ sch lay-28_pair_lengths.kicad_sch note "from the Value field"
+part TP2 field Description = "test point" @ sch lay-28_pair_lengths.kicad_sch
+part TP2 field Footprint = TestPoint:TestPoint_Pad_D1.0mm @ sch lay-28_pair_lengths.kicad_sch
+part TP2 field Value = TestPoint @ sch lay-28_pair_lengths.kicad_sch
+part TP2 flag dnp = no @ sch lay-28_pair_lengths.kicad_sch
+part TP2 flag exclude_from_sim = no @ sch lay-28_pair_lengths.kicad_sch
+part TP2 flag in_bom = yes @ sch lay-28_pair_lengths.kicad_sch
+part TP2 flag on_board = yes @ sch lay-28_pair_lengths.kicad_sch
+part TP2 lib Connector:TestPoint sheet / symbol Connector:TestPoint
+part TP2 unit 1 sheet / uuid 1a280000-0000-4000-8000-000000000015 line 345 at 251.46,88.9 rot 0
+part TP2 value = text TestPoint @ sch lay-28_pair_lengths.kicad_sch note "from the Value field"
+part TP3 field Description = "test point" @ sch lay-28_pair_lengths.kicad_sch
+part TP3 field Footprint = TestPoint:TestPoint_Pad_D1.0mm @ sch lay-28_pair_lengths.kicad_sch
+part TP3 field Value = TestPoint @ sch lay-28_pair_lengths.kicad_sch
+part TP3 flag dnp = no @ sch lay-28_pair_lengths.kicad_sch
+part TP3 flag exclude_from_sim = no @ sch lay-28_pair_lengths.kicad_sch
+part TP3 flag in_bom = yes @ sch lay-28_pair_lengths.kicad_sch
+part TP3 flag on_board = yes @ sch lay-28_pair_lengths.kicad_sch
+part TP3 lib Connector:TestPoint sheet / symbol Connector:TestPoint
+part TP3 unit 1 sheet / uuid 1a280000-0000-4000-8000-000000000016 line 352 at 251.46,104.14 rot 0
+part TP3 value = text TestPoint @ sch lay-28_pair_lengths.kicad_sch note "from the Value field"
+part U1 field Description = "HDMI transmitter" @ sch lay-28_pair_lengths.kicad_sch
+part U1 field Footprint = Fixture:IC_Pairs_P0.5mm @ sch lay-28_pair_lengths.kicad_sch
+part U1 field Value = HDMI_TX @ sch lay-28_pair_lengths.kicad_sch
+part U1 flag dnp = no @ sch lay-28_pair_lengths.kicad_sch
+part U1 flag exclude_from_sim = no @ sch lay-28_pair_lengths.kicad_sch
+part U1 flag in_bom = yes @ sch lay-28_pair_lengths.kicad_sch
+part U1 flag on_board = yes @ sch lay-28_pair_lengths.kicad_sch
+part U1 lib Video_Fixture:HDMI_TX sheet / symbol Video_Fixture:HDMI_TX
+part U1 unit 1 sheet / uuid 1a280000-0000-4000-8000-000000000002 line 208 at 76.2,50.8 rot 0
+part U1 value = text HDMI_TX @ sch lay-28_pair_lengths.kicad_sch note "from the Value field"
+part U2 field Description = "USB 2.0 ULPI transceiver" @ sch lay-28_pair_lengths.kicad_sch
+part U2 field Footprint = Fixture:IC_Pair_P0.5mm @ sch lay-28_pair_lengths.kicad_sch
+part U2 field Value = TUSB1210BRHBR @ sch lay-28_pair_lengths.kicad_sch
+part U2 flag dnp = no @ sch lay-28_pair_lengths.kicad_sch
+part U2 flag exclude_from_sim = no @ sch lay-28_pair_lengths.kicad_sch
+part U2 flag in_bom = yes @ sch lay-28_pair_lengths.kicad_sch
+part U2 flag on_board = yes @ sch lay-28_pair_lengths.kicad_sch
+part U2 lib Interface_USB:TUSB1210 sheet / symbol Interface_USB:TUSB1210
+part U2 unit 1 sheet / uuid 1a280000-0000-4000-8000-000000000004 line 239 at 76.2,99.06 rot 0
+part U2 value = text TUSB1210BRHBR @ sch lay-28_pair_lengths.kicad_sch note "from the Value field"
+part U3 field Description = "USB 2.0 transceiver" @ sch lay-28_pair_lengths.kicad_sch
+part U3 field Footprint = Fixture:IC_Pair_P0.5mm @ sch lay-28_pair_lengths.kicad_sch
+part U3 field Value = USB_PHY @ sch lay-28_pair_lengths.kicad_sch
+part U3 flag dnp = no @ sch lay-28_pair_lengths.kicad_sch
+part U3 flag exclude_from_sim = no @ sch lay-28_pair_lengths.kicad_sch
+part U3 flag in_bom = yes @ sch lay-28_pair_lengths.kicad_sch
+part U3 flag on_board = yes @ sch lay-28_pair_lengths.kicad_sch
+part U3 lib Interface_USB:USB_PHY sheet / symbol Interface_USB:USB_PHY
+part U3 unit 1 sheet / uuid 1a280000-0000-4000-8000-000000000006 line 259 at 76.2,121.92 rot 0
+part U3 value = text USB_PHY @ sch lay-28_pair_lengths.kicad_sch note "from the Value field"
+part U4 field Description = "USB 2.0 transceiver" @ sch lay-28_pair_lengths.kicad_sch
+part U4 field Footprint = Fixture:IC_Pair_P0.5mm @ sch lay-28_pair_lengths.kicad_sch
+part U4 field Value = USB_PHY @ sch lay-28_pair_lengths.kicad_sch
+part U4 flag dnp = no @ sch lay-28_pair_lengths.kicad_sch
+part U4 flag exclude_from_sim = no @ sch lay-28_pair_lengths.kicad_sch
+part U4 flag in_bom = yes @ sch lay-28_pair_lengths.kicad_sch
+part U4 flag on_board = yes @ sch lay-28_pair_lengths.kicad_sch
+part U4 lib Interface_USB:USB_PHY sheet / symbol Interface_USB:USB_PHY
+part U4 unit 1 sheet / uuid 1a280000-0000-4000-8000-000000000008 line 279 at 76.2,144.78 rot 0
+part U4 value = text USB_PHY @ sch lay-28_pair_lengths.kicad_sch note "from the Value field"
+part U5 field Description = "USB 3 controller" @ sch lay-28_pair_lengths.kicad_sch
+part U5 field Footprint = Fixture:IC_Pairs_P0.5mm @ sch lay-28_pair_lengths.kicad_sch
+part U5 field Value = USB3_CONTROLLER @ sch lay-28_pair_lengths.kicad_sch
+part U5 flag dnp = no @ sch lay-28_pair_lengths.kicad_sch
+part U5 flag exclude_from_sim = no @ sch lay-28_pair_lengths.kicad_sch
+part U5 flag in_bom = yes @ sch lay-28_pair_lengths.kicad_sch
+part U5 flag on_board = yes @ sch lay-28_pair_lengths.kicad_sch
+part U5 lib Interface_USB:USB3_CONTROLLER sheet / symbol Interface_USB:USB3_CONTROLLER
+part U5 unit 1 sheet / uuid 1a280000-0000-4000-8000-000000000011 line 306 at 76.2,172.72 rot 0
+part U5 value = text USB3_CONTROLLER @ sch lay-28_pair_lengths.kicad_sch note "from the Value field"
+part U6 field Description = "HDMI retimer" @ sch lay-28_pair_lengths.kicad_sch
+part U6 field Footprint = Fixture:IC_Pairs_P0.5mm @ sch lay-28_pair_lengths.kicad_sch
+part U6 field Value = HDMI_RETIMER @ sch lay-28_pair_lengths.kicad_sch
+part U6 flag dnp = no @ sch lay-28_pair_lengths.kicad_sch
+part U6 flag exclude_from_sim = no @ sch lay-28_pair_lengths.kicad_sch
+part U6 flag in_bom = yes @ sch lay-28_pair_lengths.kicad_sch
+part U6 flag on_board = yes @ sch lay-28_pair_lengths.kicad_sch
+part U6 lib Video_Fixture:HDMI_RETIMER sheet / symbol Video_Fixture:HDMI_RETIMER
+part U6 unit 1 sheet / uuid 1a280000-0000-4000-8000-000000000017 line 359 at 76.2,203.2 rot 0
+part U6 value = text HDMI_RETIMER @ sch lay-28_pair_lengths.kicad_sch note "from the Value field"
+part U7 field Description = "USB 2.0 transceiver" @ sch lay-28_pair_lengths.kicad_sch
+part U7 field Footprint = Fixture:Module_THT @ sch lay-28_pair_lengths.kicad_sch
+part U7 field Value = USB_PHY @ sch lay-28_pair_lengths.kicad_sch
+part U7 flag dnp = no @ sch lay-28_pair_lengths.kicad_sch
+part U7 flag exclude_from_sim = no @ sch lay-28_pair_lengths.kicad_sch
+part U7 flag in_bom = yes @ sch lay-28_pair_lengths.kicad_sch
+part U7 flag on_board = yes @ sch lay-28_pair_lengths.kicad_sch
+part U7 lib Interface_USB:USB_PHY sheet / symbol Interface_USB:USB_PHY
+part U7 unit 1 sheet / uuid 1a280000-0000-4000-8000-000000000019 line 382 at 76.2,228.6 rot 0
+part U7 value = text USB_PHY @ sch lay-28_pair_lengths.kicad_sch note "from the Value field"
+pcbnet /+3V3
+pcbnet /GND
+pcbnet /RT_TMDS_D0_N
+pcbnet /RT_TMDS_D0_P
+pcbnet /RT_TMDS_D1_N
+pcbnet /RT_TMDS_D1_P
+pcbnet /SSRX_N
+pcbnet /SSRX_P
+pcbnet /SSTX_C_N
+pcbnet /SSTX_C_P
+pcbnet /SSTX_N
+pcbnet /SSTX_P
+pcbnet /TMDS_CLK_N
+pcbnet /TMDS_CLK_P
+pcbnet /TMDS_D0_N
+pcbnet /TMDS_D0_P
+pcbnet /TMDS_D1_N
+pcbnet /TMDS_D1_P
+pcbnet /TMDS_D2_N
+pcbnet /TMDS_D2_P
+pcbnet /USB_AUX_DM
+pcbnet /USB_AUX_DP
+pcbnet /USB_HOST_DM
+pcbnet /USB_HOST_DP
+pcbnet /USB_LINK_DM
+pcbnet /USB_LINK_DP
+pcbnet /USB_SLOW_DM
+pcbnet /USB_SLOW_DP
+pcbnet /VBUS
+pin C1 1 name "" unit 1 net /SSTX_C_P
+pin C1 1 type = passive @ sch lay-28_pair_lengths.kicad_sch
+pin C1 2 name "" unit 1 net /SSTX_P
+pin C1 2 type = passive @ sch lay-28_pair_lengths.kicad_sch
+pin C2 1 name "" unit 1 net /SSTX_C_N
+pin C2 1 type = passive @ sch lay-28_pair_lengths.kicad_sch
+pin C2 2 name "" unit 1 net /SSTX_N
+pin C2 2 type = passive @ sch lay-28_pair_lengths.kicad_sch
+pin J1 1 name D2+ unit 1 net /TMDS_D2_P
+pin J1 1 type = passive @ sch lay-28_pair_lengths.kicad_sch
+pin J1 3 name D2- unit 1 net /TMDS_D2_N
+pin J1 3 type = passive @ sch lay-28_pair_lengths.kicad_sch
+pin J1 4 name D1+ unit 1 net /TMDS_D1_P
+pin J1 4 type = passive @ sch lay-28_pair_lengths.kicad_sch
+pin J1 6 name D1- unit 1 net /TMDS_D1_N
+pin J1 6 type = passive @ sch lay-28_pair_lengths.kicad_sch
+pin J1 7 name D0+ unit 1 net /TMDS_D0_P
+pin J1 7 type = passive @ sch lay-28_pair_lengths.kicad_sch
+pin J1 9 name D0- unit 1 net /TMDS_D0_N
+pin J1 9 type = passive @ sch lay-28_pair_lengths.kicad_sch
+pin J1 10 name CK+ unit 1 net /TMDS_CLK_P
+pin J1 10 type = passive @ sch lay-28_pair_lengths.kicad_sch
+pin J1 12 name CK- unit 1 net /TMDS_CLK_N
+pin J1 12 type = passive @ sch lay-28_pair_lengths.kicad_sch
+pin J1 17 name GND unit 1 net /GND
+pin J1 17 type = power_in @ sch lay-28_pair_lengths.kicad_sch
+pin J2 1 name VBUS unit 1 net /VBUS
+pin J2 1 type = power_in @ sch lay-28_pair_lengths.kicad_sch
+pin J2 2 name D- unit 1 net /USB_HOST_DM
+pin J2 2 type = bidirectional @ sch lay-28_pair_lengths.kicad_sch
+pin J2 3 name D+ unit 1 net /USB_HOST_DP
+pin J2 3 type = bidirectional @ sch lay-28_pair_lengths.kicad_sch
+pin J2 5 name GND unit 1 net /GND
+pin J2 5 type = power_in @ sch lay-28_pair_lengths.kicad_sch
+pin J3 1 name VBUS unit 1 net /VBUS
+pin J3 1 type = power_in @ sch lay-28_pair_lengths.kicad_sch
+pin J3 2 name D- unit 1 net /USB_SLOW_DM
+pin J3 2 type = bidirectional @ sch lay-28_pair_lengths.kicad_sch
+pin J3 3 name D+ unit 1 net /USB_SLOW_DP
+pin J3 3 type = bidirectional @ sch lay-28_pair_lengths.kicad_sch
+pin J3 5 name GND unit 1 net /GND
+pin J3 5 type = power_in @ sch lay-28_pair_lengths.kicad_sch
+pin J4 1 name VBUS unit 1 net /VBUS
+pin J4 1 type = power_in @ sch lay-28_pair_lengths.kicad_sch
+pin J4 2 name D- unit 1 net /USB_AUX_DM
+pin J4 2 type = bidirectional @ sch lay-28_pair_lengths.kicad_sch
+pin J4 3 name D+ unit 1 net /USB_AUX_DP
+pin J4 3 type = bidirectional @ sch lay-28_pair_lengths.kicad_sch
+pin J4 5 name GND unit 1 net /GND
+pin J4 5 type = power_in @ sch lay-28_pair_lengths.kicad_sch
+pin J5 1 name Pin_1 unit 1 net /SSTX_P
+pin J5 1 type = passive @ sch lay-28_pair_lengths.kicad_sch
+pin J5 2 name Pin_2 unit 1 net /SSTX_N
+pin J5 2 type = passive @ sch lay-28_pair_lengths.kicad_sch
+pin J5 3 name Pin_3 unit 1 net /SSRX_P
+pin J5 3 type = passive @ sch lay-28_pair_lengths.kicad_sch
+pin J5 4 name Pin_4 unit 1 net /SSRX_N
+pin J5 4 type = passive @ sch lay-28_pair_lengths.kicad_sch
+pin J5 5 name Pin_5 unit 1 net /GND
+pin J5 5 type = passive @ sch lay-28_pair_lengths.kicad_sch
+pin J6 1 name Pin_1 unit 1 net /+3V3
+pin J6 1 type = passive @ sch lay-28_pair_lengths.kicad_sch
+pin J6 2 name Pin_2 unit 1 net /GND
+pin J6 2 type = passive @ sch lay-28_pair_lengths.kicad_sch
+pin J7 1 name D0+ unit 1 net /RT_TMDS_D0_P
+pin J7 1 type = passive @ sch lay-28_pair_lengths.kicad_sch
+pin J7 2 name D0- unit 1 net /RT_TMDS_D0_N
+pin J7 2 type = passive @ sch lay-28_pair_lengths.kicad_sch
+pin J7 3 name D1+ unit 1 net /RT_TMDS_D1_P
+pin J7 3 type = passive @ sch lay-28_pair_lengths.kicad_sch
+pin J7 4 name D1- unit 1 net /RT_TMDS_D1_N
+pin J7 4 type = passive @ sch lay-28_pair_lengths.kicad_sch
+pin J7 5 name GND unit 1 net /GND
+pin J7 5 type = power_in @ sch lay-28_pair_lengths.kicad_sch
+pin J8 1 name VBUS unit 1 net /VBUS
+pin J8 1 type = power_in @ sch lay-28_pair_lengths.kicad_sch
+pin J8 2 name D- unit 1 net /USB_LINK_DM
+pin J8 2 type = bidirectional @ sch lay-28_pair_lengths.kicad_sch
+pin J8 3 name D+ unit 1 net /USB_LINK_DP
+pin J8 3 type = bidirectional @ sch lay-28_pair_lengths.kicad_sch
+pin J8 5 name GND unit 1 net /GND
+pin J8 5 type = power_in @ sch lay-28_pair_lengths.kicad_sch
+pin TP1 1 name 1 unit 1 net /USB_AUX_DP
+pin TP1 1 type = passive @ sch lay-28_pair_lengths.kicad_sch
+pin TP2 1 name 1 unit 1 net /USB_HOST_DP
+pin TP2 1 type = passive @ sch lay-28_pair_lengths.kicad_sch
+pin TP3 1 name 1 unit 1 net /USB_HOST_DM
+pin TP3 1 type = passive @ sch lay-28_pair_lengths.kicad_sch
+pin U1 1 name TMDS_CLK_P unit 1 net /TMDS_CLK_P
+pin U1 1 type = output @ sch lay-28_pair_lengths.kicad_sch
+pin U1 2 name TMDS_CLK_N unit 1 net /TMDS_CLK_N
+pin U1 2 type = output @ sch lay-28_pair_lengths.kicad_sch
+pin U1 3 name TMDS_D0_P unit 1 net /TMDS_D0_P
+pin U1 3 type = output @ sch lay-28_pair_lengths.kicad_sch
+pin U1 4 name TMDS_D0_N unit 1 net /TMDS_D0_N
+pin U1 4 type = output @ sch lay-28_pair_lengths.kicad_sch
+pin U1 5 name TMDS_D1_P unit 1 net /TMDS_D1_P
+pin U1 5 type = output @ sch lay-28_pair_lengths.kicad_sch
+pin U1 6 name TMDS_D1_N unit 1 net /TMDS_D1_N
+pin U1 6 type = output @ sch lay-28_pair_lengths.kicad_sch
+pin U1 7 name TMDS_D2_P unit 1 net /TMDS_D2_P
+pin U1 7 type = output @ sch lay-28_pair_lengths.kicad_sch
+pin U1 8 name TMDS_D2_N unit 1 net /TMDS_D2_N
+pin U1 8 type = output @ sch lay-28_pair_lengths.kicad_sch
+pin U1 20 name VDD unit 1 net /+3V3
+pin U1 20 type = power_in @ sch lay-28_pair_lengths.kicad_sch
+pin U1 21 name GND unit 1 net /GND
+pin U1 21 type = power_in @ sch lay-28_pair_lengths.kicad_sch
+pin U2 18 name DP unit 1 net /USB_HOST_DP
+pin U2 18 type = bidirectional @ sch lay-28_pair_lengths.kicad_sch
+pin U2 19 name DM unit 1 net /USB_HOST_DM
+pin U2 19 type = bidirectional @ sch lay-28_pair_lengths.kicad_sch
+pin U2 20 name VDD unit 1 net /+3V3
+pin U2 20 type = power_in @ sch lay-28_pair_lengths.kicad_sch
+pin U2 21 name GND unit 1 net /GND
+pin U2 21 type = power_in @ sch lay-28_pair_lengths.kicad_sch
+pin U3 1 name DP unit 1 net /USB_SLOW_DP
+pin U3 1 type = bidirectional @ sch lay-28_pair_lengths.kicad_sch
+pin U3 2 name DM unit 1 net /USB_SLOW_DM
+pin U3 2 type = bidirectional @ sch lay-28_pair_lengths.kicad_sch
+pin U3 20 name VDD unit 1 net /+3V3
+pin U3 20 type = power_in @ sch lay-28_pair_lengths.kicad_sch
+pin U3 21 name GND unit 1 net /GND
+pin U3 21 type = power_in @ sch lay-28_pair_lengths.kicad_sch
+pin U4 1 name DP unit 1 net /USB_AUX_DP
+pin U4 1 type = bidirectional @ sch lay-28_pair_lengths.kicad_sch
+pin U4 2 name DM unit 1 net /USB_AUX_DM
+pin U4 2 type = bidirectional @ sch lay-28_pair_lengths.kicad_sch
+pin U4 20 name VDD unit 1 net /+3V3
+pin U4 20 type = power_in @ sch lay-28_pair_lengths.kicad_sch
+pin U4 21 name GND unit 1 net /GND
+pin U4 21 type = power_in @ sch lay-28_pair_lengths.kicad_sch
+pin U5 1 name SSTXP unit 1 net /SSTX_C_P
+pin U5 1 type = output @ sch lay-28_pair_lengths.kicad_sch
+pin U5 2 name SSTXN unit 1 net /SSTX_C_N
+pin U5 2 type = output @ sch lay-28_pair_lengths.kicad_sch
+pin U5 3 name SSRXP unit 1 net /SSRX_P
+pin U5 3 type = input @ sch lay-28_pair_lengths.kicad_sch
+pin U5 4 name SSRXN unit 1 net /SSRX_N
+pin U5 4 type = input @ sch lay-28_pair_lengths.kicad_sch
+pin U5 20 name VDD unit 1 net /+3V3
+pin U5 20 type = power_in @ sch lay-28_pair_lengths.kicad_sch
+pin U5 21 name GND unit 1 net /GND
+pin U5 21 type = power_in @ sch lay-28_pair_lengths.kicad_sch
+pin U6 1 name TMDS_D0_P unit 1 net /RT_TMDS_D0_P
+pin U6 1 type = input @ sch lay-28_pair_lengths.kicad_sch
+pin U6 2 name TMDS_D0_N unit 1 net /RT_TMDS_D0_N
+pin U6 2 type = input @ sch lay-28_pair_lengths.kicad_sch
+pin U6 3 name TMDS_D1_P unit 1 net /RT_TMDS_D1_P
+pin U6 3 type = output @ sch lay-28_pair_lengths.kicad_sch
+pin U6 4 name TMDS_D1_N unit 1 net /RT_TMDS_D1_N
+pin U6 4 type = output @ sch lay-28_pair_lengths.kicad_sch
+pin U6 20 name VDD unit 1 net /+3V3
+pin U6 20 type = power_in @ sch lay-28_pair_lengths.kicad_sch
+pin U6 21 name GND unit 1 net /GND
+pin U6 21 type = power_in @ sch lay-28_pair_lengths.kicad_sch
+pin U7 1 name DP unit 1 net /USB_LINK_DP
+pin U7 1 type = bidirectional @ sch lay-28_pair_lengths.kicad_sch
+pin U7 2 name DM unit 1 net /USB_LINK_DM
+pin U7 2 type = bidirectional @ sch lay-28_pair_lengths.kicad_sch
+pin U7 20 name VDD unit 1 net /+3V3
+pin U7 20 type = power_in @ sch lay-28_pair_lengths.kicad_sch
+pin U7 21 name GND unit 1 net /GND
+pin U7 21 type = power_in @ sch lay-28_pair_lengths.kicad_sch
+setup pad_to_mask_clearance 0
+setup stackup.copper_finish ENIG
+setup stackup.dielectric_constraints no
+sheet / name "" file lay-28_pair_lengths.kicad_sch uuid /
+source file lay-28_pair_lengths.kicad_pcb
+source file lay-28_pair_lengths.kicad_sch
+source tool kicad
+source version 8.0
+stackup 0 F.Mask "Top Solder Mask" thickness 0.01
+stackup 1 F.Cu copper thickness 0.035
+stackup 2 "dielectric 1" prepreg thickness 0.2 material FR4 er 4.3
+stackup 3 In1.Cu copper thickness 0.035
+stackup 4 "dielectric 2" core thickness 1.04 material FR4 er 4.5
+stackup 5 In2.Cu copper thickness 0.035
+stackup 6 "dielectric 3" prepreg thickness 0.2 material FR4 er 4.3
+stackup 7 B.Cu copper thickness 0.035
+stackup 8 B.Mask "Bottom Solder Mask" thickness 0.01
+symbol Connector:HDMI_A description "HDMI type A connector"
+symbol Connector:HDMI_A field Description "HDMI type A connector"
+symbol Connector:HDMI_A field Reference J
+symbol Connector:HDMI_A field Value HDMI_A
+symbol Connector:HDMI_A hash bcea1770628a4aaa
+symbol Connector:HDMI_A pin 1 unit 1 body 1 name D2+ type passive style line
+symbol Connector:HDMI_A pin 3 unit 1 body 1 name D2- type passive style line
+symbol Connector:HDMI_A pin 4 unit 1 body 1 name D1+ type passive style line
+symbol Connector:HDMI_A pin 6 unit 1 body 1 name D1- type passive style line
+symbol Connector:HDMI_A pin 7 unit 1 body 1 name D0+ type passive style line
+symbol Connector:HDMI_A pin 9 unit 1 body 1 name D0- type passive style line
+symbol Connector:HDMI_A pin 10 unit 1 body 1 name CK+ type passive style line
+symbol Connector:HDMI_A pin 12 unit 1 body 1 name CK- type passive style line
+symbol Connector:HDMI_A pin 17 unit 1 body 1 name GND type power_in style line
+symbol Connector:HDMI_A units 1
+symbol Connector:TestPoint description "test point"
+symbol Connector:TestPoint field Description "test point"
+symbol Connector:TestPoint field Reference TP
+symbol Connector:TestPoint field Value TestPoint
+symbol Connector:TestPoint hash eb83d49bd7e1dd82
+symbol Connector:TestPoint pin 1 unit 1 body 1 name 1 type passive style line
+symbol Connector:TestPoint units 1
+symbol Connector:USB_B_Micro description "USB Micro Type B connector"
+symbol Connector:USB_B_Micro field Description "USB Micro Type B connector"
+symbol Connector:USB_B_Micro field Reference J
+symbol Connector:USB_B_Micro field Value USB_B_Micro
+symbol Connector:USB_B_Micro hash d78276522bcc34f6
+symbol Connector:USB_B_Micro pin 1 unit 1 body 1 name VBUS type power_in style line
+symbol Connector:USB_B_Micro pin 2 unit 1 body 1 name D- type bidirectional style line
+symbol Connector:USB_B_Micro pin 3 unit 1 body 1 name D+ type bidirectional style line
+symbol Connector:USB_B_Micro pin 5 unit 1 body 1 name GND type power_in style line
+symbol Connector:USB_B_Micro units 1
+symbol Connector_Fixture:HDMI_2CH description "HDMI connector"
+symbol Connector_Fixture:HDMI_2CH field Description "HDMI connector"
+symbol Connector_Fixture:HDMI_2CH field Reference J
+symbol Connector_Fixture:HDMI_2CH field Value HDMI_2CH
+symbol Connector_Fixture:HDMI_2CH hash 678bc28aac471c2e
+symbol Connector_Fixture:HDMI_2CH pin 1 unit 1 body 1 name D0+ type passive style line
+symbol Connector_Fixture:HDMI_2CH pin 2 unit 1 body 1 name D0- type passive style line
+symbol Connector_Fixture:HDMI_2CH pin 3 unit 1 body 1 name D1+ type passive style line
+symbol Connector_Fixture:HDMI_2CH pin 4 unit 1 body 1 name D1- type passive style line
+symbol Connector_Fixture:HDMI_2CH pin 5 unit 1 body 1 name GND type power_in style line
+symbol Connector_Fixture:HDMI_2CH units 1
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row, 01x02"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row, 01x02"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash b4b76e35d6f6bb4f
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Connector_Generic:Conn_01x05 description "Generic connector, single row, 01x05"
+symbol Connector_Generic:Conn_01x05 field Description "Generic connector, single row, 01x05"
+symbol Connector_Generic:Conn_01x05 field Reference J
+symbol Connector_Generic:Conn_01x05 field Value Conn_01x05
+symbol Connector_Generic:Conn_01x05 hash 905ba0fa484f5f93
+symbol Connector_Generic:Conn_01x05 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 3 unit 1 body 1 name Pin_3 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 4 unit 1 body 1 name Pin_4 type passive style line
+symbol Connector_Generic:Conn_01x05 pin 5 unit 1 body 1 name Pin_5 type passive style line
+symbol Connector_Generic:Conn_01x05 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 4983a4bf5091d4a1
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Interface_USB:TUSB1210 description "USB 2.0 ULPI transceiver"
+symbol Interface_USB:TUSB1210 field Description "USB 2.0 ULPI transceiver"
+symbol Interface_USB:TUSB1210 field Reference U
+symbol Interface_USB:TUSB1210 field Value TUSB1210
+symbol Interface_USB:TUSB1210 hash a79159e660b542d3
+symbol Interface_USB:TUSB1210 pin 18 unit 1 body 1 name DP type bidirectional style line
+symbol Interface_USB:TUSB1210 pin 19 unit 1 body 1 name DM type bidirectional style line
+symbol Interface_USB:TUSB1210 pin 20 unit 1 body 1 name VDD type power_in style line
+symbol Interface_USB:TUSB1210 pin 21 unit 1 body 1 name GND type power_in style line
+symbol Interface_USB:TUSB1210 units 1
+symbol Interface_USB:USB3_CONTROLLER description "USB 3 controller"
+symbol Interface_USB:USB3_CONTROLLER field Description "USB 3 controller"
+symbol Interface_USB:USB3_CONTROLLER field Reference U
+symbol Interface_USB:USB3_CONTROLLER field Value USB3_CONTROLLER
+symbol Interface_USB:USB3_CONTROLLER hash fd4c1c15015d6bf2
+symbol Interface_USB:USB3_CONTROLLER pin 1 unit 1 body 1 name SSTXP type output style line
+symbol Interface_USB:USB3_CONTROLLER pin 2 unit 1 body 1 name SSTXN type output style line
+symbol Interface_USB:USB3_CONTROLLER pin 3 unit 1 body 1 name SSRXP type input style line
+symbol Interface_USB:USB3_CONTROLLER pin 4 unit 1 body 1 name SSRXN type input style line
+symbol Interface_USB:USB3_CONTROLLER pin 20 unit 1 body 1 name VDD type power_in style line
+symbol Interface_USB:USB3_CONTROLLER pin 21 unit 1 body 1 name GND type power_in style line
+symbol Interface_USB:USB3_CONTROLLER units 1
+symbol Interface_USB:USB_PHY description "USB 2.0 transceiver"
+symbol Interface_USB:USB_PHY field Description "USB 2.0 transceiver"
+symbol Interface_USB:USB_PHY field Reference U
+symbol Interface_USB:USB_PHY field Value USB_PHY
+symbol Interface_USB:USB_PHY hash 3df666b34392fbbb
+symbol Interface_USB:USB_PHY pin 1 unit 1 body 1 name DP type bidirectional style line
+symbol Interface_USB:USB_PHY pin 2 unit 1 body 1 name DM type bidirectional style line
+symbol Interface_USB:USB_PHY pin 20 unit 1 body 1 name VDD type power_in style line
+symbol Interface_USB:USB_PHY pin 21 unit 1 body 1 name GND type power_in style line
+symbol Interface_USB:USB_PHY units 1
+symbol Video_Fixture:HDMI_RETIMER description "HDMI retimer"
+symbol Video_Fixture:HDMI_RETIMER field Description "HDMI retimer"
+symbol Video_Fixture:HDMI_RETIMER field Reference U
+symbol Video_Fixture:HDMI_RETIMER field Value HDMI_RETIMER
+symbol Video_Fixture:HDMI_RETIMER hash 3f28ade1ab89a186
+symbol Video_Fixture:HDMI_RETIMER pin 1 unit 1 body 1 name TMDS_D0_P type input style line
+symbol Video_Fixture:HDMI_RETIMER pin 2 unit 1 body 1 name TMDS_D0_N type input style line
+symbol Video_Fixture:HDMI_RETIMER pin 3 unit 1 body 1 name TMDS_D1_P type output style line
+symbol Video_Fixture:HDMI_RETIMER pin 4 unit 1 body 1 name TMDS_D1_N type output style line
+symbol Video_Fixture:HDMI_RETIMER pin 20 unit 1 body 1 name VDD type power_in style line
+symbol Video_Fixture:HDMI_RETIMER pin 21 unit 1 body 1 name GND type power_in style line
+symbol Video_Fixture:HDMI_RETIMER units 1
+symbol Video_Fixture:HDMI_TX description "HDMI transmitter"
+symbol Video_Fixture:HDMI_TX field Description "HDMI transmitter"
+symbol Video_Fixture:HDMI_TX field Reference U
+symbol Video_Fixture:HDMI_TX field Value HDMI_TX
+symbol Video_Fixture:HDMI_TX hash e56a3f5367bac4fd
+symbol Video_Fixture:HDMI_TX pin 1 unit 1 body 1 name TMDS_CLK_P type output style line
+symbol Video_Fixture:HDMI_TX pin 2 unit 1 body 1 name TMDS_CLK_N type output style line
+symbol Video_Fixture:HDMI_TX pin 3 unit 1 body 1 name TMDS_D0_P type output style line
+symbol Video_Fixture:HDMI_TX pin 4 unit 1 body 1 name TMDS_D0_N type output style line
+symbol Video_Fixture:HDMI_TX pin 5 unit 1 body 1 name TMDS_D1_P type output style line
+symbol Video_Fixture:HDMI_TX pin 6 unit 1 body 1 name TMDS_D1_N type output style line
+symbol Video_Fixture:HDMI_TX pin 7 unit 1 body 1 name TMDS_D2_P type output style line
+symbol Video_Fixture:HDMI_TX pin 8 unit 1 body 1 name TMDS_D2_N type output style line
+symbol Video_Fixture:HDMI_TX pin 20 unit 1 body 1 name VDD type power_in style line
+symbol Video_Fixture:HDMI_TX pin 21 unit 1 body 1 name GND type power_in style line
+symbol Video_Fixture:HDMI_TX units 1
+track B.Cu 101.5,100 101.5,190 width 0.5 net /+3V3
+track B.Cu 104,96 104,190 width 0.5 net /GND
+track B.Cu 104,96 166,96 width 0.5 net /GND
+track B.Cu 112,184.5 160,184.5 width 0.2 net /USB_LINK_DM
+track B.Cu 125,113 145,113 width 0.2 net /TMDS_D1_N
+track B.Cu 166,96 166,182 width 0.5 net /GND
+track B.Cu 169.5,126 169.5,182 width 0.5 net /VBUS
+track F.Cu 112,100 160,100 width 0.2 net /TMDS_CLK_P
+track F.Cu 112,100.5 160,100.5 width 0.2 net /TMDS_CLK_N
+track F.Cu 112,106 160,106 width 0.2 net /TMDS_D0_P
+track F.Cu 112,106.5 135,106.5 width 0.2 net /TMDS_D0_N
+track F.Cu 112,112 160,112 width 0.2 net /TMDS_D1_P
+track F.Cu 112,112.5 124.5,112.5 width 0.2 net /TMDS_D1_N
+track F.Cu 112,118 121,118 width 0.2 net /TMDS_D2_P
+track F.Cu 112,118.5 121,118.5 width 0.2 net /TMDS_D2_N
+track F.Cu 112,126 160,126 width 0.2 net /USB_HOST_DP
+track F.Cu 112,126.5 135,126.5 width 0.2 net /USB_HOST_DM
+track F.Cu 112,134 160,134 width 0.2 net /USB_SLOW_DP
+track F.Cu 112,134.5 135,134.5 width 0.2 net /USB_SLOW_DM
+track F.Cu 112,142 160,142 width 0.2 net /USB_AUX_DP
+track F.Cu 112,142.5 135,142.5 width 0.2 net /USB_AUX_DM
+track F.Cu 112,150 127,150 width 0.2 net /SSTX_C_P
+track F.Cu 112,150.5 133,150.5 width 0.2 net /SSTX_C_N
+track F.Cu 112,156 160,156 width 0.2 net /SSRX_P
+track F.Cu 112,156.5 135,156.5 width 0.2 net /SSRX_N
+track F.Cu 112,166 160,166 width 0.2 net /RT_TMDS_D0_P
+track F.Cu 112,166.5 130,166.5 width 0.2 net /RT_TMDS_D0_N
+track F.Cu 112,174 160,174 width 0.2 net /RT_TMDS_D1_P
+track F.Cu 112,174.5 130,174.5 width 0.2 net /RT_TMDS_D1_N
+track F.Cu 112,182 160,182 width 0.2 net /USB_LINK_DP
+track F.Cu 121,118 123,116 width 0.2 net /TMDS_D2_P
+track F.Cu 121,118.5 123,120.5 width 0.2 net /TMDS_D2_N
+track F.Cu 123,116 149,116 width 0.2 net /TMDS_D2_P
+track F.Cu 123,120.5 149,120.5 width 0.2 net /TMDS_D2_N
+track F.Cu 124.5,112.5 125,113 width 0.2 net /TMDS_D1_N
+track F.Cu 127,150 127.4,149.6 width 0.2 net /SSTX_C_P
+track F.Cu 127.4,149.6 129.52,149.6 width 0.2 net /SSTX_C_P
+track F.Cu 130,166.5 130,169 width 0.2 net /RT_TMDS_D0_N
+track F.Cu 130,169 131.5,169 width 0.2 net /RT_TMDS_D0_N
+track F.Cu 130,174.5 130,176 width 0.2 net /RT_TMDS_D1_N
+track F.Cu 130,176 131.5,176 width 0.2 net /RT_TMDS_D1_N
+track F.Cu 130.48,149.6 132.6,149.6 width 0.2 net /SSTX_P
+track F.Cu 131.5,166.5 133,166.5 width 0.2 net /RT_TMDS_D0_N
+track F.Cu 131.5,169 131.5,166.5 width 0.2 net /RT_TMDS_D0_N
+track F.Cu 131.5,174.5 133,174.5 width 0.2 net /RT_TMDS_D1_N
+track F.Cu 131.5,176 131.5,174.5 width 0.2 net /RT_TMDS_D1_N
+track F.Cu 132.6,149.6 133,150 width 0.2 net /SSTX_P
+track F.Cu 133,150 160,150 width 0.2 net /SSTX_P
+track F.Cu 133,150.5 133.4,150.9 width 0.2 net /SSTX_C_N
+track F.Cu 133,166.5 133,169 width 0.2 net /RT_TMDS_D0_N
+track F.Cu 133,169 134.5,169 width 0.2 net /RT_TMDS_D0_N
+track F.Cu 133,174.5 133,176 width 0.2 net /RT_TMDS_D1_N
+track F.Cu 133,176 134.5,176 width 0.2 net /RT_TMDS_D1_N
+track F.Cu 133.4,150.9 135.52,150.9 width 0.2 net /SSTX_C_N
+track F.Cu 134.5,166.5 160,166.5 width 0.2 net /RT_TMDS_D0_N
+track F.Cu 134.5,169 134.5,166.5 width 0.2 net /RT_TMDS_D0_N
+track F.Cu 134.5,174.5 160,174.5 width 0.2 net /RT_TMDS_D1_N
+track F.Cu 134.5,176 134.5,174.5 width 0.2 net /RT_TMDS_D1_N
+track F.Cu 135,106.5 135,109 width 0.2 net /TMDS_D0_N
+track F.Cu 135,109 136.5,109 width 0.2 net /TMDS_D0_N
+track F.Cu 135,126.5 135,128 width 0.2 net /USB_HOST_DM
+track F.Cu 135,128 136.5,128 width 0.2 net /USB_HOST_DM
+track F.Cu 135,134.5 135,136 width 0.2 net /USB_SLOW_DM
+track F.Cu 135,136 136.5,136 width 0.2 net /USB_SLOW_DM
+track F.Cu 135,142.5 135,144 width 0.2 net /USB_AUX_DM
+track F.Cu 135,144 136.5,144 width 0.2 net /USB_AUX_DM
+track F.Cu 135,156.5 135,158 width 0.2 net /SSRX_N
+track F.Cu 135,158 136.5,158 width 0.2 net /SSRX_N
+track F.Cu 136.5,106.5 160,106.5 width 0.2 net /TMDS_D0_N
+track F.Cu 136.5,109 136.5,106.5 width 0.2 net /TMDS_D0_N
+track F.Cu 136.5,126.5 160,126.5 width 0.2 net /USB_HOST_DM
+track F.Cu 136.5,128 136.5,126.5 width 0.2 net /USB_HOST_DM
+track F.Cu 136.5,134.5 160,134.5 width 0.2 net /USB_SLOW_DM
+track F.Cu 136.5,136 136.5,134.5 width 0.2 net /USB_SLOW_DM
+track F.Cu 136.5,142.5 160,142.5 width 0.2 net /USB_AUX_DM
+track F.Cu 136.5,144 136.5,142.5 width 0.2 net /USB_AUX_DM
+track F.Cu 136.5,156.5 160,156.5 width 0.2 net /SSRX_N
+track F.Cu 136.5,158 136.5,156.5 width 0.2 net /SSRX_N
+track F.Cu 136.48,150.9 138.6,150.9 width 0.2 net /SSTX_N
+track F.Cu 138.6,150.9 139,150.5 width 0.2 net /SSTX_N
+track F.Cu 139,150.5 160,150.5 width 0.2 net /SSTX_N
+track F.Cu 145,113 145.5,112.5 width 0.2 net /TMDS_D1_N
+track F.Cu 145.5,112.5 160,112.5 width 0.2 net /TMDS_D1_N
+track F.Cu 149,116 151,118 width 0.2 net /TMDS_D2_P
+track F.Cu 149,120.5 151,118.5 width 0.2 net /TMDS_D2_N
+track F.Cu 150,126 150,125 width 0.2 net /USB_HOST_DP
+track F.Cu 150,126.5 150,127.5 width 0.2 net /USB_HOST_DM
+track F.Cu 150,142 150,141 width 0.2 net /USB_AUX_DP
+track F.Cu 151,118 160,118 width 0.2 net /TMDS_D2_P
+track F.Cu 151,118.5 160,118.5 width 0.2 net /TMDS_D2_N
+via at 125,113 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /TMDS_D1_N
+via at 145,113 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /TMDS_D1_N

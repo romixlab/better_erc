@@ -1,14 +1,14 @@
 //! `ANA-23` Shunt sensed through copper or not at Kelvin points
 
 use super::ana_23_taps::{SensedEnd, SensedShunt, current_pins, sensed_shunts};
-use crate::lay::lay_16_copper::{BoardCopper, NetCopper, Node};
 use crate::losses::{about, assumed};
 use crate::meta::*;
 use crate::text::designators;
 use crate::{Ctx, Finding};
+use erc_analysis::board::graph::{BoardCopper, NetCopper, Node};
 use erc_analysis::outline::pad_copper;
 use erc_analysis::value::format_si;
-use erc_model::layout::{Layout, Pad, PadId};
+use erc_model::layout::{BoardData, LayerRole, Layout, Pad, PadId};
 use erc_model::{Provenance, Pt, Subject, Unit, pt_mm};
 use std::cmp::Reverse;
 use std::collections::{BTreeSet, BinaryHeap};
@@ -31,6 +31,10 @@ static META: CheckMeta = CheckMeta {
         Need::Conduction,
         Need::PassiveRoles,
         Need::Layout,
+        Need::Board(BoardData::Pads),
+        Need::Board(BoardData::Nets),
+        Need::Board(BoardData::Copper),
+        Need::Board(BoardData::Fills),
     ],
     overlaps: &["ANA-4"],
     params: &[
@@ -60,6 +64,8 @@ static META: CheckMeta = CheckMeta {
 
 /// The resistivity of annealed copper at 20 °C, Ω·m
 const RESISTIVITY: f64 = 1.72e-8;
+
+const TOP_COPPER: LayerRole = LayerRole::Copper(erc_model::layer::Depth::TOP);
 
 /// From this share of the way from the middle of a pad to its outer edge on, a line leaves at the outer edge
 const OUTER_SHARE: f64 = 0.7;
@@ -155,7 +161,7 @@ struct Board<'c, 'l> {
 
 impl Board<'_, '_> {
     /// The resistance of a square of a layer's copper, Ω
-    fn square(&self, layer: &str) -> f64 {
+    fn square(&self, layer: LayerRole) -> f64 {
         let stated = self.copper.thickness(layer);
         RESISTIVITY * NM_PER_M / stated.map_or(self.thickness, |t| t as f64)
     }
@@ -164,13 +170,13 @@ impl Board<'_, '_> {
     /// was never filled.
     fn fault(&self, cx: &Ctx, shunt: &SensedShunt, end: &SensedEnd, other: &Pad) -> Option<Fault> {
         let copper = self.copper.net(end.net).filter(|c| c.filled)?;
-        let [pad] = copper.of_pin(cx, end.pin)[..] else {
+        let [pad] = copper.of_pin(cx.board(), end.pin)[..] else {
             return None;
         };
         let Node::Pad(id) = copper.nodes[pad] else {
             return None;
         };
-        let ways = Ways::to(&copper, pad);
+        let ways = Ways::to(copper, pad);
         // The copper on the ways from the shunt to everything that takes or gives current
         let mut carrying = BTreeSet::new();
         let current = current_pins(cx, end.net);
@@ -178,7 +184,7 @@ impl Board<'_, '_> {
             .into_iter()
             .filter(|p| *p != end.pin && !end.taps.contains(p))
         {
-            for node in copper.of_pin(cx, pin) {
+            for node in copper.of_pin(cx.board(), pin) {
                 if ways.reaches(node) {
                     carrying.extend(ways.back(node));
                 }
@@ -190,16 +196,16 @@ impl Board<'_, '_> {
         }
         let mut worst: Option<Fault> = None;
         for tap in &end.taps {
-            for node in copper.of_pin(cx, *tap) {
+            for node in copper.of_pin(cx.board(), *tap) {
                 if !ways.reaches(node) {
                     continue;
                 }
                 let found = self
-                    .shared(&copper, &ways, &carrying, node, self.layout.pad(id))
+                    .shared(copper, &ways, &carrying, node, self.layout.pad(id))
                     .filter(|f| matches!(f, Fault::Shared { ohms, .. } if *ohms > self.share * shunt.ohms))
                     .or_else(|| {
                         let low = shunt.ohms < self.inner_edge_max;
-                        low.then(|| outer(&copper, &ways, &carrying, node, self.layout.pad(id), other))
+                        low.then(|| outer(copper, &ways, &carrying, node, self.layout.pad(id), other))
                             .flatten()
                     });
                 if worse(found.as_ref(), worst.as_ref()) {
@@ -232,9 +238,9 @@ impl Board<'_, '_> {
                 start = start.or(Some(at));
                 if let Some(run) = link.run {
                     let squares = run.length / run.track.width.max(1) as f64;
-                    ohms += self.square(&run.track.layer) * squares;
+                    ohms += self.square(run.track.layer.role) * squares;
                 }
-                if copper.nodes[node] == Node::Pour {
+                if matches!(copper.nodes[node], Node::Pour(_)) {
                     let (reach, across) = if next == ways.pad {
                         (pad_radius(pad), pad_gap(pad, at))
                     } else {
@@ -260,7 +266,7 @@ impl Board<'_, '_> {
     /// The least that a wide pour has between a contact of `radius` and a place `across` from its edge, Ω: the current
     /// spreads out evenly to all sides
     fn spread(&self, radius: f64, across: f64) -> f64 {
-        self.square("F.Cu") / TAU * (1.0 + across / radius.max(1.0)).ln()
+        self.square(TOP_COPPER) / TAU * (1.0 + across / radius.max(1.0)).ln()
     }
 }
 
@@ -428,7 +434,7 @@ fn judge(cx: &Ctx, board: &Board, shunt: &SensedShunt) -> Option<Finding> {
             cx.param_source(&META, "share"),
         );
     }
-    if board.copper.thickness("F.Cu").is_none() {
+    if board.copper.thickness(TOP_COPPER).is_none() {
         f = f.fact(
             "copper thickness",
             format!("{} µm", board.thickness / NM_PER_UM),
@@ -458,17 +464,16 @@ impl Check for Ana23 {
     /// from or goes to, when that copper adds more than `share` to the shunt; and, below `inner_edge_max`, a line that
     /// leaves a pad on the side away from the other pad
     fn run(&self, cx: &Ctx) -> Vec<Finding> {
-        let Some(layout) = cx.board().layout.as_ref() else {
+        let (Some(layout), Some(copper)) = (cx.board().layout.as_ref(), cx.copper()) else {
             return Vec::new();
         };
         let shunts = sensed_shunts(cx);
         if shunts.is_empty() {
             return Vec::new();
         }
-        let copper = BoardCopper::of(layout);
         let board = Board {
             layout,
-            copper: &copper,
+            copper,
             thickness: (cx.param(&META, "copper") * NM_PER_UM).max(1.0),
             inner_edge_max: cx.param(&META, "inner_edge_max"),
             share: cx.param(&META, "share") / 100.0,

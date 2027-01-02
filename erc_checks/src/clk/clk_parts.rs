@@ -111,7 +111,7 @@ pub(super) fn load(cx: &Ctx, part: PartId) -> Option<Stated> {
 }
 
 /// Whether a part makes or distributes clocks: an oscillator, or an IC whose description says so
-pub(super) fn is_clock_part(cx: &Ctx, part: PartId) -> bool {
+pub(crate) fn is_clock_part(cx: &Ctx, part: PartId) -> bool {
     let class = cx.classes().get(part);
     if class == PartClass::Oscillator {
         return true;

@@ -8,7 +8,7 @@
 
 **Missing:** connectors, in-line packages (TO-92, TO-220), 3-pad DFN, names that state no family.
 
-**Data it needs:** graph, layout.
+**Data it needs:** graph, layout, board pads.
 
 <!-- berc:facts-end -->
 
@@ -92,5 +92,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: draw the pads from the top view of the package, or mirror the bottom view first; then update the board from the library and route the part again
                             input in1:003899917e11d563
 ```
+
+LIB-18 also fires on the test schematics of other checks: `lay-12_spokes`.
 
 <!-- berc:generated-end -->

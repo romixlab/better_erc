@@ -6,9 +6,9 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-in-progress">◐</span> in progress | hard, depends on TOOL-3, NET-7 |
 
-**Missing:** routed length, the ground via, rails that `DEC-7` already reports.
+**Missing:** rails that `DEC-7` already reports.
 
-**Data it needs:** graph, part classes, rails, values, layout.
+**Data it needs:** graph, part classes, rails, values, layout, board pads.
 
 <!-- berc:facts-end -->
 
@@ -20,11 +20,19 @@
 
 **Example.** An MCU with four VDD pins and four 100 nF capacitors placed together 20 mm away near the regulator: at 100 MHz the tracks' inductance dominates and the pins see almost no decoupling; MT-101 asks for the small capacitor "as physically close to the power pins" as possible, with short connections to the ground plane.
 
-**How to check.** On each rail with a capacitor for every supply pin (a rail with fewer is a finding of `DEC-7`), take the distance from each supply pin's pad to the nearest pad of a capacitor on that rail, edge to edge in a straight line, on either side of the board. Any capacitor to ground counts, except polarized ones above `DEC-7.max_decoupling`. A pin farther than `distance` from all of them is reported, one finding for each part and rail. Supply pins of connectors are left out. The length of the track and the way to the ground via need a look by eye. The 6 mm of `distance` is a chosen value.
+**How to check.** On each rail with a capacitor for every supply pin (a rail with fewer is a finding of `DEC-7`), take the distance from each supply pin's pad to the nearest pad of a capacitor on that rail, edge to edge in a straight line, on either side of the board. Any capacitor to ground counts, except polarized ones above `DEC-7.max_decoupling`. A pin farther than `distance` from all of them is reported, one finding for each part and rail. Supply pins of connectors are left out. So is the supply pin of a converter whose capacitor [`LAY-31`](lay-31.md) judges in the same run, so that one capacitor far away is one finding. The other supply pins of the converter stay here.
+
+Where the board file has the tracks, three more things are compared:
+
+- The track from the pin to a capacitor may not be longer than `distance` either. Pours and vias count as no track, as the limit is one of the track alone: a capacitor on the other side of the board is right with a short track to its via. A pin that no copper joins to a capacitor is left to the straight distance.
+- The supply should reach the capacitor before the pin. A pin is reported as a suggestion where each capacitor within `distance` gets its supply only over the pad of the pin.
+- The track from the ground pad of a capacitor to a ground pour, over a via or not, should be shorter than `ground_via`. Longer ones are listed as one candidate for the board. A board without a ground pour has none.
+
+The 6 mm of `distance` is a quarter of an inch, the longest track that the Microchip data sheet allows. The 2 mm of `ground_via` is a chosen value: the guides only ask for a via as close as possible.
 
 **Fix.** Place the small capacitor next to its pin on the same side, power path through the capacitor pad to the pin, a short via to ground at the capacitor.
 
-**References.** MT-101 (local decoupling placement, Figure 6); Ott chapter 11.
+**References.** MT-101 (local decoupling placement, Figure 6); Ott chapter 11; Microchip DS60001320, *PIC32MZ EF Family* data sheet, 2.2: same side of the board, at most 6 mm of track, and the supply to the capacitor first, then to the pin; Espressif, *ESP32 Hardware Design Guidelines*, PCB layout: ground vias close to the ground pad of the capacitor.
 
 <!-- berc:generated (written by `just book`) -->
 
@@ -34,7 +42,8 @@ Set them in the project file under `[checks."LAY-17"]`, or for one run with `--s
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `LAY-17.distance` | 6 mm | the farthest the nearest capacitor may be from a supply pin, from pad edge to pad edge |
+| `LAY-17.distance` | 6 mm | the farthest the nearest capacitor may be from a supply pin, from pad edge to pad edge, and the longest track between them |
+| `LAY-17.ground_via` | 2 mm | the longest track between the ground pad of a capacitor and the ground pour or the via to it |
 
 ## Test schematics
 
@@ -56,6 +65,32 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: move a small capacitor of the rail next to the pin, on the same side of the board, with a short via to ground
 ```
 
-LAY-17 also fires on the test schematics of other checks: `lay-16_narrow_supply_tracks`.
+### `lay-17_tracks`
+
+<div class="berc-sheet" markdown>
+![The test schematic lay-17_tracks](../../assets/schematics/lay-17_tracks.svg#only-light){ width="2847" }
+![The test schematic lay-17_tracks](../../assets/schematics/lay-17_tracks-dark.svg#only-dark){ width="2847" }
+</div>
+
+```text
+  warning    LAY-17 #v1v    no decoupling capacitor on /+3V3 close to U1: U1.1 is 32.4 mm of track from C5, the nearest capacitor
+                            net /+3V3, part U1
+                            related: part C5, pin U1.1
+                            distance = at most 6 mm (derived LAY-17 default)
+                            positions = pad edge to pad edge, along the track where it says so (pcb lay-17_tracks.kicad_pcb)
+                            fix: move a small capacitor of the rail next to the pin, on the same side of the board, with a short via to ground
+  suggestion LAY-17 #44q    the track of /+3V3 reaches U3 before its decoupling capacitor: C3 behind U3.1
+                            net /+3V3, pin U3.1
+                            related: part C3, part U3
+                            order = along the tracks (pcb lay-17_tracks.kicad_pcb)
+                            fix: run the supply to the pad of the capacitor first and from there to the pin
+  warning    LAY-17 #kw3    decoupling capacitors with a long track from the ground pad to the ground pour or the via to it: C4 5.3 mm
+                            part C4
+                            ground_via = at most 2 mm (derived LAY-17 default)
+                            track = from the edge of the pad (pcb lay-17_tracks.kicad_pcb)
+                            fix: put a via to ground beside the ground pad of each of them
+```
+
+LAY-17 also fires on the test schematics of other checks: `lay-16_narrow_supply_tracks`, `lay-25_two_outputs`, `lay-27_quad_spi`.
 
 <!-- berc:generated-end -->

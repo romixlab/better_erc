@@ -2,6 +2,7 @@
 //! the importer registry ([`erc_import`]), run the engine, compare with a baseline report, and decide the exit code
 //! as data ([`Verdict`]). Nothing here prints; every failure is a [`CheckError`].
 
+use crate::board_file;
 use crate::ctx::{Availability, Config, Ctx};
 use crate::engine::{Analysed, RunError, RunOptions, run_analysed};
 use crate::finding::{BaselineState, Finding};
@@ -13,7 +14,7 @@ use crate::project_file::waiver::{self, Accepted};
 use crate::project_file::{self, ProjectFile, ProjectFileError};
 use crate::report::Note;
 use crate::report::{Render, Report, SCHEMA_VERSION};
-use erc_import::Registry;
+use erc_import::{Candidate, Registry};
 use erc_model::{
     BoardId, Confidence, DirFiles, Files, ImportError, ImportOptions, Imported, Importer, MemFiles,
     ReadError, Source, Time,
@@ -59,6 +60,9 @@ pub struct OpenOptions {
     pub path_vars: BTreeMap<String, String>,
     /// Where the design's and its linked boards' imports come from; `None`: each open imports them itself
     pub boards: Option<Arc<dyn BoardSource>>,
+    /// The board file of the design where it is not beside it, or of another tool: an exchange file, a placement file or
+    /// a KiCad board, in place of the design's own
+    pub board_file: Option<PathBuf>,
 }
 
 /// Gives an open its imports: a session with several projects keeps them, so a board opened alone and linked to
@@ -131,6 +135,13 @@ impl Files for Overlay<'_> {
             Some(bytes) if bytes.len() > bytes_max => Err(ReadError::TooLarge(bytes_max)),
             Some(bytes) => Ok(bytes.clone()),
             None => self.dir.read_at_most(path, bytes_max),
+        }
+    }
+
+    fn head(&self, path: &str, bytes_max: usize) -> Option<Vec<u8>> {
+        match self.edited.get(path) {
+            Some(bytes) => Some(bytes[..bytes.len().min(bytes_max)].to_vec()),
+            None => self.dir.head(path, bytes_max),
         }
     }
 
@@ -289,7 +300,9 @@ impl fmt::Display for CheckError {
                 ImportError::Unsupported(_) => {
                     write!(f, "{}: not a design file ({DESIGN_FILES})", file.display())
                 }
-                ImportError::Invalid { .. } => write!(f, "{} ({})", error, file.display()),
+                ImportError::Invalid { .. } | ImportError::NotBuilt { .. } => {
+                    write!(f, "{} ({})", error, file.display())
+                }
             },
             CheckError::Run(e) => e.fmt(f),
             CheckError::Baseline { file, message } => {
@@ -512,9 +525,13 @@ impl Project {
             importer,
             options: &import,
         };
-        let imported = request
+        let mut imported = request
             .from(opts.boards.as_deref())
             .map_err(|error| CheckError::Import { file, error })?;
+        if let Some(path) = &opts.board_file {
+            progress(Stage::Importing(path.display().to_string()));
+            board_file::join(&mut imported, path, registry, &import, opts)?;
+        }
         let file = project_file;
         if let Some(pf) = &file
             && let Some(misfit) = pin_functions::misfits(&imported.design, &pf.config)
@@ -994,13 +1011,22 @@ pub fn design_of(path: &Path) -> PathBuf {
     named.map_or_else(|| path.to_path_buf(), |d| dir.join(&d.main))
 }
 
+/// A file whose contents say that it is a schematic, a netlist or a project
+fn is_design(candidate: &Candidate) -> bool {
+    candidate.confidence == Confidence::Yes && !candidate.is_board_only
+}
+
 /// The design file of a directory
 ///
 /// # Errors
 ///
 /// The directory holds no design, or several that are equally likely.
 pub fn pick_main(registry: &Registry, dir: &Path) -> Result<String, CheckError> {
-    let candidates = registry.scan(&DirFiles(dir.to_path_buf()));
+    let mut candidates = registry.scan(&DirFiles(dir.to_path_buf()));
+    // A board file beside a schematic or a netlist is an export of it
+    if candidates.iter().any(is_design) {
+        candidates.retain(|c| !c.is_board_only);
+    }
     let projects: Vec<&str> = candidates
         .iter()
         .filter(|c| c.main.ends_with(".kicad_pro"))

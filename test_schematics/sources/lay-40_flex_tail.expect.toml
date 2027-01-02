@@ -1,0 +1,57 @@
+# What better_erc finds on lay-40_flex_tail.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part R1"]
+
+[[finding]]
+check = "LAY-21"
+subjects = ["board lay-40_flex_tail"]
+
+[[finding]]
+check = "LAY-40"
+subjects = ["board lay-40_flex_tail"]
+
+[[finding]]
+check = "LAY-40"
+subjects = ["board lay-40_flex_tail"]
+
+[[finding]]
+check = "LAY-40"
+subjects = ["net /GND"]
+
+[[finding]]
+check = "LAY-40"
+subjects = ["net /SIG_B"]
+
+[[finding]]
+check = "LAY-40"
+subjects = ["net /SIG_C"]
+
+[[finding]]
+check = "LAY-40"
+subjects = ["part R1"]
+
+[[finding]]
+check = "LIB-12"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "LIB-12"
+subjects = ["part R1"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part J1", "part J2"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part R1"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]

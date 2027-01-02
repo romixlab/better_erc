@@ -13,6 +13,7 @@ use crate::project_file::nets::toml_key;
 use erc_analysis::conduction::{Edge, Element};
 use erc_analysis::feed::{Link, LinkKind, MAX_FEED_OHMS, SourceKind};
 use erc_analysis::graph::net_pins;
+use erc_analysis::power_tree::ConverterKind;
 use erc_analysis::value::format_si;
 use erc_model::class::DiodeKind;
 use erc_model::part_data::Figure;
@@ -441,6 +442,17 @@ pub(crate) fn hottest_ambient(cx: &Ctx) -> Option<(f64, Provenance)> {
     Some((max, source))
 }
 
+/// The lowest on-resistance that the datasheet of a MOSFET guarantees at any gate voltage: never too high while the
+/// gate voltage is not known
+pub(crate) fn least_on_ohms<'c>(cx: &'c Ctx, part: PartId) -> Option<(f64, &'c Figure)> {
+    let figures = &cx.part_data().get(part)?.data.figures;
+    ["rds_on", "rds_on_4v5", "rds_on_10v"]
+        .iter()
+        .filter_map(|key| figures.get(*key))
+        .filter_map(|figure| Some((figure.max?, figure)))
+        .min_by(|a, b| a.0.total_cmp(&b.0))
+}
+
 /// Where a figure of the check's own comes from: the project's setting, else an assumption
 pub(crate) fn assumed(cx: &Ctx, meta: &CheckMeta, param: &str) -> Provenance {
     match cx.param_source(meta, param) {
@@ -460,4 +472,38 @@ pub(crate) fn datasheet(figure: &Figure) -> Provenance {
 /// A computed value to three digits (`41.2 mA`)
 pub(crate) fn about(value: f64, unit: Unit) -> String {
     format_si(format!("{value:.2e}").parse().unwrap_or(value), unit)
+}
+
+/// The heat of a linear regulator at the current the project states
+pub(crate) struct LinearHeat {
+    pub watts: f64,
+    pub load: Stated,
+    /// The nominal voltages it rests on, with their nets and sources
+    pub volts: Vec<(NetId, f64, Provenance)>,
+}
+
+/// What a linear regulator turns into heat: the drop between its input and output times its stated output current.
+/// `None` for another part, without a stated current, and where a voltage is not known.
+pub(crate) fn linear_heat(cx: &Ctx, part: PartId) -> Option<LinearHeat> {
+    let tree = cx.power_tree();
+    let mut own = tree
+        .converters
+        .iter()
+        .filter(|c| c.part == part && c.kind == ConverterKind::Linear);
+    // Of a part with two regulators neither share of the heat is the whole
+    let (Some(converter), None) = (own.next(), own.next()) else {
+        return None;
+    };
+    let (input, output) = (converter.power_input?, converter.output?);
+    let (from, made) = (tree.voltage(input)?, tree.voltage(output)?);
+    let (high, low) = (from.value.0.nominal, made.value.0.nominal);
+    let load = output_current(cx, part, output).filter(|_| high > low)?;
+    Some(LinearHeat {
+        watts: (high - low) * load.amperes,
+        load,
+        volts: vec![
+            (input, high, from.source.clone()),
+            (output, low, made.source.clone()),
+        ],
+    })
 }

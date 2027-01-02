@@ -8,7 +8,7 @@
 
 **Missing:** slivers under a pour of the same net, track to track, nets with padstack or arc-drawn pads.
 
-**Data it needs:** graph, layout.
+**Data it needs:** graph, layout, board pads, board nets, board copper, board fills.
 
 <!-- berc:facts-end -->
 

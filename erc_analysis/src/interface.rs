@@ -159,8 +159,8 @@ pub fn is_mipi_lane(name: &str) -> bool {
 }
 
 /// Whether a pin or net name is one line of a multi-gigabit lane: USB 3 SuperSpeed (`SSTX+`, `USB3_RX_N`, a Type-C
-/// `TX1+`), PCIe (`PCIE_TX0_P`, `PERP0`, `PETN1`), SATA, HDMI TMDS, DisplayPort main link, transceiver lanes of
-/// FPGAs (`MGTTXP0`, `GTX`)
+/// `TX1+`), PCIe (`PCIE_TX0_P`, `PERP0`, `PETN1`), SATA, HDMI TMDS (`TMDS_D0_P`, `HDMI_D0_P`), DisplayPort main link,
+/// transceiver lanes of FPGAs (`MGTTXP0`, `GTX`)
 pub fn is_high_speed_lane(name: &str) -> bool {
     let b = base(name);
     let up = b.to_uppercase();
@@ -182,6 +182,9 @@ pub fn is_high_speed_lane(name: &str) -> bool {
     if starts(&["SSTX", "SSRX", "USB3", "PCIE", "SATA", "TMDS", "SGMII"]) {
         return true;
     }
+    if is_hdmi_lane(&words) {
+        return true;
+    }
     if words.contains(&"SS") && starts(&["TX", "RX"]) {
         return true;
     }
@@ -193,6 +196,22 @@ pub fn is_high_speed_lane(name: &str) -> bool {
     // DisplayPort main link: `DP_ML0_P`, `ML_LANE0+`
     words.iter().any(|w| w.starts_with("ML"))
         && (words.contains(&"DP") || starts(&["LANE", "ML0", "ML1", "ML2", "ML3"]))
+}
+
+/// Whether the words of a name with a differential half are of an HDMI data pair or the clock pair: `HDMI`, `D0`, `P`.
+/// The other lines of the connector have halves too: `HDMI_HPD_N` is active low.
+fn is_hdmi_lane(words: &[&str]) -> bool {
+    let is_lane = |word: &&str| {
+        // The half may be glued on: `D0P`, `CLKN`
+        let word = word.strip_suffix(['P', 'N']).unwrap_or(word);
+        let stem = word.trim_end_matches(['0', '1', '2']);
+        let is_data = word.len() == stem.len() + 1
+            && matches!(stem, "D" | "DATA" | "TX" | "TXD" | "RX" | "RXD");
+        is_data || matches!(word, "CK" | "CLK" | "TXC" | "TXCLK" | "RXC" | "RXCLK")
+    };
+    words.iter().any(|w| w.starts_with("HDMI"))
+        && !words.contains(&"DDC")
+        && words.iter().any(is_lane)
 }
 
 /// The differential half of a name, glued `XP`/`XN` included where the name says what it is (`DSI_D0P`)
@@ -291,12 +310,33 @@ mod tests {
             "PETN1",
             "SATA_A_P",
             "TMDS_D2+",
+            "HDMI_D0_P",
+            "HDMI_CLK_N",
+            "HDMI0_D2_P",
+            "/VIDEO/HDMI_TX1-",
+            "HDMI_D1N",
+            "HDMI_CKP",
             "DP_ML0_P",
             "MGTTXP0",
         ] {
             assert!(is_high_speed_lane(n), "{n}");
         }
-        for n in ["USB_DP", "D+", "UART_TX", "TX1", "CAN_H", "ETH_TX_P"] {
+        for n in [
+            "USB_DP",
+            "D+",
+            "UART_TX",
+            "TX1",
+            "CAN_H",
+            "ETH_TX_P",
+            "HDMI_HPD_N",
+            "HDMI_CEC",
+            "HDMI_SCL",
+            "HDMI_DDC_SDA",
+            "HDMI_DDC_CLK_N",
+            "HDMI_D0",
+            "HDMI_RESET_N",
+            "HDMI_5V_EN",
+        ] {
             assert!(!is_high_speed_lane(n), "{n}");
         }
     }

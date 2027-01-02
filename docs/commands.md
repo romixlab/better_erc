@@ -16,13 +16,14 @@ Three commands answer most questions:
 
 Run the checks on a design, for CI: text, JSON, SARIF or Markdown, exit code by severity.
 
-PROJECT (default: the current directory) is a directory with one design in it (its .kicad_pro) or a design file: .kicad_pro, .kicad_sch, a KiCad netlist, Altium EDIF, OrCAD pstxnet, a PnP file.
+PROJECT (default: the current directory) is a directory with one design in it (its .kicad_pro) or a design file: .kicad_pro, .kicad_sch, a KiCad netlist, Altium EDIF, OrCAD pstxnet, a board alone (.kicad_pcb, IPC-2581, ODB++), a PnP file.
 
 ```sh
 berc check [OPTIONS] [PROJECT]
 ```
 
 - `[PROJECT]`: The design: a directory or a file; default `.`
+- `--board <FILE>`: The board of the design, from a file of any tool (IPC-2581, ODB++, a placement file, a .kicad_pcb), for a schematic or netlist that comes without it; in place of the design's own board
 - `--variant <V>`: Check this variant (DNP and field overrides applied) instead of the base design
 - `--state <S>`: Only what holds in this state, by its name, or with these switches changed, each with its own --state (`berc states` lists both); switches given are checked as a state of their own
 - `--only <CAT,ID>`: Only these check ids and categories, comma-separated (`I2C,BOM-5`); a finding id (`#k3f`, as the report prints it after a finding) keeps only that finding

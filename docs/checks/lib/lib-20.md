@@ -6,7 +6,7 @@
 |---|---|---|
 | info | <span class="berc-dot berc-done">●</span> done | easy, depends on TOOL-10 |
 
-**Data it needs:** graph, layout.
+**Data it needs:** graph, layout, board library.
 
 <!-- berc:facts-end -->
 

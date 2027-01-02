@@ -1,25 +1,25 @@
 board test-8_pogo_needles
 fp J1 lib Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical value HEAD side front at 120,40 rot 0 mount through_hole
-fp J1 text F.Fab HEAD at 120,42 size 1
-fp J1 text F.SilkS J1 at 120,38 size 1
+fp J1 text F.Fab HEAD at 120,42 size 1 stroke 0.15
+fp J1 text F.SilkS J1 at 120,38 size 1 stroke 0.15
 fp TP1 lib TestPoint:TestPoint_Pad_D0.8mm value NEEDLE side front at 100,50 rot 0 mount smd
-fp TP1 text F.Fab NEEDLE at 100,52 size 1
-fp TP1 text F.SilkS TP1 at 100,48 size 1
+fp TP1 text F.Fab NEEDLE at 100,52 size 1 stroke 0.15
+fp TP1 text F.SilkS TP1 at 100,48 size 1 stroke 0.15
 fp TP2 lib TestPoint:TestPoint_Pad_D0.8mm value NEEDLE side front at 94.4,50 rot 0 mount smd
-fp TP2 text F.Fab NEEDLE at 94.4,52 size 1
-fp TP2 text F.SilkS TP2 at 94.4,48 size 1
+fp TP2 text F.Fab NEEDLE at 94.4,52 size 1 stroke 0.15
+fp TP2 text F.SilkS TP2 at 94.4,48 size 1 stroke 0.15
 fp TP3 lib TestPoint:TestPoint_Pad_D0.8mm value NEEDLE side front at 90,50 rot 0 mount smd
-fp TP3 text F.Fab NEEDLE at 90,52 size 1
-fp TP3 text F.SilkS TP3 at 90,48 size 1
+fp TP3 text F.Fab NEEDLE at 90,52 size 1 stroke 0.15
+fp TP3 text F.SilkS TP3 at 90,48 size 1 stroke 0.15
 fp TP4 lib TestPoint:TestPoint_Pad_D0.8mm value NEEDLE side front at 89,50 rot 0 mount smd
-fp TP4 text F.Fab NEEDLE at 89,52 size 1
-fp TP4 text F.SilkS TP4 at 89,48 size 1
+fp TP4 text F.Fab NEEDLE at 89,52 size 1 stroke 0.15
+fp TP4 text F.SilkS TP4 at 89,48 size 1 stroke 0.15
 fp TP5 lib TestPoint:TestPoint_Pad_D0.8mm value NEEDLE side front at 85,50 rot 0 mount smd
-fp TP5 text F.Fab NEEDLE at 85,52 size 1
-fp TP5 text F.SilkS TP5 at 85,48 size 1
+fp TP5 text F.Fab NEEDLE at 85,52 size 1 stroke 0.15
+fp TP5 text F.SilkS TP5 at 85,48 size 1 stroke 0.15
 fp TP6 lib TestPoint:TestPoint_Pad_D0.8mm value NEEDLE side front at 80,50 rot 0 mount smd
-fp TP6 text F.Fab NEEDLE at 80,52 size 1
-fp TP6 text F.SilkS TP6 at 80,48 size 1
+fp TP6 text F.Fab NEEDLE at 80,52 size 1 stroke 0.15
+fp TP6 text F.SilkS TP6 at 80,48 size 1 stroke 0.15
 label / local N1 at 35.56,45.72 net /N1
 label / local N1 at 55.88,50.8 net /N1
 label / local N2 at 35.56,48.26 net /N2
@@ -41,7 +41,7 @@ layer 39 F.Mask user
 layer 44 Edge.Cuts user
 layer 48 B.Fab user
 layer 49 F.Fab user
-layout file test-8_pogo_needles.kicad_pcb thickness 1.6
+layout file test-8_pogo_needles.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 net /N1 class = Default @ sch test-8_pogo_needles.kicad_sch note "effective net class"
 net /N1 kind named
 net /N2 class = Default @ sch test-8_pogo_needles.kicad_sch note "effective net class"

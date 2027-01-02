@@ -106,6 +106,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: fit one of the two selector options per variant, mark the other DNP
 ```
 
-SHORT-3 also fires on the test schematics of other checks: `draw-56_whole_part`, `gnd-1_regulator_grounds`, `gnd-1_split_grounds`, `gnd-3_split_ground_joints`, `gnd-5_parts_across_barrier`, `rail-27_power_selectors`, `rate-29_parallel_jumpers`, `rate-29_zero_ohm_current`, `short-4_low_resistance`.
+SHORT-3 also fires on the test schematics of other checks: `draw-56_whole_part`, `gnd-1_regulator_grounds`, `gnd-1_split_grounds`, `gnd-3_split_ground_joints`, `gnd-5_parts_across_barrier`, `lay-36_closed_pads`, `rail-27_power_selectors`, `rate-29_parallel_jumpers`, `rate-29_zero_ohm_current`, `short-4_low_resistance`.
 
 <!-- berc:generated-end -->

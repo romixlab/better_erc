@@ -1,0 +1,19 @@
+[bends.hinge]
+line = [[120.0, 100.0], [120.0, 120.0]]
+radius = 1.0
+angle = 90
+thickness = 0.2
+flexing = "static"
+
+[bends.fold]
+line = [[145.0, 100.0], [145.0, 120.0]]
+radius = 3.0
+angle = 90
+thickness = 0.2
+flexing = "static"
+
+[stiffeners.tail]
+outline = [[100.0, 100.0], [119.5, 100.0], [119.5, 120.0], [100.0, 120.0]]
+
+[stiffeners.plug]
+outline = [[150.0, 100.0], [160.0, 100.0], [160.0, 120.0], [150.0, 120.0]]

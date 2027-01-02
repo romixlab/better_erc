@@ -104,13 +104,14 @@ berc states remove [OPTIONS] <NAME>
 
 Run the checks on a design, for CI: text, JSON, SARIF or Markdown, exit code by severity.
 
-PROJECT (default: the current directory) is a directory with one design in it (its .kicad_pro) or a design file: .kicad_pro, .kicad_sch, a KiCad netlist, Altium EDIF, OrCAD pstxnet, a PnP file.
+PROJECT (default: the current directory) is a directory with one design in it (its .kicad_pro) or a design file: .kicad_pro, .kicad_sch, a KiCad netlist, Altium EDIF, OrCAD pstxnet, a board alone (.kicad_pcb, IPC-2581, ODB++), a PnP file.
 
 ```sh
 berc check [OPTIONS] [PROJECT]
 ```
 
 - `[PROJECT]`: The design: a directory or a file; default `.`
+- `--board <FILE>`: The board of the design, from a file of any tool (IPC-2581, ODB++, a placement file, a .kicad_pcb), for a schematic or netlist that comes without it; in place of the design's own board
 - `--variant <V>`: Check this variant (DNP and field overrides applied) instead of the base design
 - `--state <S>`: Only what holds in this state, by its name, or with these switches changed, each with its own --state (`berc states` lists both); switches given are checked as a state of their own
 - `--only <CAT,ID>`: Only these check ids and categories, comma-separated (`I2C,BOM-5`); a finding id (`#k3f`, as the report prints it after a finding) keeps only that finding
@@ -143,6 +144,8 @@ berc check hw/board --format sarif --no-related
 ```
 
 <!-- berc:from-end -->
+
+A board file without its schematic (`.kicad_pcb`, IPC-2581, ODB++) runs the checks that its data allows; the others are listed as not run. `--board FILE` adds a board file of any of these tools to a schematic or netlist.
 
 ## Read the report
 
@@ -217,7 +220,7 @@ The last line of the numbers sums the run up:
 ```console
 $ berc check sensor_node
 ...
-1 error, 1 warning, 34 suggestions, 0 info, 1 candidate, 9 repeated on a sheet, 4 under their cause · checks: 591 ran, 97 not run, 1 planned · 300 ms
+1 error, 1 warning, 34 suggestions, 0 info, 1 candidate, 9 repeated on a sheet, 4 under their cause · checks: 591 ran, 119 not run, 1 planned · 300 ms
 ```
 
 Findings shown under their cause are not in the counts: `under their cause` says how many there are. A drawing fault that a sheet has at several places is one finding with the places below it, and `repeated on a sheet` counts the others. `planned` counts the checks of the catalogue that are not written yet.
@@ -314,6 +317,25 @@ A `candidate` is not a rule. It comes from a judgement check and is a list for a
 | `pin-functions` | alternate and reset-time pin functions (NET-12) | give the MCU's full part number in its value or MPN field |
 | `passive-tech` | what each passive is made of, with its parameters (NET-24) | add MPN fields, or `Dielectric` fields on the capacitors |
 | `layout` | the board file | import the project with its .kicad_pcb |
+| `board-positions` | where the parts are | import a board file, an IPC-2581 or ODB++ export, or a placement file |
+| `board-pads` | the pads of the parts | import the board itself or its IPC-2581 or ODB++ export, not a placement file |
+| `board-nets` | the nets of the pads and the copper | export the board with its netlist, or import the board itself |
+| `board-copper` | the tracks and vias | import the board itself or its IPC-2581 or ODB++ export, not a placement file |
+| `board-fills` | the copper of the filled zones | fill all zones (B in KiCad's board editor), save the board and import it again |
+| `board-zones` | the settings of the zones and the rule areas | import the board from its own tool: exchange files carry only the finished copper |
+| `board-mask` | the openings in the solder mask | export the board with its solder mask layers, or import the board itself |
+| `board-paste` | the openings for the solder paste | export the board with its solder paste layers, or import the board itself |
+| `board-silk` | the silkscreen | export the board with its silkscreen layers, or import the board itself |
+| `board-fab` | the fabrication drawing of the parts | export the board with its assembly layers, or import the board itself |
+| `board-courtyard` | the courtyards of the parts | export the board with its courtyard layers, or import the board itself |
+| `board-outline` | the edge of the board | draw the board's edge on its own layer and export it with the board |
+| `board-stackup` | the thickness of each layer of the stackup | enter the stackup in the board setup (KiCad: Board Setup, Physical Stackup) and save the board |
+| `board-drills` | the drilled holes | import the board itself, or its IPC-2581 or ODB++ export with the drill layers |
+| `board-via-fill` | how the vias are covered and filled | set tenting, plugging, filling and capping in the board setup (KiCad 10), or state it in the fab notes |
+| `board-library` | the footprints' library names, attributes and 3D models | import the board from its own tool: exchange files do not carry library data |
+| `board-texts` | the texts of the board as characters | import the board from its own tool: many exchange files draw their texts as lines without the words |
+| `board-part-silk` | which part each shape of the silkscreen belongs to | import the board itself or its IPC-2581 export: an ODB++ job does not say it |
+| `current-fills` | every zone filled, and no fill older than the copper around it | fill all zones (B in KiCad's board editor), save the board and import it again |
 | `drawing` | labels, no-connect flags, sheet pins | import the .kicad_sch, not a netlist |
 | `geometry` | the sheets as drawn: symbol boxes, wires, text extents (NET-26) | import the .kicad_sch, not a netlist or a PDF |
 | `colour-theme` | KiCad colour themes, given with --theme | pass KiCad's colors/*.json with --theme |
@@ -325,6 +347,7 @@ A `candidate` is not a rule. It comes from a judgement check and is a list for a
 | `boot-pins` | pins that choose the boot memory at reset (NET-12, CFG-5) | give the MCU's full part number in its value or MPN field |
 | `kicad-report` | a JSON report of KiCad's own ERC or DRC on the design | write them beside the design with `kicad-cli sch erc --format json` and `kicad-cli pcb drc --format json --schematic-parity`, or let this run start kicad-cli with --set WIRE-19.run=yes |
 | `adc-inputs` | inputs of an ADC, in an MCU or an IC of its own (NET-7, NET-12, CFG-5) | give the MCU's full part number in its value or MPN field, or name the inputs of an ADC as its datasheet does |
+| `schematic` | the schematic or a netlist, not the board file alone | `berc check SCHEMATIC --board FILE` joins the two |
 | `project:KEY` | a key of the better_erc project file (CFG-2), or a setting given with --set | `--set KEY=VALUE`, or the key in the project file |
 
 <!-- berc:from-end -->
@@ -347,6 +370,7 @@ A `candidate` is not a rule. It comes from a judgement check and is a list for a
 | `[parts]` | where the parts snapshot lives; pin roles of a part, see [Part internals](https://berc.vhrd.tech/part-internals/); the [RGMII delay](https://berc.vhrd.tech/project-file/#say-who-delays-the-rgmii-clocks) of an Ethernet PHY; the [functions of its pins](https://berc.vhrd.tech/project-file/#say-what-a-pin-does), and [what holds their lines](https://berc.vhrd.tech/project-file/#say-what-holds-a-line-from-inside-a-part) |
 | `[functions]` | what the [pins of an IC](https://berc.vhrd.tech/project-file/#say-what-a-pin-does) do, by part number |
 | `[internals]` | connector pinouts and modules of your own, see [Part internals](https://berc.vhrd.tech/part-internals/), and boards linked to this one, see [Linked boards](https://berc.vhrd.tech/linked-boards/) |
+| `[bends]`, `[stiffeners]` | where a [flex board bends](https://berc.vhrd.tech/project-file/#say-where-a-flex-board-bends), and where something stiffens it |
 | `[[waiver]]` | findings accepted on this design, see [Waivers](https://berc.vhrd.tech/waivers/) |
 
 Datasheet facts of your own parts go in separate files, see [Part files of the project](https://berc.vhrd.tech/project-file/#part-files-of-the-project).
@@ -447,4 +471,4 @@ A waiver also stops applying after its `expires` day. A waiver that matches no f
 - [references/linked-boards.md](references/linked-boards.md): connectors, modules, and boards checked together
 - [references/part-files.md](references/part-files.md): a part's class, limits and pins stated in the project's `parts/` folder
 
-<!-- berc:covers IMP-1 IMP-3 IMP-4 IMP-5 IMP-12 IMP-13 IMP-14 CFG-9 CFG-10 CFG-11 CFG-13 CFG-14 CFG-15 RPT-22 RPT-23 RPT-24 RPT-25 RPT-27 RPT-28 RPT-29 RPT-32 TOOL-4 TOOL-5 TOOL-24 -->
+<!-- berc:covers IMP-1 IMP-3 IMP-4 IMP-5 IMP-12 IMP-13 IMP-14 IMP-25 IMP-26 CFG-9 CFG-10 CFG-11 CFG-13 CFG-14 CFG-15 RPT-22 RPT-23 RPT-24 RPT-25 RPT-27 RPT-28 RPT-29 RPT-32 TOOL-4 TOOL-5 TOOL-24 -->

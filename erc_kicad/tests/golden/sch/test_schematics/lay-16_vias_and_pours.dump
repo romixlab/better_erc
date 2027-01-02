@@ -1,0 +1,378 @@
+board lay-16_vias_and_pours
+fp C6 lib Fixture:Pads value 10uF side back at 112,146 rot 0 path /1a170000-0000-4000-8000-000000000048 mount smd
+fp C6 text B.Fab 10uF at 112,146 size 1 mirrored stroke 0.15
+fp C6 text B.SilkS C6 at 112,144.55 size 1 mirrored stroke 0.15
+fp J1 lib Fixture:Pads value Supply side front at 100,100 rot 0 path /1a170000-0000-4000-8000-000000000002 mount smd
+fp J1 text F.Fab Supply at 100,100 size 1 stroke 0.15
+fp J1 text F.SilkS J1 at 100,98 size 1 stroke 0.15
+fp J2 lib Fixture:Pads value Supply side front at 100,110 rot 0 path /1a170000-0000-4000-8000-000000000014 mount smd
+fp J2 text F.Fab Supply at 100,110 size 1 stroke 0.15
+fp J2 text F.SilkS J2 at 100,108 size 1 stroke 0.15
+fp J3 lib Fixture:Pads value Supply side front at 100,120 rot 0 path /1a170000-0000-4000-8000-000000000028 mount smd
+fp J3 text F.Fab Supply at 100,120 size 1 stroke 0.15
+fp J3 text F.SilkS J3 at 100,118 size 1 stroke 0.15
+fp J4 lib Fixture:Pads value Supply side front at 100,130 rot 0 path /1a170000-0000-4000-8000-000000000031 mount smd
+fp J4 text F.Fab Supply at 100,130 size 1 stroke 0.15
+fp J4 text F.SilkS J4 at 100,128 size 1 stroke 0.15
+fp J5 lib Fixture:Pads value Supply side front at 100,140 rot 0 path /1a170000-0000-4000-8000-000000000034 mount smd
+fp J5 text F.Fab Supply at 100,140 size 1 stroke 0.15
+fp J5 text F.SilkS J5 at 100,138 size 1 stroke 0.15
+fp J6 lib Fixture:Pads value Supply side front at 100,150 rot 0 path /1a170000-0000-4000-8000-000000000043 mount smd
+fp J6 text F.Fab Supply at 100,150 size 1 stroke 0.15
+fp J6 text F.SilkS J6 at 100,148 size 1 stroke 0.15
+fp U1 lib Fixture:Pads value Load side front at 120,100 rot 0 path /1a170000-0000-4000-8000-000000000003 mount smd
+fp U1 text F.Fab Load at 120,100 size 1 stroke 0.15
+fp U1 text F.SilkS U1 at 120,98 size 1 stroke 0.15
+fp U2 lib Fixture:Pads value Load side front at 120,110 rot 0 path /1a170000-0000-4000-8000-000000000015 mount smd
+fp U2 text F.Fab Load at 120,110 size 1 stroke 0.15
+fp U2 text F.SilkS U2 at 120,108 size 1 stroke 0.15
+fp U3 lib Fixture:Pads value Load side front at 120,120 rot 0 path /1a170000-0000-4000-8000-000000000029 mount smd
+fp U3 text F.Fab Load at 120,120 size 1 stroke 0.15
+fp U3 text F.SilkS U3 at 120,118 size 1 stroke 0.15
+fp U4 lib Fixture:Pads value Load side front at 120,130 rot 0 path /1a170000-0000-4000-8000-000000000032 mount smd
+fp U4 text F.Fab Load at 120,130 size 1 stroke 0.15
+fp U4 text F.SilkS U4 at 120,128 size 1 stroke 0.15
+fp U5 lib Fixture:Pads value Load side front at 120,140 rot 0 path /1a170000-0000-4000-8000-000000000035 mount smd
+fp U5 text F.Fab Load at 120,140 size 1 stroke 0.15
+fp U5 text F.SilkS U5 at 120,138 size 1 stroke 0.15
+fp U6 lib Fixture:Pads value Load side front at 120,150 rot 0 path /1a170000-0000-4000-8000-000000000044 mount smd
+fp U6 text F.Fab Load at 120,150 size 1 stroke 0.15
+fp U6 text F.SilkS U6 at 120,148 size 1 stroke 0.15
+gfx Edge.Cuts width 0.1 rect 92,92 126,158
+label / local +5V_A at 25.4,21.59 net /+5V_A
+label / local +5V_A at 55.88,21.59 net /+5V_A
+label / local +5V_B at 86.36,21.59 net /+5V_B
+label / local +5V_B at 116.84,21.59 net /+5V_B
+label / local +5V_C at 147.32,21.59 net /+5V_C
+label / local +5V_C at 177.8,21.59 net /+5V_C
+label / local +5V_D at 208.28,21.59 net /+5V_D
+label / local +5V_D at 238.76,21.59 net /+5V_D
+label / local +5V_E at 269.24,21.59 net /+5V_E
+label / local +5V_E at 299.72,21.59 net /+5V_E
+label / local +5V_F at 330.2,21.59 net /+5V_F
+label / local +5V_F at 360.68,21.59 net /+5V_F
+label / local +5V_F at 391.16,21.59 net /+5V_F
+label / local GND at 25.4,29.21 net /GND
+label / local GND at 55.88,29.21 net /GND
+label / local GND at 86.36,29.21 net /GND
+label / local GND at 116.84,29.21 net /GND
+label / local GND at 147.32,29.21 net /GND
+label / local GND at 177.8,29.21 net /GND
+label / local GND at 208.28,29.21 net /GND
+label / local GND at 238.76,29.21 net /GND
+label / local GND at 269.24,29.21 net /GND
+label / local GND at 299.72,29.21 net /GND
+label / local GND at 330.2,29.21 net /GND
+label / local GND at 360.68,29.21 net /GND
+label / local GND at 391.16,29.21 net /GND
+layer 0 F.Cu signal
+layer 31 B.Cu signal
+layer 34 B.Paste user
+layer 35 F.Paste user
+layer 36 B.SilkS user user B.Silkscreen
+layer 37 F.SilkS user user F.Silkscreen
+layer 38 B.Mask user
+layer 39 F.Mask user
+layer 44 Edge.Cuts user
+layer 46 B.CrtYd user user B.Courtyard
+layer 47 F.CrtYd user user F.Courtyard
+layer 48 B.Fab user
+layer 49 F.Fab user
+layout file lay-16_vias_and_pours.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,stackup,drills,library,texts,part-silk
+net /+5V_A class = Default @ sch lay-16_vias_and_pours.kicad_sch note "effective net class"
+net /+5V_A kind named
+net /+5V_B class = Default @ sch lay-16_vias_and_pours.kicad_sch note "effective net class"
+net /+5V_B kind named
+net /+5V_C class = Default @ sch lay-16_vias_and_pours.kicad_sch note "effective net class"
+net /+5V_C kind named
+net /+5V_D class = Default @ sch lay-16_vias_and_pours.kicad_sch note "effective net class"
+net /+5V_D kind named
+net /+5V_E class = Default @ sch lay-16_vias_and_pours.kicad_sch note "effective net class"
+net /+5V_E kind named
+net /+5V_F class = Default @ sch lay-16_vias_and_pours.kicad_sch note "effective net class"
+net /+5V_F kind named
+net /GND class = Default @ sch lay-16_vias_and_pours.kicad_sch note "effective net class"
+net /GND kind named
+pad C6 1 kind smd shape rect at 111.2,146 rot 0 size 0.8,0.9 layers B.Cu,B.Paste,B.Mask net /+5V_F
+pad C6 2 kind smd shape rect at 112.8,146 rot 0 size 0.8,0.9 layers B.Cu,B.Paste,B.Mask net /GND
+pad J1 1 kind smd shape rect at 100,100 rot 0 size 2,2 layers F.Cu,F.Paste,F.Mask net /+5V_A
+pad J1 2 kind smd shape rect at 100,103 rot 0 size 2,2 layers F.Cu,F.Paste,F.Mask net /GND
+pad J2 1 kind smd shape rect at 100,110 rot 0 size 2,2 layers F.Cu,F.Paste,F.Mask net /+5V_B
+pad J2 2 kind smd shape rect at 100,113 rot 0 size 2,2 layers F.Cu,F.Paste,F.Mask net /GND
+pad J3 1 kind smd shape rect at 100,120 rot 0 size 2,2 layers F.Cu,F.Paste,F.Mask net /+5V_C
+pad J3 2 kind smd shape rect at 100,123 rot 0 size 2,2 layers F.Cu,F.Paste,F.Mask net /GND
+pad J4 1 kind smd shape rect at 100,130 rot 0 size 2,2 layers F.Cu,F.Paste,F.Mask net /+5V_D
+pad J4 2 kind smd shape rect at 100,133 rot 0 size 2,2 layers F.Cu,F.Paste,F.Mask net /GND
+pad J5 1 kind smd shape rect at 100,140 rot 0 size 2,2 layers F.Cu,F.Paste,F.Mask net /+5V_E
+pad J5 2 kind smd shape rect at 100,143 rot 0 size 2,2 layers F.Cu,F.Paste,F.Mask net /GND
+pad J6 1 kind smd shape rect at 100,150 rot 0 size 2,2 layers F.Cu,F.Paste,F.Mask net /+5V_F
+pad J6 2 kind smd shape rect at 100,153 rot 0 size 2,2 layers F.Cu,F.Paste,F.Mask net /GND
+pad U1 1 kind smd shape rect at 120,100 rot 0 size 2,2 layers F.Cu,F.Paste,F.Mask net /+5V_A
+pad U1 2 kind smd shape rect at 120,103 rot 0 size 2,2 layers F.Cu,F.Paste,F.Mask net /GND
+pad U2 1 kind smd shape rect at 120,110 rot 0 size 2,2 layers F.Cu,F.Paste,F.Mask net /+5V_B
+pad U2 2 kind smd shape rect at 120,113 rot 0 size 2,2 layers F.Cu,F.Paste,F.Mask net /GND
+pad U3 1 kind smd shape rect at 120,120 rot 0 size 2,2 layers F.Cu,F.Paste,F.Mask net /+5V_C
+pad U3 2 kind smd shape rect at 120,123 rot 0 size 2,2 layers F.Cu,F.Paste,F.Mask net /GND
+pad U4 1 kind smd shape rect at 120,130 rot 0 size 2,2 layers F.Cu,F.Paste,F.Mask net /+5V_D
+pad U4 2 kind smd shape rect at 120,133 rot 0 size 2,2 layers F.Cu,F.Paste,F.Mask net /GND
+pad U5 1 kind smd shape rect at 120,140 rot 0 size 2,2 layers F.Cu,F.Paste,F.Mask net /+5V_E
+pad U5 2 kind smd shape rect at 120,143 rot 0 size 2,2 layers F.Cu,F.Paste,F.Mask net /GND
+pad U6 1 kind smd shape rect at 120,150 rot 0 size 2,2 layers F.Cu,F.Paste,F.Mask net /+5V_F
+pad U6 2 kind smd shape rect at 120,153 rot 0 size 2,2 layers F.Cu,F.Paste,F.Mask net /GND
+part C6 field Footprint = Fixture:Pads @ sch lay-16_vias_and_pours.kicad_sch
+part C6 field Value = 10uF @ sch lay-16_vias_and_pours.kicad_sch
+part C6 flag dnp = no @ sch lay-16_vias_and_pours.kicad_sch
+part C6 flag exclude_from_sim = no @ sch lay-16_vias_and_pours.kicad_sch
+part C6 flag in_bom = yes @ sch lay-16_vias_and_pours.kicad_sch
+part C6 flag on_board = yes @ sch lay-16_vias_and_pours.kicad_sch
+part C6 lib Device:C sheet / symbol Device:C
+part C6 unit 1 sheet / uuid 1a170000-0000-4000-8000-000000000048 line 147 at 391.16,25.4 rot 0
+part C6 value = qty 0.00001 F @ sch lay-16_vias_and_pours.kicad_sch note "from the Value field"
+part J1 field Footprint = Fixture:Pads @ sch lay-16_vias_and_pours.kicad_sch
+part J1 field Value = Supply @ sch lay-16_vias_and_pours.kicad_sch
+part J1 flag dnp = no @ sch lay-16_vias_and_pours.kicad_sch
+part J1 flag exclude_from_sim = no @ sch lay-16_vias_and_pours.kicad_sch
+part J1 flag in_bom = yes @ sch lay-16_vias_and_pours.kicad_sch
+part J1 flag on_board = yes @ sch lay-16_vias_and_pours.kicad_sch
+part J1 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J1 unit 1 sheet / uuid 1a170000-0000-4000-8000-000000000002 line 39 at 25.4,25.4 rot 0
+part J1 value = text Supply @ sch lay-16_vias_and_pours.kicad_sch note "from the Value field"
+part J2 field Footprint = Fixture:Pads @ sch lay-16_vias_and_pours.kicad_sch
+part J2 field Value = Supply @ sch lay-16_vias_and_pours.kicad_sch
+part J2 flag dnp = no @ sch lay-16_vias_and_pours.kicad_sch
+part J2 flag exclude_from_sim = no @ sch lay-16_vias_and_pours.kicad_sch
+part J2 flag in_bom = yes @ sch lay-16_vias_and_pours.kicad_sch
+part J2 flag on_board = yes @ sch lay-16_vias_and_pours.kicad_sch
+part J2 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J2 unit 1 sheet / uuid 1a170000-0000-4000-8000-000000000014 line 57 at 86.36,25.4 rot 0
+part J2 value = text Supply @ sch lay-16_vias_and_pours.kicad_sch note "from the Value field"
+part J3 field Footprint = Fixture:Pads @ sch lay-16_vias_and_pours.kicad_sch
+part J3 field Value = Supply @ sch lay-16_vias_and_pours.kicad_sch
+part J3 flag dnp = no @ sch lay-16_vias_and_pours.kicad_sch
+part J3 flag exclude_from_sim = no @ sch lay-16_vias_and_pours.kicad_sch
+part J3 flag in_bom = yes @ sch lay-16_vias_and_pours.kicad_sch
+part J3 flag on_board = yes @ sch lay-16_vias_and_pours.kicad_sch
+part J3 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J3 unit 1 sheet / uuid 1a170000-0000-4000-8000-000000000028 line 75 at 147.32,25.4 rot 0
+part J3 value = text Supply @ sch lay-16_vias_and_pours.kicad_sch note "from the Value field"
+part J4 field Footprint = Fixture:Pads @ sch lay-16_vias_and_pours.kicad_sch
+part J4 field Value = Supply @ sch lay-16_vias_and_pours.kicad_sch
+part J4 flag dnp = no @ sch lay-16_vias_and_pours.kicad_sch
+part J4 flag exclude_from_sim = no @ sch lay-16_vias_and_pours.kicad_sch
+part J4 flag in_bom = yes @ sch lay-16_vias_and_pours.kicad_sch
+part J4 flag on_board = yes @ sch lay-16_vias_and_pours.kicad_sch
+part J4 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J4 unit 1 sheet / uuid 1a170000-0000-4000-8000-000000000031 line 93 at 208.28,25.4 rot 0
+part J4 value = text Supply @ sch lay-16_vias_and_pours.kicad_sch note "from the Value field"
+part J5 field Footprint = Fixture:Pads @ sch lay-16_vias_and_pours.kicad_sch
+part J5 field Value = Supply @ sch lay-16_vias_and_pours.kicad_sch
+part J5 flag dnp = no @ sch lay-16_vias_and_pours.kicad_sch
+part J5 flag exclude_from_sim = no @ sch lay-16_vias_and_pours.kicad_sch
+part J5 flag in_bom = yes @ sch lay-16_vias_and_pours.kicad_sch
+part J5 flag on_board = yes @ sch lay-16_vias_and_pours.kicad_sch
+part J5 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J5 unit 1 sheet / uuid 1a170000-0000-4000-8000-000000000034 line 111 at 269.24,25.4 rot 0
+part J5 value = text Supply @ sch lay-16_vias_and_pours.kicad_sch note "from the Value field"
+part J6 field Footprint = Fixture:Pads @ sch lay-16_vias_and_pours.kicad_sch
+part J6 field Value = Supply @ sch lay-16_vias_and_pours.kicad_sch
+part J6 flag dnp = no @ sch lay-16_vias_and_pours.kicad_sch
+part J6 flag exclude_from_sim = no @ sch lay-16_vias_and_pours.kicad_sch
+part J6 flag in_bom = yes @ sch lay-16_vias_and_pours.kicad_sch
+part J6 flag on_board = yes @ sch lay-16_vias_and_pours.kicad_sch
+part J6 lib Connector_Generic:Conn_01x02 sheet / symbol Connector_Generic:Conn_01x02
+part J6 unit 1 sheet / uuid 1a170000-0000-4000-8000-000000000043 line 129 at 330.2,25.4 rot 0
+part J6 value = text Supply @ sch lay-16_vias_and_pours.kicad_sch note "from the Value field"
+part U1 field Footprint = Fixture:Pads @ sch lay-16_vias_and_pours.kicad_sch
+part U1 field Value = Load @ sch lay-16_vias_and_pours.kicad_sch
+part U1 flag dnp = no @ sch lay-16_vias_and_pours.kicad_sch
+part U1 flag exclude_from_sim = no @ sch lay-16_vias_and_pours.kicad_sch
+part U1 flag in_bom = yes @ sch lay-16_vias_and_pours.kicad_sch
+part U1 flag on_board = yes @ sch lay-16_vias_and_pours.kicad_sch
+part U1 lib Fixture:Load sheet / symbol Fixture:Load
+part U1 unit 1 sheet / uuid 1a170000-0000-4000-8000-000000000003 line 48 at 55.88,25.4 rot 0
+part U1 value = text Load @ sch lay-16_vias_and_pours.kicad_sch note "from the Value field"
+part U2 field Footprint = Fixture:Pads @ sch lay-16_vias_and_pours.kicad_sch
+part U2 field Value = Load @ sch lay-16_vias_and_pours.kicad_sch
+part U2 flag dnp = no @ sch lay-16_vias_and_pours.kicad_sch
+part U2 flag exclude_from_sim = no @ sch lay-16_vias_and_pours.kicad_sch
+part U2 flag in_bom = yes @ sch lay-16_vias_and_pours.kicad_sch
+part U2 flag on_board = yes @ sch lay-16_vias_and_pours.kicad_sch
+part U2 lib Fixture:Load sheet / symbol Fixture:Load
+part U2 unit 1 sheet / uuid 1a170000-0000-4000-8000-000000000015 line 66 at 116.84,25.4 rot 0
+part U2 value = text Load @ sch lay-16_vias_and_pours.kicad_sch note "from the Value field"
+part U3 field Footprint = Fixture:Pads @ sch lay-16_vias_and_pours.kicad_sch
+part U3 field Value = Load @ sch lay-16_vias_and_pours.kicad_sch
+part U3 flag dnp = no @ sch lay-16_vias_and_pours.kicad_sch
+part U3 flag exclude_from_sim = no @ sch lay-16_vias_and_pours.kicad_sch
+part U3 flag in_bom = yes @ sch lay-16_vias_and_pours.kicad_sch
+part U3 flag on_board = yes @ sch lay-16_vias_and_pours.kicad_sch
+part U3 lib Fixture:Load sheet / symbol Fixture:Load
+part U3 unit 1 sheet / uuid 1a170000-0000-4000-8000-000000000029 line 84 at 177.8,25.4 rot 0
+part U3 value = text Load @ sch lay-16_vias_and_pours.kicad_sch note "from the Value field"
+part U4 field Footprint = Fixture:Pads @ sch lay-16_vias_and_pours.kicad_sch
+part U4 field Value = Load @ sch lay-16_vias_and_pours.kicad_sch
+part U4 flag dnp = no @ sch lay-16_vias_and_pours.kicad_sch
+part U4 flag exclude_from_sim = no @ sch lay-16_vias_and_pours.kicad_sch
+part U4 flag in_bom = yes @ sch lay-16_vias_and_pours.kicad_sch
+part U4 flag on_board = yes @ sch lay-16_vias_and_pours.kicad_sch
+part U4 lib Fixture:Load sheet / symbol Fixture:Load
+part U4 unit 1 sheet / uuid 1a170000-0000-4000-8000-000000000032 line 102 at 238.76,25.4 rot 0
+part U4 value = text Load @ sch lay-16_vias_and_pours.kicad_sch note "from the Value field"
+part U5 field Footprint = Fixture:Pads @ sch lay-16_vias_and_pours.kicad_sch
+part U5 field Value = Load @ sch lay-16_vias_and_pours.kicad_sch
+part U5 flag dnp = no @ sch lay-16_vias_and_pours.kicad_sch
+part U5 flag exclude_from_sim = no @ sch lay-16_vias_and_pours.kicad_sch
+part U5 flag in_bom = yes @ sch lay-16_vias_and_pours.kicad_sch
+part U5 flag on_board = yes @ sch lay-16_vias_and_pours.kicad_sch
+part U5 lib Fixture:Load sheet / symbol Fixture:Load
+part U5 unit 1 sheet / uuid 1a170000-0000-4000-8000-000000000035 line 120 at 299.72,25.4 rot 0
+part U5 value = text Load @ sch lay-16_vias_and_pours.kicad_sch note "from the Value field"
+part U6 field Footprint = Fixture:Pads @ sch lay-16_vias_and_pours.kicad_sch
+part U6 field Value = Load @ sch lay-16_vias_and_pours.kicad_sch
+part U6 flag dnp = no @ sch lay-16_vias_and_pours.kicad_sch
+part U6 flag exclude_from_sim = no @ sch lay-16_vias_and_pours.kicad_sch
+part U6 flag in_bom = yes @ sch lay-16_vias_and_pours.kicad_sch
+part U6 flag on_board = yes @ sch lay-16_vias_and_pours.kicad_sch
+part U6 lib Fixture:Load sheet / symbol Fixture:Load
+part U6 unit 1 sheet / uuid 1a170000-0000-4000-8000-000000000044 line 138 at 360.68,25.4 rot 0
+part U6 value = text Load @ sch lay-16_vias_and_pours.kicad_sch note "from the Value field"
+pcbnet /+5V_A
+pcbnet /+5V_B
+pcbnet /+5V_C
+pcbnet /+5V_D
+pcbnet /+5V_E
+pcbnet /+5V_F
+pcbnet /GND
+pin C6 1 name "" unit 1 net /+5V_F
+pin C6 1 type = passive @ sch lay-16_vias_and_pours.kicad_sch
+pin C6 2 name "" unit 1 net /GND
+pin C6 2 type = passive @ sch lay-16_vias_and_pours.kicad_sch
+pin J1 1 name Pin_1 unit 1 net /+5V_A
+pin J1 1 type = passive @ sch lay-16_vias_and_pours.kicad_sch
+pin J1 2 name Pin_2 unit 1 net /GND
+pin J1 2 type = passive @ sch lay-16_vias_and_pours.kicad_sch
+pin J2 1 name Pin_1 unit 1 net /+5V_B
+pin J2 1 type = passive @ sch lay-16_vias_and_pours.kicad_sch
+pin J2 2 name Pin_2 unit 1 net /GND
+pin J2 2 type = passive @ sch lay-16_vias_and_pours.kicad_sch
+pin J3 1 name Pin_1 unit 1 net /+5V_C
+pin J3 1 type = passive @ sch lay-16_vias_and_pours.kicad_sch
+pin J3 2 name Pin_2 unit 1 net /GND
+pin J3 2 type = passive @ sch lay-16_vias_and_pours.kicad_sch
+pin J4 1 name Pin_1 unit 1 net /+5V_D
+pin J4 1 type = passive @ sch lay-16_vias_and_pours.kicad_sch
+pin J4 2 name Pin_2 unit 1 net /GND
+pin J4 2 type = passive @ sch lay-16_vias_and_pours.kicad_sch
+pin J5 1 name Pin_1 unit 1 net /+5V_E
+pin J5 1 type = passive @ sch lay-16_vias_and_pours.kicad_sch
+pin J5 2 name Pin_2 unit 1 net /GND
+pin J5 2 type = passive @ sch lay-16_vias_and_pours.kicad_sch
+pin J6 1 name Pin_1 unit 1 net /+5V_F
+pin J6 1 type = passive @ sch lay-16_vias_and_pours.kicad_sch
+pin J6 2 name Pin_2 unit 1 net /GND
+pin J6 2 type = passive @ sch lay-16_vias_and_pours.kicad_sch
+pin U1 1 name VDD unit 1 net /+5V_A
+pin U1 1 type = power_in @ sch lay-16_vias_and_pours.kicad_sch
+pin U1 2 name GND unit 1 net /GND
+pin U1 2 type = power_in @ sch lay-16_vias_and_pours.kicad_sch
+pin U2 1 name VDD unit 1 net /+5V_B
+pin U2 1 type = power_in @ sch lay-16_vias_and_pours.kicad_sch
+pin U2 2 name GND unit 1 net /GND
+pin U2 2 type = power_in @ sch lay-16_vias_and_pours.kicad_sch
+pin U3 1 name VDD unit 1 net /+5V_C
+pin U3 1 type = power_in @ sch lay-16_vias_and_pours.kicad_sch
+pin U3 2 name GND unit 1 net /GND
+pin U3 2 type = power_in @ sch lay-16_vias_and_pours.kicad_sch
+pin U4 1 name VDD unit 1 net /+5V_D
+pin U4 1 type = power_in @ sch lay-16_vias_and_pours.kicad_sch
+pin U4 2 name GND unit 1 net /GND
+pin U4 2 type = power_in @ sch lay-16_vias_and_pours.kicad_sch
+pin U5 1 name VDD unit 1 net /+5V_E
+pin U5 1 type = power_in @ sch lay-16_vias_and_pours.kicad_sch
+pin U5 2 name GND unit 1 net /GND
+pin U5 2 type = power_in @ sch lay-16_vias_and_pours.kicad_sch
+pin U6 1 name VDD unit 1 net /+5V_F
+pin U6 1 type = power_in @ sch lay-16_vias_and_pours.kicad_sch
+pin U6 2 name GND unit 1 net /GND
+pin U6 2 type = power_in @ sch lay-16_vias_and_pours.kicad_sch
+setup pad_to_mask_clearance 0
+setup stackup.copper_finish ENIG
+setup stackup.dielectric_constraints no
+sheet / name "" file lay-16_vias_and_pours.kicad_sch uuid /
+source file lay-16_vias_and_pours.kicad_pcb
+source file lay-16_vias_and_pours.kicad_sch
+source tool kicad
+source version 8.0
+stackup 0 F.Mask "Top Solder Mask" thickness 0.01
+stackup 1 F.Cu copper thickness 0.035
+stackup 2 "dielectric 1" core thickness 1.51 material FR4 er 4.3
+stackup 3 B.Cu copper thickness 0.035
+stackup 4 B.Mask "Bottom Solder Mask" thickness 0.01
+symbol Connector_Generic:Conn_01x02 description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Description "Generic connector, single row"
+symbol Connector_Generic:Conn_01x02 field Reference J
+symbol Connector_Generic:Conn_01x02 field Value Conn_01x02
+symbol Connector_Generic:Conn_01x02 hash 5d37b768c270626e
+symbol Connector_Generic:Conn_01x02 pin 1 unit 1 body 1 name Pin_1 type passive style line
+symbol Connector_Generic:Conn_01x02 pin 2 unit 1 body 1 name Pin_2 type passive style line
+symbol Connector_Generic:Conn_01x02 units 1
+symbol Device:C description "Unpolarized capacitor"
+symbol Device:C field Description "Unpolarized capacitor"
+symbol Device:C field Reference C
+symbol Device:C field Value C
+symbol Device:C hash 44903c860f3903ef
+symbol Device:C pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:C pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:C units 1
+symbol Fixture:Load description "Integrated circuit"
+symbol Fixture:Load field Description "Integrated circuit"
+symbol Fixture:Load field Reference U
+symbol Fixture:Load field Value Load
+symbol Fixture:Load hash 160e624d589acf01
+symbol Fixture:Load pin 1 unit 1 body 1 name VDD type power_in style line
+symbol Fixture:Load pin 2 unit 1 body 1 name GND type power_in style line
+symbol Fixture:Load units 1
+track B.Cu 105,110 116,110 width 2 net /+5V_B
+track B.Cu 108,100 113,100 width 2 net /+5V_A
+track B.Cu 110,146 111.2,146 width 0.5 net /+5V_F
+track B.Cu 110,150 110,146 width 0.5 net /+5V_F
+track B.Cu 112.8,146 115,146 width 0.5 net /GND
+track B.Cu 113,100 116,100 width 2 net /+5V_A
+track B.Cu 115,146 115,153 width 0.5 net /GND
+track F.Cu 97,103 97,153 width 1 net /GND
+track F.Cu 97,103 120,103 width 1 net /GND
+track F.Cu 97,113 120,113 width 1 net /GND
+track F.Cu 97,123 120,123 width 1 net /GND
+track F.Cu 97,133 120,133 width 1 net /GND
+track F.Cu 97,143 120,143 width 1 net /GND
+track F.Cu 97,153 120,153 width 1 net /GND
+track F.Cu 100,100 108,100 width 2 net /+5V_A
+track F.Cu 100,110 108,110 width 2 net /+5V_B
+track F.Cu 100,150 120,150 width 2 net /+5V_F
+track F.Cu 113,100 120,100 width 2 net /+5V_A
+track F.Cu 113,110 120,110 width 2 net /+5V_B
+via at 102,137.5 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+5V_E
+via at 103,137.5 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+5V_E
+via at 104,137.5 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+5V_E
+via at 105,110 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+5V_B
+via at 106,110 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+5V_B
+via at 107,110 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+5V_B
+via at 108,100 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+5V_A
+via at 108,110 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+5V_B
+via at 110,150 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+5V_F
+via at 113,100 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+5V_A
+via at 113,110 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+5V_B
+via at 114,100 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+5V_A
+via at 114,110 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+5V_B
+via at 115,100 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+5V_A
+via at 115,110 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+5V_B
+via at 115,153 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 116,100 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+5V_A
+via at 116,110 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+5V_B
+via at 116,137.5 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+5V_E
+via at 117,137.5 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+5V_E
+via at 118,137.5 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+5V_E
+zone net /+5V_C layers F.Cu priority 0 connect solid clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled fill F.Cu 12 98.7,116 106,116 106,119 114,119 114,116 121.3,116 121.3,121.3 114,121.3 114,119.5 106,119.5 106,121.3 98.7,121.3 outline 98.7,116 106,116 106,119 114,119 114,116 121.3,116 121.3,121.3 114,121.3 114,119.5 106,119.5 106,121.3 98.7,121.3
+zone net /+5V_D layers F.Cu priority 0 connect solid clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled fill F.Cu 12 98.7,126 109.5,126 109.5,129 110.5,129 110.5,126 121.3,126 121.3,131.3 110.5,131.3 110.5,129.5 109.5,129.5 109.5,131.3 98.7,131.3 outline 98.7,126 109.5,126 109.5,129 110.5,129 110.5,126 121.3,126 121.3,131.3 110.5,131.3 110.5,129.5 109.5,129.5 109.5,131.3 98.7,131.3
+zone net /+5V_E layers B.Cu priority 0 connect solid clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled fill B.Cu 12 98.7,136 106,136 106,139 114,139 114,136 121.3,136 121.3,141.3 114,141.3 114,139.5 106,139.5 106,141.3 98.7,141.3 outline 98.7,136 106,136 106,139 114,139 114,136 121.3,136 121.3,141.3 114,141.3 114,139.5 106,139.5 106,141.3 98.7,141.3
+zone net /+5V_E layers F.Cu priority 0 connect solid clearance 0.3 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled fill F.Cu 12 98.7,136 106,136 106,139 114,139 114,136 121.3,136 121.3,141.3 114,141.3 114,139.5 106,139.5 106,141.3 98.7,141.3 outline 98.7,136 106,136 106,139 114,139 114,136 121.3,136 121.3,141.3 114,141.3 114,139.5 106,139.5 106,141.3 98.7,141.3

@@ -14,7 +14,7 @@ use crate::i2c::{BusIdx, I2cBus, I2cBuses, Node, UnionFind};
 use crate::power::Power;
 use crate::value::Values;
 use erc_model::class::TranslatorClass;
-use erc_model::layout::{Pt, Track};
+use erc_model::layout::{BoardData, Pt, Track};
 use erc_model::{Board, NetId, PartId, Unit, View};
 use std::collections::BTreeSet;
 
@@ -222,9 +222,12 @@ impl CapacitanceInputs<'_> {
     }
 }
 
-/// The length of the tracks on `nets` in metres; `None` when the board file was not read
+/// The length of the tracks on `nets` in metres; `None` without a board file that states its tracks
 fn routed_length(board: &Board, nets: &BTreeSet<NetId>) -> Option<f64> {
     let layout = board.layout.as_ref()?;
+    if !layout.states.has(BoardData::Copper) {
+        return None;
+    }
     let names: BTreeSet<&str> = nets.iter().map(|n| board.net(*n).name.as_str()).collect();
     Some(
         layout
@@ -253,7 +256,7 @@ mod tests {
     use super::*;
     use erc_model::{
         Fact, Facts, Field, Layout, Net, NetKind, Part, PartFlags, PinId, PinInst, Provenance,
-        SheetId, Value, pt_mm,
+        SheetId, Stated, Value, pt_mm,
     };
 
     const ASSUMED: AssumedCapacitance = AssumedCapacitance {
@@ -402,7 +405,7 @@ mod tests {
             ("U2", "Fixture:Chip", "SENSOR", &["/SCL", "/SDA"]),
         ]);
         let track = |net: &str, mid, end| Track {
-            layer: "F.Cu".into(),
+            layer: erc_model::layer::kicad::layer("F.Cu"),
             start: pt_mm(0.0, 0.0),
             mid,
             end,
@@ -410,6 +413,7 @@ mod tests {
             net_name: Some(net.into()),
         };
         b.layout = Some(Layout {
+            states: Stated::of(&[BoardData::Copper]),
             tracks: vec![
                 track("/SCL", None, pt_mm(60.0, 80.0)),
                 track("/SCL", Some(pt_mm(50.0, 0.0)), pt_mm(100.0, 0.0)),

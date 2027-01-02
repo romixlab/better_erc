@@ -134,7 +134,7 @@ The last line of the numbers sums the run up:
 ```console
 $ berc check sensor_node
 ...
-1 error, 1 warning, 34 suggestions, 0 info, 1 candidate, 9 repeated on a sheet, 4 under their cause · checks: 591 ran, 97 not run, 1 planned · 300 ms
+1 error, 1 warning, 34 suggestions, 0 info, 1 candidate, 9 repeated on a sheet, 4 under their cause · checks: 591 ran, 119 not run, 1 planned · 300 ms
 ```
 
 <!-- berc:run-end -->

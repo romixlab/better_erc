@@ -1,20 +1,20 @@
 board lay-22_board_edge
 fp C1 lib Capacitor_SMD:C_0603_1608Metric value 100nF side front at 142.225,120 rot 0 mount smd
-fp C1 text F.Fab 100nF at 142.225,122.5 size 1
-fp C1 text F.SilkS C1 at 142.225,118.6 size 1
+fp C1 text F.Fab 100nF at 142.225,122.5 size 1 stroke 0.15
+fp C1 text F.SilkS C1 at 142.225,118.6 size 1 stroke 0.15
 fp C2 lib Capacitor_SMD:C_0603_1608Metric value 100nF side front at 125,138.525 rot 0 mount smd
-fp C2 text F.Fab 100nF at 125,141.025 size 1
-fp C2 text F.SilkS C2 at 125,137.125 size 1
+fp C2 text F.Fab 100nF at 125,141.025 size 1 stroke 0.15
+fp C2 text F.SilkS C2 at 125,137.125 size 1 stroke 0.15
 fp C3 gfx Edge.Cuts width 0.1 line 112.225,119.4 112.225,120.6
 fp C3 lib Capacitor_SMD:C_0603_1608Metric value 100nF side front at 112.225,120 rot 0 mount smd
-fp C3 text F.Fab 100nF at 112.225,122.5 size 1
-fp C3 text F.SilkS C3 at 112.225,118.6 size 1
+fp C3 text F.Fab 100nF at 112.225,122.5 size 1 stroke 0.15
+fp C3 text F.SilkS C3 at 112.225,118.6 size 1 stroke 0.15
 fp J1 lib Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical value Conn_01x03 side front at 158.9,112.54 rot 0 mount through_hole
-fp J1 text F.Fab Conn_01x03 at 158.9,115.04 size 1
-fp J1 text F.SilkS J1 at 155.9,112.54 size 1
+fp J1 text F.Fab Conn_01x03 at 158.9,115.04 size 1 stroke 0.15
+fp J1 text F.SilkS J1 at 155.9,112.54 size 1 stroke 0.15
 fp R1 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 101.525,110 rot 0 mount smd
-fp R1 text F.Fab 10k at 101.525,112.5 size 1
-fp R1 text F.SilkS R1 at 101.525,108.6 size 1
+fp R1 text F.Fab 10k at 101.525,112.5 size 1 stroke 0.15
+fp R1 text F.SilkS R1 at 101.525,108.6 size 1 stroke 0.15
 gfx Cmts.User width 0.12 line 110,100 110,140
 gfx Cmts.User width 0.12 line 140,98 140,142
 gfx Edge.Cuts width 0.12 line 100,100 160,100
@@ -41,7 +41,7 @@ layer 39 F.Mask user
 layer 41 Cmts.User user user User.Comments
 layer 44 Edge.Cuts user
 layer 49 F.Fab user
-layout file lay-22_board_edge.kicad_pcb
+layout file lay-22_board_edge.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 net /GND class = Default @ sch lay-22_board_edge.kicad_sch note "effective net class"
 net /GND kind named
 net /SDA class = Default @ sch lay-22_board_edge.kicad_sch note "effective net class"
@@ -159,7 +159,7 @@ symbol Device:R hash 8d4237cb2cb756ad
 symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
 symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
 symbol Device:R units 1
-text Cmts.User V-CUT at 140,96 size 1
+text Cmts.User V-CUT at 140,96 size 1 stroke 0.15
 track F.Cu 120,100.4 130,100.4 width 0.2 net /SIG
 track F.Cu 120,139.4 130,139.4 width 0.2 net /SDA
 via at 100.6,120 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND

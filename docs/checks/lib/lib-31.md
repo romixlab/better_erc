@@ -6,7 +6,7 @@
 |---|---|---|
 | warning | <span class="berc-dot berc-done">●</span> done | easy, depends on TOOL-3 |
 
-**Data it needs:** graph, layout. **Folds in:** [`BOM-3`](../bom/bom-3.md).
+**Data it needs:** graph, layout, board library, board pads. **Folds in:** [`BOM-3`](../bom/bom-3.md).
 
 <!-- berc:facts-end -->
 
@@ -59,5 +59,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: in the library, mark the thermal vias (unnumbered) as heatsink pads (Pad Properties, Fabrication property), so KiCad's DRC footprint type check agrees
                             input in1:f028d9f3e24e8735
 ```
+
+LIB-31 also fires on the test schematics of other checks: `lay-27_quad_spi`, `lay-28_pair_lengths`, `lay-29_bus_lengths`, `lay-33_exposed_pads`, `lay-36_closed_pads`, `lay-41_quad_spi`.
 
 <!-- berc:generated-end -->

@@ -1,50 +1,50 @@
 board lay-10_large_pad_paste
 fp D1 lib Diode_SMD:D_SMC value SMC side front at 132,120 rot 0 mount smd
-fp D1 text F.Fab SMC at 132,122.5 size 1
-fp D1 text F.SilkS D1 at 132,117.5 size 1
+fp D1 text F.Fab SMC at 132,122.5 size 1 stroke 0.15
+fp D1 text F.SilkS D1 at 132,117.5 size 1 stroke 0.15
 fp H1 lib Fixture:ScrewPad_M3 value M3 side front at 100,120 rot 0 mount smd
-fp H1 text F.Fab M3 at 100,122.5 size 1
-fp H1 text F.SilkS H1 at 100,117.5 size 1
+fp H1 text F.Fab M3 at 100,122.5 size 1 stroke 0.15
+fp H1 text F.SilkS H1 at 100,117.5 size 1 stroke 0.15
 fp H9 lib Fixture:ScrewPad_BoardOnly value M3 side front at 115,120 rot 0 board_only exclude_from_pos_files exclude_from_bom
-fp H9 text F.Fab M3 at 115,122.5 size 1
-fp H9 text F.SilkS H9 at 115,117.5 size 1
+fp H9 text F.Fab M3 at 115,122.5 size 1 stroke 0.15
+fp H9 text F.SilkS H9 at 115,117.5 size 1 stroke 0.15
 fp J1 lib Connector_JST:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal value Conn_01x02 side front at 150,120 rot 0 mount smd
-fp J1 text F.Fab Conn_01x02 at 150,122.5 size 1
-fp J1 text F.SilkS J1 at 150,117.5 size 1
+fp J1 text F.Fab Conn_01x02 at 150,122.5 size 1 stroke 0.15
+fp J1 text F.SilkS J1 at 150,117.5 size 1 stroke 0.15
 fp J2 lib Fixture:Conn_1x02_NumberedTabs value Conn_01x02 side front at 165,120 rot 0 mount smd
-fp J2 text F.Fab Conn_01x02 at 165,122.5 size 1
-fp J2 text F.SilkS J2 at 165,117.5 size 1
+fp J2 text F.Fab Conn_01x02 at 165,122.5 size 1 stroke 0.15
+fp J2 text F.SilkS J2 at 165,117.5 size 1 stroke 0.15
 fp J3 lib Fixture:Conn_1x02_LongContacts value Conn_01x02 side front at 100,140 rot 0 mount smd
-fp J3 text F.Fab Conn_01x02 at 100,146 size 1
-fp J3 text F.SilkS J3 at 100,134 size 1
+fp J3 text F.Fab Conn_01x02 at 100,146 size 1 stroke 0.15
+fp J3 text F.SilkS J3 at 100,134 size 1 stroke 0.15
 fp J4 lib Fixture:Conn_1x02_OnePlate value Conn_01x02 side front at 130,140 rot 0 mount smd
-fp J4 text F.Fab Conn_01x02 at 130,146 size 1
-fp J4 text F.SilkS J4 at 130,134 size 1
+fp J4 text F.Fab Conn_01x02 at 130,146 size 1 stroke 0.15
+fp J4 text F.SilkS J4 at 130,134 size 1 stroke 0.15
 fp SW1 lib Fixture:SW_LongContacts value SW_Push side front at 115,140 rot 0 mount smd
-fp SW1 text F.Fab SW_Push at 115,146 size 1
-fp SW1 text F.SilkS SW1 at 115,134 size 1
+fp SW1 text F.Fab SW_Push at 115,146 size 1 stroke 0.15
+fp SW1 text F.SilkS SW1 at 115,134 size 1 stroke 0.15
 fp U1 lib Fixture:QFN-2-1EP_Full value IC3 side front at 100,100 rot 0 mount smd
-fp U1 text F.Fab IC3 at 100,102.5 size 1
-fp U1 text F.SilkS U1 at 100,97.5 size 1
+fp U1 text F.Fab IC3 at 100,102.5 size 1 stroke 0.15
+fp U1 text F.SilkS U1 at 100,97.5 size 1 stroke 0.15
 fp U2 lib Fixture:QFN-2-1EP_Panes value IC3 side front at 115,100 rot 0 mount smd
-fp U2 text F.Fab IC3 at 115,102.5 size 1
-fp U2 text F.SilkS U2 at 115,97.5 size 1
+fp U2 text F.Fab IC3 at 115,102.5 size 1 stroke 0.15
+fp U2 text F.SilkS U2 at 115,97.5 size 1 stroke 0.15
 fp U3 lib Fixture:QFN-2-1EP_Ratio value IC3 side front at 130,100 rot 0 mount smd
-fp U3 text F.Fab IC3 at 130,102.5 size 1
-fp U3 text F.SilkS U3 at 130,97.5 size 1
+fp U3 text F.Fab IC3 at 130,102.5 size 1 stroke 0.15
+fp U3 text F.SilkS U3 at 130,97.5 size 1 stroke 0.15
 fp U4 lib Fixture:QFN-2-1EP_OneOpening value IC3 side front at 145,100 rot 0 mount smd
-fp U4 text F.Fab IC3 at 145,102.5 size 1
-fp U4 text F.SilkS U4 at 145,97.5 size 1
+fp U4 text F.Fab IC3 at 145,102.5 size 1 stroke 0.15
+fp U4 text F.SilkS U4 at 145,97.5 size 1 stroke 0.15
 fp U5 lib Fixture:QFN-2-1EP_Full value IC3 side front at 160,100 rot 0 mount smd
-fp U5 text F.Fab IC3 at 160,102.5 size 1
-fp U5 text F.SilkS U5 at 160,97.5 size 1
+fp U5 text F.Fab IC3 at 160,102.5 size 1 stroke 0.15
+fp U5 text F.SilkS U5 at 160,97.5 size 1 stroke 0.15
 label / local CELL_A at 40.64,149.86 net /CELL_A
 label / local CELL_A at 101.6,146.05 net /CELL_A
 label / local CELL_A at 142.24,149.86 net /CELL_A
 label / local CELL_B at 40.64,152.4 net /CELL_B
 label / local CELL_B at 101.6,158.75 net /CELL_B
 label / local CELL_B at 142.24,152.4 net /CELL_B
-layout file lay-10_large_pad_paste.kicad_pcb
+layout file lay-10_large_pad_paste.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 net /CELL_A class = Default @ sch lay-10_large_pad_paste.kicad_sch note "effective net class"
 net /CELL_A kind named
 net /CELL_B class = Default @ sch lay-10_large_pad_paste.kicad_sch note "effective net class"

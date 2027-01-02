@@ -64,6 +64,6 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             fix: the unidirectional type of the same protector, cathode to the line: it conducts from a diode drop below ground
 ```
 
-CONN-9 also fires on the test schematics of other checks: `conn-2_gpio_protection`, `drv-24_braking_energy`, `gnd-5_parts_across_barrier`, `hs-4_pair_asymmetry`, `hs-8_line_capacitance`.
+CONN-9 also fires on the test schematics of other checks: `conn-2_gpio_protection`, `drv-24_braking_energy`, `gnd-5_parts_across_barrier`, `hs-4_pair_asymmetry`, `hs-8_line_capacitance`, `lay-30_line_resistors`, `lay-30_protection_order`.
 
 <!-- berc:generated-end -->

@@ -8,7 +8,7 @@
 
 **Missing:** KiCad's placement rule areas (by sheet, component class or group), limits on the height of parts in an area.
 
-**Data it needs:** graph, part classes, layout.
+**Data it needs:** part classes, layout, board positions.
 
 <!-- berc:facts-end -->
 
@@ -34,6 +34,8 @@ Each entry has the form `PARTS in AREA`, and `;` separates the entries. The part
 
 - `inside`: the centre of every pad has to lie in the area. An area on one outer copper layer also asks for that side: a test point needs its pad there, any other part its body.
 - `outside`: the courtyard and the pads have to stay out of the area.
+
+A placement file states neither courtyards nor pads, and no zones, so an area is a rectangle then, in the coordinates of that file. `inside` goes by the position of the part. `outside` also counts the body, with its size from the part data or the package name: a part is in the area when a circle of half the body's width around its position reaches into it.
 
 An entry whose area is not on the board, and a designator that no part has, are named in a note. The parts that are wrong about one area are one finding. The check does not read KiCad's placement rule areas, which arrange parts by sheet, and it knows no heights: for a lid with a rib, draw the rib as a rule area.
 

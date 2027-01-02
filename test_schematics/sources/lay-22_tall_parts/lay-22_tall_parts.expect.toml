@@ -1,0 +1,34 @@
+# What better_erc finds on lay-22_tall_parts.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-11"
+subjects = ["part L1", "part L2", "part L3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["board lay-22_tall_parts"]
+
+[[finding]]
+check = "LAY-21"
+subjects = ["board lay-22_tall_parts"]
+
+[[finding]]
+check = "LAY-22"
+subjects = ["part L1"]
+confidence = "candidate"
+
+[[finding]]
+check = "LAY-23"
+subjects = ["board lay-22_tall_parts"]
+
+[[finding]]
+check = "LIB-17"
+subjects = ["part L1", "part L2", "part L3"]
+
+[[finding]]
+check = "LIB-17"
+subjects = ["part L1", "part L2", "part L3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]

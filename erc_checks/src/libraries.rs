@@ -64,6 +64,28 @@ pub struct FootprintModels {
     pub models: Vec<Model>,
     /// The numbers of the copper pads no lead of any model is over; empty as well where a model could not be read
     pub bare_pads: Vec<String>,
+    /// The lead in each plated hole where it goes through the board; empty as well where a model could not be read
+    pub leads: Vec<PinLead>,
+}
+
+/// A lead of a 3D model in a plated hole
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct PinLead {
+    /// Which of the footprint's pads
+    pub pad: usize,
+    /// The width of the narrowest hole it goes into, of a round hole the circle around its corners: where it is
+    /// narrowest within the board and where it is widest
+    pub narrow_mm: f64,
+    pub wide_mm: f64,
+    /// A round lead in a round hole
+    pub round: bool,
+    /// How far below the face of the board it ends
+    pub reach_mm: f64,
+}
+
+impl PinLead {
+    /// The share of its circle that a round lead fills at least: a square one fills 0.64, one with six sides 0.83
+    pub const ROUND_MIN: f64 = 0.88;
 }
 
 /// One 3D model of a footprint

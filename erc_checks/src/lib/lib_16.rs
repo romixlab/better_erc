@@ -4,7 +4,7 @@ use super::lib_13_nets::repeated_pins;
 use crate::meta::*;
 use crate::{Ctx, Finding};
 use erc_analysis::package::peg_name;
-use erc_model::layout::{Footprint, Layout, Pad, PadId};
+use erc_model::layout::{BoardData, Footprint, LayerKind, Layout, Pad, PadId};
 use erc_model::{
     Board, EcadPinType, NetId, PartId, PinId, PinMapChoice, Provenance, Subject, SymbolDef,
 };
@@ -18,7 +18,7 @@ static META: CheckMeta = CheckMeta {
     severity: Severity::Error,
     tier: Tier::Mid,
     scope: Scope::Board,
-    needs: &[Need::Graph, Need::Layout, Need::Geometry],
+    needs: &[Need::Graph, Need::Layout, Need::Board(BoardData::Pads)],
     overlaps: &[],
     params: &[],
 };
@@ -73,7 +73,7 @@ fn pins_without_pad(b: &Board, part: PartId, numbers: &BTreeSet<&str>) -> Vec<Pi
 fn electrical(pad: &Pad) -> bool {
     !pad.number.is_empty()
         && pad.kind != "np_thru_hole"
-        && pad.layers.iter().any(|l| l.ends_with(".Cu"))
+        && pad.has(LayerKind::Copper)
         && !pad
             .property
             .as_deref()
@@ -148,31 +148,32 @@ fn on_one_pad(b: &Board, part: PartId) -> Vec<Vec<PinId>> {
 
 /// The electrical pads of `f` whose number the symbol of `part` does not have, one per number. A pad given a net on
 /// the board by hand is connected and left out. Empty when the symbol's numbers are not all known: an unplaced unit
-/// with stacked pin numbers (`[1,2]`).
+/// with stacked pin numbers (`[1,2]`), or a netlist without its symbols, which lists the connected pins only.
 fn pads_without_pin(b: &Board, layout: &Layout, f: &Footprint, part: PartId) -> Vec<PadId> {
     let p = b.part(part);
-    let drawn: Vec<String>;
+    let symbol = p.symbol.map(|s| &b.symbols[s.index()]);
+    let Some(def) = symbol.filter(|def| !def.pins.is_empty()) else {
+        return Vec::new();
+    };
     let mut numbers: BTreeSet<&str> = p.pins.iter().map(|q| b.pin(*q).number.as_str()).collect();
-    if let Some(def) = p.symbol.map(|s| &b.symbols[s.index()]) {
-        let placed = |unit: u32| unit == 0 || p.units.iter().any(|u| u.unit == unit);
-        if def
-            .pins
-            .iter()
-            .any(|d| d.number.starts_with('[') && !placed(d.unit))
-        {
-            return Vec::new();
-        }
-        // With a pin map the symbol's numbers are not those of its pads
-        drawn = match mapped(b, part) {
-            Some((def, footprint, choice)) => {
-                let pins = def.pins.iter();
-                pins.flat_map(|d| def.pads_of(footprint, choice, &d.number))
-                    .collect()
-            }
-            None => def.pins.iter().map(|d| d.number.clone()).collect(),
-        };
-        numbers.extend(drawn.iter().map(String::as_str));
+    let placed = |unit: u32| unit == 0 || p.units.iter().any(|u| u.unit == unit);
+    if def
+        .pins
+        .iter()
+        .any(|d| d.number.starts_with('[') && !placed(d.unit))
+    {
+        return Vec::new();
     }
+    // With a pin map the symbol's numbers are not those of its pads
+    let drawn: Vec<String> = match mapped(b, part) {
+        Some((def, footprint, choice)) => {
+            let pins = def.pins.iter();
+            pins.flat_map(|d| def.pads_of(footprint, choice, &d.number))
+                .collect()
+        }
+        None => def.pins.iter().map(|d| d.number.clone()).collect(),
+    };
+    numbers.extend(drawn.iter().map(String::as_str));
     if numbers.is_empty() {
         return Vec::new();
     }
@@ -456,5 +457,29 @@ mod tests {
             drawn_twice("V33", "V50", "2"),
             ["LIB-16:net /V33|net /V50|part U1|pin U1.2"]
         );
+    }
+
+    /// A netlist without symbols leaves out the pins without a net, and pad 9 may be one of them
+    #[test]
+    fn a_pad_without_a_pin_needs_the_symbol() {
+        let found = |design: &erc_model::Design| -> Vec<String> {
+            let report = run_with(&[&super::Lib16], design, &RunOptions::default()).unwrap();
+            let names = report.findings.iter().map(|f| f.fingerprint_names());
+            names.map(str::to_owned).collect()
+        };
+        let pads = r#"(kicad_pcb (version 20240108) (generator "pcbnew")
+            (footprint "T:TWO" (layer "F.Cu") (at 0 0)
+                (property "Reference" "U1" (at 0 0 0) (layer "F.SilkS"))
+                (pad "1" smd rect (at 0 0) (size 1 1) (layers "F.Cu"))
+                (pad "9" smd rect (at 2 0) (size 1 1) (layers "F.Cu"))))"#;
+        let rows = [("U1", "T:TWO", "TWO", &[("1", "passive", "A")][..])];
+        let mut design = crate::testing::netlist(&rows);
+        let board = &mut design.boards[0];
+        for part in &mut board.parts {
+            part.symbol = None;
+        }
+        board.layout = Some(erc_kicad::pcb::read(pads, "b.kicad_pcb").unwrap().0);
+        board.finish();
+        assert_eq!(found(&design), Vec::<String>::new());
     }
 }

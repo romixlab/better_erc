@@ -2,53 +2,53 @@ board bom-24_old_exports
 fp R1 gfx F.CrtYd width 0.05 rect 103.525,104.275 106.475,105.725
 fp R1 gfx F.Fab width 0.1 rect 104.2,104.6 105.8,105.4
 fp R1 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 105,105 rot 0 mount smd
-fp R1 text F.Fab 10k at 105,106.725 size 1
-fp R1 text F.SilkS R1 at 105,103.275 size 1
+fp R1 text F.Fab 10k at 105,106.725 size 1 stroke 0.15
+fp R1 text F.SilkS R1 at 105,103.275 size 1 stroke 0.15
 fp R2 gfx F.CrtYd width 0.05 rect 110.525,104.275 113.475,105.725
 fp R2 gfx F.Fab width 0.1 rect 111.2,104.6 112.8,105.4
 fp R2 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 112,105 rot 0 mount smd dnp
-fp R2 text F.Fab 10k at 112,106.725 size 1
-fp R2 text F.SilkS R2 at 112,103.275 size 1
+fp R2 text F.Fab 10k at 112,106.725 size 1 stroke 0.15
+fp R2 text F.SilkS R2 at 112,103.275 size 1 stroke 0.15
 fp R3 gfx F.CrtYd width 0.05 rect 117.525,104.275 120.475,105.725
 fp R3 gfx F.Fab width 0.1 rect 118.2,104.6 119.8,105.4
 fp R3 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 119,105 rot 0 mount smd dnp
-fp R3 text F.Fab 10k at 119,106.725 size 1
-fp R3 text F.SilkS R3 at 119,103.275 size 1
+fp R3 text F.Fab 10k at 119,106.725 size 1 stroke 0.15
+fp R3 text F.SilkS R3 at 119,103.275 size 1 stroke 0.15
 fp R4 gfx F.CrtYd width 0.05 rect 103.525,114.275 106.475,115.725
 fp R4 gfx F.Fab width 0.1 rect 104.2,114.6 105.8,115.4
 fp R4 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 105,115 rot 0 mount smd
-fp R4 text F.Fab 10k at 105,116.725 size 1
-fp R4 text F.SilkS R4 at 105,113.275 size 1
+fp R4 text F.Fab 10k at 105,116.725 size 1 stroke 0.15
+fp R4 text F.SilkS R4 at 105,113.275 size 1 stroke 0.15
 fp R5 gfx F.CrtYd width 0.05 rect 117.525,114.275 120.475,115.725
 fp R5 gfx F.Fab width 0.1 rect 118.2,114.6 119.8,115.4
 fp R5 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 119,115 rot 0 mount smd
-fp R5 text F.Fab 10k at 119,116.725 size 1
-fp R5 text F.SilkS R5 at 119,113.275 size 1
+fp R5 text F.Fab 10k at 119,116.725 size 1 stroke 0.15
+fp R5 text F.SilkS R5 at 119,113.275 size 1 stroke 0.15
 fp R6 gfx F.CrtYd width 0.05 rect 124.525,114.275 127.475,115.725
 fp R6 gfx F.Fab width 0.1 rect 125.2,114.6 126.8,115.4
 fp R6 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 126,115 rot 0 mount smd
-fp R6 text F.Fab 10k at 126,116.725 size 1
-fp R6 text F.SilkS R6 at 126,113.275 size 1
+fp R6 text F.Fab 10k at 126,116.725 size 1 stroke 0.15
+fp R6 text F.SilkS R6 at 126,113.275 size 1 stroke 0.15
 fp R7 gfx F.CrtYd width 0.05 rect 103.525,124.275 106.475,125.725
 fp R7 gfx F.Fab width 0.1 rect 104.2,124.6 105.8,125.4
 fp R7 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 105,125 rot 0 mount smd
-fp R7 text F.Fab 10k at 105,126.725 size 1
-fp R7 text F.SilkS R7 at 105,123.275 size 1
+fp R7 text F.Fab 10k at 105,126.725 size 1 stroke 0.15
+fp R7 text F.SilkS R7 at 105,123.275 size 1 stroke 0.15
 fp R8 gfx F.CrtYd width 0.05 rect 110.525,124.275 113.475,125.725
 fp R8 gfx F.Fab width 0.1 rect 111.2,124.6 112.8,125.4
 fp R8 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 112,125 rot 0 mount smd
-fp R8 text F.Fab 10k at 112,126.725 size 1
-fp R8 text F.SilkS R8 at 112,123.275 size 1
+fp R8 text F.Fab 10k at 112,126.725 size 1 stroke 0.15
+fp R8 text F.SilkS R8 at 112,123.275 size 1 stroke 0.15
 fp R9 gfx F.CrtYd width 0.05 rect 117.525,124.275 120.475,125.725
 fp R9 gfx F.Fab width 0.1 rect 118.2,124.6 119.8,125.4
 fp R9 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 119,125 rot 0 mount smd exclude_from_pos_files
-fp R9 text F.Fab 10k at 119,126.725 size 1
-fp R9 text F.SilkS R9 at 119,123.275 size 1
+fp R9 text F.Fab 10k at 119,126.725 size 1 stroke 0.15
+fp R9 text F.SilkS R9 at 119,123.275 size 1 stroke 0.15
 fp R10 gfx F.CrtYd width 0.05 rect 124.525,124.275 127.475,125.725
 fp R10 gfx F.Fab width 0.1 rect 125.2,124.6 126.8,125.4
 fp R10 lib Resistor_SMD:R_0603_1608Metric value 10k side front at 126,125 rot 0 mount smd
-fp R10 text F.Fab 10k at 126,126.725 size 1
-fp R10 text F.SilkS R10 at 126,123.275 size 1
+fp R10 text F.Fab 10k at 126,126.725 size 1 stroke 0.15
+fp R10 text F.SilkS R10 at 126,123.275 size 1 stroke 0.15
 gfx Edge.Cuts width 0.1 rect 100,100 132,130
 label / local GND at 38.1,41.91 net /GND
 label / local GND at 38.1,80.01 net /GND
@@ -79,7 +79,7 @@ layer 39 F.Mask user
 layer 44 Edge.Cuts user
 layer 47 F.CrtYd user user F.Courtyard
 layer 49 F.Fab user
-layout file bom-24_old_exports.kicad_pcb
+layout file bom-24_old_exports.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 net /GND class = Default @ sch bom-24_old_exports.kicad_sch note "effective net class"
 net /GND kind named
 net /SIG class = Default @ sch bom-24_old_exports.kicad_sch note "effective net class"

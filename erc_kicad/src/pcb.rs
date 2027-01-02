@@ -7,6 +7,7 @@
 
 use crate::notes::Notes;
 use crate::sexpr::{self, Sexp};
+use erc_model::layer::kicad;
 use erc_model::layout::*;
 use erc_model::*;
 use std::collections::HashMap;
@@ -20,6 +21,39 @@ fn nm(s: &Sexp, n: usize) -> Option<i64> {
 fn xy(s: Option<&Sexp>) -> Option<Pt> {
     let s = s?;
     Some(Pt::new(nm(s, 0)?, nm(s, 1)?))
+}
+
+/// The `(layer "F.Cu")` of an item
+fn layer_of(s: &Sexp) -> Layer {
+    kicad::layer(s.value("layer").unwrap_or(""))
+}
+
+/// The entries of a `(layers ...)` list
+fn layer_list(s: &Sexp) -> Vec<LayerSet> {
+    let names = s.args().iter().filter_map(Sexp::text);
+    names.map(kicad::layer_set).collect()
+}
+
+/// How the holes of vias are closed, as a via or the board setup states it: `(tenting front back)` and
+/// `(tenting none)` (KiCad 9), `(tenting (front yes) (back no))`, `(plugging (front no) (back no))`, `(filling yes)`
+/// and `(capping yes)` (KiCad 10)
+fn via_cover(s: &Sexp) -> ViaCover {
+    let side = |head: &str, side: &str| {
+        let list = s.child(head)?;
+        if list.child(side).is_some() {
+            return list.flag(side);
+        }
+        let named: Vec<&str> = list.args().iter().filter_map(Sexp::text).collect();
+        (!named.is_empty()).then(|| named.contains(&side))
+    };
+    let both = [side("plugging", "front"), side("plugging", "back")];
+    ViaCover {
+        tented_front: side("tenting", "front"),
+        tented_back: side("tenting", "back"),
+        plugged: both.into_iter().flatten().reduce(|a, b| a || b),
+        filled: s.flag("filling"),
+        capped: s.flag("capping"),
+    }
 }
 
 /// A `(width w)` or `(stroke (width w))`
@@ -178,7 +212,7 @@ fn shape(s: &Sexp, frame: Frame) -> Option<Shape> {
         _ => return None,
     };
     Some(Shape {
-        layer: s.value("layer").unwrap_or("").to_string(),
+        layer: layer_of(s),
         geom,
         width: width(s),
         filled: filled(s),
@@ -189,7 +223,7 @@ fn shape(s: &Sexp, frame: Frame) -> Option<Shape> {
 fn text(s: &Sexp, text: &str, frame: Frame) -> BoardText {
     let font = s.child("effects").and_then(|e| e.child("font"));
     BoardText {
-        layer: s.value("layer").unwrap_or("").to_string(),
+        layer: layer_of(s),
         text: text.to_string(),
         at: frame.map(xy(s.child("at")).unwrap_or_default()),
         size: font
@@ -201,6 +235,12 @@ fn text(s: &Sexp, text: &str, frame: Frame) -> BoardText {
             .child("effects")
             .and_then(|e| e.child("justify"))
             .is_some_and(|j| j.args().iter().any(|a| a.text() == Some("mirror"))),
+        // KiCad draws the letters of an outline font (`face`) without regard to the thickness
+        stroke: font
+            .filter(|f| f.child("face").is_none())
+            .and_then(|f| f.child("thickness"))
+            .and_then(|t| nm(t, 0))
+            .filter(|t| *t > 0),
     }
 }
 
@@ -267,14 +307,37 @@ impl<'a> Reader<'a> {
             };
             self.lay.layers.push(LayerDef {
                 ordinal,
-                name: name.to_string(),
+                layer: kicad::layer(name),
                 kind: l.arg(1).unwrap_or("").to_string(),
                 user_name: l.arg(2).map(String::from),
             });
         }
     }
 
+    /// A line of the stackup. A dielectric of several sheets gives each after the word `addsublayer`: each is a
+    /// layer of its own here, under the same name.
+    fn stackup_layer(&mut self, l: &Sexp) {
+        let name = l.arg(0).unwrap_or("");
+        let kind = l.value("type").unwrap_or("");
+        let sheets = l
+            .args()
+            .split(|a| a.text() == Some("addsublayer"))
+            .map(|sheet| {
+                let child = |head: &str| sheet.iter().find(|c| c.head() == Some(head));
+                StackupLayer {
+                    name: name.to_string(),
+                    kind: kind.to_string(),
+                    role: kicad::stackup_role(name, kind),
+                    thickness: child("thickness").and_then(|t| nm(t, 0)),
+                    material: child("material").and_then(|m| m.arg(0)).map(String::from),
+                    epsilon_r: child("epsilon_r").and_then(|e| e.num(0)),
+                }
+            });
+        self.lay.stackup.extend(sheets);
+    }
+
     fn setup(&mut self, s: &Sexp) {
+        self.lay.via_cover = via_cover(s);
         for item in s.args() {
             let Some(head) = item.head() else {
                 self.notes.unknown("setup", item);
@@ -283,13 +346,7 @@ impl<'a> Reader<'a> {
             match head {
                 "stackup" => {
                     for l in item.children("layer") {
-                        self.lay.stackup.push(StackupLayer {
-                            name: l.arg(0).unwrap_or("").to_string(),
-                            kind: l.value("type").unwrap_or("").to_string(),
-                            thickness: l.child("thickness").and_then(|t| nm(t, 0)),
-                            material: l.value("material").map(String::from),
-                            epsilon_r: l.child("epsilon_r").and_then(|e| e.num(0)),
-                        });
+                        self.stackup_layer(l);
                     }
                     for x in item.args().iter().filter(|x| x.head() != Some("layer")) {
                         if let (Some(h), Some(v)) = (x.head(), x.arg(0)) {
@@ -330,10 +387,7 @@ impl<'a> Reader<'a> {
             at: xy(at).unwrap_or_default(),
             rot: at.and_then(|a| a.num(2)).unwrap_or(0.0),
         };
-        let side = match s.value("layer") {
-            Some("B.Cu") => Side::Back,
-            _ => Side::Front,
-        };
+        let side = layer_of(s).side().unwrap_or(Side::Front);
         let id = FootprintId::from_index(self.lay.footprints.len());
         let mut fp = Footprint {
             reference: String::new(),
@@ -545,17 +599,12 @@ impl<'a> Reader<'a> {
             padstack: s
                 .child("padstack")
                 .map(|p| sexpr::canonical(p, &["uuid", "tstamp"])),
+            die_length: s
+                .child("die_length")
+                .and_then(|l| nm(l, 0))
+                .filter(|l| *l > 0),
         };
-        let layers: Vec<String> = s
-            .child("layers")
-            .map(|l| {
-                l.args()
-                    .iter()
-                    .filter_map(Sexp::text)
-                    .map(String::from)
-                    .collect()
-            })
-            .unwrap_or_default();
+        let layers = s.child("layers").map(layer_list).unwrap_or_default();
         let pad = Pad {
             footprint,
             number: s.arg(0).unwrap_or("").to_string(),
@@ -642,12 +691,10 @@ impl<'a> Reader<'a> {
     }
 
     fn zone_of(&self, s: &Sexp) -> Zone {
-        let mut layers: Vec<String> = Vec::new();
-        if let Some(l) = s.value("layer") {
-            layers.push(l.to_string());
-        }
+        let mut layers: Vec<LayerSet> =
+            s.value("layer").map(kicad::layer_set).into_iter().collect();
         if let Some(ls) = s.child("layers") {
-            layers.extend(ls.args().iter().filter_map(Sexp::text).map(String::from));
+            layers.extend(layer_list(ls));
         }
         let connect = s.child("connect_pads");
         let connect_pads = match connect.and_then(|c| c.arg(0)) {
@@ -670,7 +717,7 @@ impl<'a> Reader<'a> {
         // Part of a fill would look like a gap in it: all of it or none
         let fills: Option<Vec<ZoneFill>> = s
             .children("filled_polygon")
-            .map(|f| ZoneFill::new(f.value("layer")?, &pts(f)))
+            .map(|f| ZoneFill::new(kicad::layer(f.value("layer")?), &pts(f)))
             .collect();
         Zone {
             name: s.value("name").map(String::from),
@@ -738,7 +785,7 @@ impl<'a> Reader<'a> {
                         continue;
                     };
                     self.lay.tracks.push(Track {
-                        layer: item.value("layer").unwrap_or("").to_string(),
+                        layer: layer_of(item),
                         start,
                         mid: xy(item.child("mid")),
                         end,
@@ -761,15 +808,13 @@ impl<'a> Reader<'a> {
                         layers: item
                             .child("layers")
                             .map(|l| {
-                                l.args()
-                                    .iter()
-                                    .filter_map(Sexp::text)
-                                    .map(String::from)
-                                    .collect()
+                                let names = l.args().iter().filter_map(Sexp::text);
+                                names.map(kicad::layer).collect()
                             })
                             .unwrap_or_default(),
                         kind,
                         net_name: self.net(item),
+                        cover: via_cover(item),
                     });
                 }
                 "zone" => self.zone(item),
@@ -796,6 +841,20 @@ impl<'a> Reader<'a> {
     }
 }
 
+/// What a board file states: all but the stackup and the filling of the vias, which the board setup may leave out
+fn states(lay: &Layout) -> Stated {
+    let mut out = Stated::all();
+    let sheet = |l: &StackupLayer| l.role == StackupRole::Dielectric && l.thickness.is_some();
+    if !lay.stackup.iter().any(sheet) {
+        out.remove(BoardData::Stackup);
+    }
+    let own = |v: &Via| lay.cover_of(v).filled.is_some();
+    if lay.via_cover.filled.is_none() && (lay.vias.is_empty() || !lay.vias.iter().all(own)) {
+        out.remove(BoardData::ViaFill);
+    }
+    out
+}
+
 /// Reads a board file; `file` names it in the layout and the notes
 pub fn read(text: &str, file: &str) -> Result<(Layout, Vec<ImportNote>), ImportError> {
     let parsed = sexpr::parse(text).map_err(|e| ImportError::Invalid {
@@ -813,6 +872,7 @@ pub fn read(text: &str, file: &str) -> Result<(Layout, Vec<ImportNote>), ImportE
     };
     let mut r = Reader::new(file);
     r.top(root);
+    r.lay.states = states(&r.lay);
     // KiCad 10 has no net table: the nets are those its items name
     if r.lay.net_names.is_empty() {
         let lay = &r.lay;
@@ -843,6 +903,17 @@ mod tests {
         };
         assert_eq!(f.map(pt_mm(1.0, 0.0)), pt_mm(10.0, 9.0));
         assert_eq!(f.map(pt_mm(0.0, 1.0)), pt_mm(11.0, 10.0));
+    }
+
+    #[test]
+    fn a_text_in_an_outline_font_has_no_stroke() {
+        let text = r#"(kicad_pcb (version 20240108)
+            (gr_text "A" (at 0 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.08))))
+            (gr_text "B" (at 0 5) (layer "F.SilkS")
+              (effects (font (face "Arial") (size 1 1) (thickness 0.08)))))"#;
+        let (lay, _) = read(text, "b.kicad_pcb").unwrap();
+        let strokes: Vec<Option<i64>> = lay.texts.iter().map(|t| t.stroke).collect();
+        assert_eq!(strokes, [Some(80_000), None]);
     }
 
     #[test]
@@ -931,6 +1002,47 @@ mod tests {
     }
 
     #[test]
+    fn stackup_and_via_covers() {
+        let text = r#"(kicad_pcb (version 20260101)
+            (setup
+              (stackup (layer "F.Cu" (type "copper") (thickness 0.035))
+                (layer "dielectric 1" (type "prepreg") (thickness 0.1) (epsilon_r 4.5)
+                  addsublayer (thickness 0.2) (epsilon_r 4.1))
+                (layer "B.Cu" (type "copper") (thickness 0.035)))
+              (tenting (front yes) (back no)) (filling no) (capping no))
+            (via (at 1 0) (size 0.6) (drill 0.3) (layers "F.Cu" "B.Cu") (filling yes) (capping yes)
+              (plugging (front no) (back yes)))
+            (via (at 2 0) (size 0.6) (drill 0.3) (layers "F.Cu" "B.Cu") (tenting none)))"#;
+        let (lay, _) = read(text, "b.kicad_pcb").unwrap();
+        let sheets: Vec<_> = lay
+            .stackup
+            .iter()
+            .map(|l| (l.role == StackupRole::Dielectric, l.thickness, l.epsilon_r))
+            .collect();
+        assert_eq!(
+            sheets[1..3],
+            [
+                (true, Some(100_000), Some(4.5)),
+                (true, Some(200_000), Some(4.1))
+            ]
+        );
+        let [a, b] = [0, 1].map(|i| lay.cover_of(&lay.vias[i]));
+        assert_eq!(
+            (a.filled, a.capped, a.plugged),
+            (Some(true), Some(true), Some(true))
+        );
+        assert_eq!((a.tented_front, a.tented_back), (Some(true), Some(false)));
+        assert_eq!(
+            (b.filled, b.tented_front, b.plugged),
+            (Some(false), Some(false), None)
+        );
+        assert!(lay.states.has(BoardData::Stackup) && lay.states.has(BoardData::ViaFill));
+        let (bare, _) = read("(kicad_pcb (version 20240108))", "b.kicad_pcb").unwrap();
+        assert!(!bare.states.has(BoardData::Stackup) && !bare.states.has(BoardData::ViaFill));
+        assert!(bare.states.has(BoardData::Courtyard));
+    }
+
+    #[test]
     fn zones_keep_their_fill() {
         let text = r#"(kicad_pcb (version 20240108) (net 0 "") (net 1 "GND")
             (zone (net 1) (net_name "GND") (layers "F.Cu" "B.Cu") (fill yes)
@@ -945,7 +1057,7 @@ mod tests {
         let (lay, notes) = read(text, "b.kicad_pcb").unwrap();
         assert!(notes.is_empty(), "{notes:?}");
         let fills = &lay.zones[0].fills;
-        let layers: Vec<&str> = fills.iter().map(|f| f.layer.as_str()).collect();
+        let layers: Vec<&str> = fills.iter().map(|f| &*f.layer.name).collect();
         assert_eq!(layers, ["F.Cu", "F.Cu", "B.Cu"]);
         assert_eq!(
             fills[0].corners().collect::<Vec<_>>(),

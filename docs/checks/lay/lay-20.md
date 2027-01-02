@@ -6,7 +6,7 @@
 |---|---|---|
 | suggestion | <span class="berc-dot berc-done">●</span> done | mid, depends on TOOL-3 |
 
-**Data it needs:** graph, part classes, layout.
+**Data it needs:** graph, part classes, layout, board pads.
 
 <!-- berc:facts-end -->
 
@@ -54,5 +54,7 @@ Each schematic below is in `test_schematics/sources`. The block under it is what
                             part J8, part J9
                             fix: turn them the same way, or use a keyed connector where the routing needs the other orientation
 ```
+
+LAY-20 also fires on the test schematics of other checks: `lay-28_pair_lengths`, `lay-39_connector_facing`.
 
 <!-- berc:generated-end -->

@@ -6,7 +6,9 @@
 
 use super::older::{self, Unread};
 use erc_model::netcmp::{self, NetDiff};
-use erc_model::{Board, Design, ImportError, PartFlags, PartId, View, natural_cmp};
+use erc_model::{
+    Board, BoardData, Design, ImportError, Layout, PartFlags, PartId, View, natural_cmp,
+};
 use erc_parts::mpn::mpns;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
@@ -108,7 +110,7 @@ pub enum RevisionError {
         revision: String,
         error: ImportError,
     },
-    /// One side has placements only (a PnP file, a board without its schematic): neither parts nor nets to compare
+    /// One side has placements only (a PnP file): no nets to compare
     NoParts(String),
     /// A sheet of one side was not read (its file is missing or broken): what is on it is unknown, not removed
     SheetNotRead { design: String, sheet: String },
@@ -128,7 +130,7 @@ impl fmt::Display for RevisionError {
             RevisionError::Import { revision, error } => write!(f, "revision {revision}: {error}"),
             RevisionError::NoParts(design) => write!(
                 f,
-                "{design}: only placements, no parts and nets to compare (a schematic or a netlist has them)"
+                "{design}: only placements, no nets to compare (a schematic or a netlist has them)"
             ),
             RevisionError::SheetNotRead { design, sheet } => write!(
                 f,
@@ -314,7 +316,8 @@ fn whole<'a>(design: &'a Design, name: &str) -> Result<&'a Board, RevisionError>
 
 /// Whether all parts and nets of the board called `name` were read
 pub(super) fn whole_board(board: &Board, name: &str) -> Result<(), RevisionError> {
-    if board.layout.is_some() && board.sheets.is_empty() && board.parts.is_empty() {
+    let alone = |layout: &Layout| board.sheets.is_empty() || !layout.states.has(BoardData::Nets);
+    if board.nets.is_empty() && board.layout.as_ref().is_some_and(alone) {
         return Err(RevisionError::NoParts(name.to_owned()));
     }
     match unread_sheet(board) {

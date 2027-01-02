@@ -1,67 +1,67 @@
 board ana-23_kelvin_lines
 fp FB1 lib Fixture:Pads value 30R side front at 120,140 rot 0 mount smd
-fp FB1 text F.Fab 30R at 120,142.5 size 1
-fp FB1 text F.SilkS FB1 at 120,137.5 size 1
+fp FB1 text F.Fab 30R at 120,142.5 size 1 stroke 0.15
+fp FB1 text F.SilkS FB1 at 120,137.5 size 1 stroke 0.15
 fp J1 lib Fixture:Pads value Supply side front at 95,100 rot 0 mount smd
-fp J1 text F.Fab Supply at 95,102.5 size 1
-fp J1 text F.SilkS J1 at 95,97.5 size 1
+fp J1 text F.Fab Supply at 95,102.5 size 1 stroke 0.15
+fp J1 text F.SilkS J1 at 95,97.5 size 1 stroke 0.15
 fp J2 lib Fixture:Pads value Load side front at 135,100 rot 0 mount smd
-fp J2 text F.Fab Load at 135,102.5 size 1
-fp J2 text F.SilkS J2 at 135,97.5 size 1
+fp J2 text F.Fab Load at 135,102.5 size 1 stroke 0.15
+fp J2 text F.SilkS J2 at 135,97.5 size 1 stroke 0.15
 fp J3 lib Fixture:Pads value Supply side front at 95,114 rot 0 mount smd
-fp J3 text F.Fab Supply at 95,116.5 size 1
-fp J3 text F.SilkS J3 at 95,111.5 size 1
+fp J3 text F.Fab Supply at 95,116.5 size 1 stroke 0.15
+fp J3 text F.SilkS J3 at 95,111.5 size 1 stroke 0.15
 fp J4 lib Fixture:Pads value Load side front at 135,120 rot 0 mount smd
-fp J4 text F.Fab Load at 135,122.5 size 1
-fp J4 text F.SilkS J4 at 135,117.5 size 1
+fp J4 text F.Fab Load at 135,122.5 size 1 stroke 0.15
+fp J4 text F.SilkS J4 at 135,117.5 size 1 stroke 0.15
 fp J5 lib Fixture:Pads value Supply side front at 95,140 rot 0 mount smd
-fp J5 text F.Fab Supply at 95,142.5 size 1
-fp J5 text F.SilkS J5 at 95,137.5 size 1
+fp J5 text F.Fab Supply at 95,142.5 size 1 stroke 0.15
+fp J5 text F.SilkS J5 at 95,137.5 size 1 stroke 0.15
 fp J6 lib Fixture:Pads value Load side front at 135,140 rot 0 mount smd
-fp J6 text F.Fab Load at 135,142.5 size 1
-fp J6 text F.SilkS J6 at 135,137.5 size 1
+fp J6 text F.Fab Load at 135,142.5 size 1 stroke 0.15
+fp J6 text F.SilkS J6 at 135,137.5 size 1 stroke 0.15
 fp J7 lib Fixture:Pads value Supply side front at 95,160 rot 0 mount smd
-fp J7 text F.Fab Supply at 95,162.5 size 1
-fp J7 text F.SilkS J7 at 95,157.5 size 1
+fp J7 text F.Fab Supply at 95,162.5 size 1 stroke 0.15
+fp J7 text F.SilkS J7 at 95,157.5 size 1 stroke 0.15
 fp J8 lib Fixture:Pads value Load side front at 135,160 rot 0 mount smd
-fp J8 text F.Fab Load at 135,162.5 size 1
-fp J8 text F.SilkS J8 at 135,157.5 size 1
+fp J8 text F.Fab Load at 135,162.5 size 1 stroke 0.15
+fp J8 text F.SilkS J8 at 135,157.5 size 1 stroke 0.15
 fp J9 lib Fixture:Pads value Supply side front at 95,180 rot 0 mount smd
-fp J9 text F.Fab Supply at 95,182.5 size 1
-fp J9 text F.SilkS J9 at 95,177.5 size 1
+fp J9 text F.Fab Supply at 95,182.5 size 1 stroke 0.15
+fp J9 text F.SilkS J9 at 95,177.5 size 1 stroke 0.15
 fp J10 lib Fixture:Pads value Load side front at 135,180 rot 0 mount smd
-fp J10 text F.Fab Load at 135,182.5 size 1
-fp J10 text F.SilkS J10 at 135,177.5 size 1
+fp J10 text F.Fab Load at 135,182.5 size 1 stroke 0.15
+fp J10 text F.SilkS J10 at 135,177.5 size 1 stroke 0.15
 fp R1 lib Fixture:Pads value 5m side front at 110,100 rot 0 mount smd
-fp R1 text F.Fab 5m at 110,102.5 size 1
-fp R1 text F.SilkS R1 at 110,97.5 size 1
+fp R1 text F.Fab 5m at 110,102.5 size 1 stroke 0.15
+fp R1 text F.SilkS R1 at 110,97.5 size 1 stroke 0.15
 fp R2 lib Fixture:Pads value 5m side front at 110,120 rot 0 mount smd
-fp R2 text F.Fab 5m at 110,122.5 size 1
-fp R2 text F.SilkS R2 at 110,117.5 size 1
+fp R2 text F.Fab 5m at 110,122.5 size 1 stroke 0.15
+fp R2 text F.SilkS R2 at 110,117.5 size 1 stroke 0.15
 fp R3 lib Fixture:Pads value 5m side front at 110,140 rot 0 mount smd
-fp R3 text F.Fab 5m at 110,142.5 size 1
-fp R3 text F.SilkS R3 at 110,137.5 size 1
+fp R3 text F.Fab 5m at 110,142.5 size 1 stroke 0.15
+fp R3 text F.SilkS R3 at 110,137.5 size 1 stroke 0.15
 fp R4 lib Fixture:Pads value 5m side front at 110,160 rot 0 mount smd
-fp R4 text F.Fab 5m at 110,162.5 size 1
-fp R4 text F.SilkS R4 at 110,157.5 size 1
+fp R4 text F.Fab 5m at 110,162.5 size 1 stroke 0.15
+fp R4 text F.SilkS R4 at 110,157.5 size 1 stroke 0.15
 fp R5 lib Fixture:Pads value 100m side front at 110,180 rot 0 mount smd
-fp R5 text F.Fab 100m at 110,182.5 size 1
-fp R5 text F.SilkS R5 at 110,177.5 size 1
+fp R5 text F.Fab 100m at 110,182.5 size 1 stroke 0.15
+fp R5 text F.SilkS R5 at 110,177.5 size 1 stroke 0.15
 fp U1 lib Fixture:Pads value INA181 side front at 110,108 rot 0 mount smd
-fp U1 text F.Fab INA181 at 110,110.5 size 1
-fp U1 text F.SilkS U1 at 110,105.5 size 1
+fp U1 text F.Fab INA181 at 110,110.5 size 1 stroke 0.15
+fp U1 text F.SilkS U1 at 110,105.5 size 1 stroke 0.15
 fp U2 lib Fixture:Pads value INA181 side front at 110,128 rot 0 mount smd
-fp U2 text F.Fab INA181 at 110,130.5 size 1
-fp U2 text F.SilkS U2 at 110,125.5 size 1
+fp U2 text F.Fab INA181 at 110,130.5 size 1 stroke 0.15
+fp U2 text F.SilkS U2 at 110,125.5 size 1 stroke 0.15
 fp U3 lib Fixture:Pads value INA181 side front at 110,148 rot 0 mount smd
-fp U3 text F.Fab INA181 at 110,150.5 size 1
-fp U3 text F.SilkS U3 at 110,145.5 size 1
+fp U3 text F.Fab INA181 at 110,150.5 size 1 stroke 0.15
+fp U3 text F.SilkS U3 at 110,145.5 size 1 stroke 0.15
 fp U4 lib Fixture:Pads value INA181 side front at 110,168 rot 0 mount smd
-fp U4 text F.Fab INA181 at 110,170.5 size 1
-fp U4 text F.SilkS U4 at 110,165.5 size 1
+fp U4 text F.Fab INA181 at 110,170.5 size 1 stroke 0.15
+fp U4 text F.SilkS U4 at 110,165.5 size 1 stroke 0.15
 fp U5 lib Fixture:Pads value INA181 side front at 110,188 rot 0 mount smd
-fp U5 text F.Fab INA181 at 110,190.5 size 1
-fp U5 text F.SilkS U5 at 110,185.5 size 1
+fp U5 text F.Fab INA181 at 110,190.5 size 1 stroke 0.15
+fp U5 text F.SilkS U5 at 110,185.5 size 1 stroke 0.15
 gfx Edge.Cuts width 0.1 rect 85,85 145,200
 label / local +3V3 at 93.98,73.66 net /+3V3
 label / local +3V3 at 93.98,111.76 net /+3V3
@@ -133,7 +133,7 @@ layer 38 B.Mask user
 layer 39 F.Mask user
 layer 44 Edge.Cuts user
 layer 49 F.Fab user
-layout file ana-23_kelvin_lines.kicad_pcb
+layout file ana-23_kelvin_lines.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 net /+3V3 class = Default @ sch ana-23_kelvin_lines.kicad_sch note "effective net class"
 net /+3V3 kind named
 net /AFTER_3 class = Default @ sch ana-23_kelvin_lines.kicad_sch note "effective net class"

@@ -28,6 +28,7 @@ just logo              # export assets/logo/logo.typ to SVG and PNG (typst, Imag
 just netlist-fixtures  # re-export the per-KiCad-version netlist fixtures with kicad-cli 8, 9, 10 (podman)
 just kicad-fixtures    # re-export erc_kicad's differential-test fixtures with kicad-cli 8, 9, 10 (podman)
 just footprint-fixture # place the footprint test's library footprints on a board again with KiCad 10 (podman)
+just exchange-fixtures # export the exchange-format fixtures of erc_import again with kicad-cli 10
 just install           # cargo install the better_erc app and the berc CLI (runs just skills first)
 just skills            # link .agents/skills into ~/.agents/skills, ~/.claude/skills and ~/.hermes/skills
 just deploy            # this PC up to main: pull --ff-only (refuses on local changes), install, check it is on PATH

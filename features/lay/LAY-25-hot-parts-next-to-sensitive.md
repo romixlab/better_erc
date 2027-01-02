@@ -7,4 +7,4 @@ code:
   - erc_checks/src/lay/lay_25.rs
 ---
 
-Missing: the heat of switching regulators and transistors; thermistors; slots, airflow, board edges.
+Missing: the switching losses of converters, and the transistors of a converter with its switches outside; converters whose part data give no switch resistance; thermistors; slots, airflow, board edges.

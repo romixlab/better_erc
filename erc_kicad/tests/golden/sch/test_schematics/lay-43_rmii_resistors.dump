@@ -1,0 +1,423 @@
+board lay-43_rmii_resistors
+fp R1 gfx F.CrtYd width 0.05 rect 163.52,110.52 166.48,111.98
+fp R1 lib Resistor_SMD:R_0603_1608Metric value 33R side front at 165,111.25 rot 0 path /1b430000-0000-4000-8000-000000000004 mount smd
+fp R1 text F.Fab 33R at 165,115.25 size 1 stroke 0.15
+fp R1 text F.SilkS R1 at 165,108.25 size 1 stroke 0.15
+fp R2 gfx F.CrtYd width 0.05 rect 163.52,113.02 166.48,114.48
+fp R2 lib Resistor_SMD:R_0603_1608Metric value 33R side front at 165,113.75 rot 0 path /1b430000-0000-4000-8000-000000000005 mount smd
+fp R2 text F.Fab 33R at 165,117.75 size 1 stroke 0.15
+fp R2 text F.SilkS R2 at 165,110.75 size 1 stroke 0.15
+fp R3 gfx F.CrtYd width 0.05 rect 117.52,115.52 120.48,116.98
+fp R3 lib Resistor_SMD:R_0603_1608Metric value 33R side front at 119,116.25 rot 0 path /1b430000-0000-4000-8000-000000000006 mount smd
+fp R3 text F.Fab 33R at 119,120.25 size 1 stroke 0.15
+fp R3 text F.SilkS R3 at 119,113.25 size 1 stroke 0.15
+fp R4 gfx F.CrtYd width 0.05 rect 163.52,118.02 166.48,119.48
+fp R4 lib Resistor_SMD:R_0603_1608Metric value 33R side front at 165,118.75 rot 0 path /1b430000-0000-4000-8000-000000000007 mount smd
+fp R4 text F.Fab 33R at 165,122.75 size 1 stroke 0.15
+fp R4 text F.SilkS R4 at 165,115.75 size 1 stroke 0.15
+fp R5 gfx F.CrtYd width 0.05 rect 163.52,120.52 166.48,121.98
+fp R5 lib Resistor_SMD:R_0603_1608Metric value 33R side front at 165,121.25 rot 0 path /1b430000-0000-4000-8000-000000000008 mount smd
+fp R5 text F.Fab 33R at 165,125.25 size 1 stroke 0.15
+fp R5 text F.SilkS R5 at 165,118.25 size 1 stroke 0.15
+fp R6 gfx F.CrtYd width 0.05 rect 163.52,123.02 166.48,124.48
+fp R6 lib Resistor_SMD:R_0603_1608Metric value 33R side front at 165,123.75 rot 0 path /1b430000-0000-4000-8000-000000000009 mount smd
+fp R6 text F.Fab 33R at 165,127.75 size 1 stroke 0.15
+fp R6 text F.SilkS R6 at 165,120.75 size 1 stroke 0.15
+fp R7 gfx F.CrtYd width 0.05 rect 163.52,131.02 166.48,132.48
+fp R7 lib Resistor_SMD:R_0603_1608Metric value 1k5 side front at 165,131.75 rot 0 path /1b430000-0000-4000-8000-000000000010 mount smd
+fp R7 text F.Fab 1k5 at 165,135.75 size 1 stroke 0.15
+fp R7 text F.SilkS R7 at 165,128.75 size 1 stroke 0.15
+fp U1 gfx F.CrtYd width 0.05 rect 108,110.5 116,129.5
+fp U1 lib Package_QFP:LQFP-32_7x7mm_P0.8mm value MCU_IO8 side front at 112,120 rot 0 path /1b430000-0000-4000-8000-000000000002 mount smd
+fp U1 text F.Fab MCU_IO8 at 112,124 size 1 stroke 0.15
+fp U1 text F.SilkS U1 at 112,117 size 1 stroke 0.15
+fp U2 gfx F.CrtYd width 0.05 rect 168,110.5 176,129.5
+fp U2 lib Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm value LAN8740A side front at 172,120 rot 0 path /1b430000-0000-4000-8000-000000000003 mount smd
+fp U2 text F.Fab LAN8740A at 172,124 size 1 stroke 0.15
+fp U2 text F.SilkS U2 at 172,117 size 1 stroke 0.15
+gfx Edge.Cuts width 0.1 rect 100,100 180,140
+label / local +3V3 at 27.94,30.48 net /+3V3
+label / local +3V3 at 50.8,121.92 net /+3V3
+label / local +3V3 at 121.92,30.48 net /+3V3
+label / local +3V3 at 121.92,33.02 net /+3V3
+label / local +3V3 at 121.92,35.56 net /+3V3
+label / local ETH_CRS_DV at 58.42,43.18 net /ETH_CRS_DV
+label / local ETH_CRS_DV at 162.56,91.44 net /ETH_CRS_DV
+label / local ETH_CRS_DV_R at 91.44,43.18 net /ETH_CRS_DV_R
+label / local ETH_CRS_DV_R at 177.8,91.44 net /ETH_CRS_DV_R
+label / local ETH_MDC at 58.42,45.72 net /ETH_MDC
+label / local ETH_MDC at 91.44,45.72 net /ETH_MDC
+label / local ETH_MDIO at 35.56,121.92 net /ETH_MDIO
+label / local ETH_MDIO at 58.42,48.26 net /ETH_MDIO
+label / local ETH_MDIO at 91.44,48.26 net /ETH_MDIO
+label / local ETH_RXD0 at 35.56,91.44 net /ETH_RXD0
+label / local ETH_RXD0 at 58.42,38.1 net /ETH_RXD0
+label / local ETH_RXD0_R at 50.8,91.44 net /ETH_RXD0_R
+label / local ETH_RXD0_R at 91.44,38.1 net /ETH_RXD0_R
+label / local ETH_RXD1 at 58.42,40.64 net /ETH_RXD1
+label / local ETH_RXD1 at 99.06,91.44 net /ETH_RXD1
+label / local ETH_RXD1_R at 91.44,40.64 net /ETH_RXD1_R
+label / local ETH_RXD1_R at 114.3,91.44 net /ETH_RXD1_R
+label / local ETH_TXD0 at 35.56,60.96 net /ETH_TXD0
+label / local ETH_TXD0 at 58.42,30.48 net /ETH_TXD0
+label / local ETH_TXD0_R at 50.8,60.96 net /ETH_TXD0_R
+label / local ETH_TXD0_R at 91.44,30.48 net /ETH_TXD0_R
+label / local ETH_TXD1 at 58.42,33.02 net /ETH_TXD1
+label / local ETH_TXD1 at 99.06,60.96 net /ETH_TXD1
+label / local ETH_TXD1_R at 91.44,33.02 net /ETH_TXD1_R
+label / local ETH_TXD1_R at 114.3,60.96 net /ETH_TXD1_R
+label / local ETH_TX_EN at 58.42,35.56 net /ETH_TX_EN
+label / local ETH_TX_EN at 162.56,60.96 net /ETH_TX_EN
+label / local ETH_TX_EN_R at 91.44,35.56 net /ETH_TX_EN_R
+label / local ETH_TX_EN_R at 177.8,60.96 net /ETH_TX_EN_R
+label / local GND at 27.94,33.02 net /GND
+label / local GND at 121.92,38.1 net /GND
+layer 0 F.Cu signal
+layer 1 In1.Cu power
+layer 2 In2.Cu power
+layer 31 B.Cu signal
+layer 34 B.Paste user
+layer 35 F.Paste user
+layer 37 F.SilkS user user F.Silkscreen
+layer 38 B.Mask user
+layer 39 F.Mask user
+layer 44 Edge.Cuts user
+layer 47 F.CrtYd user user F.Courtyard
+layer 49 F.Fab user
+layout file lay-43_rmii_resistors.kicad_pcb thickness 1.6 states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,stackup,drills,library,texts,part-silk
+net /+3V3 class = Default @ sch lay-43_rmii_resistors.kicad_sch note "effective net class"
+net /+3V3 kind named
+net /ETH_CRS_DV class = Default @ sch lay-43_rmii_resistors.kicad_sch note "effective net class"
+net /ETH_CRS_DV kind named
+net /ETH_CRS_DV_R class = Default @ sch lay-43_rmii_resistors.kicad_sch note "effective net class"
+net /ETH_CRS_DV_R kind named
+net /ETH_MDC class = Default @ sch lay-43_rmii_resistors.kicad_sch note "effective net class"
+net /ETH_MDC kind named
+net /ETH_MDIO class = Default @ sch lay-43_rmii_resistors.kicad_sch note "effective net class"
+net /ETH_MDIO kind named
+net /ETH_RXD0 class = Default @ sch lay-43_rmii_resistors.kicad_sch note "effective net class"
+net /ETH_RXD0 kind named
+net /ETH_RXD0_R class = Default @ sch lay-43_rmii_resistors.kicad_sch note "effective net class"
+net /ETH_RXD0_R kind named
+net /ETH_RXD1 class = Default @ sch lay-43_rmii_resistors.kicad_sch note "effective net class"
+net /ETH_RXD1 kind named
+net /ETH_RXD1_R class = Default @ sch lay-43_rmii_resistors.kicad_sch note "effective net class"
+net /ETH_RXD1_R kind named
+net /ETH_TXD0 class = Default @ sch lay-43_rmii_resistors.kicad_sch note "effective net class"
+net /ETH_TXD0 kind named
+net /ETH_TXD0_R class = Default @ sch lay-43_rmii_resistors.kicad_sch note "effective net class"
+net /ETH_TXD0_R kind named
+net /ETH_TXD1 class = Default @ sch lay-43_rmii_resistors.kicad_sch note "effective net class"
+net /ETH_TXD1 kind named
+net /ETH_TXD1_R class = Default @ sch lay-43_rmii_resistors.kicad_sch note "effective net class"
+net /ETH_TXD1_R kind named
+net /ETH_TX_EN class = Default @ sch lay-43_rmii_resistors.kicad_sch note "effective net class"
+net /ETH_TX_EN kind named
+net /ETH_TX_EN_R class = Default @ sch lay-43_rmii_resistors.kicad_sch note "effective net class"
+net /ETH_TX_EN_R kind named
+net /GND class = Default @ sch lay-43_rmii_resistors.kicad_sch note "effective net class"
+net /GND kind named
+pad R1 1 kind smd shape rect at 164.2,111.25 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /ETH_TXD0
+pad R1 2 kind smd shape rect at 165.8,111.25 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /ETH_TXD0_R
+pad R2 1 kind smd shape rect at 164.2,113.75 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /ETH_TXD1
+pad R2 2 kind smd shape rect at 165.8,113.75 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /ETH_TXD1_R
+pad R3 1 kind smd shape rect at 118.2,116.25 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /ETH_TX_EN
+pad R3 2 kind smd shape rect at 119.8,116.25 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /ETH_TX_EN_R
+pad R4 1 kind smd shape rect at 164.2,118.75 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /ETH_RXD0
+pad R4 2 kind smd shape rect at 165.8,118.75 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /ETH_RXD0_R
+pad R5 1 kind smd shape rect at 164.2,121.25 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /ETH_RXD1
+pad R5 2 kind smd shape rect at 165.8,121.25 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /ETH_RXD1_R
+pad R6 1 kind smd shape rect at 164.2,123.75 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /ETH_CRS_DV
+pad R6 2 kind smd shape rect at 165.8,123.75 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /ETH_CRS_DV_R
+pad R7 1 kind smd shape rect at 164.2,131.75 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /ETH_MDIO
+pad R7 2 kind smd shape rect at 165.8,131.75 rot 0 size 0.8,0.95 layers F.Cu,F.Paste,F.Mask net /+3V3
+pad U1 1 kind smd shape rect at 109,116 rot 0 size 1.2,0.6 layers F.Cu,F.Paste,F.Mask net /+3V3
+pad U1 2 kind smd shape rect at 109,118.5 rot 0 size 1.2,0.6 layers F.Cu,F.Paste,F.Mask net /GND
+pad U1 3 kind smd shape rect at 115,111.25 rot 0 size 1.2,0.6 layers F.Cu,F.Paste,F.Mask net /ETH_TXD0
+pad U1 4 kind smd shape rect at 115,113.75 rot 0 size 1.2,0.6 layers F.Cu,F.Paste,F.Mask net /ETH_TXD1
+pad U1 5 kind smd shape rect at 115,116.25 rot 0 size 1.2,0.6 layers F.Cu,F.Paste,F.Mask net /ETH_TX_EN
+pad U1 6 kind smd shape rect at 115,118.75 rot 0 size 1.2,0.6 layers F.Cu,F.Paste,F.Mask net /ETH_RXD0
+pad U1 7 kind smd shape rect at 115,121.25 rot 0 size 1.2,0.6 layers F.Cu,F.Paste,F.Mask net /ETH_RXD1
+pad U1 8 kind smd shape rect at 115,123.75 rot 0 size 1.2,0.6 layers F.Cu,F.Paste,F.Mask net /ETH_CRS_DV
+pad U1 9 kind smd shape rect at 115,126.25 rot 0 size 1.2,0.6 layers F.Cu,F.Paste,F.Mask net /ETH_MDC
+pad U1 10 kind smd shape rect at 115,128.75 rot 0 size 1.2,0.6 layers F.Cu,F.Paste,F.Mask net /ETH_MDIO
+pad U2 1 kind smd shape rect at 175,121 rot 0 size 1.2,0.6 layers F.Cu,F.Paste,F.Mask net /+3V3
+pad U2 10 kind smd shape rect at 169,121.25 rot 0 size 1.2,0.6 layers F.Cu,F.Paste,F.Mask net /ETH_RXD1_R
+pad U2 11 kind smd shape rect at 169,118.75 rot 0 size 1.2,0.6 layers F.Cu,F.Paste,F.Mask net /ETH_RXD0_R
+pad U2 12 kind smd shape rect at 175,116 rot 0 size 1.2,0.6 layers F.Cu,F.Paste,F.Mask net /+3V3
+pad U2 15 kind smd shape rect at 169,123.75 rot 0 size 1.2,0.6 layers F.Cu,F.Paste,F.Mask net /ETH_CRS_DV_R
+pad U2 16 kind smd shape rect at 169,128.75 rot 0 size 1.2,0.6 layers F.Cu,F.Paste,F.Mask net /ETH_MDIO
+pad U2 17 kind smd shape rect at 169,126.25 rot 0 size 1.2,0.6 layers F.Cu,F.Paste,F.Mask net /ETH_MDC
+pad U2 21 kind smd shape rect at 169,116.25 rot 0 size 1.2,0.6 layers F.Cu,F.Paste,F.Mask net /ETH_TX_EN_R
+pad U2 22 kind smd shape rect at 169,111.25 rot 0 size 1.2,0.6 layers F.Cu,F.Paste,F.Mask net /ETH_TXD0_R
+pad U2 23 kind smd shape rect at 169,113.75 rot 0 size 1.2,0.6 layers F.Cu,F.Paste,F.Mask net /ETH_TXD1_R
+pad U2 27 kind smd shape rect at 175,118.5 rot 0 size 1.2,0.6 layers F.Cu,F.Paste,F.Mask net /+3V3
+pad U2 33 kind smd shape rect at 175,123.5 rot 0 size 1.2,0.6 layers F.Cu,F.Paste,F.Mask net /GND
+part R1 field Description = Resistor @ sch lay-43_rmii_resistors.kicad_sch
+part R1 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch lay-43_rmii_resistors.kicad_sch
+part R1 field Value = 33R @ sch lay-43_rmii_resistors.kicad_sch
+part R1 flag dnp = no @ sch lay-43_rmii_resistors.kicad_sch
+part R1 flag exclude_from_sim = no @ sch lay-43_rmii_resistors.kicad_sch
+part R1 flag in_bom = yes @ sch lay-43_rmii_resistors.kicad_sch
+part R1 flag on_board = yes @ sch lay-43_rmii_resistors.kicad_sch
+part R1 lib Device:R sheet / symbol Device:R
+part R1 unit 1 sheet / uuid 1b430000-0000-4000-8000-000000000004 line 172 at 43.18,60.96 rot 0
+part R1 value = qty 33 ohm @ sch lay-43_rmii_resistors.kicad_sch note "from the Value field"
+part R2 field Description = Resistor @ sch lay-43_rmii_resistors.kicad_sch
+part R2 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch lay-43_rmii_resistors.kicad_sch
+part R2 field Value = 33R @ sch lay-43_rmii_resistors.kicad_sch
+part R2 flag dnp = no @ sch lay-43_rmii_resistors.kicad_sch
+part R2 flag exclude_from_sim = no @ sch lay-43_rmii_resistors.kicad_sch
+part R2 flag in_bom = yes @ sch lay-43_rmii_resistors.kicad_sch
+part R2 flag on_board = yes @ sch lay-43_rmii_resistors.kicad_sch
+part R2 lib Device:R sheet / symbol Device:R
+part R2 unit 1 sheet / uuid 1b430000-0000-4000-8000-000000000005 line 180 at 106.68,60.96 rot 0
+part R2 value = qty 33 ohm @ sch lay-43_rmii_resistors.kicad_sch note "from the Value field"
+part R3 field Description = Resistor @ sch lay-43_rmii_resistors.kicad_sch
+part R3 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch lay-43_rmii_resistors.kicad_sch
+part R3 field Value = 33R @ sch lay-43_rmii_resistors.kicad_sch
+part R3 flag dnp = no @ sch lay-43_rmii_resistors.kicad_sch
+part R3 flag exclude_from_sim = no @ sch lay-43_rmii_resistors.kicad_sch
+part R3 flag in_bom = yes @ sch lay-43_rmii_resistors.kicad_sch
+part R3 flag on_board = yes @ sch lay-43_rmii_resistors.kicad_sch
+part R3 lib Device:R sheet / symbol Device:R
+part R3 unit 1 sheet / uuid 1b430000-0000-4000-8000-000000000006 line 188 at 170.18,60.96 rot 0
+part R3 value = qty 33 ohm @ sch lay-43_rmii_resistors.kicad_sch note "from the Value field"
+part R4 field Description = Resistor @ sch lay-43_rmii_resistors.kicad_sch
+part R4 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch lay-43_rmii_resistors.kicad_sch
+part R4 field Value = 33R @ sch lay-43_rmii_resistors.kicad_sch
+part R4 flag dnp = no @ sch lay-43_rmii_resistors.kicad_sch
+part R4 flag exclude_from_sim = no @ sch lay-43_rmii_resistors.kicad_sch
+part R4 flag in_bom = yes @ sch lay-43_rmii_resistors.kicad_sch
+part R4 flag on_board = yes @ sch lay-43_rmii_resistors.kicad_sch
+part R4 lib Device:R sheet / symbol Device:R
+part R4 unit 1 sheet / uuid 1b430000-0000-4000-8000-000000000007 line 196 at 43.18,91.44 rot 0
+part R4 value = qty 33 ohm @ sch lay-43_rmii_resistors.kicad_sch note "from the Value field"
+part R5 field Description = Resistor @ sch lay-43_rmii_resistors.kicad_sch
+part R5 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch lay-43_rmii_resistors.kicad_sch
+part R5 field Value = 33R @ sch lay-43_rmii_resistors.kicad_sch
+part R5 flag dnp = no @ sch lay-43_rmii_resistors.kicad_sch
+part R5 flag exclude_from_sim = no @ sch lay-43_rmii_resistors.kicad_sch
+part R5 flag in_bom = yes @ sch lay-43_rmii_resistors.kicad_sch
+part R5 flag on_board = yes @ sch lay-43_rmii_resistors.kicad_sch
+part R5 lib Device:R sheet / symbol Device:R
+part R5 unit 1 sheet / uuid 1b430000-0000-4000-8000-000000000008 line 204 at 106.68,91.44 rot 0
+part R5 value = qty 33 ohm @ sch lay-43_rmii_resistors.kicad_sch note "from the Value field"
+part R6 field Description = Resistor @ sch lay-43_rmii_resistors.kicad_sch
+part R6 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch lay-43_rmii_resistors.kicad_sch
+part R6 field Value = 33R @ sch lay-43_rmii_resistors.kicad_sch
+part R6 flag dnp = no @ sch lay-43_rmii_resistors.kicad_sch
+part R6 flag exclude_from_sim = no @ sch lay-43_rmii_resistors.kicad_sch
+part R6 flag in_bom = yes @ sch lay-43_rmii_resistors.kicad_sch
+part R6 flag on_board = yes @ sch lay-43_rmii_resistors.kicad_sch
+part R6 lib Device:R sheet / symbol Device:R
+part R6 unit 1 sheet / uuid 1b430000-0000-4000-8000-000000000009 line 212 at 170.18,91.44 rot 0
+part R6 value = qty 33 ohm @ sch lay-43_rmii_resistors.kicad_sch note "from the Value field"
+part R7 field Description = Resistor @ sch lay-43_rmii_resistors.kicad_sch
+part R7 field Footprint = Resistor_SMD:R_0603_1608Metric @ sch lay-43_rmii_resistors.kicad_sch
+part R7 field Value = 1k5 @ sch lay-43_rmii_resistors.kicad_sch
+part R7 flag dnp = no @ sch lay-43_rmii_resistors.kicad_sch
+part R7 flag exclude_from_sim = no @ sch lay-43_rmii_resistors.kicad_sch
+part R7 flag in_bom = yes @ sch lay-43_rmii_resistors.kicad_sch
+part R7 flag on_board = yes @ sch lay-43_rmii_resistors.kicad_sch
+part R7 lib Device:R sheet / symbol Device:R
+part R7 unit 1 sheet / uuid 1b430000-0000-4000-8000-000000000010 line 220 at 43.18,121.92 rot 0
+part R7 value = text 1k5 @ sch lay-43_rmii_resistors.kicad_sch note "from the Value field"
+part U1 field Description = "Fixture microcontroller" @ sch lay-43_rmii_resistors.kicad_sch
+part U1 field Footprint = Package_QFP:LQFP-32_7x7mm_P0.8mm @ sch lay-43_rmii_resistors.kicad_sch
+part U1 field Value = MCU_IO8 @ sch lay-43_rmii_resistors.kicad_sch
+part U1 flag dnp = no @ sch lay-43_rmii_resistors.kicad_sch
+part U1 flag exclude_from_sim = no @ sch lay-43_rmii_resistors.kicad_sch
+part U1 flag in_bom = yes @ sch lay-43_rmii_resistors.kicad_sch
+part U1 flag on_board = yes @ sch lay-43_rmii_resistors.kicad_sch
+part U1 lib MCU_Fixture:MCU_IO8 sheet / symbol MCU_Fixture:MCU_IO8
+part U1 unit 1 sheet / uuid 1b430000-0000-4000-8000-000000000002 line 138 at 43.18,30.48 rot 0
+part U1 value = text MCU_IO8 @ sch lay-43_rmii_resistors.kicad_sch note "from the Value field"
+part U2 field Description = "10/100 Ethernet PHY, some of its MAC pins" @ sch lay-43_rmii_resistors.kicad_sch
+part U2 field Footprint = Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm @ sch lay-43_rmii_resistors.kicad_sch
+part U2 field Value = LAN8740A @ sch lay-43_rmii_resistors.kicad_sch
+part U2 flag dnp = no @ sch lay-43_rmii_resistors.kicad_sch
+part U2 flag exclude_from_sim = no @ sch lay-43_rmii_resistors.kicad_sch
+part U2 flag in_bom = yes @ sch lay-43_rmii_resistors.kicad_sch
+part U2 flag on_board = yes @ sch lay-43_rmii_resistors.kicad_sch
+part U2 lib Interface_Ethernet:LAN8740A_MAC sheet / symbol Interface_Ethernet:LAN8740A_MAC
+part U2 unit 1 sheet / uuid 1b430000-0000-4000-8000-000000000003 line 154 at 106.68,30.48 rot 0
+part U2 value = text LAN8740A @ sch lay-43_rmii_resistors.kicad_sch note "from the Value field"
+pcbnet /+3V3
+pcbnet /ETH_CRS_DV
+pcbnet /ETH_CRS_DV_R
+pcbnet /ETH_MDC
+pcbnet /ETH_MDIO
+pcbnet /ETH_RXD0
+pcbnet /ETH_RXD0_R
+pcbnet /ETH_RXD1
+pcbnet /ETH_RXD1_R
+pcbnet /ETH_TXD0
+pcbnet /ETH_TXD0_R
+pcbnet /ETH_TXD1
+pcbnet /ETH_TXD1_R
+pcbnet /ETH_TX_EN
+pcbnet /ETH_TX_EN_R
+pcbnet /GND
+pin R1 1 name "" unit 1 net /ETH_TXD0
+pin R1 1 type = passive @ sch lay-43_rmii_resistors.kicad_sch
+pin R1 2 name "" unit 1 net /ETH_TXD0_R
+pin R1 2 type = passive @ sch lay-43_rmii_resistors.kicad_sch
+pin R2 1 name "" unit 1 net /ETH_TXD1
+pin R2 1 type = passive @ sch lay-43_rmii_resistors.kicad_sch
+pin R2 2 name "" unit 1 net /ETH_TXD1_R
+pin R2 2 type = passive @ sch lay-43_rmii_resistors.kicad_sch
+pin R3 1 name "" unit 1 net /ETH_TX_EN
+pin R3 1 type = passive @ sch lay-43_rmii_resistors.kicad_sch
+pin R3 2 name "" unit 1 net /ETH_TX_EN_R
+pin R3 2 type = passive @ sch lay-43_rmii_resistors.kicad_sch
+pin R4 1 name "" unit 1 net /ETH_RXD0
+pin R4 1 type = passive @ sch lay-43_rmii_resistors.kicad_sch
+pin R4 2 name "" unit 1 net /ETH_RXD0_R
+pin R4 2 type = passive @ sch lay-43_rmii_resistors.kicad_sch
+pin R5 1 name "" unit 1 net /ETH_RXD1
+pin R5 1 type = passive @ sch lay-43_rmii_resistors.kicad_sch
+pin R5 2 name "" unit 1 net /ETH_RXD1_R
+pin R5 2 type = passive @ sch lay-43_rmii_resistors.kicad_sch
+pin R6 1 name "" unit 1 net /ETH_CRS_DV
+pin R6 1 type = passive @ sch lay-43_rmii_resistors.kicad_sch
+pin R6 2 name "" unit 1 net /ETH_CRS_DV_R
+pin R6 2 type = passive @ sch lay-43_rmii_resistors.kicad_sch
+pin R7 1 name "" unit 1 net /ETH_MDIO
+pin R7 1 type = passive @ sch lay-43_rmii_resistors.kicad_sch
+pin R7 2 name "" unit 1 net /+3V3
+pin R7 2 type = passive @ sch lay-43_rmii_resistors.kicad_sch
+pin U1 1 name VDD unit 1 net /+3V3
+pin U1 1 type = power_in @ sch lay-43_rmii_resistors.kicad_sch
+pin U1 2 name VSS unit 1 net /GND
+pin U1 2 type = power_in @ sch lay-43_rmii_resistors.kicad_sch
+pin U1 3 name PA0 unit 1 net /ETH_TXD0
+pin U1 3 type = bidirectional @ sch lay-43_rmii_resistors.kicad_sch
+pin U1 4 name PA1 unit 1 net /ETH_TXD1
+pin U1 4 type = bidirectional @ sch lay-43_rmii_resistors.kicad_sch
+pin U1 5 name PA2 unit 1 net /ETH_TX_EN
+pin U1 5 type = bidirectional @ sch lay-43_rmii_resistors.kicad_sch
+pin U1 6 name PA3 unit 1 net /ETH_RXD0
+pin U1 6 type = bidirectional @ sch lay-43_rmii_resistors.kicad_sch
+pin U1 7 name PA4 unit 1 net /ETH_RXD1
+pin U1 7 type = bidirectional @ sch lay-43_rmii_resistors.kicad_sch
+pin U1 8 name PA5 unit 1 net /ETH_CRS_DV
+pin U1 8 type = bidirectional @ sch lay-43_rmii_resistors.kicad_sch
+pin U1 9 name PA6 unit 1 net /ETH_MDC
+pin U1 9 type = bidirectional @ sch lay-43_rmii_resistors.kicad_sch
+pin U1 10 name PA7 unit 1 net /ETH_MDIO
+pin U1 10 type = bidirectional @ sch lay-43_rmii_resistors.kicad_sch
+pin U2 1 name VDD2A unit 1 net /+3V3
+pin U2 1 type = power_in @ sch lay-43_rmii_resistors.kicad_sch
+pin U2 10 name RXD1/MODE1 unit 1 net /ETH_RXD1_R
+pin U2 10 type = output @ sch lay-43_rmii_resistors.kicad_sch
+pin U2 11 name RXD0/MODE0 unit 1 net /ETH_RXD0_R
+pin U2 11 type = output @ sch lay-43_rmii_resistors.kicad_sch
+pin U2 12 name VDDIO unit 1 net /+3V3
+pin U2 12 type = power_in @ sch lay-43_rmii_resistors.kicad_sch
+pin U2 15 name COL/CRS_DV/MODE2 unit 1 net /ETH_CRS_DV_R
+pin U2 15 type = output @ sch lay-43_rmii_resistors.kicad_sch
+pin U2 16 name MDIO unit 1 net /ETH_MDIO
+pin U2 16 type = bidirectional @ sch lay-43_rmii_resistors.kicad_sch
+pin U2 17 name MDC unit 1 net /ETH_MDC
+pin U2 17 type = input @ sch lay-43_rmii_resistors.kicad_sch
+pin U2 21 name TXEN unit 1 net /ETH_TX_EN_R
+pin U2 21 type = input @ sch lay-43_rmii_resistors.kicad_sch
+pin U2 22 name TXD0 unit 1 net /ETH_TXD0_R
+pin U2 22 type = input @ sch lay-43_rmii_resistors.kicad_sch
+pin U2 23 name TXD1 unit 1 net /ETH_TXD1_R
+pin U2 23 type = input @ sch lay-43_rmii_resistors.kicad_sch
+pin U2 27 name VDD1A unit 1 net /+3V3
+pin U2 27 type = power_in @ sch lay-43_rmii_resistors.kicad_sch
+pin U2 33 name VSS unit 1 net /GND
+pin U2 33 type = power_in @ sch lay-43_rmii_resistors.kicad_sch
+setup pad_to_mask_clearance 0
+setup stackup.copper_finish ENIG
+setup stackup.dielectric_constraints no
+sheet / name "" file lay-43_rmii_resistors.kicad_sch uuid /
+source file lay-43_rmii_resistors.kicad_pcb
+source file lay-43_rmii_resistors.kicad_sch
+source tool kicad
+source version 8.0
+stackup 0 F.Mask "Top Solder Mask" thickness 0.01
+stackup 1 F.Cu copper thickness 0.035
+stackup 2 "dielectric 1" prepreg thickness 0.2 material FR4 er 4.3
+stackup 3 In1.Cu copper thickness 0.035
+stackup 4 "dielectric 2" core thickness 1.04 material FR4 er 4.5
+stackup 5 In2.Cu copper thickness 0.035
+stackup 6 "dielectric 3" prepreg thickness 0.2 material FR4 er 4.3
+stackup 7 B.Cu copper thickness 0.035
+stackup 8 B.Mask "Bottom Solder Mask" thickness 0.01
+symbol Device:R description Resistor
+symbol Device:R field Description Resistor
+symbol Device:R field Reference R
+symbol Device:R field Value R
+symbol Device:R hash dce17ffc1874d834
+symbol Device:R pin 1 unit 1 body 1 name "" type passive style line
+symbol Device:R pin 2 unit 1 body 1 name "" type passive style line
+symbol Device:R units 1
+symbol Interface_Ethernet:LAN8740A_MAC description "10/100 Ethernet PHY, some of its MAC pins"
+symbol Interface_Ethernet:LAN8740A_MAC field Description "10/100 Ethernet PHY, some of its MAC pins"
+symbol Interface_Ethernet:LAN8740A_MAC field Reference U
+symbol Interface_Ethernet:LAN8740A_MAC field Value LAN8740A_MAC
+symbol Interface_Ethernet:LAN8740A_MAC hash 35815de15d2e8737
+symbol Interface_Ethernet:LAN8740A_MAC pin 1 unit 1 body 1 name VDD2A type power_in style line
+symbol Interface_Ethernet:LAN8740A_MAC pin 10 unit 1 body 1 name RXD1/MODE1 type output style line
+symbol Interface_Ethernet:LAN8740A_MAC pin 11 unit 1 body 1 name RXD0/MODE0 type output style line
+symbol Interface_Ethernet:LAN8740A_MAC pin 12 unit 1 body 1 name VDDIO type power_in style line
+symbol Interface_Ethernet:LAN8740A_MAC pin 15 unit 1 body 1 name COL/CRS_DV/MODE2 type output style line
+symbol Interface_Ethernet:LAN8740A_MAC pin 16 unit 1 body 1 name MDIO type bidirectional style line
+symbol Interface_Ethernet:LAN8740A_MAC pin 17 unit 1 body 1 name MDC type input style line
+symbol Interface_Ethernet:LAN8740A_MAC pin 21 unit 1 body 1 name TXEN type input style line
+symbol Interface_Ethernet:LAN8740A_MAC pin 22 unit 1 body 1 name TXD0 type input style line
+symbol Interface_Ethernet:LAN8740A_MAC pin 23 unit 1 body 1 name TXD1 type input style line
+symbol Interface_Ethernet:LAN8740A_MAC pin 27 unit 1 body 1 name VDD1A type power_in style line
+symbol Interface_Ethernet:LAN8740A_MAC pin 33 unit 1 body 1 name VSS type power_in style line
+symbol Interface_Ethernet:LAN8740A_MAC units 1
+symbol MCU_Fixture:MCU_IO8 description "Fixture microcontroller"
+symbol MCU_Fixture:MCU_IO8 field Description "Fixture microcontroller"
+symbol MCU_Fixture:MCU_IO8 field Reference U
+symbol MCU_Fixture:MCU_IO8 field Value MCU_IO8
+symbol MCU_Fixture:MCU_IO8 hash 1c1392c1d16e8582
+symbol MCU_Fixture:MCU_IO8 pin 1 unit 1 body 1 name VDD type power_in style line
+symbol MCU_Fixture:MCU_IO8 pin 2 unit 1 body 1 name VSS type power_in style line
+symbol MCU_Fixture:MCU_IO8 pin 3 unit 1 body 1 name PA0 type bidirectional style line
+symbol MCU_Fixture:MCU_IO8 pin 4 unit 1 body 1 name PA1 type bidirectional style line
+symbol MCU_Fixture:MCU_IO8 pin 5 unit 1 body 1 name PA2 type bidirectional style line
+symbol MCU_Fixture:MCU_IO8 pin 6 unit 1 body 1 name PA3 type bidirectional style line
+symbol MCU_Fixture:MCU_IO8 pin 7 unit 1 body 1 name PA4 type bidirectional style line
+symbol MCU_Fixture:MCU_IO8 pin 8 unit 1 body 1 name PA5 type bidirectional style line
+symbol MCU_Fixture:MCU_IO8 pin 9 unit 1 body 1 name PA6 type bidirectional style line
+symbol MCU_Fixture:MCU_IO8 pin 10 unit 1 body 1 name PA7 type bidirectional style line
+symbol MCU_Fixture:MCU_IO8 units 1
+track F.Cu 109,116 109,114.7 width 0.3 net /+3V3
+track F.Cu 109,118.5 109,117.2 width 0.3 net /GND
+track F.Cu 115,111.25 164.2,111.25 width 0.2 net /ETH_TXD0
+track F.Cu 115,113.75 164.2,113.75 width 0.2 net /ETH_TXD1
+track F.Cu 115,116.25 118.2,116.25 width 0.2 net /ETH_TX_EN
+track F.Cu 115,118.75 164.2,118.75 width 0.2 net /ETH_RXD0
+track F.Cu 115,121.25 164.2,121.25 width 0.2 net /ETH_RXD1
+track F.Cu 115,123.75 164.2,123.75 width 0.2 net /ETH_CRS_DV
+track F.Cu 115,126.25 169,126.25 width 0.2 net /ETH_MDC
+track F.Cu 115,128.75 169,128.75 width 0.2 net /ETH_MDIO
+track F.Cu 119.8,116.25 169,116.25 width 0.2 net /ETH_TX_EN_R
+track F.Cu 164.2,131.75 164.2,128.75 width 0.2 net /ETH_MDIO
+track F.Cu 165.8,111.25 169,111.25 width 0.2 net /ETH_TXD0_R
+track F.Cu 165.8,113.75 169,113.75 width 0.2 net /ETH_TXD1_R
+track F.Cu 165.8,118.75 169,118.75 width 0.2 net /ETH_RXD0_R
+track F.Cu 165.8,121.25 169,121.25 width 0.2 net /ETH_RXD1_R
+track F.Cu 165.8,123.75 169,123.75 width 0.2 net /ETH_CRS_DV_R
+track F.Cu 165.8,131.75 165.8,133.05 width 0.3 net /+3V3
+track F.Cu 175,116 175,114.7 width 0.3 net /+3V3
+track F.Cu 175,118.5 175,117.2 width 0.3 net /+3V3
+track F.Cu 175,121 175,122.3 width 0.3 net /+3V3
+track F.Cu 175,123.5 175,124.8 width 0.3 net /GND
+via at 109,114.7 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+3V3
+via at 109,117.2 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+via at 165.8,133.05 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+3V3
+via at 175,114.7 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+3V3
+via at 175,117.2 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+3V3
+via at 175,122.3 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /+3V3
+via at 175,124.8 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net /GND
+zone net /+3V3 layers In2.Cu priority 0 connect thermal clearance 0.2 min-thickness 0.2 thermal-gap 0.3 thermal-bridge 0.3 filled fill In2.Cu 118 179.458691,100.519407 179.494655,100.568907 179.4995,100.5995 179.4995,139.4005 179.480593,139.458691 179.431093,139.494655 179.4005,139.4995 100.5995,139.4995 100.541309,139.480593 100.505345,139.431093 100.5005,139.4005 100.5005,124.734108 174.4995,124.734108 174.4995,124.865892 174.529579,124.978151 174.533609,124.99319 174.599496,125.107309 174.599498,125.107311 174.5995,125.107314 174.692686,125.2005 174.692688,125.200501 174.69269,125.200503 174.80681,125.26639 174.806808,125.26639 174.806812,125.266391 174.806814,125.266392 174.934108,125.3005 174.93411,125.3005 175.06589,125.3005 175.065892,125.3005 175.193186,125.266392 175.193188,125.26639 175.19319,125.26639 175.307309,125.200503 175.307309,125.200502 175.307314,125.2005 175.4005,125.107314 175.466392,124.993186 175.5005,124.865892 175.5005,124.734108 175.466392,124.606814 175.46639,124.606811 175.46639,124.606809 175.400503,124.49269 175.400501,124.492688 175.4005,124.492686 175.307314,124.3995 175.307311,124.399498 175.307309,124.399496 175.193189,124.333609 175.193191,124.333609 175.143799,124.320375 175.065892,124.2995 174.934108,124.2995 174.8562,124.320375 174.806809,124.333609 174.69269,124.399496 174.599496,124.49269 174.533609,124.606809 174.533608,124.606814 174.4995,124.734108 100.5005,124.734108 100.5005,117.134108 108.4995,117.134108 108.4995,117.265892 108.529579,117.378151 108.533609,117.39319 108.599496,117.507309 108.599498,117.507311 108.5995,117.507314 108.692686,117.6005 108.692688,117.600501 108.69269,117.600503 108.80681,117.66639 108.806808,117.66639 108.806812,117.666391 108.806814,117.666392 108.934108,117.7005 108.93411,117.7005 109.06589,117.7005 109.065892,117.7005 109.193186,117.666392 109.193188,117.66639 109.19319,117.66639 109.307309,117.600503 109.307309,117.600502 109.307314,117.6005 109.4005,117.507314 109.466392,117.393186 109.5005,117.265892 109.5005,117.134108 109.466392,117.006814 109.46639,117.006811 109.46639,117.006809 109.400503,116.89269 109.400501,116.892688 109.4005,116.892686 109.307314,116.7995 109.307311,116.799498 109.307309,116.799496 109.193189,116.733609 109.193191,116.733609 109.143799,116.720375 109.065892,116.6995 108.934108,116.6995 108.8562,116.720375 108.806809,116.733609 108.69269,116.799496 108.599496,116.89269 108.533609,117.006809 108.533608,117.006814 108.4995,117.134108 100.5005,117.134108 100.5005,100.5995 100.519407,100.541309 100.568907,100.505345 100.5995,100.5005 179.4005,100.5005 outline 100.5,100.5 179.5,100.5 179.5,139.5 100.5,139.5
+zone net /GND layers In1.Cu priority 0 connect thermal clearance 0.2 min-thickness 0.2 thermal-gap 0.3 thermal-bridge 0.3 filled fill In1.Cu 270 179.458691,100.519407 179.494655,100.568907 179.4995,100.5995 179.4995,139.4005 179.480593,139.458691 179.431093,139.494655 179.4005,139.4995 100.5995,139.4995 100.541309,139.480593 100.505345,139.431093 100.5005,139.4005 100.5005,132.984108 165.2995,132.984108 165.2995,133.115892 165.329579,133.228151 165.333609,133.24319 165.399496,133.357309 165.399498,133.357311 165.3995,133.357314 165.492686,133.4505 165.492688,133.450501 165.49269,133.450503 165.60681,133.51639 165.606808,133.51639 165.606812,133.516391 165.606814,133.516392 165.734108,133.5505 165.73411,133.5505 165.86589,133.5505 165.865892,133.5505 165.993186,133.516392 165.993188,133.51639 165.99319,133.51639 166.107309,133.450503 166.107309,133.450502 166.107314,133.4505 166.2005,133.357314 166.266392,133.243186 166.3005,133.115892 166.3005,132.984108 166.266392,132.856814 166.26639,132.856811 166.26639,132.856809 166.200503,132.74269 166.200501,132.742688 166.2005,132.742686 166.107314,132.6495 166.107311,132.649498 166.107309,132.649496 165.993189,132.583609 165.993191,132.583609 165.943799,132.570375 165.865892,132.5495 165.734108,132.5495 165.6562,132.570375 165.606809,132.583609 165.49269,132.649496 165.399496,132.74269 165.333609,132.856809 165.333608,132.856814 165.2995,132.984108 100.5005,132.984108 100.5005,122.234108 174.4995,122.234108 174.4995,122.365892 174.529579,122.478151 174.533609,122.49319 174.599496,122.607309 174.599498,122.607311 174.5995,122.607314 174.692686,122.7005 174.692688,122.700501 174.69269,122.700503 174.80681,122.76639 174.806808,122.76639 174.806812,122.766391 174.806814,122.766392 174.934108,122.8005 174.93411,122.8005 175.06589,122.8005 175.065892,122.8005 175.193186,122.766392 175.193188,122.76639 175.19319,122.76639 175.307309,122.700503 175.307309,122.700502 175.307314,122.7005 175.4005,122.607314 175.466392,122.493186 175.5005,122.365892 175.5005,122.234108 175.466392,122.106814 175.46639,122.106811 175.46639,122.106809 175.400503,121.99269 175.400501,121.992688 175.4005,121.992686 175.307314,121.8995 175.307311,121.899498 175.307309,121.899496 175.193189,121.833609 175.193191,121.833609 175.143799,121.820375 175.065892,121.7995 174.934108,121.7995 174.8562,121.820375 174.806809,121.833609 174.69269,121.899496 174.599496,121.99269 174.533609,122.106809 174.533608,122.106814 174.4995,122.234108 100.5005,122.234108 100.5005,117.134108 174.4995,117.134108 174.4995,117.265892 174.529579,117.378151 174.533609,117.39319 174.599496,117.507309 174.599498,117.507311 174.5995,117.507314 174.692686,117.6005 174.692688,117.600501 174.69269,117.600503 174.80681,117.66639 174.806808,117.66639 174.806812,117.666391 174.806814,117.666392 174.934108,117.7005 174.93411,117.7005 175.06589,117.7005 175.065892,117.7005 175.193186,117.666392 175.193188,117.66639 175.19319,117.66639 175.307309,117.600503 175.307309,117.600502 175.307314,117.6005 175.4005,117.507314 175.466392,117.393186 175.5005,117.265892 175.5005,117.134108 175.466392,117.006814 175.46639,117.006811 175.46639,117.006809 175.400503,116.89269 175.400501,116.892688 175.4005,116.892686 175.307314,116.7995 175.307311,116.799498 175.307309,116.799496 175.193189,116.733609 175.193191,116.733609 175.143799,116.720375 175.065892,116.6995 174.934108,116.6995 174.8562,116.720375 174.806809,116.733609 174.69269,116.799496 174.599496,116.89269 174.533609,117.006809 174.533608,117.006814 174.4995,117.134108 100.5005,117.134108 100.5005,114.634108 108.4995,114.634108 108.4995,114.765892 108.529579,114.878151 108.533609,114.89319 108.599496,115.007309 108.599498,115.007311 108.5995,115.007314 108.692686,115.1005 108.692688,115.100501 108.69269,115.100503 108.80681,115.16639 108.806808,115.16639 108.806812,115.166391 108.806814,115.166392 108.934108,115.2005 108.93411,115.2005 109.06589,115.2005 109.065892,115.2005 109.193186,115.166392 109.193188,115.16639 109.19319,115.16639 109.307309,115.100503 109.307309,115.100502 109.307314,115.1005 109.4005,115.007314 109.466392,114.893186 109.5005,114.765892 109.5005,114.634108 174.4995,114.634108 174.4995,114.765892 174.529579,114.878151 174.533609,114.89319 174.599496,115.007309 174.599498,115.007311 174.5995,115.007314 174.692686,115.1005 174.692688,115.100501 174.69269,115.100503 174.80681,115.16639 174.806808,115.16639 174.806812,115.166391 174.806814,115.166392 174.934108,115.2005 174.93411,115.2005 175.06589,115.2005 175.065892,115.2005 175.193186,115.166392 175.193188,115.16639 175.19319,115.16639 175.307309,115.100503 175.307309,115.100502 175.307314,115.1005 175.4005,115.007314 175.466392,114.893186 175.5005,114.765892 175.5005,114.634108 175.466392,114.506814 175.46639,114.506811 175.46639,114.506809 175.400503,114.39269 175.400501,114.392688 175.4005,114.392686 175.307314,114.2995 175.307311,114.299498 175.307309,114.299496 175.193189,114.233609 175.193191,114.233609 175.143799,114.220375 175.065892,114.1995 174.934108,114.1995 174.8562,114.220375 174.806809,114.233609 174.69269,114.299496 174.599496,114.39269 174.533609,114.506809 174.533608,114.506814 174.4995,114.634108 109.5005,114.634108 109.466392,114.506814 109.46639,114.506811 109.46639,114.506809 109.400503,114.39269 109.400501,114.392688 109.4005,114.392686 109.307314,114.2995 109.307311,114.299498 109.307309,114.299496 109.193189,114.233609 109.193191,114.233609 109.143799,114.220375 109.065892,114.1995 108.934108,114.1995 108.8562,114.220375 108.806809,114.233609 108.69269,114.299496 108.599496,114.39269 108.533609,114.506809 108.533608,114.506814 108.4995,114.634108 100.5005,114.634108 100.5005,100.5995 100.519407,100.541309 100.568907,100.505345 100.5995,100.5005 179.4005,100.5005 outline 100.5,100.5 179.5,100.5 179.5,139.5 100.5,139.5

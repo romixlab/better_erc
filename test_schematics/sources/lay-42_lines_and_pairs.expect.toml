@@ -1,0 +1,182 @@
+# What better_erc finds on lay-42_lines_and_pairs.kicad_sch (test_schematics/cases/tests/schematics.rs; BLESS=1 rewrites it)
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part C1"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J1", "part J2", "part J5"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part J3"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U1", "part U3", "part U4"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part U2"]
+
+[[finding]]
+check = "BOM-14"
+subjects = ["part X1", "part X2", "part X3"]
+
+[[finding]]
+check = "CONN-1"
+subjects = ["part J3"]
+
+[[finding]]
+check = "CONN-17"
+subjects = ["part J1", "part J2", "part J5"]
+
+[[finding]]
+check = "DBG-10"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "DBG-3"
+subjects = ["part U2"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VBUS"]
+
+[[finding]]
+check = "DBG-4"
+subjects = ["net /VIN"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /+3V3", "pin X1.1"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /+3V3", "pin X2.1"]
+
+[[finding]]
+check = "DBG-7"
+subjects = ["net /+3V3", "pin X3.1"]
+
+[[finding]]
+check = "DEC-1"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "LAY-21"
+subjects = ["board lay-42_lines_and_pairs"]
+
+[[finding]]
+check = "LAY-27"
+subjects = ["net /CLK_STEP"]
+confidence = "candidate"
+
+[[finding]]
+check = "LAY-27"
+subjects = ["net /CLK_USB"]
+confidence = "candidate"
+
+[[finding]]
+check = "LAY-27"
+subjects = ["net /USB_DM", "net /USB_DP"]
+confidence = "candidate"
+
+[[finding]]
+check = "LAY-4"
+subjects = ["board lay-42_lines_and_pairs"]
+
+[[finding]]
+check = "LAY-42"
+subjects = ["net /CLK_IN", "part J1", "part J2"]
+confidence = "candidate"
+
+[[finding]]
+check = "LAY-42"
+subjects = ["net /CLK_STEP", "part J3"]
+
+[[finding]]
+check = "LAY-42"
+subjects = ["net /CLK_USB", "part J3"]
+confidence = "candidate"
+
+[[finding]]
+check = "LAY-42"
+subjects = ["net /CLK_USB", "part J3"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part C1"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part J1", "part J2", "part J5"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part J3"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part U1", "part U2", "part U3", "part U4"]
+
+[[finding]]
+check = "LIB-28"
+subjects = ["part X1", "part X2", "part X3"]
+
+[[finding]]
+check = "LIB-9"
+subjects = ["part J1", "part J2", "part J5"]
+
+[[finding]]
+check = "LIB-9"
+subjects = ["part X1", "part X2", "part X3"]
+
+[[finding]]
+check = "NAME-3"
+subjects = ["net /VBUS", "part J3"]
+
+[[finding]]
+check = "NAME-5"
+subjects = ["part J3", "part J5"]
+
+[[finding]]
+check = "PIN-4"
+subjects = ["net /+3V3", "pin J5.2"]
+
+[[finding]]
+check = "SEQ-10"
+subjects = ["board lay-42_lines_and_pairs"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /+3V3"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /GND"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VBUS"]
+
+[[finding]]
+check = "TEST-4"
+subjects = ["net /VIN"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /CLK_IN"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /CLK_STEP"]
+
+[[finding]]
+check = "TEST-6"
+subjects = ["net /CLK_USB"]

@@ -4,13 +4,15 @@ fp R1 gfx B.CrtYd width 0.05 rect 99,49 101,51
 fp R1 gfx B.SilkS width 0.12 arc 0,0 0.000001,0.000001 0.000002,0
 fp R1 lib R:R_0603 value 10k side back at 100,50 rot 180 mount smd dnp dnp_property
 fp R1 model ${KICAD9_3DMODEL_DIR}/R.step offset 0.1 -0.2 0 scale 2 2 2 rotate 0 0 90 hide opacity 0.8
-fp R1 text B.SilkS R1 at 100,48 size 1 mirrored
+fp R1 text B.SilkS R1 at 100,48 size 1 mirrored stroke 0.15
 gfx Edge.Cuts width 0.05 circle 50,50 40
 label "/Power supply/" hierarchical VIN at 1,2 shape input net "/Power supply/VIN"
 label / directive Netclass=Power at 3,5 dangling field Netclass Power
 label / sheet_pin VIN at 3,4 shape input child "/Power supply/" net "/Power supply/VIN"
 layer 0 F.Cu signal user Top
-layout file sample.kicad_pcb thickness 1.6
+layer 5 "sm top" SOLDER_MASK
+layer-role "sm top" mask:front
+layout file sample.kicad_pcb thickness 1.6 states positions,via-fill capped no
 nc "/Power supply/" at 5,5 pin R1 2
 net "/Power supply/VIN" class = Power @ sch root.kicad_sch
 net "/Power supply/VIN" kind named
@@ -19,9 +21,9 @@ netclass Power
 netclass Power assign /VBUS_IN
 netclass Power param track_width = 0.5 @ pro s.kicad_pro
 netclass Power pattern +*
-pad R1 1 kind smd shape roundrect at 99.2,50 rot 180 size 0.8,0.95 layers B.Cu,B.Paste,B.Mask net "/Power supply/VIN" prop pad_prop_testpoint ptype passive paste -0.05
+pad R1 1 kind smd shape roundrect at 99.2,50 rot 180 size 0.8,0.95 layers B.Cu,B.Paste,B.Mask net "/Power supply/VIN" prop pad_prop_testpoint ptype passive paste -0.05 die-length 1.25
 pad R1 1 prim B.Cu width 0 filled poly 0,0 0.000001,0 0,0.000001
-pad R1 2 kind smd shape roundrect at 99.2,50 rot 180 size 0.8,0.95 layers B.Cu,B.Paste,B.Mask net GND prop pad_prop_testpoint ptype passive paste -0.05
+pad R1 2 kind smd shape roundrect at 99.2,50 rot 180 size 0.8,0.95 layers B.Cu,B.Paste,B.Mask net GND prop pad_prop_testpoint ptype passive paste -0.05 die-length 1.25
 pad R1 2 prim B.Cu width 0 filled poly 0,0 0.000001,0 0,0.000001
 part R1 field Mpn1 = RC0603FR-0710KL @ manual Roman rank 950 at 2026-10-22T00:00:00Z note "checked on the reel"
 part R1 field Mpn1 = RC0603FR-0710KL @ sch power.kicad_sch
@@ -102,5 +104,5 @@ symbol Device:R unit-name 1 A
 symbol Device:R units 1
 track F.Cu 1,1 2,1 width 0.25 net GND
 variant Plus description "with the extras"
-via at 2,1 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net GND
+via at 2,1 size 0.6 drill 0.3 layers F.Cu,B.Cu kind through net GND tented-front yes filled no
 zone net GND layers B.Cu priority 1 connect thermal clearance 0.2 min-thickness 0.25 thermal-gap 0.5 thermal-bridge 0.5 filled fill B.Cu 3 0.000001,0.000001 0.000009,0.000001 0.000009,0.000009 outline 0,0 0.00001,0 0.00001,0.00001

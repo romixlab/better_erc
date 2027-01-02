@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="190.98mm" height="20.18mm" viewBox="3908 3970 19098 2018" stroke-linecap="round" stroke-linejoin="round" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="169">
+<style>.a{fill:#211414;stroke:none}.b{fill:none;stroke:#F24C44;stroke-width:25.4}.c{fill:none;stroke:#E8C452;stroke-width:15.24}.d{fill:#ECECEC}.e{fill:#9A9A9A;text-anchor:middle}.f{fill:#ECECEC;text-anchor:middle}.g{fill:#D0D0D0;text-anchor:middle}.h{fill:#ECECEC;text-anchor:end}.i{fill:none;stroke:#9A9A9A;stroke-width:15.24}</style>
+<defs>
+<g id="a">
+<path class="c" d="M0 0h-254"/>
+<g transform="scale(1.15 1)">
+<text x="44" y="64" class="d">Pin_1</text>
+<text x="-110" y="-36" class="e">1</text>
+</g>
+</g>
+</defs>
+<g class="a">
+<path d="M20574 4826h2032v762h-2032z"/>
+<path d="M5334 4826h2032v762h-2032z"/>
+<path d="M15494 4826h2032v762h-2032z"/>
+<path d="M10414 4826h2032v762h-2032z"/>
+</g>
+<path class="b" d="M20574 4826h2032v762h-2032zm-15240 0h2032v762h-2032zm10160 0h2032v762h-2032zm-5080 0h2032v762h-2032z"/>
+<path class="c" d="M20574 5334h-254m-14986 0h-254m10414 0h-254m-4826 0h-254"/>
+<path class="i" d="M15240 5080h-254m-4826 254h-254m5334 0h-254M10160 5080h-254m10414 0h-254m254 254h-254m-14986 0h-254m254-254h-254"/>
+<use href="#a" x="20574" y="5080"/>
+<use href="#a" x="5334" y="5080"/>
+<use href="#a" x="15494" y="5080"/>
+<use href="#a" x="10414" y="5080"/>
+<g transform="scale(1.15 1)">
+<text x="17935" y="5398" class="d">Pin_2</text>
+<text x="17780" y="5298" class="e">2</text>
+<text x="18774" y="4509" class="f">J4</text>
+<text x="18774" y="4763" class="g">TEST</text>
+<text x="4683" y="5398" class="d">Pin_2</text>
+<text x="4528" y="5298" class="e">2</text>
+<text x="5522" y="4509" class="f">J1</text>
+<text x="5522" y="4763" class="g">IN</text>
+<text x="13517" y="5398" class="d">Pin_2</text>
+<text x="13363" y="5298" class="e">2</text>
+<text x="14357" y="4509" class="f">J3</text>
+<text x="14357" y="4763" class="g">GROUND</text>
+<text x="9100" y="5398" class="d">Pin_2</text>
+<text x="8945" y="5298" class="e">2</text>
+<text x="9939" y="4509" class="f">J2</text>
+<text x="9939" y="4763" class="g">OUT</text>
+<text x="4197" y="5045" class="h">SIG_A</text>
+<text x="17449" y="5299" class="h">GND</text>
+<text x="17449" y="5045" class="h">SIG_A</text>
+<text x="13031" y="5299" class="h">GND</text>
+<text x="13031" y="5045" class="h">GND</text>
+<text x="8614" y="5299" class="h">SIG_B</text>
+<text x="8614" y="5045" class="h">SIG_A</text>
+<text x="4197" y="5299" class="h">SIG_B</text>
+</g>
+</svg>

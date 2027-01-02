@@ -21,6 +21,7 @@
 
 use crate::dump::{shape_tokens, tok, zone_tokens};
 use crate::footprint::{LocalFootprint, canonical_arc, deg360};
+use crate::layer::names;
 use crate::layout::*;
 use sha2::{Digest, Sha256};
 
@@ -127,12 +128,15 @@ fn shape_lines(f: &LocalFootprint) -> Vec<String> {
 }
 
 /// Graphics a review covers: copper, mask, paste, courtyard and the board edge
-fn in_scope(layer: &str) -> bool {
-    layer.ends_with(".Cu")
-        || matches!(
-            layer,
-            "F.Mask" | "B.Mask" | "F.Paste" | "B.Paste" | "F.CrtYd" | "B.CrtYd" | "Edge.Cuts"
-        )
+fn in_scope(layer: &Layer) -> bool {
+    matches!(
+        layer.kind(),
+        LayerKind::Copper
+            | LayerKind::Mask
+            | LayerKind::Paste
+            | LayerKind::Courtyard
+            | LayerKind::Outline
+    )
 }
 
 /// A length on the 100 nm grid
@@ -154,8 +158,7 @@ fn angle(a: f64) -> f64 {
     deg360((deg360(a) * 100.0).round() / 100.0)
 }
 
-fn layer_set(ls: &[String]) -> String {
-    let mut ls = ls.to_vec();
+fn sorted(mut ls: Vec<&str>) -> String {
     ls.sort();
     ls.dedup();
     tok(&ls.join(","))
@@ -215,7 +218,7 @@ fn pad_head(p: &Pad) -> String {
     if let Some(o) = offset {
         line += &format!(" drill-offset {}", MmPt(o));
     }
-    line += &format!(" layers {}", layer_set(&p.layers));
+    line += &format!(" layers {}", sorted(names(&p.layers)));
     if let Some(prop) = &p.property {
         line += &format!(" prop {}", tok(prop));
     }
@@ -254,7 +257,10 @@ fn pad_tail(p: &Pad) -> String {
         line += &format!(" rratio {}", ratio(r));
     }
     if !d.chamfer.is_empty() {
-        line += &format!(" chamfer {}", layer_set(&d.chamfer));
+        line += &format!(
+            " chamfer {}",
+            sorted(d.chamfer.iter().map(String::as_str).collect())
+        );
         if let Some(r) = d.chamfer_ratio {
             line += &format!(" chamfer-ratio {}", ratio(r));
         }
@@ -360,7 +366,7 @@ fn zone(z: &Zone) -> Zone {
     let mut keepout = z.keepout.clone();
     keepout.sort();
     let mut layers = z.layers.clone();
-    layers.sort();
+    layers.sort_by(|a, b| a.name.cmp(&b.name));
     Zone {
         name: None,
         net_name: None,
@@ -536,6 +542,7 @@ pub fn differences(was: &LocalFootprint, now: &LocalFootprint) -> Differences {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::layer::kicad::{layer, layer_sets};
 
     fn pad(number: &str, shape: &str, at: Pt, rot: f64, size: Pt) -> Pad {
         Pad {
@@ -547,7 +554,7 @@ mod tests {
             rotation: rot,
             size,
             drill: None,
-            layers: vec!["F.Cu".into(), "F.Mask".into(), "F.Paste".into()],
+            layers: layer_sets(&["F.Cu", "F.Mask", "F.Paste"]),
             net_name: None,
             net: None,
             property: None,
@@ -595,13 +602,13 @@ mod tests {
             ],
             vec![
                 Shape {
-                    layer: "F.CrtYd".into(),
+                    layer: layer("F.CrtYd"),
                     geom: Geom::Rect(pt_mm(-1.5, -0.7), pt_mm(1.5, 0.7)),
                     width: 50_000,
                     filled: false,
                 },
                 Shape {
-                    layer: "F.SilkS".into(),
+                    layer: layer("F.SilkS"),
                     geom: Geom::Line(pt_mm(-0.2, -0.6), pt_mm(0.2, -0.6)),
                     width: 120_000,
                     filled: false,
@@ -652,12 +659,13 @@ mod tests {
         f.footprint.graphics.reverse();
         f.pads.reverse();
         f.footprint.texts.push(BoardText {
-            layer: "F.SilkS".into(),
+            layer: layer("F.SilkS"),
             text: "REF**".into(),
             at: Pt::default(),
             size: 1_000_000,
             hidden: false,
             mirrored: false,
+            stroke: None,
         });
         f.footprint.reference = "R2".into();
         f.footprint.models.push(ModelEntry {
@@ -705,7 +713,7 @@ mod tests {
                 "copper graphic",
                 Box::new(|f| {
                     let mut g = f.footprint.graphics[1].clone();
-                    g.layer = "F.Cu".into();
+                    g.layer = layer("F.Cu");
                     f.footprint.graphics.push(g)
                 }),
             ),
@@ -766,7 +774,7 @@ mod tests {
         let mut via = pad("1", "circle", pt_mm(0.0, 0.0), 0.0, pt_mm(0.6, 0.6));
         via.kind = "thru_hole".into();
         via.drill = Some(pt_mm(0.3, 0.3));
-        via.layers = vec!["*.Cu".into()];
+        via.layers = layer_sets(&["*.Cu"]);
         via.property = Some("pad_prop_heatsink".into());
         f.pads.push(via);
         let lines = canonical(&f);
@@ -784,7 +792,10 @@ mod tests {
             ("moved", Box::new(|p| p.at.x += 100_000)),
             ("drill", Box::new(|p| p.drill = Some(pt_mm(0.25, 0.25)))),
             ("ring", Box::new(|p| p.size = pt_mm(0.5, 0.5))),
-            ("tented", Box::new(|p| p.layers.push("F.Mask".into()))),
+            (
+                "tented",
+                Box::new(|p| p.layers.push(layer("F.Mask").into())),
+            ),
         ];
         for (what, change) in changes {
             let mut g = f.clone();

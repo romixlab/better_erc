@@ -1,52 +1,52 @@
 board bom-4_placement
 fp R1 lib Resistor_SMD:R_0402_1005Metric value 10k side front at 110,100 rot 0
-fp R1 text F.Fab 10k at 110,100 size 1
-fp R1 text F.SilkS R1 at 110,100 size 1
+fp R1 text F.Fab 10k at 110,100 size 1 stroke 0.15
+fp R1 text F.SilkS R1 at 110,100 size 1 stroke 0.15
 fp R2 lib Resistor_SMD:R_0402_1005Metric value 10k side front at 112,100 rot 0
-fp R2 text F.Fab 10k at 112,100 size 1
-fp R2 text F.SilkS R2 at 112,100 size 1
+fp R2 text F.Fab 10k at 112,100 size 1 stroke 0.15
+fp R2 text F.SilkS R2 at 112,100 size 1 stroke 0.15
 fp R3 lib Resistor_SMD:R_0402_1005Metric value 10k side front at 114,100 rot 0
-fp R3 text F.Fab 10k at 114,100 size 1
-fp R3 text F.SilkS R3 at 114,100 size 1
+fp R3 text F.Fab 10k at 114,100 size 1 stroke 0.15
+fp R3 text F.SilkS R3 at 114,100 size 1 stroke 0.15
 fp R4 lib Resistor_SMD:R_0402_1005Metric value 10k side front at 116,100 rot 0
-fp R4 text F.Fab 10k at 116,100 size 1
-fp R4 text F.SilkS R4 at 116,100 size 1
+fp R4 text F.Fab 10k at 116,100 size 1 stroke 0.15
+fp R4 text F.SilkS R4 at 116,100 size 1 stroke 0.15
 fp R5 lib Resistor_SMD:R_0402_1005Metric value 10k side front at 160,100 rot 0
-fp R5 text F.Fab 10k at 160,100 size 1
-fp R5 text F.SilkS R5 at 160,100 size 1
+fp R5 text F.Fab 10k at 160,100 size 1 stroke 0.15
+fp R5 text F.SilkS R5 at 160,100 size 1 stroke 0.15
 fp R6 lib Resistor_SMD:R_0402_1005Metric value 10k side front at 170,100 rot 0
-fp R6 text F.Fab 10k at 170,100 size 1
-fp R6 text F.SilkS R6 at 170,100 size 1
+fp R6 text F.Fab 10k at 170,100 size 1 stroke 0.15
+fp R6 text F.SilkS R6 at 170,100 size 1 stroke 0.15
 fp R7 lib Resistor_SMD:R_0402_1005Metric value 10k side front at 110,140 rot 0
-fp R7 text F.Fab 10k at 110,140 size 1
-fp R7 text F.SilkS R7 at 110,140 size 1
+fp R7 text F.Fab 10k at 110,140 size 1 stroke 0.15
+fp R7 text F.SilkS R7 at 110,140 size 1 stroke 0.15
 fp R8 lib Resistor_SMD:R_0402_1005Metric value 10k side front at 130,140 rot 0
-fp R8 text F.Fab 10k at 130,140 size 1
-fp R8 text F.SilkS R8 at 130,140 size 1
+fp R8 text F.Fab 10k at 130,140 size 1 stroke 0.15
+fp R8 text F.SilkS R8 at 130,140 size 1 stroke 0.15
 fp R9 lib Resistor_SMD:R_0402_1005Metric value 10k side front at 150,140 rot 0
-fp R9 text F.Fab 10k at 150,140 size 1
-fp R9 text F.SilkS R9 at 150,140 size 1
+fp R9 text F.Fab 10k at 150,140 size 1 stroke 0.15
+fp R9 text F.SilkS R9 at 150,140 size 1 stroke 0.15
 fp R10 lib Resistor_SMD:R_0402_1005Metric value 10k side front at 170,140 rot 0
-fp R10 text F.Fab 10k at 170,140 size 1
-fp R10 text F.SilkS R10 at 170,140 size 1
+fp R10 text F.Fab 10k at 170,140 size 1 stroke 0.15
+fp R10 text F.SilkS R10 at 170,140 size 1 stroke 0.15
 fp R11 lib Resistor_SMD:R_0402_1005Metric value 10.2k side front at 110,150 rot 0
-fp R11 text F.Fab 10.2k at 110,150 size 1
-fp R11 text F.SilkS R11 at 110,150 size 1
+fp R11 text F.Fab 10.2k at 110,150 size 1 stroke 0.15
+fp R11 text F.SilkS R11 at 110,150 size 1 stroke 0.15
 fp R12 lib Resistor_SMD:R_0402_1005Metric value 10.2k side front at 112,150 rot 0
-fp R12 text F.Fab 10.2k at 112,150 size 1
-fp R12 text F.SilkS R12 at 112,150 size 1
+fp R12 text F.Fab 10.2k at 112,150 size 1 stroke 0.15
+fp R12 text F.SilkS R12 at 112,150 size 1 stroke 0.15
 fp R13 lib Resistor_SMD:R_0402_1005Metric value 10.2k side front at 114,150 rot 0
-fp R13 text F.Fab 10.2k at 114,150 size 1
-fp R13 text F.SilkS R13 at 114,150 size 1
+fp R13 text F.Fab 10.2k at 114,150 size 1 stroke 0.15
+fp R13 text F.SilkS R13 at 114,150 size 1 stroke 0.15
 fp R14 lib Resistor_SMD:R_0402_1005Metric value 10.2k side front at 116,150 rot 0
-fp R14 text F.Fab 10.2k at 116,150 size 1
-fp R14 text F.SilkS R14 at 116,150 size 1
+fp R14 text F.Fab 10.2k at 116,150 size 1 stroke 0.15
+fp R14 text F.SilkS R14 at 116,150 size 1 stroke 0.15
 fp U1 lib Package_SO:SOIC-16_3.9x9.9mm_P1.27mm value MCU8 side front at 100,100 rot 0
-fp U1 text F.Fab MCU8 at 100,100 size 1
-fp U1 text F.SilkS U1 at 100,100 size 1
+fp U1 text F.Fab MCU8 at 100,100 size 1 stroke 0.15
+fp U1 text F.SilkS U1 at 100,100 size 1 stroke 0.15
 fp U2 lib Package_SO:SOIC-16_3.9x9.9mm_P1.27mm value MCU8 side front at 100,140 rot 0
-fp U2 text F.Fab MCU8 at 100,140 size 1
-fp U2 text F.SilkS U2 at 100,140 size 1
+fp U2 text F.Fab MCU8 at 100,140 size 1 stroke 0.15
+fp U2 text F.SilkS U2 at 100,140 size 1 stroke 0.15
 label / local +3V3 at 22.38,22.38 net /+3V3
 label / local +3V3 at 22.38,72.38 net /+3V3
 label / local +3V3 at 80,33.81 net /+3V3
@@ -93,7 +93,7 @@ label / local C3 at 22.38,95.24 net /C3
 label / local C3 at 210,26.19 net /C3
 label / local GND at 22.38,24.92 net /GND
 label / local GND at 22.38,74.92 net /GND
-layout file bom-4_placement.kicad_pcb
+layout file bom-4_placement.kicad_pcb states positions,pads,nets,copper,fills,zones,mask,paste,silk,fab,courtyard,outline,drills,library,texts,part-silk
 net /+3V3 class = Default @ sch bom-4_placement.kicad_sch note "effective net class"
 net /+3V3 kind named
 net /A0 class = Default @ sch bom-4_placement.kicad_sch note "effective net class"

@@ -602,7 +602,7 @@ checksum = "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
 
 [[package]]
 name = "berc"
-version = "0.38.1"
+version = "0.39.0"
 dependencies = [
  "anstream",
  "anstyle",
@@ -622,7 +622,7 @@ dependencies = [
 
 [[package]]
 name = "better_erc"
-version = "0.38.1"
+version = "0.39.0"
 dependencies = [
  "anstyle",
  "erc_analysis",
@@ -645,7 +645,7 @@ dependencies = [
 
 [[package]]
 name = "better_erc_app"
-version = "0.38.1"
+version = "0.39.0"
 dependencies = [
  "base64 0.22.1",
  "better_erc",
@@ -694,7 +694,7 @@ dependencies = [
 
 [[package]]
 name = "better_erc_cxx"
-version = "0.38.1"
+version = "0.39.0"
 dependencies = [
  "cxx",
  "erc_checks",
@@ -702,7 +702,7 @@ dependencies = [
 
 [[package]]
 name = "better_erc_review"
-version = "0.38.1"
+version = "0.39.0"
 dependencies = [
  "better_erc",
  "bytemuck",
@@ -1046,7 +1046,7 @@ dependencies = [
 
 [[package]]
 name = "circuit_draw"
-version = "0.38.1"
+version = "0.39.0"
 dependencies = [
  "circuit_model",
  "erc_model",
@@ -1056,7 +1056,7 @@ dependencies = [
 
 [[package]]
 name = "circuit_kicad"
-version = "0.38.1"
+version = "0.39.0"
 dependencies = [
  "circuit_model",
  "circuit_spice",
@@ -1068,7 +1068,7 @@ dependencies = [
 
 [[package]]
 name = "circuit_model"
-version = "0.38.1"
+version = "0.39.0"
 dependencies = [
  "exact_units",
  "toml_edit 0.25.17+spec-1.1.0",
@@ -1076,7 +1076,7 @@ dependencies = [
 
 [[package]]
 name = "circuit_script"
-version = "0.38.1"
+version = "0.39.0"
 dependencies = [
  "circuit_model",
  "erc_model",
@@ -1085,7 +1085,7 @@ dependencies = [
 
 [[package]]
 name = "circuit_spice"
-version = "0.38.1"
+version = "0.39.0"
 dependencies = [
  "circuit_model",
  "exact_units",
@@ -1733,7 +1733,7 @@ checksum = "d8b14ccef22fc6f5a8f4d7d768562a182c04ce9a3b3157b91390b52ddfdf1a76"
 
 [[package]]
 name = "draw_check"
-version = "0.38.1"
+version = "0.39.0"
 dependencies = [
  "serde",
 ]
@@ -2126,9 +2126,10 @@ dependencies = [
 
 [[package]]
 name = "erc_analysis"
-version = "0.38.1"
+version = "0.39.0"
 dependencies = [
  "circuit_model",
+ "draw_check",
  "erc_kicad",
  "erc_model",
  "erc_parts",
@@ -2138,7 +2139,7 @@ dependencies = [
 
 [[package]]
 name = "erc_book"
-version = "0.38.1"
+version = "0.39.0"
 dependencies = [
  "berc",
  "clap",
@@ -2149,7 +2150,7 @@ dependencies = [
 
 [[package]]
 name = "erc_calc"
-version = "0.38.1"
+version = "0.39.0"
 dependencies = [
  "erc_analysis",
  "erc_calc",
@@ -2161,7 +2162,7 @@ dependencies = [
 
 [[package]]
 name = "erc_cases"
-version = "0.38.1"
+version = "0.39.0"
 dependencies = [
  "erc_checks",
  "erc_kicad",
@@ -2173,7 +2174,7 @@ dependencies = [
 
 [[package]]
 name = "erc_checks"
-version = "0.38.1"
+version = "0.39.0"
 dependencies = [
  "anstyle",
  "circuit_model",
@@ -2196,7 +2197,7 @@ dependencies = [
 
 [[package]]
 name = "erc_diagram"
-version = "0.38.1"
+version = "0.39.0"
 dependencies = [
  "better_erc",
  "egui",
@@ -2207,7 +2208,7 @@ dependencies = [
 
 [[package]]
 name = "erc_fake_mx3"
-version = "0.38.1"
+version = "0.39.0"
 dependencies = [
  "chrono",
  "mx3_api_lab",
@@ -2217,22 +2218,27 @@ dependencies = [
 
 [[package]]
 name = "erc_import"
-version = "0.38.1"
+version = "0.39.0"
 dependencies = [
  "chardetng",
  "csv",
  "encoding_rs",
  "erc_kicad",
  "erc_model",
+ "flate2",
  "hayro-syntax 0.8.0",
+ "i_overlay",
  "pdf-writer",
  "pest",
  "pest_derive",
+ "quick-xml 0.41.0",
+ "tar",
+ "zip",
 ]
 
 [[package]]
 name = "erc_kicad"
-version = "0.38.1"
+version = "0.39.0"
 dependencies = [
  "base64 0.22.1",
  "draw_check",
@@ -2248,7 +2254,7 @@ dependencies = [
 
 [[package]]
 name = "erc_levels"
-version = "0.38.1"
+version = "0.39.0"
 dependencies = [
  "exact_units",
  "serde",
@@ -2257,7 +2263,7 @@ dependencies = [
 
 [[package]]
 name = "erc_model"
-version = "0.38.1"
+version = "0.39.0"
 dependencies = [
  "circuit_model",
  "draw_check",
@@ -2267,7 +2273,7 @@ dependencies = [
 
 [[package]]
 name = "erc_parts"
-version = "0.38.1"
+version = "0.39.0"
 dependencies = [
  "anyhow",
  "circuit_model",
@@ -2285,7 +2291,7 @@ dependencies = [
 
 [[package]]
 name = "erc_puck"
-version = "0.38.1"
+version = "0.39.0"
 dependencies = [
  "egui",
  "ve_spacemouse",
@@ -2305,7 +2311,7 @@ dependencies = [
 
 [[package]]
 name = "erc_step"
-version = "0.38.1"
+version = "0.39.0"
 dependencies = [
  "ruststep",
  "truck-geotrait",
@@ -2421,6 +2427,16 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.9",
+]
+
+[[package]]
+name = "filetime"
+version = "0.2.30"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e1255e7a9f1902190d4c10a75f2f7f495d3d3ce13e9ba26e6c48683a0f4dbed7"
+dependencies = [
+ "cfg-if",
+ "libc",
 ]
 
 [[package]]
@@ -2663,7 +2679,7 @@ dependencies = [
 
 [[package]]
 name = "generate_netlists"
-version = "0.38.1"
+version = "0.39.0"
 dependencies = [
  "hex",
  "sha2 0.10.9",
@@ -4386,6 +4402,18 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "650eef8c711430f1a879fdd01d4745a7deea475becfb90269c06775983bbf086"
 
 [[package]]
+name = "nix"
+version = "0.32.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "77730ed34f01f4990cb2ea67fec715ecebc6fab9a6396cf83c5529b13f581bdc"
+dependencies = [
+ "bitflags 2.13.2",
+ "cfg-if",
+ "cfg_aliases",
+ "libc",
+]
+
+[[package]]
 name = "no-std-compat"
 version = "0.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4480,7 +4508,7 @@ version = "0.7.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "680998035259dcfcafe653688bf2aa6d3e2dc05e98be6ab46afb089dc84f1df8"
 dependencies = [
- "proc-macro-crate 1.3.1",
+ "proc-macro-crate 3.5.0",
  "proc-macro2",
  "quote",
  "syn 2.0.119",
@@ -4863,7 +4891,7 @@ dependencies = [
 
 [[package]]
 name = "paint_canvas"
-version = "0.38.1"
+version = "0.39.0"
 dependencies = [
  "egui",
  "egui-wgpu",
@@ -4875,7 +4903,7 @@ dependencies = [
 
 [[package]]
 name = "paint_list"
-version = "0.38.1"
+version = "0.39.0"
 dependencies = [
  "kurbo 0.13.1",
  "parley",
@@ -4885,7 +4913,7 @@ dependencies = [
 
 [[package]]
 name = "paint_vello"
-version = "0.38.1"
+version = "0.39.0"
 dependencies = [
  "glifo 0.6.0",
  "paint_list",
@@ -6768,6 +6796,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "tar"
+version = "0.4.47"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "371538b942cd836601a670383ddda29bd103594ebfeec5b0aa66e3de8365287c"
+dependencies = [
+ "filetime",
+ "libc",
+]
+
+[[package]]
 name = "tempfile"
 version = "3.27.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -7254,6 +7292,12 @@ checksum = "cb30dbbd9036155e74adad6812e9898d03ec374946234fbcebd5dfc7b9187b90"
 dependencies = [
  "rustc-hash 2.1.3",
 ]
+
+[[package]]
+name = "typed-path"
+version = "0.13.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9ce898823d8cd0f028662d2f349694b1af0a5cc9be83f1d213a00d3147445e1e"
 
 [[package]]
 name = "typeid"
@@ -9230,6 +9274,20 @@ name = "zeroize"
 version = "1.9.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "85ccff8a4805aba1eaa4cd4afcd49f7557dd2cf5fd79ffc37f8959466effc5aa"
+dependencies = [
+ "zeroize_derive",
+]
+
+[[package]]
+name = "zeroize_derive"
+version = "1.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3c50655cbb0fe3fc43170059e702f1ce5e19b84cec58dc87b037a09935c2f328"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
 
 [[package]]
 name = "zerotrie"
@@ -9264,6 +9322,25 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.9",
+]
+
+[[package]]
+name = "zip"
+version = "9.10.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2818a6b0a5ec71ca380f55ac6af397b26bfdb8e3764115e2e628245e096a6611"
+dependencies = [
+ "constant_time_eq",
+ "crc32fast",
+ "flate2",
+ "getrandom 0.4.3",
+ "indexmap",
+ "libc",
+ "memchr",
+ "nix",
+ "typed-path",
+ "windows-sys 0.61.2",
+ "zeroize",
 ]
 
 [[package]]
